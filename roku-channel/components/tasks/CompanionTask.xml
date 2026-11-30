@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="CompanionTask" extends="Task">
+    <interface>
+        <field id="action" type="string" />
+        <field id="pcUrl" type="string" value="" />
+        <field id="phoneUrl" type="string" value="" />
+        <field id="payload" type="assocarray" />
+        <field id="result" type="assocarray" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/source/Registry.brs" />
+    <script type="text/brightscript" uri="pkg:/source/UrlUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/HttpUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/tasks/CompanionTask.brs" />
+</component>

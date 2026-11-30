@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="SourceResolverTask" extends="Task">
+    <interface>
+        <field id="subjectId" type="integer" value="0" />
+        <field id="animeTitle" type="string" value="" />
+        <field id="originalTitle" type="string" value="" />
+        <field id="episodeNumber" type="integer" value="1" />
+        <field id="pcUrl" type="string" value="" />
+        <field id="phoneUrl" type="string" value="" />
+        <field id="result" type="assocarray" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/source/Registry.brs" />
+    <script type="text/brightscript" uri="pkg:/source/UrlUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/HttpUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/tasks/SourceResolverTask.brs" />
+</component>

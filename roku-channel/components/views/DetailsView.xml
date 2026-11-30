@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="DetailsView" extends="Group">
+    <interface>
+        <field id="lang" type="string" value="en" onChange="onDataChanged" />
+        <field id="subject" type="assocarray" onChange="onDataChanged" />
+        <field id="episodes" type="array" onChange="onDataChanged" />
+        <field id="inWatchlist" type="boolean" value="false" onChange="onDataChanged" />
+        <field id="pcOnline" type="boolean" value="false" onChange="onDataChanged" />
+        <field id="playRequested" type="assocarray" alwaysNotify="true" />
+        <field id="downloadRequested" type="assocarray" alwaysNotify="true" />
+        <field id="watchlistToggled" type="assocarray" alwaysNotify="true" />
+    </interface>
+    <children>
+        <Poster id="backdropImg" width="1660" height="1080" loadDisplayMode="scaleToZoom" failedBitmapUri="pkg:/images/splash_fhd.png" />
+        <Rectangle width="1660" height="1080" color="0x0E1117D8" />
+
+        <Poster id="posterImg" translation="[48, 48]" width="280" height="392" loadDisplayMode="scaleToFill" failedBitmapUri="pkg:/images/poster_placeholder.png" />
+        <Label id="titleLbl" translation="[360, 48]" width="1220" height="62" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
+        <Label id="metaLbl" translation="[360, 114]" width="1220" height="34" font="font:SmallBoldSystemFont" color="0xFFD166FF" />
+        <Label id="summaryLbl" translation="[360, 158]" width="1220" height="156" wrap="true" maxLines="5" font="font:SmallSystemFont" color="0xC9D1D9FF" />
+
+        <!-- Action Buttons Row -->
+        <Rectangle id="btnPlayBg" translation="[360, 344]" width="230" height="56" color="0x5B8CFFFF">
+            <Label id="btnPlayLbl" width="230" height="56" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" text="Play" />
+        </Rectangle>
+        <Rectangle id="btnSrBg" translation="[608, 344]" width="310" height="56" color="0x242E42FF">
+            <Label id="btnSrLbl" width="310" height="56" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" text="Play (PC Anime4K)" />
+        </Rectangle>
+        <Rectangle id="btnDlBg" translation="[936, 344]" width="290" height="56" color="0x242E42FF">
+            <Label id="btnDlLbl" width="290" height="56" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" text="Download" />
+        </Rectangle>
+        <Rectangle id="btnWlBg" translation="[1244, 344]" width="260" height="56" color="0x242E42FF">
+            <Label id="btnWlLbl" width="260" height="56" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" text="Watchlist" />
+        </Rectangle>
+
+        <Label id="epsHeader" translation="[48, 466]" width="800" height="36" font="font:MediumBoldSystemFont" color="0xE6EDF3FF" text="Episodes" />
+        <MarkupGrid id="epGrid" translation="[48, 514]" itemComponentName="EpisodeCell" numColumns="8" numRows="5" itemSize="[168, 72]" itemSpacing="[16, 16]" />
+    </children>
+    <script type="text/brightscript" uri="pkg:/source/I18n.brs" />
+    <script type="text/brightscript" uri="pkg:/source/UrlUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/views/DetailsView.brs" />
+</component>

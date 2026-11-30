@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="DownloadsView" extends="Group">
+    <interface>
+        <field id="lang" type="string" value="en" onChange="onDataChanged" />
+        <field id="items" type="array" onChange="onDataChanged" />
+        <field id="pcOnline" type="boolean" value="false" onChange="onDataChanged" />
+        <field id="playDownload" type="assocarray" alwaysNotify="true" />
+    </interface>
+    <children>
+        <Label id="headerLbl" translation="[40, 34]" width="900" height="48" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" text="LAN Downloads" />
+        <Label id="subLbl" translation="[40, 88]" width="1500" height="32" font="font:SmallSystemFont" color="0x8B949EFF" text="" />
+        <Label id="emptyLbl" translation="[40, 220]" width="1200" height="60" font="font:MediumSystemFont" color="0x8B949EFF" text="" visible="false" />
+        <LabelList id="dlList" translation="[40, 150]" itemSize="[1520, 72]" numRows="10" color="0xE6EDF3FF" focusedColor="0xFFFFFFFF" />
+    </children>
+    <script type="text/brightscript" uri="pkg:/source/I18n.brs" />
+    <script type="text/brightscript" uri="pkg:/source/UrlUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/views/DownloadsView.brs" />
+</component>

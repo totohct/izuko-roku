@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="PosterCard" extends="Group">
+    <interface>
+        <field id="itemContent" type="node" onChange="onItemContentChanged" />
+        <field id="focusPercent" type="float" onChange="onFocusChanged" />
+        <field id="width" type="float" value="230" />
+        <field id="height" type="float" value="360" />
+    </interface>
+    <children>
+        <Rectangle id="focusRing" width="236" height="326" translation="[-3, -3]" color="0x5B8CFFFF" opacity="0.0" />
+        <Rectangle id="cardBg" width="230" height="320" color="0x161B26FF" />
+        <Poster id="posterImg" width="230" height="320" loadDisplayMode="scaleToFill" failedBitmapUri="pkg:/images/poster_placeholder.png" loadingBitmapUri="pkg:/images/poster_placeholder.png" />
+        <Rectangle id="scoreBadge" width="66" height="28" translation="[156, 8]" color="0x0E1117CC">
+            <Label id="scoreLabel" width="66" height="28" horizAlign="center" vertAlign="center" font="font:SmallestBoldSystemFont" color="0xFFD166FF" text="" />
+        </Rectangle>
+        <Label id="titleLabel" width="230" height="36" translation="[0, 326]" horizAlign="left" vertAlign="top" maxLines="2" wrap="true" font="font:SmallestSystemFont" color="0xE6EDF3FF" text="" />
+    </children>
+    <script type="text/brightscript" uri="pkg:/components/widgets/PosterCard.brs" />
+</component>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="ExploreView" extends="Group">
+    <interface>
+        <field id="lang" type="string" value="en" onChange="onLangChanged" />
+        <field id="trending" type="array" onChange="rebuildRows" />
+        <field id="todayAiring" type="array" onChange="rebuildRows" />
+        <field id="history" type="array" onChange="rebuildRows" />
+        <field id="lanDownloads" type="array" onChange="rebuildRows" />
+        <field id="selectedItem" type="assocarray" alwaysNotify="true" />
+        <field id="focusedControl" type="string" value="rows" />
+    </interface>
+    <children>
+        <!-- Full-bleed Hero Banner -->
+        <Poster id="heroBackdrop" translation="[0, 0]" width="1660" height="440" loadDisplayMode="scaleToZoom" failedBitmapUri="pkg:/images/splash_fhd.png" />
+        <Rectangle translation="[0, 0]" width="1660" height="440" color="0x0E111799" />
+        <Rectangle translation="[0, 320]" width="1660" height="120" color="0x0E1117E8" />
+
+        <Label id="heroTitle" translation="[40, 140]" width="1080" height="60" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" text="Izuko Roku" />
+        <Label id="heroMeta" translation="[40, 206]" width="900" height="32" font="font:SmallBoldSystemFont" color="0xFFD166FF" text="" />
+        <Label id="heroSummary" translation="[40, 246]" width="1040" height="86" wrap="true" maxLines="3" font="font:SmallSystemFont" color="0xC9D1D9FF" text="" />
+
+        <Rectangle id="heroBtnBg" translation="[40, 356]" width="260" height="52" color="0x5B8CFFFF">
+            <Label id="heroBtnLbl" width="260" height="52" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" text="Details" />
+        </Rectangle>
+
+        <Label id="statusLbl" translation="[40, 456]" width="1500" height="36" font="font:SmallSystemFont" color="0x8B949EFF" text="" />
+
+        <RowList id="rows" translation="[40, 470]" itemComponentName="PosterCard" numRows="2" itemSize="[1580, 390]" rowItemSize="[[230, 360]]" itemSpacing="[24, 24]" rowItemSpacing="[[24, 0]]" showRowLabel="[true]" rowLabelOffset="[[0, 8]]" rowLabelColor="0xE6EDF3FF" focusXOffset="[0]" rowFocusAnimationStyle="floatingFocus" />
+    </children>
+    <script type="text/brightscript" uri="pkg:/source/I18n.brs" />
+    <script type="text/brightscript" uri="pkg:/source/UrlUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/views/ExploreView.brs" />
+</component>

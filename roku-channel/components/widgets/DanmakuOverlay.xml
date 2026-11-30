@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="DanmakuOverlay" extends="Group">
+    <interface>
+        <field id="comments" type="array" onChange="onCommentsChanged" />
+        <field id="position" type="float" value="0" onChange="onPositionChanged" />
+        <field id="enabled" type="boolean" value="true" onChange="onEnabledChanged" />
+        <field id="paused" type="boolean" value="false" onChange="onPausedChanged" />
+    </interface>
+    <children>
+        <Timer id="animTimer" repeat="true" duration="0.033" />
+    </children>
+    <script type="text/brightscript" uri="pkg:/components/widgets/DanmakuOverlay.brs" />
+</component>

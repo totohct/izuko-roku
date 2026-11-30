@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="EpisodeCell" extends="Group">
+    <interface>
+        <field id="itemContent" type="node" onChange="onItemChanged" />
+        <field id="focusPercent" type="float" onChange="onFocusChanged" />
+    </interface>
+    <children>
+        <Rectangle id="bg" width="160" height="64" color="0x1F2737FF" />
+        <Rectangle id="focusBar" width="160" height="4" translation="[0, 60]" color="0x5B8CFFFF" opacity="0.0" />
+        <Label id="numLabel" width="144" height="28" translation="[8, 6]" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" text="EP 1" />
+        <Label id="titleLabel" width="144" height="24" translation="[8, 34]" font="font:SmallestSystemFont" color="0x9BA7B4FF" text="" />
+    </children>
+    <script type="text/brightscript" uri="pkg:/components/widgets/EpisodeCell.brs" />
+</component>

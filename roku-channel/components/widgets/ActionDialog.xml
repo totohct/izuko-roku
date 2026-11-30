@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="ActionDialog" extends="Group">
+    <interface>
+        <field id="title" type="string" onChange="onTextChanged" />
+        <field id="message" type="string" onChange="onTextChanged" />
+        <field id="buttons" type="array" onChange="onButtonsChanged" />
+        <field id="selectedIndex" type="integer" value="-1" alwaysNotify="true" />
+        <field id="dismissed" type="boolean" value="false" alwaysNotify="true" />
+    </interface>
+    <children>
+        <Rectangle width="1920" height="1080" color="0x05070BCC" />
+        <Rectangle translation="[460, 290]" width="1000" height="460" color="0x161B26FF" />
+        <Rectangle translation="[460, 290]" width="1000" height="6" color="0x5B8CFFFF" />
+        <Label id="titleLbl" translation="[510, 330]" width="900" height="48" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
+        <Label id="msgLbl" translation="[510, 396]" width="900" height="150" wrap="true" maxLines="5" font="font:SmallSystemFont" color="0xC9D1D9FF" />
+        <LabelList id="btnList" translation="[510, 560]" itemSize="[900, 52]" numRows="3" color="0xE6EDF3FF" focusedColor="0xFFFFFFFF" focusBitmapUri="" />
+    </children>
+    <script type="text/brightscript" uri="pkg:/components/widgets/ActionDialog.brs" />
+</component>

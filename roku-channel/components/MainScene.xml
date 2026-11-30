@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="MainScene" extends="Scene">
+    <interface>
+        <field id="launchArgs" type="assocarray" onChange="onDeepLinkArgs" />
+        <field id="deepLink" type="assocarray" onChange="onDeepLinkArgs" />
+    </interface>
+    <children>
+        <Rectangle width="1920" height="1080" color="0x0E1117FF" />
+
+        <!-- Left Izuko-style Navigation Rail -->
+        <Group id="railGroup">
+            <Rectangle width="260" height="1080" color="0x121620FF" />
+            <Rectangle translation="[258, 0]" width="2" height="1080" color="0x232B3DFF" />
+            <Label id="brandLbl" translation="[28, 36]" width="210" height="44" font="font:MediumBoldSystemFont" color="0x5B8CFFFF" text="Izuko Roku" />
+            <Label id="peerStatusLbl" translation="[28, 86]" width="210" height="56" wrap="true" maxLines="2" font="font:SmallestSystemFont" color="0x8B949EFF" text="" />
+            <LabelList id="railList" translation="[18, 170]" itemSize="[224, 62]" numRows="6" color="0xC9D1D9FF" focusedColor="0xFFFFFFFF" />
+        </Group>
+
+        <!-- Content Area (shifted right of 260px rail) -->
+        <Group id="contentArea" translation="[260, 0]">
+            <ExploreView id="exploreView" visible="true" />
+            <ScheduleView id="scheduleView" visible="false" />
+            <SearchView id="searchView" visible="false" />
+            <WatchlistView id="watchlistView" visible="false" />
+            <DownloadsView id="downloadsView" visible="false" />
+            <SettingsView id="settingsView" visible="false" />
+            <DetailsView id="detailsView" visible="false" />
+        </Group>
+
+        <!-- Fullscreen Player -->
+        <PlayerView id="playerView" visible="false" />
+
+        <!-- Phone-Offline Action Dialog -->
+        <ActionDialog id="phoneOfflineDlg" visible="false" />
+
+        <!-- Scene-level Toast -->
+        <Rectangle id="toastBg" translation="[560, 32]" width="800" height="52" color="0x1E293BEE" visible="false">
+            <Label id="toastLbl" width="800" height="52" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" text="" />
+        </Rectangle>
+
+        <Timer id="toastTimer" repeat="false" duration="4" />
+        <Timer id="healthTimer" repeat="true" duration="30" />
+    </children>
+    <script type="text/brightscript" uri="pkg:/source/I18n.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Registry.brs" />
+    <script type="text/brightscript" uri="pkg:/source/UrlUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/MainScene.brs" />
+</component>

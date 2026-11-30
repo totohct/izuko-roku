@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="SettingsView" extends="Group">
+    <interface>
+        <field id="lang" type="string" value="en" onChange="refreshItems" />
+        <field id="pcOnline" type="boolean" value="false" onChange="refreshItems" />
+        <field id="phoneOnline" type="boolean" value="false" onChange="refreshItems" />
+        <field id="configUpdated" type="assocarray" alwaysNotify="true" />
+        <field id="refreshSourcesRequested" type="boolean" value="false" alwaysNotify="true" />
+    </interface>
+    <children>
+        <Label id="headerLbl" translation="[40, 34]" width="800" height="48" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" text="Settings" />
+        <Label id="pairingLbl" translation="[40, 92]" width="1500" height="42" wrap="true" font="font:SmallSystemFont" color="0x8B949EFF" text="" />
+        <LabelList id="settingsList" translation="[40, 156]" itemSize="[1520, 74]" numRows="8" color="0xE6EDF3FF" focusedColor="0xFFFFFFFF" />
+        <Label id="toastLbl" translation="[40, 820]" width="1200" height="40" font="font:SmallBoldSystemFont" color="0x5B8CFFFF" text="" />
+    </children>
+    <script type="text/brightscript" uri="pkg:/source/I18n.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Registry.brs" />
+    <script type="text/brightscript" uri="pkg:/source/UrlUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/views/SettingsView.brs" />
+</component>

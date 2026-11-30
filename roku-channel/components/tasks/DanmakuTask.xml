@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="DanmakuTask" extends="Task">
+    <interface>
+        <field id="subjectId" type="integer" value="0" />
+        <field id="episodeNumber" type="integer" value="1" />
+        <field id="appId" type="string" value="" />
+        <field id="appSecret" type="string" value="" />
+        <field id="comments" type="array" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/source/UrlUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/HttpUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/tasks/DanmakuTask.brs" />
+</component>

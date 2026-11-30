@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="BangumiTask" extends="Task">
+    <interface>
+        <field id="action" type="string" />
+        <field id="query" type="string" value="" />
+        <field id="subjectId" type="integer" value="0" />
+        <field id="episodeId" type="integer" value="0" />
+        <field id="collectionType" type="integer" value="3" />
+        <field id="bgmToken" type="string" value="" />
+        <field id="result" type="assocarray" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/source/UrlUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/HttpUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/tasks/BangumiTask.brs" />
+</component>

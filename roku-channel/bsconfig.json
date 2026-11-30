@@ -1,0 +1,13 @@
+{
+  "rootDir": ".",
+  "stagingDir": "../dist/roku-staging",
+  "createPackage": false,
+  "retainStagingDir": false,
+  "sourceMap": false,
+  "files": [
+    "manifest",
+    "source/**/*",
+    "components/**/*",
+    "images/**/*"
+  ]
+}
