@@ -75,14 +75,20 @@ sub onRowSelected()
         refreshItems()
         return
     else if k = "srPreset" then
-        if cfg.srPreset = "cosy" then
+        if cfg.srPreset = "heavy" or cfg.srPreset = "cosy" then
             cfg.srPreset = "ultra"
         else if cfg.srPreset = "ultra" then
-            cfg.srPreset = "soft"
-        else if cfg.srPreset = "soft" then
+            cfg.srPreset = "fsrcnnx"
+        else if cfg.srPreset = "fsrcnnx" then
+            cfg.srPreset = "fsr"
+        else if cfg.srPreset = "fsr" then
+            cfg.srPreset = "balanced"
+        else if cfg.srPreset = "balanced" then
             cfg.srPreset = "fast"
+        else if cfg.srPreset = "fast" then
+            cfg.srPreset = "soft"
         else
-            cfg.srPreset = "cosy"
+            cfg.srPreset = "heavy"
         end if
         SaveConfig(cfg)
         m.top.configUpdated = cfg

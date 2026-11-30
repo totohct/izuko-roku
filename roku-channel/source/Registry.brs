@@ -43,7 +43,7 @@ function LoadConfig() as Object
         pcUrl: RegRead("pcUrl", "")
         phoneUrl: RegRead("phoneUrl", "")
         srMode: RegRead("srMode", "auto")
-        srPreset: RegRead("srPreset", "cosy")
+        srPreset: RegRead("srPreset", "heavy")
         sourcesSyncUrl: RegRead("sourcesSyncUrl", "")
     }
     return cfg
