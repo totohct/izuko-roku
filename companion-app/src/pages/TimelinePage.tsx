@@ -26,8 +26,8 @@ export function TimelinePage({ dict, onSelectAnime }: Props) {
   const currentItems = days[activeDay]?.items || [];
 
   return (
-    <div className="animate-kazumi-in space-y-5">
-      <div className="sticky top-0 z-10 -mx-4 -mt-4 border-b border-[var(--m3-border)] bg-[var(--m3-surface)]/85 px-4 pb-3.5 pt-4 backdrop-blur-xl md:-mx-6 md:-mt-6 md:px-6 md:pb-4 md:pt-5">
+    <div className="animate-kazumi-in">
+      <div className="sticky top-0 z-20 border-b border-[var(--m3-border)] bg-[var(--m3-surface-glass)] px-4 py-4 backdrop-blur-xl md:px-6 md:py-5">
         <h1 className="text-2xl font-bold tracking-tight text-[var(--m3-text)]">
           {dict.navTimeline}
         </h1>
@@ -48,12 +48,14 @@ export function TimelinePage({ dict, onSelectAnime }: Props) {
         </div>
       </div>
 
-      <div className="kazumi-grid">
-        {loading
-          ? Array.from({ length: 12 }).map((_, i) => <AnimeCardSkeleton key={i} />)
-          : currentItems.map((item) => (
-              <AnimeCard key={item.id} item={item} onClick={() => onSelectAnime(item)} />
-            ))}
+      <div className="space-y-5 p-4 pb-24 md:p-6">
+        <div className="kazumi-grid">
+          {loading
+            ? Array.from({ length: 12 }).map((_, i) => <AnimeCardSkeleton key={i} />)
+            : currentItems.map((item) => (
+                <AnimeCard key={item.id} item={item} onClick={() => onSelectAnime(item)} />
+              ))}
+        </div>
       </div>
     </div>
   );

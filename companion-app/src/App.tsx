@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Calendar, Download, Flame, Heart, History, Layers, Moon, Search, Settings, Sun, Tv } from "lucide-react";
+import { Bug, Calendar, Download, Flame, Heart, History, Layers, Moon, Search, Settings, Sun, Tv } from "lucide-react";
 import { api } from "./api/tauri";
 import { PhoneOfflineModal } from "./components/PhoneOfflineModal";
 import { ProjectorUnreachableModal } from "./components/ProjectorUnreachableModal";
@@ -34,6 +34,7 @@ export function App() {
   const [selectedAnime, setSelectedAnime] = useState<AnimeSubject | null>(null);
   const [playerCtx, setPlayerCtx] = useState<ActivePlayerContext | null>(null);
   const [toast, setToast] = useState("");
+  const [debugUi, setDebugUi] = useState(false);
 
   const [phoneModal, setPhoneModal] = useState<{
     open: boolean;
@@ -61,6 +62,10 @@ export function App() {
     localStorage.setItem("izuko_accent", accentScheme);
   }, [accentScheme]);
 
+  useEffect(() => {
+    document.documentElement.setAttribute("data-debug-ui", debugUi ? "on" : "off");
+  }, [debugUi]);
+
   const refreshLan = () => {
     api.getLanInfo().then(setLanInfo).catch(() => {});
   };
@@ -85,6 +90,11 @@ export function App() {
       }
     };
     const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "d") {
+        e.preventDefault();
+        setDebugUi((v) => !v);
+        return;
+      }
       if (e.key === "Escape") goBack();
     };
     const onMouseUp = (e: MouseEvent) => {
@@ -131,7 +141,7 @@ export function App() {
   return (
     <div className="flex h-screen w-screen flex-col overflow-hidden bg-[var(--m3-rail)] text-[var(--m3-text)] md:flex-row">
       {/* Slim Kazumi Material 3 NavigationRail (Desktop) */}
-      <aside className="hidden w-[82px] shrink-0 flex-col items-center justify-between py-4 md:flex">
+      <aside data-ui-label="L01: NavRail" className="hidden w-[82px] shrink-0 flex-col items-center justify-between py-4 md:flex">
         <div className="flex w-full flex-col items-center gap-1.5">
           <div
             className="mb-3 flex h-10 w-10 items-center justify-center rounded-2xl bg-[var(--m3-accent)] text-sm font-black text-white shadow-md"
@@ -186,6 +196,18 @@ export function App() {
             </span>
           </div>
           <button
+            data-ui-label="L03: DebugToggle"
+            onClick={() => setDebugUi((v) => !v)}
+            className={`flex h-9 w-9 items-center justify-center rounded-full border transition ${
+              debugUi
+                ? "border-sky-400 bg-sky-500/20 text-sky-300"
+                : "border-[var(--m3-border)] bg-[var(--m3-card)] text-[var(--m3-muted)] hover:text-[var(--m3-text)]"
+            }`}
+            title="Toggle UI Element Labels (Ctrl+Shift+D) · Live Demo at :19800/demo"
+          >
+            <Bug className="h-4 w-4" />
+          </button>
+          <button
             onClick={() => setThemeMode((m) => (m === "dark" ? "light" : "dark"))}
             className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--m3-border)] bg-[var(--m3-card)] text-[var(--m3-muted)] transition hover:text-[var(--m3-text)]"
             title="Toggle Dark / Light"
@@ -196,32 +218,36 @@ export function App() {
       </aside>
 
       {/* Main Rounded Elevated Kazumi Content Surface */}
-      <main className="flex-1 overflow-y-auto bg-[var(--m3-surface)] p-4 pb-24 shadow-2xl md:mt-2 md:rounded-tl-[24px] md:border-l md:border-t md:border-[var(--m3-border)] md:p-6">
+      <main data-ui-label="L02: MainSurface" className="relative flex-1 overflow-y-auto bg-[var(--m3-surface)] shadow-2xl md:mt-2 md:rounded-tl-[24px] md:border-l md:border-t md:border-[var(--m3-border)]">
         {playerCtx && (
-          <PlayerPage
-            context={playerCtx}
-            dict={dict}
-            lanInfo={lanInfo}
-            onBack={() => setPlayerCtx(null)}
-            onToast={showToast}
-          />
+          <div className="p-4 pb-24 md:p-6">
+            <PlayerPage
+              context={playerCtx}
+              dict={dict}
+              lanInfo={lanInfo}
+              onBack={() => setPlayerCtx(null)}
+              onToast={showToast}
+            />
+          </div>
         )}
         {!playerCtx && selectedAnime && (
-          <AnimeDetailPage
-            subject={selectedAnime}
-            dict={dict}
-            lanInfo={lanInfo}
-            srDefault={cfg?.srEnabled ?? true}
-            onBack={() => setSelectedAnime(null)}
-            onOpenPlayer={(ctx) => setPlayerCtx(ctx)}
-            onNeedPhonePrompt={(onRetry, onOnline) =>
-              setPhoneModal({ open: true, onRetry, onOnline })
-            }
-            onProjectorUnreachable={(msg, onRetry, onRescan, onPlayHere) =>
-              setProjModal({ open: true, msg, onRetry, onRescan, onPlayHere })
-            }
-            onToast={showToast}
-          />
+          <div className="p-4 pb-24 md:p-6">
+            <AnimeDetailPage
+              subject={selectedAnime}
+              dict={dict}
+              lanInfo={lanInfo}
+              srDefault={cfg?.srEnabled ?? true}
+              onBack={() => setSelectedAnime(null)}
+              onOpenPlayer={(ctx) => setPlayerCtx(ctx)}
+              onNeedPhonePrompt={(onRetry, onOnline) =>
+                setPhoneModal({ open: true, onRetry, onOnline })
+              }
+              onProjectorUnreachable={(msg, onRetry, onRescan, onPlayHere) =>
+                setProjModal({ open: true, msg, onRetry, onRescan, onPlayHere })
+              }
+              onToast={showToast}
+            />
+          </div>
         )}
         {/* Keep active tab mounted so Back preserves Search query, results & scroll */}
         <div className={playerCtx || selectedAnime ? "hidden" : "block"}>

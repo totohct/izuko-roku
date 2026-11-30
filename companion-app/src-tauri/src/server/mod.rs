@@ -1,7 +1,7 @@
 pub mod beacon;
 
 use crate::downloads::{enqueue_download, QueueDownloadRequest};
-use crate::sources::engine::{resolve_episode_play_url, resolve_source_roads, ResolvedStream};
+use crate::sources::engine::{resolve_source_roads, resolve_verified_play_url, ResolvedStream};
 use crate::sr::StartSrRequest;
 use crate::state::{
     AppState, DeviceRole, DownloadRecord, PeerDownloadIndexItem, PeerInfo, PersistentStore,
@@ -95,6 +95,7 @@ pub struct PlaybackPlan {
 pub fn start_lan_server(state: Arc<AppState>, port: u16) {
     tokio::spawn(async move {
         let mut app = Router::new()
+            .route("/demo", get(serve_debug_demo))
             .route("/api/health", get(api_health))
             .route("/api/downloads", get(api_list_downloads).post(api_queue_download))
             .route("/api/downloads/:id", delete(api_delete_download))
@@ -102,6 +103,8 @@ pub fn start_lan_server(state: Arc<AppState>, port: u16) {
             .route("/api/downloads/index/sync", post(api_sync_download_index))
             .route("/api/sources", get(api_list_sources))
             .route("/api/sources/sync", post(api_sync_sources))
+            .route("/api/sources/test", post(api_test_sources))
+            .route("/api/sources/search-grouped", post(api_search_sources_grouped))
             .route("/api/sources/resolve", post(api_resolve_sources))
             .route("/media/:id/:file", get(serve_media_file));
 
@@ -221,6 +224,23 @@ async fn api_sync_download_index(
     StatusCode::OK
 }
 
+async fn serve_debug_demo() -> Response {
+    (
+        StatusCode::OK,
+        [(header::CONTENT_TYPE, "text/html; charset=utf-8")],
+        include_str!("../../../../docs/ui-debug-demo.html"),
+    )
+        .into_response()
+}
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct SearchGroupedRequest {
+    keyword: String,
+    #[serde(default)]
+    source_id: Option<String>,
+}
+
 async fn api_list_sources(State(state): State<Arc<AppState>>) -> Json<Vec<crate::state::VideoSource>> {
     let sources = state.store.read().await.sources.clone();
     Json(sources)
@@ -233,13 +253,26 @@ async fn api_sync_sources(State(state): State<Arc<AppState>>) -> Json<serde_json
     }
 }
 
+async fn api_test_sources(
+    State(state): State<Arc<AppState>>,
+) -> Json<Vec<crate::sources::engine::SourceHealthResult>> {
+    Json(crate::test_sources_inner(&state, Some(10)).await)
+}
+
+async fn api_search_sources_grouped(
+    State(state): State<Arc<AppState>>,
+    Json(req): Json<SearchGroupedRequest>,
+) -> Json<Vec<crate::sources::engine::SourceSearchGroup>> {
+    Json(crate::search_sources_grouped_inner(&state, req.keyword, req.source_id).await)
+}
+
 async fn api_resolve_sources(
     State(state): State<Arc<AppState>>,
     Json(req): Json<ResolveSourcesRequest>,
 ) -> Json<ResolveSourcesResponse> {
     let sources = {
         let store = state.store.read().await;
-        crate::select_top_enabled_sources(&store.sources, 8)
+        crate::select_top_enabled_sources(&store.sources, 6)
     };
     let futs = sources.into_iter().map(|src| {
         let client = state.http_client.clone();
@@ -248,14 +281,14 @@ async fn api_resolve_sources(
         async move {
             let mut found = Vec::new();
             let roads = resolve_source_roads(&client, &src, &keyword).await;
-            for r in roads {
+            for r in roads.into_iter().take(2) {
                 if let Some(ep) = r
                     .episodes
                     .iter()
                     .find(|e| e.episode_number == ep_num)
                     .or_else(|| r.episodes.get((ep_num.max(1) - 1) as usize))
                 {
-                    if let Ok(url) = resolve_episode_play_url(&client, &src, &ep.raw_ref).await {
+                    if let Ok((url, _ms)) = resolve_verified_play_url(&client, &src, &ep.raw_ref).await {
                         found.push(ResolvedStream {
                             source_id: src.id.clone(),
                             source_name: format!("{} · {}", src.name, r.road_name),

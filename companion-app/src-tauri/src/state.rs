@@ -99,6 +99,8 @@ pub struct VideoSource {
     pub last_latency_ms: Option<u64>,
     #[serde(default)]
     pub last_ok: Option<bool>,
+    #[serde(default)]
+    pub last_message: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import { ArrowDownUp, ArrowLeft, Download, Heart, Play, RefreshCw, Search, Sparkles, Star, Tv } from "lucide-react";
+import { ArrowDownUp, ArrowLeft, Download, Heart, Layers, Play, RefreshCw, Search, Sparkles, Star, Tv } from "lucide-react";
 import { api } from "../api/tauri";
+import { SourcePickerSheet } from "../components/SourcePickerSheet";
 import type { I18nDict } from "../i18n/en";
 import type {
   ActivePlayerContext,
@@ -9,6 +10,8 @@ import type {
   AnimeSubject,
   DownloadRecord,
   LanInfo,
+  SourceMatchedTitle,
+  SourceSearchGroup,
   SourceSearchRoad,
 } from "../types";
 
@@ -45,11 +48,19 @@ export function AnimeDetailPage({
   const [detail, setDetail] = useState<AnimeSubject>(subject);
   const [episodes, setEpisodes] = useState<AnimeEpisode[]>([]);
   const [characters, setCharacters] = useState<AnimeCharacter[]>([]);
+  const [sourceGroups, setSourceGroups] = useState<SourceSearchGroup[]>([]);
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const [selectedMatch, setSelectedMatch] = useState<{
+    sourceName: string;
+    animeTitle: string;
+    animeRef: string;
+  } | null>(null);
   const [roads, setRoads] = useState<SourceSearchRoad[]>([]);
   const [searchingSources, setSearchingSources] = useState(true);
   const [aliasKeyword, setAliasKeyword] = useState(subject.title);
   const [activeRoadIdx, setActiveRoadIdx] = useState(0);
   const [selectedEp, setSelectedEp] = useState(1);
+  const [epRangeIdx, setEpRangeIdx] = useState(0);
   const [sortDesc, setSortDesc] = useState(false);
   const [detailTab, setDetailTab] = useState<DetailTab>("episodes");
   const [usePcSr, setUsePcSr] = useState(srDefault);
@@ -60,11 +71,26 @@ export function AnimeDetailPage({
   const runSourceLookup = async (kw: string, fallbackKw?: string) => {
     setSearchingSources(true);
     try {
-      let found = await api.searchSourcesForAnime(kw);
-      if (found.length === 0 && fallbackKw && fallbackKw !== kw) {
-        found = await api.searchSourcesForAnime(fallbackKw);
+      let groups = await api.searchSourcesGrouped(kw);
+      const hasAny = groups.some((g) => g.items.length > 0);
+      if (!hasAny && fallbackKw && fallbackKw !== kw) {
+        const fb = await api.searchSourcesGrouped(fallbackKw);
+        if (fb.some((g) => g.items.length > 0)) groups = fb;
       }
-      setRoads(found);
+      setSourceGroups(groups);
+      const firstGroup = groups.find((g) => g.items.length > 0);
+      if (firstGroup) {
+        const firstItem = firstGroup.items[0];
+        setSelectedMatch({
+          sourceName: firstGroup.sourceName,
+          animeTitle: firstItem.animeTitle,
+          animeRef: firstItem.animeRef,
+        });
+        setRoads(firstItem.roads);
+      } else {
+        setSelectedMatch(null);
+        setRoads([]);
+      }
       setActiveRoadIdx(0);
     } catch {
       // ignore
@@ -73,9 +99,33 @@ export function AnimeDetailPage({
     }
   };
 
+  const retrySingleSource = async (sourceId: string, aliasKw: string) => {
+    try {
+      const res = await api.searchSourcesGrouped(aliasKw, sourceId);
+      const updated = res[0];
+      if (!updated) return;
+      setSourceGroups((prev) =>
+        prev.map((g) => (g.sourceId === sourceId ? updated : g))
+      );
+      if (updated.items.length > 0) {
+        const firstItem = updated.items[0];
+        setSelectedMatch({
+          sourceName: updated.sourceName,
+          animeTitle: firstItem.animeTitle,
+          animeRef: firstItem.animeRef,
+        });
+        setRoads(firstItem.roads);
+        setActiveRoadIdx(0);
+      }
+    } catch (err) {
+      onToast(String(err));
+    }
+  };
+
   useEffect(() => {
     setAliasKeyword(subject.title);
     setSelectedEp(1);
+    setEpRangeIdx(0);
     setDetailTab("episodes");
 
     api
@@ -129,7 +179,7 @@ export function AnimeDetailPage({
   };
 
   const startAction = async (target: "self" | "roku", skipPhonePrompt = false) => {
-    setBusyMsg(target === "roku" ? dict.wakingProjector : dict.resolvingStream);
+    setBusyMsg(target === "roku" ? dict.wakingProjector : "Verifying playable stream (1s)...");
     try {
       const onlineUrl = await resolveOnlineForEp(selectedEp);
       const plan = await api.planPlayback({
@@ -246,11 +296,22 @@ export function AnimeDetailPage({
           desc: "",
         }));
   const epList = sortDesc ? [...baseEpList].reverse() : baseEpList;
+  const CHUNK_SIZE = 24;
+  const totalChunks = Math.ceil(epList.length / CHUNK_SIZE);
+  const safeRangeIdx = Math.min(epRangeIdx, Math.max(0, totalChunks - 1));
+  const pagedEpList =
+    epList.length > CHUNK_SIZE
+      ? epList.slice(safeRangeIdx * CHUNK_SIZE, (safeRangeIdx + 1) * CHUNK_SIZE)
+      : epList;
+  const totalMatchedTitles = sourceGroups.reduce((acc, g) => acc + g.items.length, 0);
 
   return (
     <div className="animate-kazumi-in space-y-6">
       {/* Atmospheric Blurred Banner Header (concentric corners + uniform 24px padding) */}
-      <div className="relative overflow-hidden rounded-2xl border border-[var(--m3-border)] bg-[var(--m3-card)] p-5 md:p-6">
+      <div
+        data-ui-label="D01: HeroBanner"
+        className="relative overflow-hidden rounded-2xl border border-[var(--m3-border)] bg-[var(--m3-card)] p-5 md:p-6"
+      >
         {detail.poster && (
           <>
             <img
@@ -264,6 +325,7 @@ export function AnimeDetailPage({
 
         <div className="relative z-10 space-y-5">
           <button
+            data-ui-label="D02: BackPill"
             onClick={onBack}
             className="inline-flex h-9 items-center gap-2 rounded-full border border-[var(--m3-border)] bg-[var(--m3-card-elev)]/90 px-4 text-xs font-semibold text-[var(--m3-text)] transition hover:border-[var(--m3-accent)]"
           >
@@ -313,7 +375,7 @@ export function AnimeDetailPage({
                 {detail.summary}
               </p>
 
-              <div className="flex flex-wrap items-center gap-2.5 pt-2">
+              <div data-ui-label="D03: ActionBar" className="flex flex-wrap items-center gap-2.5 pt-2">
                 <button
                   onClick={() => startAction("roku")}
                   className="inline-flex h-10 items-center gap-2 rounded-full bg-[var(--m3-accent)] px-5 text-sm font-semibold text-white shadow-md transition hover:opacity-90"
@@ -325,6 +387,14 @@ export function AnimeDetailPage({
                   className="inline-flex h-10 items-center gap-2 rounded-full bg-[var(--m3-pill-bg)] px-5 text-sm font-semibold text-[var(--m3-accent)] transition hover:opacity-90"
                 >
                   <Play className="h-4 w-4 fill-current" /> {dict.playHere}
+                </button>
+                <button
+                  data-ui-label="D04: SourcePickerTrigger"
+                  onClick={() => setSheetOpen(true)}
+                  className="inline-flex h-10 items-center gap-2 rounded-full border border-[var(--m3-border)] bg-[var(--m3-card-elev)] px-4 text-xs font-semibold text-[var(--m3-text)] hover:border-[var(--m3-accent)]"
+                >
+                  <Layers className="h-4 w-4 text-[var(--m3-accent)]" />
+                  播放来源 ({sourceGroups.length} · {totalMatchedTitles})
                 </button>
                 <button
                   onClick={handleDownload}
@@ -392,12 +462,25 @@ export function AnimeDetailPage({
 
       {detailTab === "episodes" && (
         <div className="space-y-6">
-          {/* Matched Sources + Custom Alias Search */}
+          {/* Matched Sources + Verify Switcher + Custom Alias Search */}
           <div className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--m3-muted)]">
-                {dict.sourcesFound} {searchingSources ? "(Searching...)" : `(${roads.length})`}
-              </h3>
+              <div className="flex flex-wrap items-center gap-2">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--m3-muted)]">
+                  {dict.sourcesFound} {searchingSources ? "(Searching...)" : `(${roads.length})`}
+                </h3>
+                {selectedMatch && (
+                  <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300">
+                    Matched: {selectedMatch.sourceName} · {selectedMatch.animeTitle}
+                  </span>
+                )}
+                <button
+                  onClick={() => setSheetOpen(true)}
+                  className="inline-flex h-7 items-center gap-1 rounded-full border border-[var(--m3-border)] bg-[var(--m3-card)] px-3 text-[11px] font-semibold text-[var(--m3-accent)] hover:border-[var(--m3-accent)]"
+                >
+                  Switch / Verify Match
+                </button>
+              </div>
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
@@ -464,8 +547,34 @@ export function AnimeDetailPage({
               </button>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8">
-              {epList.map((ep) => {
+            {totalChunks > 1 && (
+              <div data-ui-label="E01: EpisodeRangeStrip" className="flex flex-wrap gap-2">
+                {Array.from({ length: totalChunks }).map((_, idx) => {
+                  const firstEp = epList[idx * CHUNK_SIZE]?.sort ?? idx * CHUNK_SIZE + 1;
+                  const lastIdx = Math.min((idx + 1) * CHUNK_SIZE - 1, epList.length - 1);
+                  const lastEp = epList[lastIdx]?.sort ?? lastIdx + 1;
+                  return (
+                    <button
+                      key={idx}
+                      onClick={() => setEpRangeIdx(idx)}
+                      className={`rounded-full px-3.5 py-1 text-xs font-semibold transition ${
+                        safeRangeIdx === idx
+                          ? "bg-[var(--m3-accent)] text-white"
+                          : "border border-[var(--m3-border)] bg-[var(--m3-card)] text-[var(--m3-muted)] hover:text-[var(--m3-text)]"
+                      }`}
+                    >
+                      {firstEp}–{lastEp}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            <div
+              data-ui-label="E02: EpisodeGrid"
+              className="grid grid-cols-2 gap-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8"
+            >
+              {pagedEpList.map((ep) => {
                 const dl = downloads.find(
                   (d) =>
                     d.subjectId === detail.id &&
@@ -540,6 +649,30 @@ export function AnimeDetailPage({
           <p className="whitespace-pre-line">{detail.summary || "No synopsis available."}</p>
         </div>
       )}
+
+      <SourcePickerSheet
+        open={sheetOpen}
+        keyword={aliasKeyword}
+        groups={sourceGroups}
+        loading={searchingSources}
+        selectedMatch={selectedMatch}
+        onClose={() => setSheetOpen(false)}
+        onSearchAll={(kw) => {
+          setAliasKeyword(kw);
+          runSourceLookup(kw);
+        }}
+        onRetrySource={retrySingleSource}
+        onSelectMatch={(sourceName: string, item: SourceMatchedTitle, pickedRoads: SourceSearchRoad[]) => {
+          setSelectedMatch({
+            sourceName,
+            animeTitle: item.animeTitle,
+            animeRef: item.animeRef,
+          });
+          setRoads(pickedRoads);
+          setActiveRoadIdx(0);
+          onToast(`Locked source: ${sourceName} · ${item.animeTitle}`);
+        }}
+      />
     </div>
   );
 }

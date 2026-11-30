@@ -16,6 +16,7 @@ interface Props {
 
 export function PlayerPage({ context, dict, lanInfo, onBack, onToast }: Props) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const stageRef = useRef<HTMLDivElement | null>(null);
   const [plan, setPlan] = useState(context.plan);
   const [currentTime, setCurrentTime] = useState(context.resumeSec || 0);
   const [paused, setPaused] = useState(false);
@@ -113,6 +114,56 @@ export function PlayerPage({ context, dict, lanInfo, onBack, onToast }: Props) {
     };
   }, []);
 
+  const skipSeconds = (delta: number) => {
+    const v = videoRef.current;
+    if (!v) return;
+    v.currentTime = Math.max(0, Math.min(v.duration || Infinity, v.currentTime + delta));
+    lastPosRef.current = v.currentTime;
+    setCurrentTime(v.currentTime);
+  };
+
+  // Kazumi keyboard shortcuts (Space play/pause, ←/→ ±5s, Shift+→ +85s OP, ↑/↓ vol, D danmaku, F fullscreen)
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      const v = videoRef.current;
+      if (!v) return;
+
+      if (e.code === "Space" || e.key === " ") {
+        e.preventDefault();
+        if (v.paused) v.play().catch(() => {});
+        else v.pause();
+      } else if (e.key === "ArrowRight" && e.shiftKey) {
+        e.preventDefault();
+        skipSeconds(85);
+        onToast("Skipped OP (+85s)");
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        skipSeconds(5);
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        skipSeconds(-5);
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        v.volume = Math.min(1, v.volume + 0.1);
+      } else if (e.key === "ArrowDown") {
+        e.preventDefault();
+        v.volume = Math.max(0, v.volume - 0.1);
+      } else if (e.key === "d" || e.key === "D") {
+        setDanmakuOn((prev) => !prev);
+      } else if (e.key === "f" || e.key === "F") {
+        if (document.fullscreenElement) {
+          document.exitFullscreen().catch(() => {});
+        } else {
+          stageRef.current?.requestFullscreen?.().catch(() => {});
+        }
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   const triggerFailover = () => {
     if (!plan.fallbackStreamUrl || plan.fallbackStreamUrl === plan.streamUrl) return;
     setDidFailover(true);
@@ -173,7 +224,7 @@ export function PlayerPage({ context, dict, lanInfo, onBack, onToast }: Props) {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
+      <div data-ui-label="P03: TransportBar" className="flex flex-wrap items-center justify-between gap-2">
         <button
           onClick={onBack}
           className="inline-flex items-center gap-2 rounded-xl bg-[#161b26] px-3.5 py-2 text-sm text-slate-200 hover:bg-slate-800"
@@ -190,6 +241,16 @@ export function PlayerPage({ context, dict, lanInfo, onBack, onToast }: Props) {
               {dict.pcBackOnlineToast}
             </span>
           )}
+          <button
+            onClick={() => {
+              skipSeconds(85);
+              onToast("Skipped OP (+85s)");
+            }}
+            title="Skip OP (+85s · Shift+→)"
+            className="rounded-xl bg-[#161b26] px-3 py-1.5 text-xs font-semibold text-sky-300 hover:bg-slate-800"
+          >
+            +85s OP
+          </button>
           <button
             onClick={togglePcSr}
             disabled={!pcOnline && !plan.srSessionId}
@@ -232,7 +293,11 @@ export function PlayerPage({ context, dict, lanInfo, onBack, onToast }: Props) {
         </div>
       </div>
 
-      <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-slate-800 bg-black">
+      <div
+        ref={stageRef}
+        data-ui-label="P01: VideoStage"
+        className="relative aspect-video w-full overflow-hidden rounded-2xl border border-slate-800 bg-black"
+      >
         <video
           ref={videoRef}
           controls
@@ -246,12 +311,14 @@ export function PlayerPage({ context, dict, lanInfo, onBack, onToast }: Props) {
           onPlay={() => setPaused(false)}
           onError={() => triggerFailover()}
         />
-        <DanmakuCanvas
-          comments={context.danmaku}
-          currentTime={currentTime}
-          paused={paused}
-          enabled={danmakuOn}
-        />
+        <div data-ui-label="P02: DanmakuLayer" className="pointer-events-none absolute inset-0">
+          <DanmakuCanvas
+            comments={context.danmaku}
+            currentTime={currentTime}
+            paused={paused}
+            enabled={danmakuOn}
+          />
+        </div>
       </div>
     </div>
   );

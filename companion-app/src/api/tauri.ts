@@ -13,6 +13,7 @@ import type {
   PlaybackPlan,
   RokuCastResult,
   RokuDevice,
+  SourceSearchGroup,
   SourceSearchRoad,
   SourceSubscription,
   SrCapabilities,
@@ -51,6 +52,8 @@ export const api = {
     invoke<{ sourceId: string; ok: boolean; latencyMs: number; message: string }[]>("test_all_sources"),
   searchSourcesForAnime: (keyword: string) =>
     invoke<SourceSearchRoad[]>("search_sources_for_anime", { keyword }),
+  searchSourcesGrouped: (keyword: string, sourceId?: string) =>
+    invoke<SourceSearchGroup[]>("search_sources_grouped", { keyword, sourceId }),
   resolveStreamUrl: (sourceId: string, rawRef: string) =>
     invoke<string>("resolve_stream_url", { sourceId, rawRef }),
 

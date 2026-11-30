@@ -30,8 +30,11 @@ export function SearchPage({ dict, onSelectAnime }: Props) {
   };
 
   return (
-    <div className="animate-kazumi-in space-y-5">
-      <div className="sticky top-0 z-10 -mx-4 -mt-4 border-b border-[var(--m3-border)] bg-[var(--m3-surface)]/85 px-4 pb-3.5 pt-4 backdrop-blur-xl md:-mx-6 md:-mt-6 md:px-6 md:pb-4 md:pt-5">
+    <div className="animate-kazumi-in">
+      <div
+        data-ui-label="H01: StickyHeader"
+        className="sticky top-0 z-20 border-b border-[var(--m3-border)] bg-[var(--m3-surface-glass)] px-4 py-4 backdrop-blur-xl md:px-6 md:py-5"
+      >
         <h1 className="text-2xl font-bold tracking-tight text-[var(--m3-text)]">{dict.navSearch}</h1>
         <form onSubmit={runSearch} className="mt-3 flex gap-2.5">
           <div className="relative flex-1">
@@ -62,18 +65,20 @@ export function SearchPage({ dict, onSelectAnime }: Props) {
         </form>
       </div>
 
-      {!loading && searched && results.length === 0 && (
-        <div className="rounded-2xl border border-[var(--m3-border)] bg-[var(--m3-card)] p-8 text-center text-sm text-[var(--m3-muted)]">
-          No matching anime found on Bangumi.
-        </div>
-      )}
+      <div className="space-y-5 p-4 pb-24 md:p-6">
+        {!loading && searched && results.length === 0 && (
+          <div className="rounded-2xl border border-[var(--m3-border)] bg-[var(--m3-card)] p-8 text-center text-sm text-[var(--m3-muted)]">
+            No matching anime found on Bangumi.
+          </div>
+        )}
 
-      <div className="kazumi-grid">
-        {loading
-          ? Array.from({ length: 12 }).map((_, i) => <AnimeCardSkeleton key={i} />)
-          : results.map((item) => (
-              <AnimeCard key={item.id} item={item} onClick={() => onSelectAnime(item)} />
-            ))}
+        <div className="kazumi-grid">
+          {loading
+            ? Array.from({ length: 12 }).map((_, i) => <AnimeCardSkeleton key={i} />)
+            : results.map((item) => (
+                <AnimeCard key={item.id} item={item} onClick={() => onSelectAnime(item)} />
+              ))}
+        </div>
       </div>
     </div>
   );

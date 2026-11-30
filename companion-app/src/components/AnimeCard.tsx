@@ -14,6 +14,7 @@ export function AnimeCard({ item, onClick, bottomBadge, progressRatio }: Props) 
 
   return (
     <button
+      data-ui-label="C01: PosterCard"
       onClick={onClick}
       className="group relative isolate flex transform-gpu flex-col overflow-hidden rounded-2xl border border-[var(--m3-border)] bg-[var(--m3-card)] text-left will-change-transform transition-transform duration-200 ease-out hover:-translate-y-1 hover:border-[var(--m3-accent)]/60 hover:shadow-xl hover:shadow-black/35 focus:outline-none focus:ring-2 focus:ring-[var(--m3-accent)]"
     >
@@ -32,7 +33,10 @@ export function AnimeCard({ item, onClick, bottomBadge, progressRatio }: Props) 
         )}
 
         {/* Single-layer GPU scrim locked to poster container (zero backdrop-blur lag) */}
-        <div className="pointer-events-none absolute inset-x-0 -bottom-px h-20 bg-gradient-to-t from-black/90 via-black/45 to-transparent" />
+        <div
+          data-ui-label="C03: BottomScrim"
+          className="pointer-events-none absolute -inset-x-px -bottom-px h-20 bg-gradient-to-t from-black/90 via-black/45 to-transparent"
+        />
 
         <div className="pointer-events-none absolute inset-x-2.5 bottom-2 flex items-center justify-between gap-1.5">
           {hasScore ? (

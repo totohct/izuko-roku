@@ -9,8 +9,9 @@ use downloads::{enqueue_download, QueueDownloadRequest};
 use roku::{RokuCastResult, RokuDevice, RokuPlayPayload};
 use server::{resolve_playback_plan, PlaybackPlan, PlaybackPlanRequest};
 use sources::engine::{
-    fetch_subscription_sources, parse_kazumi_rule_json, resolve_episode_play_url,
-    resolve_source_roads, test_source_health, SourceHealthResult, SourceSearchRoad,
+    fetch_subscription_sources, parse_kazumi_rule_json, resolve_source_roads,
+    resolve_verified_play_url, search_single_source_grouped, test_source_health,
+    SourceHealthResult, SourceSearchGroup, SourceSearchRoad,
 };
 use sources::{AnimeCharacter, AnimeEpisode, AnimeSubject, CalendarDay, DanmakuItem};
 use sr::SrCapabilities;
@@ -277,15 +278,40 @@ async fn update_all_subscriptions(state: State<'_, Arc<AppState>>) -> Result<usi
     sync_subscriptions_inner(state.inner()).await
 }
 
-#[tauri::command]
-async fn test_all_sources(
-    state: State<'_, Arc<AppState>>,
-) -> Result<Vec<SourceHealthResult>, String> {
-    let sources = state.store.read().await.sources.clone();
+pub(crate) async fn test_sources_inner(
+    state: &Arc<AppState>,
+    limit: Option<usize>,
+) -> Vec<SourceHealthResult> {
+    let sources: Vec<VideoSource> = {
+        let mut enabled: Vec<VideoSource> = state
+            .store
+            .read()
+            .await
+            .sources
+            .iter()
+            .filter(|s| s.enabled)
+            .cloned()
+            .collect();
+        if enabled.is_empty() {
+            enabled = state.store.read().await.sources.clone();
+        }
+        enabled.sort_by(|a, b| a.priority.cmp(&b.priority).then_with(|| a.name.cmp(&b.name)));
+        if let Some(max_n) = limit {
+            enabled.truncate(max_n);
+        }
+        enabled
+    };
+
     let mut results = Vec::new();
-    for src in &sources {
-        results.push(test_source_health(&state.http_client, src).await);
+    for chunk in sources.chunks(6) {
+        let futs = chunk.iter().map(|src| {
+            let client = state.http_client.clone();
+            let s = src.clone();
+            async move { test_source_health(&client, &s).await }
+        });
+        results.extend(futures_util::future::join_all(futs).await);
     }
+
     {
         let mut s = state.store.write().await;
         let now = chrono::Utc::now().timestamp_millis();
@@ -294,11 +320,19 @@ async fn test_all_sources(
                 src.last_ok = Some(res.ok);
                 src.last_latency_ms = Some(res.latency_ms);
                 src.last_checked_ms = Some(now);
+                src.last_message = Some(res.message.clone());
             }
         }
     }
     let _ = state.persist().await;
-    Ok(results)
+    results
+}
+
+#[tauri::command]
+async fn test_all_sources(
+    state: State<'_, Arc<AppState>>,
+) -> Result<Vec<SourceHealthResult>, String> {
+    Ok(test_sources_inner(state.inner(), None).await)
 }
 
 #[tauri::command]
@@ -323,6 +357,54 @@ async fn search_sources_for_anime(
     Ok(out)
 }
 
+pub(crate) async fn search_sources_grouped_inner(
+    state: &Arc<AppState>,
+    keyword: String,
+    source_id: Option<String>,
+) -> Vec<SourceSearchGroup> {
+    let sources: Vec<VideoSource> = {
+        let store = state.store.read().await;
+        if let Some(sid) = source_id.as_deref().filter(|s| !s.is_empty()) {
+            store
+                .sources
+                .iter()
+                .filter(|s| s.id == sid)
+                .cloned()
+                .collect()
+        } else {
+            select_top_enabled_sources(&store.sources, 16)
+        }
+    };
+    let futs = sources.into_iter().map(|src| {
+        let client = state.http_client.clone();
+        let kw = keyword.clone();
+        async move { search_single_source_grouped(&client, &src, &kw).await }
+    });
+    let mut groups = futures_util::future::join_all(futs).await;
+    groups.sort_by(|a, b| {
+        let rank = |s: &str| match s {
+            "success" => 0,
+            "captcha" => 1,
+            "no_result" => 2,
+            _ => 3,
+        };
+        rank(&a.status)
+            .cmp(&rank(&b.status))
+            .then_with(|| b.items.len().cmp(&a.items.len()))
+            .then_with(|| a.source_name.cmp(&b.source_name))
+    });
+    groups
+}
+
+#[tauri::command]
+async fn search_sources_grouped(
+    state: State<'_, Arc<AppState>>,
+    keyword: String,
+    source_id: Option<String>,
+) -> Result<Vec<SourceSearchGroup>, String> {
+    Ok(search_sources_grouped_inner(state.inner(), keyword, source_id).await)
+}
+
 #[tauri::command]
 async fn resolve_stream_url(
     state: State<'_, Arc<AppState>>,
@@ -338,7 +420,9 @@ async fn resolve_stream_url(
         .find(|s| s.id == source_id)
         .cloned()
         .ok_or_else(|| "Source not found".to_string())?;
-    resolve_episode_play_url(&state.http_client, &src, &raw_ref).await
+    resolve_verified_play_url(&state.http_client, &src, &raw_ref)
+        .await
+        .map(|(url, _ms)| url)
 }
 
 #[tauri::command]
@@ -680,6 +764,7 @@ pub fn run() {
             update_all_subscriptions,
             test_all_sources,
             search_sources_for_anime,
+            search_sources_grouped,
             resolve_stream_url,
             plan_playback,
             stop_sr_session,

@@ -15,6 +15,7 @@ export function SourcesPage({ dict, onToast }: Props) {
   const [subs, setSubs] = useState<SourceSubscription[]>([]);
   const [config, setConfig] = useState<AppConfig | null>(null);
   const [syncing, setSyncing] = useState(false);
+  const [testing, setTesting] = useState(false);
   const [subName, setSubName] = useState("");
   const [subUrl, setSubUrl] = useState("");
   const [srcName, setSrcName] = useState("");
@@ -54,8 +55,8 @@ export function SourcesPage({ dict, onToast }: Props) {
   }, []);
 
   return (
-    <div className="animate-kazumi-in space-y-6">
-      <div className="sticky top-0 z-10 -mx-4 -mt-4 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--m3-border)] bg-[var(--m3-surface)]/85 px-4 pb-3.5 pt-4 backdrop-blur-xl md:-mx-6 md:-mt-6 md:px-6 md:pb-4 md:pt-5">
+    <div className="animate-kazumi-in">
+      <div className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--m3-border)] bg-[var(--m3-surface-glass)] px-4 py-4 backdrop-blur-xl md:px-6 md:py-5">
         <h1 className="text-2xl font-bold tracking-tight text-[var(--m3-text)]">{dict.navSources}</h1>
         <div className="flex gap-2">
           <button
@@ -78,18 +79,29 @@ export function SourcesPage({ dict, onToast }: Props) {
             {syncing ? "Syncing..." : dict.updateSubsBtn}
           </button>
           <button
+            disabled={testing}
             onClick={async () => {
-              await api.testAllSources();
-              await reload();
-              onToast("Tested all sources");
+              setTesting(true);
+              try {
+                const res = await api.testAllSources();
+                await reload();
+                const playable = res.filter((r) => r.ok).length;
+                onToast(`Verified ${playable} / ${res.length} sources playable to 1s`);
+              } catch (err) {
+                onToast(String(err));
+              } finally {
+                setTesting(false);
+              }
             }}
-            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[var(--m3-border)] bg-[var(--m3-card)] px-4 text-xs font-semibold text-[var(--m3-text)] hover:border-[var(--m3-accent)]"
+            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[var(--m3-border)] bg-[var(--m3-card)] px-4 text-xs font-semibold text-[var(--m3-text)] hover:border-[var(--m3-accent)] disabled:opacity-60"
           >
-            <Activity className="h-3.5 w-3.5" /> {dict.testHealthBtn}
+            <Activity className={`h-3.5 w-3.5 ${testing ? "animate-pulse text-[var(--m3-accent)]" : ""}`} />{" "}
+            {testing ? "Verifying 1s play..." : dict.testHealthBtn}
           </button>
         </div>
       </div>
 
+      <div className="space-y-6 p-4 pb-24 md:p-6">
       {/* Dynamic Remote Subscriptions */}
       <div className="space-y-3 rounded-3xl border border-[var(--m3-border)] bg-[var(--m3-card)] p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -262,6 +274,7 @@ export function SourcesPage({ dict, onToast }: Props) {
         {sources.map((s) => (
           <div
             key={s.id}
+            data-ui-label="S01: SourceHealthRow"
             className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[var(--m3-border)] bg-[var(--m3-card)] px-4 py-3 text-xs"
           >
             <div>
@@ -270,10 +283,18 @@ export function SourcesPage({ dict, onToast }: Props) {
                 {s.kind}
               </span>{" "}
               <span className="text-[var(--m3-muted)]">{s.baseUrl}</span>
-              {s.lastLatencyMs !== undefined && (
-                <span className={`ml-2 font-semibold ${s.lastOk ? "text-emerald-400" : "text-rose-400"}`}>
-                  {s.lastOk ? `OK ${s.lastLatencyMs}ms` : "Unreachable"}
+              {s.lastOk === true && (
+                <span className="ml-2 font-semibold text-emerald-400">
+                  {s.lastMessage || `Playable 1s · ${s.lastLatencyMs ?? 0}ms`}
                 </span>
+              )}
+              {s.lastOk === false && (
+                <span className="ml-2 font-semibold text-rose-400">
+                  {s.lastMessage || "Unreachable"}
+                </span>
+              )}
+              {s.lastOk == null && (
+                <span className="ml-2 font-medium text-[var(--m3-muted)]">Untested</span>
               )}
             </div>
             <div className="flex items-center gap-3">
@@ -300,6 +321,7 @@ export function SourcesPage({ dict, onToast }: Props) {
             </div>
           </div>
         ))}
+      </div>
       </div>
     </div>
   );

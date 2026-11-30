@@ -81,9 +81,10 @@ export interface VideoSource {
   password: string;
   subscriptionUrl: string;
   kazumiRule?: unknown;
-  lastCheckedMs?: number;
-  lastLatencyMs?: number;
-  lastOk?: boolean;
+  lastCheckedMs?: number | null;
+  lastLatencyMs?: number | null;
+  lastOk?: boolean | null;
+  lastMessage?: string | null;
 }
 
 export interface SourceSubscription {
@@ -102,6 +103,22 @@ export interface SourceSearchRoad {
   animeRef: string;
   roadName: string;
   episodes: { episodeNumber: number; label: string; rawRef: string }[];
+}
+
+export interface SourceMatchedTitle {
+  animeTitle: string;
+  animeRef: string;
+  roads: SourceSearchRoad[];
+}
+
+export interface SourceSearchGroup {
+  sourceId: string;
+  sourceName: string;
+  sourceKind: string;
+  keyword: string;
+  status: "success" | "no_result" | "error" | "captcha";
+  message: string;
+  items: SourceMatchedTitle[];
 }
 
 export interface DownloadRecord {

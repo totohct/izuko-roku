@@ -1,0 +1,22 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Launch Izuko Companion (Live /demo on :19800)",
+      "type": "shell",
+      "command": "${workspaceFolder}/dist/izuko-companion.exe",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "tauri:dev",
+      "type": "shell",
+      "command": "npm run tauri dev",
+      "options": {
+        "cwd": "${workspaceFolder}/companion-app"
+      },
+      "isBackground": true,
+      "problemMatcher": []
+    }
+  ]
+}

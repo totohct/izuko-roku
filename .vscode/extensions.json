@@ -2,6 +2,7 @@
   "recommendations": [
     "RokuCommunity.brightscript",
     "rust-lang.rust-analyzer",
-    "tauri-apps.tauri-vscode"
+    "tauri-apps.tauri-vscode",
+    "ms-vscode.live-server"
   ]
 }

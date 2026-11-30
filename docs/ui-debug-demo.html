@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-labels="on" data-rulers="off">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Izuko Companion — HTTP UI Debug Demo &amp; Element Inspector</title>
+  <style>
+    :root, [data-theme="dark"] {
+      --rail: #0d0f15;
+      --surface: #141721;
+      --surface-glass: rgba(20, 23, 33, 0.92);
+      --card: #1b1f2d;
+      --card-elev: #23283a;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #6c8cff;
+      --accent-soft: rgba(108, 140, 255, 0.16);
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+      --radius: 16px;
+      --header-pad: 18px;
+      --glass-alpha: 0.92;
+      --grid-gap: 16px;
+    }
+    [data-theme="light"] {
+      --rail: #eaeef7;
+      --surface: #f8f9fd;
+      --surface-glass: rgba(248, 249, 253, 0.92);
+      --card: #ffffff;
+      --card-elev: #eef1f8;
+      --border: rgba(15, 23, 42, 0.1);
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #4f6ff6;
+      --accent-soft: rgba(79, 111, 246, 0.14);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI Variable", "Segoe UI", "Microsoft JhengHei UI", "PingFang TC", system-ui, sans-serif;
+      background: var(--rail);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      background: #090b10;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      color: #e2e8f0;
+      z-index: 60;
+    }
+    .toolbar strong { color: #93c5fd; font-size: 13px; margin-right: 4px; }
+    .tb-btn, .tb-chip {
+      border: 1px solid rgba(255,255,255,0.14);
+      background: #171c28;
+      color: #e2e8f0;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .tb-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .tb-slider { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: #cbd5e1; }
+    .tb-slider input { width: 74px; accent-color: var(--accent); }
+    .tb-input {
+      background: #171c28;
+      border: 1px solid rgba(255,255,255,0.16);
+      color: #f8fafc;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 11px;
+      width: 210px;
+    }
+
+    .workbench { flex: 1; display: grid; grid-template-columns: 1fr 370px; overflow: hidden; }
+    @media (max-width: 1080px) { .workbench { grid-template-columns: 1fr; overflow: auto; } }
+
+    .stage-wrap {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      padding: 12px;
+      background: radial-gradient(circle at top left, rgba(108,140,255,0.08), transparent 45%);
+    }
+    .app-frame {
+      flex: 1;
+      display: flex;
+      overflow: hidden;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: var(--rail);
+      box-shadow: 0 22px 50px rgba(0,0,0,0.45);
+      position: relative;
+    }
+
+    /* Element Labeling & Spacing Rulers */
+    [data-ui-id] { position: relative; transition: outline-color 0.15s; cursor: pointer; }
+    html[data-labels="on"] [data-ui-id] { outline: 1px dashed rgba(56, 189, 248, 0.55); outline-offset: -1px; }
+    html[data-labels="on"] [data-ui-id]::after {
+      content: "[" attr(data-ui-id) "] " attr(data-ui-name);
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      z-index: 45;
+      pointer-events: none;
+      background: rgba(14, 165, 233, 0.92);
+      color: #fff;
+      font: 700 10px/1.15 ui-monospace, Consolas, monospace;
+      padding: 2px 5px;
+      border-radius: 4px;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.45);
+    }
+    html[data-labels="on"] [data-label-pos="bottom"]::after { top: auto; bottom: 3px; }
+    html[data-labels="on"] [data-label-pos="right"]::after { left: auto; right: 3px; }
+    html[data-labels="on"] [data-label-pos="bottom-right"]::after { top: auto; left: auto; bottom: 3px; right: 3px; }
+    [data-ui-id].selected-el { outline: 2px solid #f472b6 !important; outline-offset: -1px; }
+    html[data-labels="on"] [data-ui-id].selected-el::after { background: #ec4899; }
+    html[data-rulers="on"] .ruler-box { background-image: linear-gradient(rgba(244,114,182,0.09) 1px, transparent 1px), linear-gradient(90deg, rgba(244,114,182,0.09) 1px, transparent 1px); background-size: 8px 8px; }
+
+    /* Mockup NavigationRail */
+    .nav-rail {
+      width: 82px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 8px;
+      background: var(--rail);
+    }
+    .brand-pill { width: 40px; height: 40px; border-radius: 14px; background: var(--accent); display: grid; place-items: center; font-weight: 900; color: #fff; margin-bottom: 10px; }
+    .nav-btn {
+      width: 68px; border: 0; background: transparent; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0; cursor: pointer; font-size: 11px;
+    }
+    .nav-btn .pill { width: 54px; height: 30px; border-radius: 999px; display: grid; place-items: center; font-weight: 700; }
+    .nav-btn.active .pill { background: var(--accent-soft); color: var(--accent); }
+    .nav-btn.active { color: var(--text); font-weight: 600; }
+
+    /* Main Surface */
+    .main-surface {
+      flex: 1;
+      overflow-y: auto;
+      background: var(--surface);
+      margin-top: 8px;
+      border-top-left-radius: 24px;
+      border-left: 1px solid var(--border);
+      border-top: 1px solid var(--border);
+    }
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-glass);
+      backdrop-filter: blur(18px);
+      padding: var(--header-pad) 24px;
+    }
+    .content-body { padding: 20px 24px 60px; display: grid; gap: 20px; }
+    .view-panel { display: none; }
+    .view-panel.active { display: block; }
+
+    .search-row { display: flex; gap: 10px; margin-top: 10px; }
+    .pill-input {
+      flex: 1; height: 40px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); padding: 0 16px; font-size: 13px;
+    }
+    .pill-btn {
+      height: 40px; border-radius: 999px; border: 0; background: var(--accent);
+      color: #fff; padding: 0 20px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .chip {
+      border: 1px solid var(--border); background: var(--card); color: var(--muted);
+      border-radius: 999px; padding: 5px 12px; font-size: 11px; font-weight: 600;
+    }
+    .chip.on { background: var(--accent); color: #fff; border-color: transparent; }
+
+    /* Poster Card */
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); gap: var(--grid-gap); }
+    .poster-card {
+      border-radius: var(--radius); border: 1px solid var(--border); background: var(--card);
+      overflow: hidden; display: flex; flex-direction: column; transition: transform .2s ease;
+    }
+    .poster-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .poster-img {
+      aspect-ratio: 2 / 3; width: 100%; position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #312e81, #be185d 55%, #0f172a);
+      display: grid; place-items: center; color: rgba(255,255,255,0.65); font-size: 12px; font-weight: 700;
+    }
+    .bottom-scrim {
+      position: absolute; left: -1px; right: -1px; bottom: -1px; height: 76px;
+      background: linear-gradient(to top, rgba(0,0,0,0.92), rgba(0,0,0,0.45), transparent);
+      display: flex; align-items: flex-end; justify-content: space-between; padding: 8px 10px;
+    }
+    .rating-badge { background: rgba(0,0,0,0.75); color: #fcd34d; padding: 2px 6px; border-radius: 6px; font-size: 11px; font-weight: 700; }
+    .year-badge { background: rgba(0,0,0,0.75); color: #e2e8f0; padding: 2px 6px; border-radius: 6px; font-size: 10px; }
+    .card-title { padding: 10px 12px; font-size: 12px; font-weight: 600; min-height: 48px; display: flex; align-items: center; }
+
+    /* Detail + Kazumi SourceSheet */
+    .hero-card {
+      border-radius: var(--radius); border: 1px solid var(--border); background: var(--card);
+      padding: 22px; display: grid; gap: 14px;
+    }
+    .action-bar { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px; }
+    .ep-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; }
+    .ep-pill { border-radius: 12px; border: 1px solid var(--border); background: var(--card); padding: 10px; font-size: 12px; font-weight: 600; }
+    .ep-pill.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+
+    .sheet-mock {
+      border-radius: 24px; border: 1px solid var(--border); background: #141914;
+      color: #ecfdf5; padding: 16px; display: grid; gap: 10px; max-width: 680px;
+    }
+    .sheet-group { border-radius: 16px; border: 1px solid rgba(255,255,255,0.08); background: #1a211a; overflow: hidden; }
+    .sheet-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; font-size: 13px; font-weight: 600; }
+    .status-pill { border-radius: 999px; padding: 2px 9px; font-size: 11px; font-weight: 700; }
+    .st-ok { background: rgba(52,211,153,0.16); color: #6ee7b7; }
+    .st-cap { background: rgba(251,191,36,0.16); color: #fcd34d; }
+    .st-err { background: rgba(251,113,133,0.16); color: #fda4af; }
+    .matched-row {
+      margin: 0 12px 8px; padding: 10px 14px; border-radius: 12px;
+      background: #232c23; display: flex; align-items: center; justify-content: space-between; font-size: 13px;
+    }
+
+    /* Player & Sources Health */
+    .src-row {
+      border-radius: 14px; border: 1px solid var(--border); background: var(--card);
+      padding: 12px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px;
+    }
+    .video-stage {
+      aspect-ratio: 16 / 9; border-radius: 16px; border: 1px solid var(--border);
+      background: radial-gradient(circle at center, #1e293b, #020617); position: relative; overflow: hidden;
+      display: grid; place-items: center;
+    }
+    .danmaku-layer { position: absolute; inset: 0; pointer-events: none; padding: 16px; color: #fff; font-weight: 700; text-shadow: 0 1px 4px #000; }
+    .transport-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; border-radius: 14px; background: var(--card); border: 1px solid var(--border); }
+
+    /* Right Inspector Sidebar */
+    .inspector {
+      border-left: 1px solid var(--border);
+      background: #0b0e15;
+      color: #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .insp-scroll { flex: 1; overflow-y: auto; padding: 14px; display: grid; gap: 14px; align-content: start; }
+    .insp-card { border: 1px solid rgba(255,255,255,0.09); background: #131824; border-radius: 12px; padding: 12px; font-size: 12px; }
+    .insp-card h3 { margin: 0 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: #93c5fd; }
+    .kv { display: grid; grid-template-columns: 92px 1fr; gap: 4px 8px; font-size: 11px; }
+    .kv b { color: #94a3b8; font-weight: 600; }
+    textarea, pre.api-out {
+      width: 100%; background: #090c12; color: #e2e8f0; border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 8px; padding: 8px; font: 11px/1.4 ui-monospace, Consolas, monospace;
+    }
+    pre.api-out { max-height: 220px; overflow: auto; margin: 8px 0 0; white-space: pre-wrap; word-break: break-all; }
+    .api-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <strong>IZUKO DEBUG DEMO</strong>
+    <button class="tb-btn active" id="btnLabels" onclick="toggleLabels()">Show Element Labels (ON)</button>
+    <button class="tb-btn" id="btnRulers" onclick="toggleRulers()">Spacing Rulers (OFF)</button>
+    <button class="tb-btn" id="btnTheme" onclick="toggleTheme()">Theme: Dark</button>
+    <label class="tb-slider">Radius <input type="range" min="4" max="28" value="16" oninput="setCssVar('--radius', this.value + 'px')" /></label>
+    <label class="tb-slider">HeaderPad <input type="range" min="8" max="32" value="18" oninput="setCssVar('--header-pad', this.value + 'px')" /></label>
+    <label class="tb-slider">GlassAlpha <input type="range" min="40" max="100" value="92" oninput="setGlass(this.value)" /></label>
+    <label class="tb-slider">GridGap <input type="range" min="8" max="28" value="16" oninput="setCssVar('--grid-gap', this.value + 'px')" /></label>
+    <span style="margin-left:auto">API:</span>
+    <input class="tb-input" id="apiBase" value="" />
+    <button class="tb-btn" onclick="copySpec()">Copy Debug Spec</button>
+  </div>
+
+  <div class="workbench">
+    <div class="stage-wrap">
+      <div class="app-frame ruler-box">
+        <aside class="nav-rail" data-ui-id="L01" data-ui-name="NavRail" data-file="src/App.tsx" data-label-pos="bottom">
+          <div style="display:flex;flex-direction:column;align-items:center;width:100%">
+            <div class="brand-pill">IZ</div>
+            <button class="nav-btn active" onclick="switchView('search', this)"><div class="pill">Search</div><span>Search</span></button>
+            <button class="nav-btn" onclick="switchView('detail', this)"><div class="pill">Detail</div><span>Detail + Sheet</span></button>
+            <button class="nav-btn" onclick="switchView('sources', this)"><div class="pill">1sTest</div><span>Sources Health</span></button>
+            <button class="nav-btn" onclick="switchView('player', this)"><div class="pill">Player</div><span>Player</span></button>
+          </div>
+          <div data-ui-id="L03" data-ui-name="DebugToggle" data-file="src/App.tsx" data-label-pos="bottom" style="padding:6px 10px;border:1px solid var(--border);border-radius:999px;font-size:10px;">
+            Ctrl+Shift+D
+          </div>
+        </aside>
+
+        <main class="main-surface ruler-box" data-ui-id="L02" data-ui-name="MainSurface" data-file="src/App.tsx" data-label-pos="right">
+          <!-- VIEW 1: SEARCH & CARDS -->
+          <section class="view-panel active" id="view-search">
+            <div class="sticky-header" data-ui-id="H01" data-ui-name="StickyHeader" data-file="src/pages/SearchPage.tsx" data-label-pos="right">
+              <div style="font-size:22px;font-weight:800">Search &amp; Poster Grid</div>
+              <div class="search-row">
+                <input class="pill-input" data-ui-id="H02" data-ui-name="SearchInput" data-file="src/pages/SearchPage.tsx" value="我的青春恋爱物语果然有问题" />
+                <button class="pill-btn" onclick="runLiveGroupedSearch()">Search Live</button>
+              </div>
+              <div class="chip-row" data-ui-id="H03" data-ui-name="TagChips" data-file="src/pages/PopularPage.tsx" data-label-pos="bottom-right">
+                <span class="chip on">Trending</span>
+                <span class="chip">奇幻</span>
+                <span class="chip">校園</span>
+                <span class="chip">戀愛</span>
+              </div>
+            </div>
+            <div class="content-body">
+              <div class="card-grid">
+                <div class="poster-card" data-ui-id="C01" data-ui-name="PosterCard" data-file="src/components/AnimeCard.tsx" data-label-pos="right">
+                  <div class="poster-img" data-ui-id="C02" data-ui-name="PosterImage" data-file="src/components/AnimeCard.tsx">
+                    Cover Art (2:3)
+                    <div class="bottom-scrim" data-ui-id="C03" data-ui-name="BottomScrim" data-file="src/components/AnimeCard.tsx" data-label-pos="right">
+                      <span class="rating-badge" data-ui-id="C04" data-ui-name="RatingBadge" data-file="src/components/AnimeCard.tsx" data-label-pos="bottom">★ 8.7</span>
+                      <span class="year-badge" data-ui-id="C05" data-ui-name="YearBadge" data-file="src/components/AnimeCard.tsx" data-label-pos="bottom-right">2020</span>
+                    </div>
+                  </div>
+                  <div class="card-title" data-ui-id="C06" data-ui-name="CardTitle" data-file="src/components/AnimeCard.tsx" data-label-pos="bottom">
+                    我的青春恋爱物语果然有问题 完
+                  </div>
+                </div>
+
+                <div class="poster-card" data-ui-id="C01" data-ui-name="PosterCard" data-file="src/components/AnimeCard.tsx" data-label-pos="right">
+                  <div class="poster-img" data-ui-id="C02" data-ui-name="PosterImage" data-file="src/components/AnimeCard.tsx">
+                    Cover Art (2:3)
+                    <div class="bottom-scrim" data-ui-id="C03" data-ui-name="BottomScrim" data-file="src/components/AnimeCard.tsx" data-label-pos="right">
+                      <span class="rating-badge" data-ui-id="C04" data-ui-name="RatingBadge" data-file="src/components/AnimeCard.tsx" data-label-pos="bottom">★ 9.1</span>
+                      <span class="year-badge" data-ui-id="C05" data-ui-name="YearBadge" data-file="src/components/AnimeCard.tsx" data-label-pos="bottom-right">2023</span>
+                    </div>
+                  </div>
+                  <div class="card-title" data-ui-id="C06" data-ui-name="CardTitle" data-file="src/components/AnimeCard.tsx" data-label-pos="bottom">
+                    葬送的芙莉莲
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- VIEW 2: DETAIL + KAZUMI 播放来源 SHEET -->
+          <section class="view-panel" id="view-detail">
+            <div class="content-body">
+              <div class="hero-card" data-ui-id="D01" data-ui-name="HeroBanner" data-file="src/pages/AnimeDetailPage.tsx" data-label-pos="right">
+                <div>
+                  <span class="chip" data-ui-id="D02" data-ui-name="BackPill" data-file="src/pages/AnimeDetailPage.tsx">← Back to Search</span>
+                </div>
+                <div style="font-size:22px;font-weight:800">我的青春恋爱物语果然有问题 完</div>
+                <div class="action-bar" data-ui-id="D03" data-ui-name="ActionBar" data-file="src/pages/AnimeDetailPage.tsx" data-label-pos="bottom-right">
+                  <button class="pill-btn">Wake Sharp TX-LJ222K · EP 1</button>
+                  <button class="pill-btn" style="background:var(--accent-soft);color:var(--accent)" data-ui-id="D04" data-ui-name="SourcePickerTrigger" data-file="src/pages/AnimeDetailPage.tsx" data-label-pos="bottom">
+                    播放来源 · Verify Match (14 sources)
+                  </button>
+                </div>
+              </div>
+
+              <div class="sheet-mock" data-ui-id="M01" data-ui-name="SourceSheetModal" data-file="src/components/SourcePickerSheet.tsx" data-label-pos="right">
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                  <div>
+                    <div style="font-size:16px;font-weight:800">播放来源 (Human Match Verification)</div>
+                    <div style="font-size:11px;color:#86efac">14 个来源 · 31 个结果</div>
+                  </div>
+                  <span>✕</span>
+                </div>
+                <div class="sheet-group">
+                  <div class="sheet-head" data-ui-id="M02" data-ui-name="SourceGroupHeader" data-file="src/components/SourcePickerSheet.tsx">
+                    <span>girigiri愛動漫</span>
+                    <div style="display:flex;gap:8px;align-items:center">
+                      <span class="status-pill st-ok" data-ui-id="M03" data-ui-name="SourceStatusPill" data-file="src/components/SourcePickerSheet.tsx" data-label-pos="bottom">3 个结果</span>
+                      <span class="chip" data-ui-id="M05" data-ui-name="SourceMenuActions" data-file="src/components/SourcePickerSheet.tsx" data-label-pos="bottom-right">⋯ Alias / Retry</span>
+                    </div>
+                  </div>
+                  <div class="matched-row" data-ui-id="M04" data-ui-name="MatchedTitleRow" data-file="src/components/SourcePickerSheet.tsx" data-label-pos="right">
+                    <span>我的青春恋爱物语果然有问题 完 · 2 lines (12 eps)</span>
+                    <span style="color:#4ade80">▶</span>
+                  </div>
+                  <div class="matched-row" data-ui-id="M04" data-ui-name="MatchedTitleRow" data-file="src/components/SourcePickerSheet.tsx" data-label-pos="right">
+                    <span>我的青春恋爱物语果然有问题 续 · 2 lines (13 eps)</span>
+                    <span style="color:#4ade80">▶</span>
+                  </div>
+                </div>
+                <div class="sheet-group">
+                  <div class="sheet-head" data-ui-id="M02" data-ui-name="SourceGroupHeader" data-file="src/components/SourcePickerSheet.tsx">
+                    <span>mutefun</span>
+                    <span class="status-pill st-cap" data-ui-id="M03" data-ui-name="SourceStatusPill" data-file="src/components/SourcePickerSheet.tsx">需要验证</span>
+                  </div>
+                </div>
+                <div class="sheet-group">
+                  <div class="sheet-head" data-ui-id="M02" data-ui-name="SourceGroupHeader" data-file="src/components/SourcePickerSheet.tsx">
+                    <span>LMM</span>
+                    <span class="status-pill st-err" data-ui-id="M03" data-ui-name="SourceStatusPill" data-file="src/components/SourcePickerSheet.tsx">检索失败</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="chip-row" data-ui-id="E01" data-ui-name="EpisodeRangeStrip" data-file="src/pages/AnimeDetailPage.tsx" data-label-pos="right">
+                <span class="chip on">1–24</span>
+                <span class="chip">25–48</span>
+              </div>
+              <div class="ep-grid" data-ui-id="E02" data-ui-name="EpisodeGrid" data-file="src/pages/AnimeDetailPage.tsx" data-label-pos="right">
+                <div class="ep-pill on">EP 1</div>
+                <div class="ep-pill">EP 2</div>
+                <div class="ep-pill">EP 3</div>
+                <div class="ep-pill">EP 4</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- VIEW 3: SOURCES 1s VIRTUAL VERIFICATION -->
+          <section class="view-panel" id="view-sources">
+            <div class="sticky-header" data-ui-id="H01" data-ui-name="StickyHeader" data-file="src/pages/SourcesPage.tsx" data-label-pos="right">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <span style="font-size:20px;font-weight:800">Sources &amp; 1-Second Virtual Playback Health</span>
+                <button class="pill-btn" onclick="callApi('/api/sources/test', 'POST')">Run 1s Playability Check</button>
+              </div>
+            </div>
+            <div class="content-body">
+              <div class="src-row" data-ui-id="S01" data-ui-name="SourceHealthRow" data-file="src/pages/SourcesPage.tsx" data-label-pos="right">
+                <span><b>girigiri愛動漫</b> (izuko_rule) — https://ani.girigirilove.com</span>
+                <span style="color:var(--emerald);font-weight:700">Playable 1s · 1840ms</span>
+              </div>
+              <div class="src-row" data-ui-id="S01" data-ui-name="SourceHealthRow" data-file="src/pages/SourcesPage.tsx" data-label-pos="right">
+                <span><b>ANi (直链)</b> (ani_rss) — https://share.dmhy.org/...</span>
+                <span style="color:var(--muted);font-weight:700">Untested (lastOk === null)</span>
+              </div>
+              <div class="src-row" data-ui-id="S01" data-ui-name="SourceHealthRow" data-file="src/pages/SourcesPage.tsx" data-label-pos="right">
+                <span><b>AGE动漫</b> (kazumi_rule) — https://www.agedm.org</span>
+                <span style="color:var(--rose);font-weight:700">Invalid: Unable to connect</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- VIEW 4: PLAYER -->
+          <section class="view-panel" id="view-player">
+            <div class="content-body">
+              <div class="transport-bar" data-ui-id="P03" data-ui-name="TransportBar" data-file="src/pages/PlayerPage.tsx" data-label-pos="bottom-right">
+                <span><b>葬送的芙莉莲 · EP 1</b> (Space / ←→ ±5s / ↑↓ Vol / D / F)</span>
+                <div style="display:flex;gap:8px">
+                  <span class="chip on">+85s OP</span>
+                  <span class="chip">Danmaku ON</span>
+                  <span class="chip">1.0x</span>
+                </div>
+              </div>
+              <div class="video-stage" data-ui-id="P01" data-ui-name="VideoStage" data-file="src/pages/PlayerPage.tsx" data-label-pos="right">
+                <div class="danmaku-layer" data-ui-id="P02" data-ui-name="DanmakuLayer" data-file="src/pages/PlayerPage.tsx" data-label-pos="bottom">
+                  <div style="margin-top:28px">─────────── 芙莉莲太可爱了 ───────────</div>
+                </div>
+                <span style="color:#94a3b8;font-size:13px">HTML5 / HLS Video + PC Super-Resolution Stream</span>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- INSPECTOR & LIVE API PANEL -->
+    <aside class="inspector">
+      <div class="insp-scroll">
+        <div class="insp-card">
+          <h3>Selected Element Inspector</h3>
+          <div class="kv">
+            <b>Element ID</b><span id="insId">Click any outlined box</span>
+            <b>Name</b><span id="insName">—</span>
+            <b>Source File</b><span id="insFile">—</span>
+            <b>Box Size</b><span id="insBox">—</span>
+            <b>Padding</b><span id="insPad">—</span>
+          </div>
+          <label style="display:block;margin-top:10px;font-size:11px;color:#94a3b8">Notes / Bug Feedback for Selected Element:</label>
+          <textarea id="noteInput" rows="3" placeholder="Describe spacing, alignment, or behavior issue for this element ID..." oninput="saveNote()"></textarea>
+        </div>
+
+        <div class="insp-card">
+          <h3>Live Companion API Console</h3>
+          <input class="tb-input" id="liveKw" style="width:100%" value="我的青春恋爱物语果然有问题" placeholder="Anime keyword..." />
+          <div class="api-grid">
+            <button class="tb-btn" onclick="callApi('/api/health', 'GET')">GET /api/health</button>
+            <button class="tb-btn" onclick="callApi('/api/sources', 'GET')">GET /api/sources</button>
+            <button class="tb-btn" onclick="callApi('/api/sources/sync', 'POST')">POST /sync</button>
+            <button class="tb-btn" onclick="runLiveGroupedSearch()">POST /search-grouped</button>
+            <button class="tb-btn" onclick="runLiveResolve()">POST /resolve (EP1 1s)</button>
+            <button class="tb-btn" onclick="callApi('/api/sources/test', 'POST')">POST /test (1s)</button>
+          </div>
+          <pre class="api-out" id="apiOut">Ready. Click any API button to test your running companion server.</pre>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const root = document.documentElement;
+    const defaultApi = location.protocol.startsWith("http") ? location.origin : "http://127.0.0.1:19800";
+    document.getElementById("apiBase").value = defaultApi;
+    const notes = {};
+    let selectedId = null;
+
+    function toggleLabels() {
+      const on = root.dataset.labels === "on";
+      root.dataset.labels = on ? "off" : "on";
+      const btn = document.getElementById("btnLabels");
+      btn.textContent = on ? "Show Element Labels (OFF)" : "Show Element Labels (ON)";
+      btn.classList.toggle("active", !on);
+    }
+    function toggleRulers() {
+      const on = root.dataset.rulers === "on";
+      root.dataset.rulers = on ? "off" : "on";
+      const btn = document.getElementById("btnRulers");
+      btn.textContent = on ? "Spacing Rulers (OFF)" : "Spacing Rulers (ON)";
+      btn.classList.toggle("active", !on);
+    }
+    function toggleTheme() {
+      const dark = root.dataset.theme === "dark";
+      root.dataset.theme = dark ? "light" : "dark";
+      document.getElementById("btnTheme").textContent = dark ? "Theme: Light" : "Theme: Dark";
+    }
+    function setCssVar(name, val) {
+      root.style.setProperty(name, val);
+    }
+    function setGlass(pct) {
+      const a = (Number(pct) / 100).toFixed(2);
+      const rgb = root.dataset.theme === "light" ? "248, 249, 253" : "20, 23, 33";
+      root.style.setProperty("--surface-glass", `rgba(${rgb}, ${a})`);
+    }
+    function switchView(id, btn) {
+      document.querySelectorAll(".view-panel").forEach((p) => p.classList.remove("active"));
+      document.getElementById("view-" + id).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    document.addEventListener("click", (e) => {
+      const el = e.target.closest("[data-ui-id]");
+      if (!el) return;
+      document.querySelectorAll("[data-ui-id].selected-el").forEach((x) => x.classList.remove("selected-el"));
+      el.classList.add("selected-el");
+      selectedId = el.dataset.uiId;
+      const rect = el.getBoundingClientRect();
+      const cs = getComputedStyle(el);
+      document.getElementById("insId").textContent = `[${el.dataset.uiId}]`;
+      document.getElementById("insName").textContent = el.dataset.uiName || "";
+      document.getElementById("insFile").textContent = el.dataset.file || "";
+      document.getElementById("insBox").textContent = `${Math.round(rect.width)} x ${Math.round(rect.height)} px (r=${cs.borderRadius})`;
+      document.getElementById("insPad").textContent = cs.padding;
+      document.getElementById("noteInput").value = notes[selectedId] || "";
+    });
+
+    function saveNote() {
+      if (selectedId) notes[selectedId] = document.getElementById("noteInput").value;
+    }
+
+    function copySpec() {
+      const lines = ["Izuko UI Debug Report:"];
+      for (const [k, v] of Object.entries(notes)) {
+        if (v.trim()) lines.push(`- [${k}] ${v.trim()}`);
+      }
+      if (lines.length === 1) lines.push("(No notes entered — click an element ID to add notes)");
+      navigator.clipboard?.writeText(lines.join("\n"));
+      document.getElementById("apiOut").textContent = lines.join("\n");
+    }
+
+    async function callApi(path, method, bodyObj) {
+      const base = document.getElementById("apiBase").value.replace(/\/+$/, "");
+      const out = document.getElementById("apiOut");
+      out.textContent = `${method} ${base}${path} ...`;
+      try {
+        const res = await fetch(base + path, {
+          method,
+          headers: bodyObj ? { "Content-Type": "application/json" } : undefined,
+          body: bodyObj ? JSON.stringify(bodyObj) : undefined,
+        });
+        const text = await res.text();
+        try {
+          out.textContent = JSON.stringify(JSON.parse(text), null, 2);
+        } catch {
+          out.textContent = text;
+        }
+      } catch (err) {
+        out.textContent = "Request failed: " + err;
+      }
+    }
+
+    function runLiveGroupedSearch() {
+      const kw = document.getElementById("liveKw").value.trim() || "芙莉莲";
+      callApi("/api/sources/search-grouped", "POST", { keyword: kw });
+    }
+    function runLiveResolve() {
+      const kw = document.getElementById("liveKw").value.trim() || "芙莉莲";
+      callApi("/api/sources/resolve", "POST", { subjectId: 0, keyword: kw, episodeNumber: 1 });
+    }
+  </script>
+</body>
+</html>

@@ -36,9 +36,9 @@ export function PopularPage({ dict, onSelectAnime, onQuickSearch }: Props) {
   }, [activeTag]);
 
   return (
-    <div className="animate-kazumi-in space-y-5">
+    <div className="animate-kazumi-in">
       {/* Sticky Kazumi Sliver-like Header */}
-      <div className="sticky top-0 z-10 -mx-4 -mt-4 border-b border-[var(--m3-border)] bg-[var(--m3-surface)]/85 px-4 pb-3.5 pt-4 backdrop-blur-xl md:-mx-6 md:-mt-6 md:px-6 md:pb-4 md:pt-5">
+      <div className="sticky top-0 z-20 border-b border-[var(--m3-border)] bg-[var(--m3-surface-glass)] px-4 py-4 backdrop-blur-xl md:px-6 md:py-5">
         <div className="flex items-center justify-between gap-3">
           <div>
             <h1 className="text-2xl font-bold tracking-tight text-[var(--m3-text)]">
@@ -85,18 +85,20 @@ export function PopularPage({ dict, onSelectAnime, onQuickSearch }: Props) {
         </div>
       </div>
 
-      {error && (
-        <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs text-amber-300">
-          Bangumi unreachable ({error}). Offline downloads remain playable in Downloads.
-        </div>
-      )}
+      <div className="space-y-5 p-4 pb-24 md:p-6">
+        {error && (
+          <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs text-amber-300">
+            Bangumi unreachable ({error}). Offline downloads remain playable in Downloads.
+          </div>
+        )}
 
-      <div className="kazumi-grid">
-        {loading
-          ? Array.from({ length: 12 }).map((_, i) => <AnimeCardSkeleton key={i} />)
-          : items.map((item) => (
-              <AnimeCard key={item.id} item={item} onClick={() => onSelectAnime(item)} />
-            ))}
+        <div className="kazumi-grid">
+          {loading
+            ? Array.from({ length: 12 }).map((_, i) => <AnimeCardSkeleton key={i} />)
+            : items.map((item) => (
+                <AnimeCard key={item.id} item={item} onClick={() => onSelectAnime(item)} />
+              ))}
+        </div>
       </div>
     </div>
   );

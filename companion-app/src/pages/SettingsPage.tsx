@@ -42,10 +42,12 @@ export function SettingsPage({
   };
 
   return (
-    <div className="animate-kazumi-in max-w-3xl space-y-6 pb-8">
-      <div className="sticky top-0 z-10 -mx-4 -mt-4 border-b border-[var(--m3-border)] bg-[var(--m3-surface)]/85 px-4 pb-3.5 pt-4 backdrop-blur-xl md:-mx-6 md:-mt-6 md:px-6 md:pb-4 md:pt-5">
+    <div className="animate-kazumi-in">
+      <div className="sticky top-0 z-20 border-b border-[var(--m3-border)] bg-[var(--m3-surface-glass)] px-4 py-4 backdrop-blur-xl md:px-6 md:py-5">
         <h1 className="text-2xl font-bold tracking-tight text-[var(--m3-text)]">{dict.navSettings}</h1>
       </div>
+
+      <div className="max-w-3xl space-y-6 p-4 pb-24 md:p-6">
 
       {/* Kazumi Appearance Card */}
       <div className="space-y-4 rounded-3xl border border-[var(--m3-border)] bg-[var(--m3-card)] p-5 text-sm">
@@ -233,6 +235,7 @@ export function SettingsPage({
         >
           {dict.saveSettings}
         </button>
+      </div>
       </div>
     </div>
   );

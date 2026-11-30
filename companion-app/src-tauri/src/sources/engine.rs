@@ -47,6 +47,26 @@ pub struct SourceHealthResult {
     pub message: String,
 }
 
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SourceMatchedTitle {
+    pub anime_title: String,
+    pub anime_ref: String,
+    pub roads: Vec<SourceSearchRoad>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SourceSearchGroup {
+    pub source_id: String,
+    pub source_name: String,
+    pub source_kind: String,
+    pub keyword: String,
+    pub status: String, // "success" | "no_result" | "error" | "captcha"
+    pub message: String,
+    pub items: Vec<SourceMatchedTitle>,
+}
+
 pub fn detect_stream_format(url: &str) -> String {
     let lower = url.to_lowercase();
     if lower.contains(".m3u8") || lower.contains("/sr/") {
@@ -447,7 +467,33 @@ pub fn ani_season_folder_from_rfc2822(pub_date: &str) -> (i32, String) {
     (y, sm.to_string())
 }
 
-pub fn parse_ani_rss_xml(source: &VideoSource, xml: &str) -> Vec<SourceSearchRoad> {
+fn matches_ani_keyword(title: &str, keyword: &str) -> bool {
+    let kw = keyword.trim().to_lowercase();
+    if kw.is_empty() {
+        return true;
+    }
+    let norm_title: String = title
+        .to_lowercase()
+        .chars()
+        .filter(|c| !c.is_whitespace() && !"[]()-_·:：!！?？".contains(*c))
+        .collect();
+    let norm_kw: String = kw
+        .chars()
+        .filter(|c| !c.is_whitespace() && !"[]()-_·:：!！?？".contains(*c))
+        .collect();
+    if !norm_kw.is_empty() && norm_title.contains(&norm_kw) {
+        return true;
+    }
+    let title_lower = title.to_lowercase();
+    for tok in kw.split(|c: char| c.is_whitespace() || "[]()-_·:：!！?？/".contains(c)) {
+        if tok.chars().count() >= 2 && title_lower.contains(tok) {
+            return true;
+        }
+    }
+    false
+}
+
+pub fn parse_ani_rss_xml(source: &VideoSource, xml: &str, keyword: &str) -> Vec<SourceSearchRoad> {
     let Ok(item_re) = Regex::new(r"(?s)<item>.*?<title>(.*?)</title>.*?<pubDate>(.*?)</pubDate>.*?</item>") else {
         return Vec::new();
     };
@@ -468,6 +514,9 @@ pub fn parse_ani_rss_xml(source: &VideoSource, xml: &str) -> Vec<SourceSearchRoa
         };
         let file = tcap.name("file").map(|m| m.as_str()).unwrap_or("");
         let series = tcap.name("series").map(|m| m.as_str().trim()).unwrap_or("ANi");
+        if !matches_ani_keyword(series, keyword) && !matches_ani_keyword(&raw_title, keyword) {
+            continue;
+        }
         let ep_num = tcap
             .name("ep")
             .and_then(|m| m.as_str().parse::<f64>().ok())
@@ -535,6 +584,7 @@ pub fn parse_kazumi_rule_json(raw: &str) -> Result<VideoSource, String> {
         last_checked_ms: None,
         last_latency_ms: None,
         last_ok: None,
+        last_message: None,
     })
 }
 
@@ -627,7 +677,7 @@ pub async fn resolve_source_roads(
             let Ok(xml) = resp.text().await else {
                 return Vec::new();
             };
-            parse_ani_rss_xml(source, &xml)
+            parse_ani_rss_xml(source, &xml, keyword)
         }
         "maccms_json" => {
             let clean = source.base_url.trim_end_matches('/');
@@ -641,7 +691,7 @@ pub async fn resolve_source_roads(
             Vec::new()
         }
         "izuko_rule" => {
-            // Supports girigiri API rule and similar direct JSON/HTML rules
+            // Supports girigiri API rule (`/api.php/Vod/get_list` + `get_detail`) and similar rules
             let Some(rule_wrap) = &source.kazumi_rule else {
                 return Vec::new();
             };
@@ -649,7 +699,7 @@ pub async fn resolve_source_roads(
             let base = rule.get("baseUrl").and_then(|v| v.as_str()).unwrap_or(&source.base_url);
             if base.contains("girigirilove.com") {
                 let search_url = format!(
-                    "https://m3u8.girigirilove.com/api.php/Vod/get_search?wd={}&type_id=2",
+                    "https://m3u8.girigirilove.com/api.php/Vod/get_list?vod_name={}&limit=10&offset=0",
                     urlencoding::encode(keyword)
                 );
                 let Ok(sr) = client.get(&search_url).timeout(Duration::from_secs(6)).send().await else {
@@ -658,16 +708,29 @@ pub async fn resolve_source_roads(
                 let Ok(sv) = sr.json::<serde_json::Value>().await else {
                     return Vec::new();
                 };
-                let Some(arr) = sv.get("list").and_then(|l| l.as_array()) else {
+                let arr_opt = sv
+                    .get("info")
+                    .and_then(|i| i.get("rows"))
+                    .and_then(|r| r.as_array())
+                    .or_else(|| sv.get("list").and_then(|l| l.as_array()));
+                let Some(arr) = arr_opt else {
                     return Vec::new();
                 };
                 let mut roads = Vec::new();
-                for item in arr.iter().take(2) {
+                for item in arr.iter().take(5) {
                     if let Some(vid) = item.get("vod_id").and_then(|v| v.as_i64()) {
                         let durl = format!("https://m3u8.girigirilove.com/api.php/Vod/get_detail?vod_id={vid}");
                         if let Ok(dr) = client.get(&durl).timeout(Duration::from_secs(6)).send().await {
                             if let Ok(body) = dr.text().await {
-                                roads.extend(parse_maccms_json(source, &body));
+                                let mut parsed = parse_maccms_json(source, &body);
+                                for r in &mut parsed {
+                                    if r.road_name.eq_ignore_ascii_case("chs") {
+                                        r.road_name = "简中".to_string();
+                                    } else if r.road_name.eq_ignore_ascii_case("cht") {
+                                        r.road_name = "繁中".to_string();
+                                    }
+                                }
+                                roads.extend(parsed);
                             }
                         }
                     }
@@ -695,7 +758,7 @@ pub async fn resolve_source_roads(
             let id_path = search_cfg.get("selectId").and_then(|v| v.as_str()).unwrap_or("$.id");
 
             let mut matched = Vec::new();
-            for item in eval_jsonpath_array(&sv, items_path).into_iter().take(2) {
+            for item in eval_jsonpath_array(&sv, items_path).into_iter().take(5) {
                 let item_id = eval_jsonpath_str(item, id_path);
                 let title = eval_jsonpath_str(item, name_path);
                 if !item_id.is_empty() {
@@ -727,7 +790,9 @@ pub async fn resolve_source_roads(
                 let Some(sub_val) = send_animeko_json_request(client, sc, subject_req, keyword, &item_id).await else {
                     continue;
                 };
-                let mut ch_names: Vec<String> = Vec::new();
+                let top_eps = eval_jsonpath_array(&sub_val, eps_path);
+                let mut channel_groups: Vec<(String, Vec<&serde_json::Value>)> = Vec::new();
+
                 if ch_fmt == "grouped" {
                     if let Some(grp) = subject_cfg.get("channelFormatGrouped") {
                         let ch_path = grp.get("selectChannels").and_then(|v| v.as_str()).unwrap_or("$.sources[*]");
@@ -735,7 +800,11 @@ pub async fn resolve_source_roads(
                         for ch in eval_jsonpath_array(&sub_val, ch_path) {
                             let cname = eval_jsonpath_str(ch, ch_name_path);
                             if !cname.is_empty() {
-                                ch_names.push(cname);
+                                let ch_eps = eval_jsonpath_array(ch, eps_path);
+                                let use_eps = if ch_eps.is_empty() { top_eps.clone() } else { ch_eps };
+                                if !use_eps.is_empty() {
+                                    channel_groups.push((cname, use_eps));
+                                }
                             }
                         }
                     }
@@ -747,21 +816,17 @@ pub async fn resolve_source_roads(
                     {
                         for c in arr {
                             let s = c.as_str().map(|x| x.to_string()).unwrap_or_else(|| eval_jsonpath_str(c, "$.name"));
-                            if !s.is_empty() {
-                                ch_names.push(s);
+                            if !s.is_empty() && !top_eps.is_empty() {
+                                channel_groups.push((s, top_eps.clone()));
                             }
                         }
                     }
                 }
-                if ch_names.is_empty() {
-                    ch_names.push("Default".to_string());
+                if channel_groups.is_empty() && !top_eps.is_empty() {
+                    channel_groups.push(("Default".to_string(), top_eps));
                 }
 
-                let ep_items = eval_jsonpath_array(&sub_val, eps_path);
-                if ep_items.is_empty() {
-                    continue;
-                }
-                for ch_name in ch_names {
+                for (ch_name, ep_items) in channel_groups {
                     let mut episodes = Vec::new();
                     for (idx, ep) in ep_items.iter().enumerate() {
                         let eid = eval_jsonpath_str(ep, ep_id_path);
@@ -918,7 +983,7 @@ pub async fn resolve_source_roads(
             let (road_css, _) = xpath_to_css(ch_roads_xp);
             let (ep_css, ep_attr) = xpath_to_css(ch_res_xp);
 
-            for (anime_title, detail_url) in matches.into_iter().take(2) {
+            for (anime_title, detail_url) in matches.into_iter().take(5) {
                 let Ok(dr) = client
                     .get(&detail_url)
                     .header("User-Agent", ua)
@@ -1047,7 +1112,7 @@ pub async fn resolve_source_roads(
                     if let (Ok(n_sel), Ok(l_sel)) =
                         (Selector::parse(names_css), Selector::parse(links_css))
                     {
-                        for (n_el, l_el) in doc.select(&n_sel).zip(doc.select(&l_sel)).take(2) {
+                        for (n_el, l_el) in doc.select(&n_sel).zip(doc.select(&l_sel)).take(5) {
                             if let Some(href) = l_el.value().attr("href") {
                                 links.push((
                                     n_el.text().collect::<String>().trim().to_string(),
@@ -1063,7 +1128,7 @@ pub async fn resolve_source_roads(
                         .and_then(|v| v.as_str())
                         .unwrap_or("a");
                     if let Ok(sel) = Selector::parse(list_css) {
-                        for el in doc.select(&sel).take(2) {
+                        for el in doc.select(&sel).take(5) {
                             if let Some(href) = el.value().attr("href") {
                                 links.push((
                                     el.text().collect::<String>().trim().to_string(),
@@ -1265,6 +1330,217 @@ pub async fn resolve_source_roads(
     }
 }
 
+pub fn source_request_headers(source: &VideoSource) -> HashMap<String, String> {
+    let mut hdrs = HashMap::new();
+    let ua = source
+        .kazumi_rule
+        .as_ref()
+        .and_then(|r| {
+            r.get("searchConfig")
+                .and_then(|sc| sc.get("matchVideo"))
+                .and_then(|m| m.get("addHeadersToVideo"))
+                .and_then(|h| h.get("userAgent"))
+                .or_else(|| r.get("searchConfig").and_then(|sc| sc.get("userAgent")))
+                .or_else(|| r.get("rule").and_then(|rl| rl.get("matchVideo")).and_then(|m| m.get("addHeadersToVideo")).and_then(|h| h.get("userAgent")))
+                .or_else(|| r.get("userAgent"))
+        })
+        .and_then(|v| v.as_str())
+        .filter(|s| !s.is_empty())
+        .unwrap_or("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36");
+    hdrs.insert("User-Agent".to_string(), ua.to_string());
+
+    let referer = source
+        .kazumi_rule
+        .as_ref()
+        .and_then(|r| {
+            r.get("searchConfig")
+                .and_then(|sc| sc.get("play"))
+                .and_then(|p| p.get("referer"))
+                .or_else(|| {
+                    r.get("searchConfig")
+                        .and_then(|sc| sc.get("matchVideo"))
+                        .and_then(|m| m.get("addHeadersToVideo"))
+                        .and_then(|h| h.get("referer"))
+                })
+        })
+        .and_then(|v| v.as_str())
+        .filter(|s| !s.is_empty())
+        .unwrap_or(&source.base_url);
+    if !referer.is_empty() && referer.starts_with("http") {
+        hdrs.insert("Referer".to_string(), referer.to_string());
+    }
+    hdrs
+}
+
+async fn verify_stream_http_probe(
+    client: &reqwest::Client,
+    url: &str,
+    headers: &HashMap<String, String>,
+) -> Result<u64, String> {
+    let start = Instant::now();
+    let lower = url.to_lowercase();
+    if lower.contains(".m3u8") {
+        let mut req = client.get(url).timeout(Duration::from_secs(7));
+        for (k, v) in headers {
+            req = req.header(k.as_str(), v.as_str());
+        }
+        let resp = req.send().await.map_err(|e| e.to_string())?;
+        if !resp.status().is_success() {
+            return Err(format!("HLS HTTP {}", resp.status().as_u16()));
+        }
+        let body = resp.text().await.map_err(|e| e.to_string())?;
+        if !body.contains("#EXTM3U") {
+            return Err("Invalid HLS playlist".to_string());
+        }
+        let next_uri = body
+            .lines()
+            .map(|l| l.trim())
+            .find(|l| !l.is_empty() && !l.starts_with('#'));
+        if let Some(rel) = next_uri {
+            let sub_url = absolutize_url(url, rel);
+            let mut sub_req = client.get(&sub_url).timeout(Duration::from_secs(7));
+            for (k, v) in headers {
+                sub_req = sub_req.header(k.as_str(), v.as_str());
+            }
+            let sub_resp = sub_req.send().await.map_err(|e| e.to_string())?;
+            if !sub_resp.status().is_success() {
+                return Err(format!("Segment HTTP {}", sub_resp.status().as_u16()));
+            }
+            if sub_url.to_lowercase().contains(".m3u8") {
+                let sub_txt = sub_resp.text().await.map_err(|e| e.to_string())?;
+                if let Some(seg_rel) = sub_txt
+                    .lines()
+                    .map(|l| l.trim())
+                    .find(|l| !l.is_empty() && !l.starts_with('#'))
+                {
+                    let seg_url = absolutize_url(&sub_url, seg_rel);
+                    let mut seg_req = client
+                        .get(&seg_url)
+                        .header("Range", "bytes=0-65535")
+                        .timeout(Duration::from_secs(7));
+                    for (k, v) in headers {
+                        seg_req = seg_req.header(k.as_str(), v.as_str());
+                    }
+                    let seg_resp = seg_req.send().await.map_err(|e| e.to_string())?;
+                    if !seg_resp.status().is_success() {
+                        return Err(format!("TS HTTP {}", seg_resp.status().as_u16()));
+                    }
+                    let bytes = seg_resp.bytes().await.map_err(|e| e.to_string())?;
+                    if bytes.len() < 1024 {
+                        return Err("Empty HLS segment".to_string());
+                    }
+                }
+            }
+        }
+        return Ok(start.elapsed().as_millis() as u64);
+    }
+
+    let mut req = client
+        .get(url)
+        .header("Range", "bytes=0-131071")
+        .timeout(Duration::from_secs(8));
+    for (k, v) in headers {
+        req = req.header(k.as_str(), v.as_str());
+    }
+    let resp = req.send().await.map_err(|e| e.to_string())?;
+    let status = resp.status();
+    if !status.is_success() && status.as_u16() != 206 {
+        return Err(format!("Media HTTP {}", status.as_u16()));
+    }
+    let ctype = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("")
+        .to_lowercase();
+    if ctype.contains("text/html") {
+        return Err("Returned HTML instead of video".to_string());
+    }
+    let bytes = resp.bytes().await.map_err(|e| e.to_string())?;
+    if bytes.len() < 8192 {
+        return Err(format!("Media too short ({}B)", bytes.len()));
+    }
+    if bytes.starts_with(b"<html") || bytes.starts_with(b"<!DOCTYPE") || bytes.starts_with(b"<!doctype") {
+        return Err("HTML body instead of video".to_string());
+    }
+    Ok(start.elapsed().as_millis() as u64)
+}
+
+/// Virtually verifies that a media stream URL actually decodes cleanly up to 1 second.
+/// Uses silent FFmpeg (`-t 1 -f null -`) on desktop, falling back to HTTP/HLS segment probing
+/// on Android or if FFmpeg is unavailable.
+pub async fn verify_stream_playable_1s(
+    client: &reqwest::Client,
+    url: &str,
+    headers: &HashMap<String, String>,
+) -> Result<u64, String> {
+    if !url.starts_with("http://") && !url.starts_with("https://") {
+        return Err("Invalid stream URL scheme".to_string());
+    }
+    #[cfg(not(target_os = "android"))]
+    {
+        use std::process::Stdio;
+        use tokio::io::AsyncReadExt;
+
+        let start = Instant::now();
+        let ff = crate::sr::resolve_ffmpeg_bin();
+        let mut cmd = tokio::process::Command::new(&ff);
+        cmd.args(["-v", "error", "-nostdin", "-rw_timeout", "6000000"]);
+        if !headers.is_empty() {
+            let mut hdr_blob = String::new();
+            for (k, v) in headers {
+                hdr_blob.push_str(&format!("{k}: {v}\r\n"));
+            }
+            cmd.args(["-headers", &hdr_blob]);
+        }
+        cmd.args(["-i", url, "-t", "1", "-f", "null", "-"])
+            .stdin(Stdio::null())
+            .stdout(Stdio::null())
+            .stderr(Stdio::piped());
+
+        #[cfg(windows)]
+        {
+            const CREATE_NO_WINDOW: u32 = 0x08000000;
+            cmd.creation_flags(CREATE_NO_WINDOW);
+        }
+
+        if let Ok(mut child) = cmd.spawn() {
+            let err_pipe = child.stderr.take();
+            return match tokio::time::timeout(Duration::from_secs(9), child.wait()).await {
+                Ok(Ok(status)) if status.success() => Ok(start.elapsed().as_millis() as u64),
+                Ok(Ok(status)) => {
+                    let mut err_msg = String::new();
+                    if let Some(mut pipe) = err_pipe {
+                        let _ = tokio::time::timeout(
+                            Duration::from_millis(500),
+                            pipe.read_to_string(&mut err_msg),
+                        )
+                        .await;
+                    }
+                    let first_line = err_msg
+                        .lines()
+                        .map(|l| l.trim())
+                        .find(|l| !l.is_empty())
+                        .unwrap_or("FFmpeg decode error");
+                    let snippet: String = first_line.chars().take(120).collect();
+                    if snippet.is_empty() {
+                        Err(format!("FFmpeg exit {:?}", status.code()))
+                    } else {
+                        Err(snippet)
+                    }
+                }
+                Ok(Err(e)) => Err(e.to_string()),
+                Err(_) => {
+                    let _ = child.kill().await;
+                    Err("1s decode timeout".to_string())
+                }
+            };
+        }
+    }
+
+    verify_stream_http_probe(client, url, headers).await
+}
+
 pub async fn resolve_episode_play_url(
     client: &reqwest::Client,
     source: &VideoSource,
@@ -1300,24 +1576,46 @@ pub async fn resolve_episode_play_url(
             .and_then(|v| v.as_str())
             .unwrap_or("$.url");
         let cands = eval_jsonpath_array(&pv, cand_path);
+
+        let mut ordered_urls: Vec<String> = Vec::new();
         for c in &cands {
             let cname = eval_jsonpath_str(c, cand_ch_path);
             let url = eval_jsonpath_str(c, cand_url_path);
-            if !url.is_empty()
+            if (url.starts_with("http://") || url.starts_with("https://"))
                 && (ch_name.is_empty()
                     || cname.eq_ignore_ascii_case(ch_name)
                     || cname.contains(ch_name))
+                && !ordered_urls.contains(&url)
             {
-                return Ok(url);
+                ordered_urls.push(url);
             }
         }
         for c in &cands {
             let url = eval_jsonpath_str(c, cand_url_path);
-            if url.starts_with("http://") || url.starts_with("https://") {
-                return Ok(url);
+            if (url.starts_with("http://") || url.starts_with("https://"))
+                && !ordered_urls.contains(&url)
+            {
+                ordered_urls.push(url);
             }
         }
-        return Err("No playable candidate returned by JSON-API source".to_string());
+        if ordered_urls.is_empty() {
+            return Err("No playable candidate returned by JSON-API source".to_string());
+        }
+
+        let mut hdrs = source_request_headers(source);
+        if let Some(vh) = play_cfg.get("videoHeaders").and_then(|v| v.as_str()) {
+            for (k, v) in parse_header_lines(vh) {
+                hdrs.insert(k, v);
+            }
+        }
+        let mut last_err = String::from("No playable candidate passed 1s check");
+        for u in ordered_urls {
+            match verify_stream_playable_1s(client, &u, &hdrs).await {
+                Ok(_) => return Ok(u),
+                Err(e) => last_err = e,
+            }
+        }
+        return Err(last_err);
     }
 
     let lower = raw_ref.to_lowercase();
@@ -1377,51 +1675,111 @@ pub async fn resolve_episode_play_url(
     Err("Could not extract direct .m3u8/.mp4 URL from episode page".to_string())
 }
 
+pub async fn resolve_verified_play_url(
+    client: &reqwest::Client,
+    source: &VideoSource,
+    raw_ref: &str,
+) -> Result<(String, u64), String> {
+    let start = Instant::now();
+    let url = resolve_episode_play_url(client, source, raw_ref).await?;
+    if source.kind == "izuko_json_api" && raw_ref.starts_with("jsonapi://") {
+        // Already 1s-verified inside candidate fallback loop
+        return Ok((url, start.elapsed().as_millis() as u64));
+    }
+    let hdrs = source_request_headers(source);
+    let probe_ms = verify_stream_playable_1s(client, &url, &hdrs).await?;
+    Ok((url, probe_ms))
+}
+
 pub async fn test_source_health(
     client: &reqwest::Client,
     source: &VideoSource,
 ) -> SourceHealthResult {
     let start = Instant::now();
-    let probe_url = match source.kind.as_str() {
-        "maccms_json" => {
-            let clean = source.base_url.trim_end_matches('/');
-            let sep = if clean.contains('?') { '&' } else { '?' };
-            format!("{clean}{sep}ac=list")
-        }
-        "ani_rss" => "https://share.dmhy.org/topics/rss/rss.xml?keyword=ANi".to_string(),
-        "jellyfin" => format!(
-            "{}/System/Info/Public",
-            source.base_url.trim_end_matches('/')
-        ),
-        _ => source.base_url.clone(),
+    let mut roads = resolve_source_roads(client, source, "芙莉莲").await;
+    if roads.is_empty() {
+        roads = resolve_source_roads(client, source, "鬼灭之刃").await;
+    }
+
+    let first_ep = roads.iter().find_map(|r| r.episodes.first().map(|e| &e.raw_ref));
+    let Some(raw_ref) = first_ep else {
+        let latency_ms = start.elapsed().as_millis() as u64;
+        return SourceHealthResult {
+            source_id: source.id.clone(),
+            ok: false,
+            latency_ms,
+            message: "No search matches".to_string(),
+        };
     };
 
-    let res = client
-        .get(&probe_url)
-        .timeout(Duration::from_secs(5))
-        .send()
-        .await;
-    let latency_ms = start.elapsed().as_millis() as u64;
-
-    match res {
-        Ok(r) if r.status().is_success() || r.status().as_u16() < 400 => SourceHealthResult {
+    match resolve_verified_play_url(client, source, raw_ref).await {
+        Ok((_url, play_ms)) => SourceHealthResult {
             source_id: source.id.clone(),
             ok: true,
-            latency_ms,
-            message: format!("HTTP {} ({latency_ms}ms)", r.status().as_u16()),
+            latency_ms: play_ms,
+            message: format!("Playable 1s ({play_ms}ms)"),
         },
-        Ok(r) => SourceHealthResult {
-            source_id: source.id.clone(),
-            ok: false,
-            latency_ms,
-            message: format!("HTTP {}", r.status().as_u16()),
-        },
-        Err(e) => SourceHealthResult {
-            source_id: source.id.clone(),
-            ok: false,
-            latency_ms,
-            message: e.to_string(),
-        },
+        Err(reason) => {
+            let latency_ms = start.elapsed().as_millis() as u64;
+            SourceHealthResult {
+                source_id: source.id.clone(),
+                ok: false,
+                latency_ms,
+                message: format!("Invalid: {reason}"),
+            }
+        }
+    }
+}
+
+pub fn group_roads_by_title(roads: Vec<SourceSearchRoad>) -> Vec<SourceMatchedTitle> {
+    let mut items: Vec<SourceMatchedTitle> = Vec::new();
+    for road in roads {
+        if let Some(existing) = items
+            .iter_mut()
+            .find(|it| it.anime_title == road.anime_title && it.anime_ref == road.anime_ref)
+        {
+            existing.roads.push(road);
+        } else {
+            items.push(SourceMatchedTitle {
+                anime_title: road.anime_title.clone(),
+                anime_ref: road.anime_ref.clone(),
+                roads: vec![road],
+            });
+        }
+    }
+    items
+}
+
+pub async fn search_single_source_grouped(
+    client: &reqwest::Client,
+    source: &VideoSource,
+    keyword: &str,
+) -> SourceSearchGroup {
+    let roads = resolve_source_roads(client, source, keyword).await;
+    let items = group_roads_by_title(roads);
+    let anti_crawler = source
+        .kazumi_rule
+        .as_ref()
+        .and_then(|r| r.get("antiCrawlerEnabled"))
+        .and_then(|v| v.as_bool())
+        .unwrap_or(false);
+
+    let (status, message) = if !items.is_empty() {
+        ("success".to_string(), format!("{} 个结果", items.len()))
+    } else if anti_crawler {
+        ("captcha".to_string(), "需要验证".to_string())
+    } else {
+        ("no_result".to_string(), "无结果".to_string())
+    };
+
+    SourceSearchGroup {
+        source_id: source.id.clone(),
+        source_name: source.name.clone(),
+        source_kind: source.kind.clone(),
+        keyword: keyword.to_string(),
+        status,
+        message,
+        items,
     }
 }
 
@@ -1470,6 +1828,7 @@ pub fn parse_single_animeko_media_source(
                 last_checked_ms: None,
                 last_latency_ms: None,
                 last_ok: None,
+                last_message: None,
             })
         }
         "json-api" => {
@@ -1504,6 +1863,7 @@ pub fn parse_single_animeko_media_source(
                 last_checked_ms: None,
                 last_latency_ms: None,
                 last_ok: None,
+                last_message: None,
             })
         }
         "rule" => {
@@ -1531,6 +1891,7 @@ pub fn parse_single_animeko_media_source(
                 last_checked_ms: None,
                 last_latency_ms: None,
                 last_ok: None,
+                last_message: None,
             })
         }
         "web-selector" => {
@@ -1569,6 +1930,7 @@ pub fn parse_single_animeko_media_source(
                 last_checked_ms: None,
                 last_latency_ms: None,
                 last_ok: None,
+                last_message: None,
             })
         }
         _ => None,
@@ -1835,6 +2197,7 @@ mod tests {
             last_checked_ms: None,
             last_latency_ms: None,
             last_ok: None,
+            last_message: None,
         };
         let sample = r#"{
             "list": [{
@@ -1911,12 +2274,50 @@ mod tests {
             last_checked_ms: None,
             last_latency_ms: None,
             last_ok: None,
+            last_message: None,
         };
         let xml = r#"<rss><channel><item><title>[ANi] Oregairu - 01 [1080P][Baha][WEB-DL][AAC AVC][CHT][MP4]</title><pubDate>Fri, 09 Oct 2026 12:00:00 +0800</pubDate></item></channel></rss>"#;
-        let roads = parse_ani_rss_xml(&src, xml);
+        let roads = parse_ani_rss_xml(&src, xml, "Oregairu");
         assert_eq!(roads.len(), 1);
         assert_eq!(roads[0].episodes[0].episode_number, 1);
         assert!(roads[0].episodes[0].raw_ref.starts_with("https://resources.ani.rip/2026-10/%5BANi%5D%20Oregairu"));
+        // Unrelated keyword should be filtered out
+        assert!(parse_ani_rss_xml(&src, xml, "葬送的芙莉莲").is_empty());
+    }
+
+    #[test]
+    fn parses_grouped_xifan_episodes_and_girigiri_rows() {
+        let sub_val = serde_json::json!({
+            "sources": [
+                {
+                    "name": "主线-1",
+                    "episodes": [
+                        {"id": 47468, "episode_number": 6, "title": "讨伐委托"}
+                    ]
+                }
+            ]
+        });
+        let channels = eval_jsonpath_array(&sub_val, "$.sources[*]");
+        assert_eq!(channels.len(), 1);
+        assert_eq!(eval_jsonpath_str(channels[0], "$.name"), "主线-1");
+        let ch_eps = eval_jsonpath_array(channels[0], "$.episodes[*]");
+        assert_eq!(ch_eps.len(), 1);
+        assert_eq!(eval_jsonpath_str(ch_eps[0], "$.id"), "47468");
+
+        let giri_search = serde_json::json!({
+            "info": {
+                "rows": [
+                    {"vod_id": 26879, "vod_name": "葬送的芙莉莲 第二季"}
+                ]
+            }
+        });
+        let rows = giri_search
+            .get("info")
+            .and_then(|i| i.get("rows"))
+            .and_then(|r| r.as_array())
+            .unwrap();
+        assert_eq!(rows.len(), 1);
+        assert_eq!(rows[0].get("vod_id").and_then(|v| v.as_i64()), Some(26879));
     }
 
     #[test]
@@ -2014,5 +2415,32 @@ mod tests {
         assert_eq!(src.kind, "izuko_web_selector");
         assert_eq!(src.priority, 13);
         assert_eq!(src.base_url, "https://www.agedm.org");
+    }
+
+    #[test]
+    fn groups_multiple_seasons_for_human_verification() {
+        let mk = |title: &str, href: &str, road: &str| SourceSearchRoad {
+            source_id: "giri".to_string(),
+            source_name: "girigiri愛動漫".to_string(),
+            anime_title: title.to_string(),
+            anime_ref: href.to_string(),
+            road_name: road.to_string(),
+            episodes: vec![SourceEpisodeLink {
+                episode_number: 1,
+                label: "EP 1".to_string(),
+                raw_ref: "https://cdn.test/1.mp4".to_string(),
+            }],
+        };
+        let grouped = group_roads_by_title(vec![
+            mk("我的青春恋爱物语果然有问题 完", "/3", "简中"),
+            mk("我的青春恋爱物语果然有问题 完", "/3", "繁中"),
+            mk("我的青春恋爱物语果然有问题", "/1", "简中"),
+            mk("我的青春恋爱物语果然有问题 续", "/2", "简中"),
+        ]);
+        assert_eq!(grouped.len(), 3);
+        assert_eq!(grouped[0].anime_title, "我的青春恋爱物语果然有问题 完");
+        assert_eq!(grouped[0].roads.len(), 2);
+        assert_eq!(grouped[1].anime_title, "我的青春恋爱物语果然有问题");
+        assert_eq!(grouped[2].anime_title, "我的青春恋爱物语果然有问题 续");
     }
 }
