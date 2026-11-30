@@ -144,10 +144,15 @@ export function SourcesPage({ dict, onToast }: Props) {
           <button
             onClick={async () => {
               if (!subUrl.trim()) return;
-              await api.addSubscription(subName || "Subscription", subUrl.trim());
-              setSubName("");
-              setSubUrl("");
-              await reload();
+              try {
+                await api.addSubscription(subName || "Subscription", subUrl.trim());
+                setSubName("");
+                setSubUrl("");
+                await reload();
+                onToast("Added subscription — click Update Subscriptions to sync");
+              } catch (err) {
+                onToast(String(err));
+              }
             }}
             className="inline-flex h-9 items-center gap-1 rounded-full bg-[var(--m3-accent)] px-4 text-xs font-semibold text-white"
           >
@@ -172,8 +177,13 @@ export function SourcesPage({ dict, onToast }: Props) {
             </div>
             <button
               onClick={async () => {
-                await api.deleteSubscription(sb.id);
-                reload();
+                try {
+                  await api.deleteSubscription(sb.id);
+                  await reload();
+                  onToast(`Removed subscription: ${sb.name}`);
+                } catch (err) {
+                  onToast(String(err));
+                }
               }}
               className="shrink-0 text-rose-400"
             >
@@ -219,22 +229,27 @@ export function SourcesPage({ dict, onToast }: Props) {
         <button
           onClick={async () => {
             if (!srcName.trim() || !srcUrl.trim()) return;
-            await api.saveSource({
-              id: `src-${Date.now()}`,
-              name: srcName.trim(),
-              kind: srcKind,
-              baseUrl: srcUrl.trim(),
-              enabled: true,
-              priority: sources.length + 1,
-              apiKey: srcApiKey.trim(),
-              username: "",
-              password: "",
-              subscriptionUrl: "",
-            });
-            setSrcName("");
-            setSrcUrl("");
-            setSrcApiKey("");
-            reload();
+            try {
+              await api.saveSource({
+                id: `src-${Date.now()}`,
+                name: srcName.trim(),
+                kind: srcKind,
+                baseUrl: srcUrl.trim(),
+                enabled: true,
+                priority: sources.length + 1,
+                apiKey: srcApiKey.trim(),
+                username: "",
+                password: "",
+                subscriptionUrl: "",
+              });
+              onToast(`Added source: ${srcName.trim()}`);
+              setSrcName("");
+              setSrcUrl("");
+              setSrcApiKey("");
+              reload();
+            } catch (err) {
+              onToast(String(err));
+            }
           }}
           className="h-9 rounded-full bg-[var(--m3-accent)] px-5 text-xs font-semibold text-white"
         >
@@ -303,16 +318,25 @@ export function SourcesPage({ dict, onToast }: Props) {
                   type="checkbox"
                   checked={s.enabled}
                   onChange={async (e) => {
-                    await api.saveSource({ ...s, enabled: e.target.checked });
-                    reload();
+                    try {
+                      await api.saveSource({ ...s, enabled: e.target.checked });
+                      reload();
+                    } catch (err) {
+                      onToast(String(err));
+                    }
                   }}
                 />
                 Enabled
               </label>
               <button
                 onClick={async () => {
-                  await api.deleteSource(s.id);
-                  reload();
+                  try {
+                    await api.deleteSource(s.id);
+                    reload();
+                    onToast(`Deleted source: ${s.name}`);
+                  } catch (err) {
+                    onToast(String(err));
+                  }
                 }}
                 className="text-rose-400"
               >

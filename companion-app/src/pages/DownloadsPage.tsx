@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Play, RefreshCw, Sparkles, Trash2, Tv } from "lucide-react";
+import { Loader2, Play, RefreshCw, Sparkles, Trash2, Tv } from "lucide-react";
 import { api } from "../api/tauri";
 import type { I18nDict } from "../i18n/en";
 import type { ActivePlayerContext, DownloadRecord, LanInfo } from "../types";
@@ -13,6 +13,7 @@ interface Props {
 
 export function DownloadsPage({ dict, lanInfo, onOpenPlayer, onToast }: Props) {
   const [items, setItems] = useState<DownloadRecord[]>([]);
+  const [busyId, setBusyId] = useState<string | null>(null);
 
   const load = () => {
     api.listAllDownloads().then(setItems).catch(() => {});
@@ -32,51 +33,66 @@ export function DownloadsPage({ dict, lanInfo, onOpenPlayer, onToast }: Props) {
   );
 
   const playDownload = async (d: DownloadRecord, target: "self" | "roku", useSr: boolean) => {
-    const plan = await api.planPlayback({
-      subjectId: d.subjectId,
-      episodeNumber: d.episodeNumber,
-      onlineStreamUrl: d.mediaUrl,
-      target,
-      preferSr: useSr && pcOnline,
-      skipPhonePrompt: true,
-    });
-    const danmaku = await api.fetchDanmaku(d.subjectId, d.episodeNumber).catch(() => []);
-    if (target === "self") {
-      onOpenPlayer({
-        subject: {
-          id: d.subjectId,
-          title: d.animeTitle,
-          originalTitle: d.animeTitle,
-          poster: "",
-          score: "",
-          summary: "",
-          date: "",
-          eps: 0,
-          tags: [],
-        },
-        episodeNumber: d.episodeNumber,
-        episodeTitle: d.episodeTitle,
-        plan,
-        onlineRawUrl: d.mediaUrl,
-        danmaku,
-        resumeSec: 0,
-      });
-    } else {
-      const res = await api.castToRoku({
+    if (busyId) return;
+    setBusyId(d.id);
+    onToast(
+      useSr && pcOnline
+        ? `Starting PC Anime4K Super-Resolution for ${d.animeTitle} EP ${d.episodeNumber}...`
+        : target === "roku"
+        ? `Waking Sharp TX-LJ222K for ${d.animeTitle} EP ${d.episodeNumber}...`
+        : `Loading ${d.animeTitle} EP ${d.episodeNumber}...`
+    );
+    try {
+      const plan = await api.planPlayback({
         subjectId: d.subjectId,
         episodeNumber: d.episodeNumber,
-        title: d.animeTitle,
-        episodeTitle: d.episodeTitle,
-        streamUrl: plan.streamUrl,
-        fallbackStreamUrl: plan.fallbackStreamUrl,
-        streamFormat: plan.streamFormat,
-        resumeSec: 0,
-        danmakuId: 0,
-        srSessionId: plan.srSessionId,
-        srHost: plan.srHost,
-        origin: plan.origin,
+        onlineStreamUrl: d.mediaUrl,
+        target,
+        preferSr: useSr && pcOnline,
+        skipPhonePrompt: true,
       });
-      onToast(res.message);
+      const danmaku = await api.fetchDanmaku(d.subjectId, d.episodeNumber).catch(() => []);
+      if (target === "self") {
+        onOpenPlayer({
+          subject: {
+            id: d.subjectId,
+            title: d.animeTitle,
+            originalTitle: d.animeTitle,
+            poster: "",
+            score: "",
+            summary: "",
+            date: "",
+            eps: 0,
+            tags: [],
+          },
+          episodeNumber: d.episodeNumber,
+          episodeTitle: d.episodeTitle,
+          plan,
+          onlineRawUrl: d.mediaUrl,
+          danmaku,
+          resumeSec: 0,
+        });
+      } else {
+        const res = await api.castToRoku({
+          subjectId: d.subjectId,
+          episodeNumber: d.episodeNumber,
+          title: d.animeTitle,
+          episodeTitle: d.episodeTitle,
+          streamUrl: plan.streamUrl,
+          fallbackStreamUrl: plan.fallbackStreamUrl,
+          streamFormat: plan.streamFormat,
+          resumeSec: 0,
+          danmakuId: 0,
+          srSessionId: plan.srSessionId,
+          srHost: plan.srHost,
+          origin: plan.origin,
+        });
+        onToast(res.message);
+      }
+    } catch (err) {
+      onToast(String(err));
+    } finally {
+      setBusyId(null);
     }
   };
 
@@ -103,7 +119,7 @@ export function DownloadsPage({ dict, lanInfo, onOpenPlayer, onToast }: Props) {
           {items.map((d) => (
             <div
               key={d.id}
-              className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--m3-border)] bg-[var(--m3-card)] p-4 transition hover:border-[var(--m3-accent)]/40"
+              className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--m3-border)] bg-[var(--m3-card)] p-4 transition hover:border-[var(--m3-accent)]"
             >
               <div className="min-w-0 flex-1 space-y-1.5">
                 <div className="flex flex-wrap items-center gap-2">
@@ -131,21 +147,24 @@ export function DownloadsPage({ dict, lanInfo, onOpenPlayer, onToast }: Props) {
                 {d.status === "completed" && (
                   <>
                     <button
+                      disabled={busyId === d.id}
                       onClick={() => playDownload(d, "self", false)}
-                      className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[var(--m3-card-elev)] px-3.5 text-xs font-semibold text-[var(--m3-text)] hover:opacity-90"
+                      className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[var(--m3-card-elev)] px-3.5 text-xs font-semibold text-[var(--m3-text)] hover:opacity-90 disabled:opacity-60"
                     >
-                      <Play className="h-3.5 w-3.5" /> {dict.playHere}
+                      {busyId === d.id ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Play className="h-3.5 w-3.5" />} {dict.playHere}
                     </button>
                     <button
+                      disabled={busyId === d.id}
                       onClick={() => playDownload(d, "roku", false)}
-                      className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[var(--m3-accent)] px-3.5 text-xs font-semibold text-white hover:opacity-90"
+                      className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[var(--m3-accent)] px-3.5 text-xs font-semibold text-white hover:opacity-90 disabled:opacity-60"
                     >
                       <Tv className="h-3.5 w-3.5" /> Projector
                     </button>
                     {pcOnline && (
                       <button
+                        disabled={busyId === d.id}
                         onClick={() => playDownload(d, "roku", true)}
-                        className="inline-flex h-9 items-center gap-1.5 rounded-full bg-pink px-3.5 text-xs font-semibold text-white hover:opacity-90"
+                        className="inline-flex h-9 items-center gap-1.5 rounded-full bg-pink px-3.5 text-xs font-semibold text-white hover:opacity-90 disabled:opacity-60"
                       >
                         <Sparkles className="h-3.5 w-3.5" /> Projector + PC SR
                       </button>

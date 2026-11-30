@@ -44,7 +44,7 @@ export function SearchPage({ dict, onSelectAnime }: Props) {
               onChange={(e) => setQuery(e.target.value)}
               placeholder={dict.searchPlaceholder}
               autoFocus
-              className="h-10 w-full rounded-full border border-[var(--m3-border)] bg-[var(--m3-card)] pl-11 pr-10 text-sm text-[var(--m3-text)] outline-none transition focus:border-[var(--m3-accent)] focus:ring-2 focus:ring-[var(--m3-accent)]/25"
+              className="h-10 w-full rounded-full border border-[var(--m3-border)] bg-[var(--m3-card)] pl-11 pr-10 text-sm text-[var(--m3-text)] outline-none transition focus:border-[var(--m3-accent)] focus:ring-2 focus:ring-[var(--m3-accent-soft)]"
             />
             {query && (
               <button

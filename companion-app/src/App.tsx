@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { Bug, Calendar, Download, Flame, Heart, History, Layers, Moon, Search, Settings, Sun, Tv } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Bug, Calendar, Download, Flame, Heart, History, Layers, Moon, Search, Settings, Sun, Tv, X } from "lucide-react";
 import { api } from "./api/tauri";
 import { PhoneOfflineModal } from "./components/PhoneOfflineModal";
 import { ProjectorUnreachableModal } from "./components/ProjectorUnreachableModal";
@@ -34,6 +34,7 @@ export function App() {
   const [selectedAnime, setSelectedAnime] = useState<AnimeSubject | null>(null);
   const [playerCtx, setPlayerCtx] = useState<ActivePlayerContext | null>(null);
   const [toast, setToast] = useState("");
+  const toastTimerRef = useRef<number | null>(null);
   const [debugUi, setDebugUi] = useState(false);
 
   const [phoneModal, setPhoneModal] = useState<{
@@ -113,7 +114,13 @@ export function App() {
 
   const showToast = (msg: string) => {
     setToast(msg);
-    setTimeout(() => setToast((cur) => (cur === msg ? "" : cur)), 4000);
+    if (toastTimerRef.current !== null) {
+      window.clearTimeout(toastTimerRef.current);
+    }
+    toastTimerRef.current = window.setTimeout(() => {
+      setToast("");
+      toastTimerRef.current = null;
+    }, 4500);
   };
 
   const navItems: { id: TabId; label: string; icon: React.ReactNode }[] = [
@@ -292,7 +299,7 @@ export function App() {
       </main>
 
       {/* Mobile Material 3 Bottom NavigationBar */}
-      <nav className="fixed bottom-0 left-0 right-0 z-30 flex justify-around border-t border-[var(--m3-border)] bg-[var(--m3-rail)]/95 py-2 backdrop-blur-lg md:hidden">
+      <nav className="fixed bottom-0 left-0 right-0 z-30 flex justify-around border-t border-[var(--m3-border)] bg-[var(--m3-surface-glass)] py-2 backdrop-blur-lg md:hidden">
         {navItems.slice(0, 5).map((n) => {
           const active = tab === n.id;
           return (
@@ -341,8 +348,19 @@ export function App() {
 
       {/* Toast */}
       {toast && (
-        <div className="fixed right-5 top-5 z-50 rounded-full border border-[var(--m3-border)] bg-[var(--m3-card-elev)] px-5 py-2.5 text-xs font-semibold text-[var(--m3-text)] shadow-2xl">
-          {toast}
+        <div
+          role="status"
+          className="fixed right-5 top-5 z-50 flex max-w-md items-center gap-2.5 rounded-full border border-[var(--m3-border)] bg-[var(--m3-card-elev)] py-2 pl-4 pr-3 text-xs font-semibold text-[var(--m3-text)] shadow-2xl"
+        >
+          <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--m3-accent)]" />
+          <span className="truncate">{toast}</span>
+          <button
+            onClick={() => setToast("")}
+            className="ml-1 rounded-full p-0.5 text-[var(--m3-muted)] hover:bg-[var(--m3-card)] hover:text-[var(--m3-text)]"
+            title="Dismiss"
+          >
+            <X className="h-3.5 w-3.5" />
+          </button>
         </div>
       )}
 

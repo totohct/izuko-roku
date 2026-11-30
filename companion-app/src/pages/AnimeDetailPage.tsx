@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { ArrowDownUp, ArrowLeft, Download, Heart, Layers, Play, RefreshCw, Search, Sparkles, Star, Tv } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowDownUp, ArrowLeft, Download, Heart, Layers, Loader2, Play, RefreshCw, Search, Sparkles, Star, Tv } from "lucide-react";
 import { api } from "../api/tauri";
 import { SourcePickerSheet } from "../components/SourcePickerSheet";
 import type { I18nDict } from "../i18n/en";
@@ -66,7 +66,12 @@ export function AnimeDetailPage({
   const [usePcSr, setUsePcSr] = useState(srDefault);
   const [isFav, setIsFav] = useState(false);
   const [downloads, setDownloads] = useState<DownloadRecord[]>([]);
-  const [busyMsg, setBusyMsg] = useState("");
+  const [actionState, setActionState] = useState<{
+    kind: "self" | "roku" | "download";
+    step: string;
+    detail: string;
+  } | null>(null);
+  const cancelTokenRef = useRef(0);
 
   const runSourceLookup = async (kw: string, fallbackKw?: string) => {
     setSearchingSources(true);
@@ -153,59 +158,169 @@ export function AnimeDetailPage({
         : lanInfo.peers.some((p) => p.online && p.role === "pc" && p.superRes))
   );
 
-  const resolveOnlineForEp = async (epNum: number): Promise<string> => {
-    const road = roads[activeRoadIdx];
-    if (road) {
-      const link = road.episodes.find((e) => e.episodeNumber === epNum) || road.episodes[epNum - 1];
-      if (link) {
-        try {
-          return await api.resolveStreamUrl(road.sourceId, link.rawRef);
-        } catch {
-          // fallback
-        }
+  const resolveOnlineForEp = async (
+    epNum: number,
+    onStep: (detail: string) => void
+  ): Promise<string> => {
+    // 1. Try active selected match roads in priority order without repeating activeRoadIdx
+    const orderedRoads: SourceSearchRoad[] = [];
+    if (roads[activeRoadIdx]) orderedRoads.push(roads[activeRoadIdx]);
+    roads.forEach((r, idx) => {
+      if (idx !== activeRoadIdx) orderedRoads.push(r);
+    });
+
+    for (const r of orderedRoads) {
+      const link = r.episodes.find((e) => e.episodeNumber === epNum) || r.episodes[epNum - 1];
+      if (!link) continue;
+      onStep(`Verifying ${r.sourceName} · ${r.roadName} (1s virtual play)...`);
+      try {
+        const u = await api.resolveStreamUrl(r.sourceId, link.rawRef);
+        if (u) return u;
+      } catch {
+        continue;
       }
     }
-    for (const r of roads) {
-      const link = r.episodes.find((e) => e.episodeNumber === epNum) || r.episodes[epNum - 1];
-      if (link) {
-        try {
-          return await api.resolveStreamUrl(r.sourceId, link.rawRef);
-        } catch {
+
+    // 2. Fallback across other matched sources/seasons found in sourceGroups
+    for (const g of sourceGroups) {
+      for (const it of g.items) {
+        if (
+          selectedMatch &&
+          g.sourceName === selectedMatch.sourceName &&
+          it.animeRef === selectedMatch.animeRef
+        ) {
           continue;
+        }
+        for (const r of it.roads) {
+          const link = r.episodes.find((e) => e.episodeNumber === epNum) || r.episodes[epNum - 1];
+          if (!link) continue;
+          onStep(`Fallback · Verifying ${g.sourceName} (${it.animeTitle})...`);
+          try {
+            const u = await api.resolveStreamUrl(r.sourceId, link.rawRef);
+            if (u) return u;
+          } catch {
+            continue;
+          }
         }
       }
     }
     return "";
   };
 
-  const startAction = async (target: "self" | "roku", skipPhonePrompt = false) => {
-    setBusyMsg(target === "roku" ? dict.wakingProjector : "Verifying playable stream (1s)...");
+  const cancelAction = () => {
+    cancelTokenRef.current += 1;
+    setActionState(null);
+    onToast("Cancelled playback preparation");
+  };
+
+  const startAction = async (
+    target: "self" | "roku",
+    skipPhonePrompt = false,
+    bypassBusy = false
+  ) => {
+    if (actionState && !bypassBusy) return;
+    const token = ++cancelTokenRef.current;
+    const isCancelled = () => cancelTokenRef.current !== token;
+
+    const hasLocalCompleted = downloads.some(
+      (d) =>
+        d.subjectId === detail.id &&
+        d.episodeNumber === selectedEp &&
+        d.status === "completed"
+    );
+
+    if (!hasLocalCompleted && searchingSources && roads.length === 0) {
+      setActionState({
+        kind: target,
+        step: "Step 1/3 · Searching anime sources",
+        detail: "Still searching sources — try again in a moment or click 播放来源 to inspect live results.",
+      });
+      setTimeout(() => {
+        if (cancelTokenRef.current === token) setActionState(null);
+      }, 2800);
+      return;
+    }
+
+    setActionState({
+      kind: target,
+      step: hasLocalCompleted
+        ? "Step 1/3 · Offline download detected"
+        : "Step 1/3 · Verifying playable stream (1s virtual check)",
+      detail: hasLocalCompleted
+        ? `Preparing local file for EP ${selectedEp}...`
+        : "Checking matched source links...",
+    });
+
     try {
-      const onlineUrl = await resolveOnlineForEp(selectedEp);
+      const onlineUrl = hasLocalCompleted
+        ? ""
+        : await resolveOnlineForEp(selectedEp, (msg) => {
+            if (!isCancelled()) {
+              setActionState({
+                kind: target,
+                step: "Step 1/3 · Verifying playable stream (1s virtual check)",
+                detail: msg,
+              });
+            }
+          });
+      if (isCancelled()) return;
+
+      const srActive = usePcSr && pcOnline;
+      setActionState({
+        kind: target,
+        step: srActive
+          ? "Step 2/3 · Starting PC Anime4K Super-Resolution"
+          : "Step 2/3 · Planning playback",
+        detail: srActive
+          ? "Warming up GPU libplacebo HLS pipeline (3–8s)..."
+          : "Selecting fastest playable source (downloaded-first)...",
+      });
+
       const plan = await api.planPlayback({
         subjectId: detail.id,
         episodeNumber: selectedEp,
         onlineStreamUrl: onlineUrl,
         target,
-        preferSr: usePcSr && pcOnline,
+        preferSr: srActive,
         skipPhonePrompt,
         resumeSec: 0,
       });
+      if (isCancelled()) return;
 
       if (plan.status === "phone_offline_has_download") {
-        setBusyMsg("");
+        setActionState(null);
         onNeedPhonePrompt(
-          () => startAction(target, false),
-          () => startAction(target, true)
+          () => startAction(target, false, true),
+          () => startAction(target, true, true)
         );
         return;
       }
 
+      if (!plan.streamUrl) {
+        setActionState(null);
+        onToast(`No playable stream found for EP ${selectedEp} — pick another source or alias in 播放来源`);
+        setSheetOpen(true);
+        return;
+      }
+
+      setActionState({
+        kind: target,
+        step:
+          target === "roku"
+            ? "Step 3/3 · Waking Sharp TX-LJ222K & casting"
+            : "Step 3/3 · Loading Danmaku & opening player",
+        detail:
+          target === "roku"
+            ? `Sending ${plan.origin} (${plan.streamFormat.toUpperCase()}) stream to projector...`
+            : `Fetched stream (${plan.origin}), fetching Danmaku comments...`,
+      });
+
       const danmaku = await api.fetchDanmaku(detail.id, selectedEp).catch(() => []);
+      if (isCancelled()) return;
       const epTitle = episodes.find((e) => e.sort === selectedEp)?.title || `Episode ${selectedEp}`;
 
       if (target === "self") {
-        setBusyMsg("");
+        setActionState(null);
         onOpenPlayer({
           subject: detail,
           episodeNumber: selectedEp,
@@ -232,43 +347,77 @@ export function AnimeDetailPage({
         srHost: plan.srHost,
         origin: plan.origin,
       });
-      setBusyMsg("");
+      if (isCancelled()) return;
+      setActionState(null);
       if (res.ok) {
         onToast(`${res.message} (${plan.origin})`);
       } else if (res.unreachable) {
         onProjectorUnreachable(
           res.message,
-          () => startAction("roku", skipPhonePrompt),
+          () => startAction("roku", skipPhonePrompt, true),
           async () => {
             await api.discoverRoku();
-            startAction("roku", skipPhonePrompt);
+            startAction("roku", skipPhonePrompt, true);
           },
-          () => startAction("self", skipPhonePrompt)
+          () => startAction("self", skipPhonePrompt, true)
         );
       } else {
         onToast(res.message);
       }
     } catch (err) {
-      setBusyMsg("");
-      onToast(String(err));
+      if (!isCancelled()) {
+        setActionState(null);
+        onToast(String(err));
+      }
     }
   };
 
   const handleDownload = async () => {
-    const onlineUrl = await resolveOnlineForEp(selectedEp);
-    if (!onlineUrl) {
-      onToast(dict.noSourcesMatch);
-      return;
-    }
-    const epTitle = episodes.find((e) => e.sort === selectedEp)?.title || `EP ${selectedEp}`;
-    await api.queueLocalDownload({
-      subjectId: detail.id,
-      animeTitle: detail.title,
-      episodeNumber: selectedEp,
-      episodeTitle: epTitle,
-      streamUrl: onlineUrl,
+    if (actionState) return;
+    const token = ++cancelTokenRef.current;
+    const isCancelled = () => cancelTokenRef.current !== token;
+    setActionState({
+      kind: "download",
+      step: "Step 1/2 · Verifying downloadable stream",
+      detail: `Checking sources for EP ${selectedEp}...`,
     });
-    onToast(`Queued download: ${detail.title} EP ${selectedEp}`);
+    try {
+      const onlineUrl = await resolveOnlineForEp(selectedEp, (msg) => {
+        if (!isCancelled()) {
+          setActionState({
+            kind: "download",
+            step: "Step 1/2 · Verifying downloadable stream",
+            detail: msg,
+          });
+        }
+      });
+      if (isCancelled()) return;
+      if (!onlineUrl) {
+        setActionState(null);
+        onToast(`No playable stream found for EP ${selectedEp} — check 播放来源`);
+        setSheetOpen(true);
+        return;
+      }
+      setActionState({
+        kind: "download",
+        step: "Step 2/2 · Queuing local download",
+        detail: `${detail.title} EP ${selectedEp}`,
+      });
+      const epTitle = episodes.find((e) => e.sort === selectedEp)?.title || `EP ${selectedEp}`;
+      await api.queueLocalDownload({
+        subjectId: detail.id,
+        animeTitle: detail.title,
+        episodeNumber: selectedEp,
+        episodeTitle: epTitle,
+        streamUrl: onlineUrl,
+      });
+      await api.listAllDownloads().then(setDownloads).catch(() => {});
+      onToast(`Queued download: ${detail.title} EP ${selectedEp}`);
+    } catch (err) {
+      onToast(String(err));
+    } finally {
+      if (!isCancelled()) setActionState(null);
+    }
   };
 
   const handleToggleFav = async () => {
@@ -319,7 +468,13 @@ export function AnimeDetailPage({
               alt=""
               className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-20 blur-2xl"
             />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[var(--m3-card)] via-[var(--m3-card)]/80 to-transparent" />
+            <div
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(to top, var(--m3-card) 0%, var(--m3-surface-glass) 55%, transparent 100%)",
+              }}
+            />
           </>
         )}
 
@@ -327,7 +482,7 @@ export function AnimeDetailPage({
           <button
             data-ui-label="D02: BackPill"
             onClick={onBack}
-            className="inline-flex h-9 items-center gap-2 rounded-full border border-[var(--m3-border)] bg-[var(--m3-card-elev)]/90 px-4 text-xs font-semibold text-[var(--m3-text)] transition hover:border-[var(--m3-accent)]"
+            className="inline-flex h-9 items-center gap-2 rounded-full border border-[var(--m3-border)] bg-[var(--m3-card-elev)] px-4 text-xs font-semibold text-[var(--m3-text)] transition hover:border-[var(--m3-accent)]"
           >
             <ArrowLeft className="h-3.5 w-3.5" /> Back
           </button>
@@ -364,7 +519,7 @@ export function AnimeDetailPage({
                 {detail.tags.map((tg) => (
                   <span
                     key={tg}
-                    className="rounded-full border border-[var(--m3-border)] bg-[var(--m3-surface)]/80 px-3 py-1 text-[var(--m3-muted)]"
+                    className="rounded-full border border-[var(--m3-border)] bg-[var(--m3-surface-glass)] px-3 py-1 text-[var(--m3-muted)]"
                   >
                     {tg}
                   </span>
@@ -377,16 +532,30 @@ export function AnimeDetailPage({
 
               <div data-ui-label="D03: ActionBar" className="flex flex-wrap items-center gap-2.5 pt-2">
                 <button
+                  disabled={Boolean(actionState)}
                   onClick={() => startAction("roku")}
-                  className="inline-flex h-10 items-center gap-2 rounded-full bg-[var(--m3-accent)] px-5 text-sm font-semibold text-white shadow-md transition hover:opacity-90"
+                  className="inline-flex h-10 items-center gap-2 rounded-full bg-[var(--m3-accent)] px-5 text-sm font-semibold text-white shadow-md transition hover:opacity-90 disabled:cursor-wait disabled:opacity-65"
                 >
-                  <Tv className="h-4 w-4" /> {dict.playOnProjector} · EP {selectedEp}
+                  {actionState?.kind === "roku" ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <Tv className="h-4 w-4" />
+                  )}{" "}
+                  {actionState?.kind === "roku"
+                    ? "Connecting Projector..."
+                    : `${dict.playOnProjector} · EP ${selectedEp}`}
                 </button>
                 <button
+                  disabled={Boolean(actionState)}
                   onClick={() => startAction("self")}
-                  className="inline-flex h-10 items-center gap-2 rounded-full bg-[var(--m3-pill-bg)] px-5 text-sm font-semibold text-[var(--m3-accent)] transition hover:opacity-90"
+                  className="inline-flex h-10 items-center gap-2 rounded-full bg-[var(--m3-pill-bg)] px-5 text-sm font-semibold text-[var(--m3-accent)] transition hover:opacity-90 disabled:cursor-wait disabled:opacity-65"
                 >
-                  <Play className="h-4 w-4 fill-current" /> {dict.playHere}
+                  {actionState?.kind === "self" ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <Play className="h-4 w-4 fill-current" />
+                  )}{" "}
+                  {actionState?.kind === "self" ? "Preparing Stream..." : dict.playHere}
                 </button>
                 <button
                   data-ui-label="D04: SourcePickerTrigger"
@@ -397,10 +566,16 @@ export function AnimeDetailPage({
                   播放来源 ({sourceGroups.length} · {totalMatchedTitles})
                 </button>
                 <button
+                  disabled={Boolean(actionState)}
                   onClick={handleDownload}
-                  className="inline-flex h-10 items-center gap-2 rounded-full border border-[var(--m3-border)] bg-[var(--m3-card-elev)] px-4 text-xs font-semibold text-[var(--m3-text)] hover:border-[var(--m3-accent)]"
+                  className="inline-flex h-10 items-center gap-2 rounded-full border border-[var(--m3-border)] bg-[var(--m3-card-elev)] px-4 text-xs font-semibold text-[var(--m3-text)] hover:border-[var(--m3-accent)] disabled:cursor-wait disabled:opacity-65"
                 >
-                  <Download className="h-4 w-4" /> {dict.downloadEp}
+                  {actionState?.kind === "download" ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <Download className="h-4 w-4" />
+                  )}{" "}
+                  {actionState?.kind === "download" ? "Queuing..." : dict.downloadEp}
                 </button>
                 <button
                   onClick={handleToggleFav}
@@ -416,7 +591,7 @@ export function AnimeDetailPage({
                 <label
                   className={`inline-flex h-10 cursor-pointer items-center gap-2 rounded-full border px-4 text-xs font-semibold transition ${
                     pcOnline
-                      ? "border-[var(--m3-accent)]/50 bg-[var(--m3-accent-soft)] text-[var(--m3-accent)]"
+                      ? "border-[var(--m3-accent)] bg-[var(--m3-accent-soft)] text-[var(--m3-accent)]"
                       : "border-[var(--m3-border)] bg-[var(--m3-card-elev)] text-[var(--m3-muted)]"
                   }`}
                 >
@@ -431,7 +606,26 @@ export function AnimeDetailPage({
                   {dict.usePcSr} {!pcOnline ? `(${dict.pcOffline})` : ""}
                 </label>
               </div>
-              {busyMsg && <div className="text-xs font-semibold text-[var(--m3-accent)]">{busyMsg}</div>}
+              {actionState && (
+                <div
+                  role="status"
+                  className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--m3-accent)] bg-[var(--m3-accent-soft)] px-4 py-2.5 text-xs"
+                >
+                  <div className="flex items-center gap-2.5">
+                    <Loader2 className="h-4 w-4 shrink-0 animate-spin text-[var(--m3-accent)]" />
+                    <div>
+                      <div className="font-bold text-[var(--m3-text)]">{actionState.step}</div>
+                      <div className="text-[11px] text-[var(--m3-muted)]">{actionState.detail}</div>
+                    </div>
+                  </div>
+                  <button
+                    onClick={cancelAction}
+                    className="rounded-full border border-[var(--m3-border)] bg-[var(--m3-card)] px-3 py-1 text-[11px] font-semibold text-[var(--m3-text)] hover:border-rose-400"
+                  >
+                    Cancel
+                  </button>
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -589,7 +783,7 @@ export function AnimeDetailPage({
                     className={`flex flex-col rounded-xl border p-3 text-left transition ${
                       selected
                         ? "border-[var(--m3-accent)] bg-[var(--m3-accent-soft)] text-[var(--m3-text)] shadow-sm"
-                        : "border-[var(--m3-border)] bg-[var(--m3-card)] text-[var(--m3-muted)] hover:border-[var(--m3-accent)]/40 hover:text-[var(--m3-text)]"
+                        : "border-[var(--m3-border)] bg-[var(--m3-card)] text-[var(--m3-muted)] hover:border-[var(--m3-accent)] hover:text-[var(--m3-text)]"
                     }`}
                   >
                     <div className="flex items-center justify-between text-xs font-bold">
@@ -673,6 +867,25 @@ export function AnimeDetailPage({
           onToast(`Locked source: ${sourceName} · ${item.animeTitle}`);
         }}
       />
+
+      {actionState && (
+        <div
+          role="status"
+          className="fixed bottom-6 right-6 z-40 flex max-w-sm items-center gap-3 rounded-2xl border border-[var(--m3-accent)] bg-[var(--m3-card-elev)] px-4 py-3 text-xs shadow-2xl"
+        >
+          <Loader2 className="h-4 w-4 shrink-0 animate-spin text-[var(--m3-accent)]" />
+          <div className="min-w-0 flex-1">
+            <div className="truncate font-bold text-[var(--m3-text)]">{actionState.step}</div>
+            <div className="truncate text-[11px] text-[var(--m3-muted)]">{actionState.detail}</div>
+          </div>
+          <button
+            onClick={cancelAction}
+            className="shrink-0 rounded-full bg-[var(--m3-card)] px-2.5 py-1 text-[11px] font-semibold text-[var(--m3-muted)] hover:text-[var(--m3-text)]"
+          >
+            Cancel
+          </button>
+        </div>
+      )}
     </div>
   );
 }

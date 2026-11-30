@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Home, Power, RefreshCw, Tv, Upload } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Home, Loader2, Power, RefreshCw, Tv, Upload } from "lucide-react";
 import { api } from "../api/tauri";
 import type { I18nDict } from "../i18n/en";
 import type { AppConfig, LanInfo, RokuDevice } from "../types";
@@ -16,6 +16,7 @@ export function RemotePage({ dict, lanInfo, onToast }: Props) {
   const [textInput, setTextInput] = useState("");
   const [devPassword, setDevPassword] = useState("");
   const [scanning, setScanning] = useState(false);
+  const [busyAction, setBusyAction] = useState("");
 
   useEffect(() => {
     api.getConfig().then(setCfg).catch(() => {});
@@ -49,7 +50,11 @@ export function RemotePage({ dict, lanInfo, onToast }: Props) {
 
   const key = async (k: string) => {
     if (!activeIp) return onToast("Enter or scan your Sharp TX-LJ222K IP first.");
-    await api.rokuKeypress(activeIp, k);
+    try {
+      await api.rokuKeypress(activeIp, k);
+    } catch (err) {
+      onToast(String(err));
+    }
   };
 
   return (
@@ -192,14 +197,24 @@ export function RemotePage({ dict, lanInfo, onToast }: Props) {
         <div className="space-y-4 rounded-3xl border border-[var(--m3-border)] bg-[var(--m3-card)] p-6">
           <h3 className="text-sm font-bold text-[var(--m3-text)]">Pairing & Deployment</h3>
           <button
+            disabled={Boolean(busyAction)}
             onClick={async () => {
               if (!activeIp) return onToast("Pair projector IP first.");
-              await api.rokuSyncConfig(activeIp);
-              onToast("Synced LAN URLs, tokens & sources to Sharp TX-LJ222K!");
+              setBusyAction("sync");
+              onToast("Syncing LAN URLs, tokens & sources to Sharp TX-LJ222K...");
+              try {
+                await api.rokuSyncConfig(activeIp);
+                onToast("Synced LAN URLs, tokens & sources to Sharp TX-LJ222K!");
+              } catch (err) {
+                onToast(String(err));
+              } finally {
+                setBusyAction("");
+              }
             }}
-            className="h-10 w-full rounded-full bg-[var(--m3-accent)] px-4 text-sm font-semibold text-white shadow-sm hover:opacity-90"
+            className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-full bg-[var(--m3-accent)] px-4 text-sm font-semibold text-white shadow-sm hover:opacity-90 disabled:opacity-60"
           >
-            {dict.syncConfigBtn}
+            {busyAction === "sync" && <Loader2 className="h-4 w-4 animate-spin" />}
+            {busyAction === "sync" ? "Syncing Config..." : dict.syncConfigBtn}
           </button>
 
           {!lanInfo?.isAndroid && (
@@ -215,20 +230,30 @@ export function RemotePage({ dict, lanInfo, onToast }: Props) {
                 className="h-10 w-full rounded-full border border-[var(--m3-border)] bg-[var(--m3-surface)] px-4 text-xs text-[var(--m3-text)] outline-none focus:border-[var(--m3-accent)]"
               />
               <button
+                disabled={Boolean(busyAction)}
                 onClick={async () => {
                   if (!activeIp || !devPassword) {
                     return onToast("Enter Roku IP and Developer password.");
                   }
+                  setBusyAction("deploy");
+                  onToast("Packing channel ZIP and sideloading to Sharp TX-LJ222K...");
                   try {
                     const msg = await api.rokuDeployChannel(activeIp, devPassword);
                     onToast(msg);
                   } catch (err) {
                     onToast(String(err));
+                  } finally {
+                    setBusyAction("");
                   }
                 }}
-                className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-full bg-pink px-4 text-sm font-semibold text-white shadow-sm hover:opacity-90"
+                className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-full bg-pink px-4 text-sm font-semibold text-white shadow-sm hover:opacity-90 disabled:opacity-60"
               >
-                <Upload className="h-4 w-4" /> {dict.deployRokuBtn}
+                {busyAction === "deploy" ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <Upload className="h-4 w-4" />
+                )}{" "}
+                {busyAction === "deploy" ? "Deploying Channel..." : dict.deployRokuBtn}
               </button>
             </div>
           )}

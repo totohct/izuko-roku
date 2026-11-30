@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import Hls from "hls.js";
-import { ArrowLeft, Sparkles, Tv } from "lucide-react";
+import { AlertCircle, ArrowLeft, Loader2, RefreshCw, Sparkles, Tv } from "lucide-react";
 import { api } from "../api/tauri";
 import { DanmakuCanvas } from "../components/DanmakuCanvas";
 import type { I18nDict } from "../i18n/en";
@@ -23,6 +23,11 @@ export function PlayerPage({ context, dict, lanInfo, onBack, onToast }: Props) {
   const [danmakuOn, setDanmakuOn] = useState(true);
   const [rate, setRate] = useState(1);
   const [didFailover, setDidFailover] = useState(false);
+  const [buffering, setBuffering] = useState(true);
+  const [playbackError, setPlaybackError] = useState("");
+  const [srBusy, setSrBusy] = useState(false);
+  const [castingBusy, setCastingBusy] = useState(false);
+  const [retryNonce, setRetryNonce] = useState(0);
   const lastPosRef = useRef(context.resumeSec || 0);
   const missedHbRef = useRef(0);
 
@@ -38,6 +43,8 @@ export function PlayerPage({ context, dict, lanInfo, onBack, onToast }: Props) {
     const video = videoRef.current;
     if (!video) return;
 
+    setPlaybackError("");
+    setBuffering(true);
     let hls: Hls | null = null;
     const isHls = plan.streamFormat === "hls" || plan.streamUrl.includes(".m3u8");
 
@@ -46,16 +53,23 @@ export function PlayerPage({ context, dict, lanInfo, onBack, onToast }: Props) {
       hls.loadSource(plan.streamUrl);
       hls.attachMedia(video);
       hls.on(Hls.Events.MANIFEST_PARSED, () => {
+        setBuffering(false);
         video.play().catch(() => {});
       });
       hls.on(Hls.Events.ERROR, (_ev, data) => {
         if (data.fatal) {
-          triggerFailover();
+          if (!triggerFailover()) {
+            setBuffering(false);
+            setPlaybackError(
+              data.details ? `HLS playback failed (${data.details})` : "Stream failed to load"
+            );
+          }
         }
       });
     } else {
       video.src = plan.streamUrl;
       video.onloadedmetadata = () => {
+        setBuffering(false);
         if (lastPosRef.current > 2) {
           video.currentTime = lastPosRef.current;
         }
@@ -66,7 +80,7 @@ export function PlayerPage({ context, dict, lanInfo, onBack, onToast }: Props) {
     return () => {
       if (hls) hls.destroy();
     };
-  }, [plan.streamUrl]);
+  }, [plan.streamUrl, retryNonce]);
 
   // Keep PC SR heartbeat alive & auto-failover if PC disconnects mid-stream
   useEffect(() => {
@@ -164,9 +178,11 @@ export function PlayerPage({ context, dict, lanInfo, onBack, onToast }: Props) {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  const triggerFailover = () => {
-    if (!plan.fallbackStreamUrl || plan.fallbackStreamUrl === plan.streamUrl) return;
+  const triggerFailover = (): boolean => {
+    if (!plan.fallbackStreamUrl || plan.fallbackStreamUrl === plan.streamUrl) return false;
     setDidFailover(true);
+    setPlaybackError("");
+    setBuffering(true);
     onToast(dict.pcDroppedToast);
     setPlan({
       ...plan,
@@ -175,51 +191,71 @@ export function PlayerPage({ context, dict, lanInfo, onBack, onToast }: Props) {
       srSessionId: "",
       srHost: "",
     });
+    return true;
   };
 
   const togglePcSr = async () => {
+    if (srBusy) return;
+    setSrBusy(true);
     const pos = Math.floor(lastPosRef.current);
-    if (plan.srSessionId) {
-      await api.stopSrSession(plan.srSessionId, plan.srHost);
-      setPlan({
-        ...plan,
-        streamUrl: plan.fallbackStreamUrl || context.onlineRawUrl,
-        origin: "online",
-        srSessionId: "",
-        srHost: "",
+    try {
+      if (plan.srSessionId) {
+        onToast("Stopping PC Super-Resolution and switching to direct stream...");
+        await api.stopSrSession(plan.srSessionId, plan.srHost);
+        setPlan({
+          ...plan,
+          streamUrl: plan.fallbackStreamUrl || context.onlineRawUrl,
+          origin: "online",
+          srSessionId: "",
+          srHost: "",
+        });
+        return;
+      }
+      onToast("Starting PC Anime4K Super-Resolution (3–8s)...");
+      const nextPlan = await api.planPlayback({
+        subjectId: context.subject.id,
+        episodeNumber: context.episodeNumber,
+        onlineStreamUrl: context.onlineRawUrl || plan.fallbackStreamUrl,
+        target: "self",
+        preferSr: true,
+        skipPhonePrompt: true,
+        resumeSec: pos,
       });
-      return;
+      setDidFailover(false);
+      setPlan(nextPlan);
+    } catch (err) {
+      onToast(String(err));
+    } finally {
+      setSrBusy(false);
     }
-    const nextPlan = await api.planPlayback({
-      subjectId: context.subject.id,
-      episodeNumber: context.episodeNumber,
-      onlineStreamUrl: context.onlineRawUrl || plan.fallbackStreamUrl,
-      target: "self",
-      preferSr: true,
-      skipPhonePrompt: true,
-      resumeSec: pos,
-    });
-    setDidFailover(false);
-    setPlan(nextPlan);
   };
 
   const handoffToProjector = async () => {
-    const pos = Math.floor(lastPosRef.current);
-    const res = await api.castToRoku({
-      subjectId: context.subject.id,
-      episodeNumber: context.episodeNumber,
-      title: context.subject.title,
-      episodeTitle: context.episodeTitle,
-      streamUrl: plan.streamUrl,
-      fallbackStreamUrl: plan.fallbackStreamUrl,
-      streamFormat: plan.streamFormat,
-      resumeSec: pos,
-      danmakuId: 0,
-      srSessionId: plan.srSessionId,
-      srHost: plan.srHost,
-      origin: plan.origin,
-    });
-    onToast(res.message);
+    if (castingBusy) return;
+    setCastingBusy(true);
+    onToast("Waking Sharp TX-LJ222K and handing off stream...");
+    try {
+      const pos = Math.floor(lastPosRef.current);
+      const res = await api.castToRoku({
+        subjectId: context.subject.id,
+        episodeNumber: context.episodeNumber,
+        title: context.subject.title,
+        episodeTitle: context.episodeTitle,
+        streamUrl: plan.streamUrl,
+        fallbackStreamUrl: plan.fallbackStreamUrl,
+        streamFormat: plan.streamFormat,
+        resumeSec: pos,
+        danmakuId: 0,
+        srSessionId: plan.srSessionId,
+        srHost: plan.srHost,
+        origin: plan.origin,
+      });
+      onToast(res.message);
+    } catch (err) {
+      onToast(String(err));
+    } finally {
+      setCastingBusy(false);
+    }
   };
 
   return (
@@ -253,15 +289,15 @@ export function PlayerPage({ context, dict, lanInfo, onBack, onToast }: Props) {
           </button>
           <button
             onClick={togglePcSr}
-            disabled={!pcOnline && !plan.srSessionId}
-            className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold ${
+            disabled={srBusy || (!pcOnline && !plan.srSessionId)}
+            className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold disabled:opacity-60 ${
               plan.srSessionId
-                ? "bg-accent text-white"
+                ? "bg-[var(--m3-accent)] text-white"
                 : "bg-[#161b26] text-slate-300 hover:bg-slate-800"
             }`}
           >
-            <Sparkles className="h-3.5 w-3.5" />
-            {plan.srSessionId ? "SR ON" : dict.usePcSr}
+            {srBusy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5" />}
+            {srBusy ? "Switching SR..." : plan.srSessionId ? "SR ON" : dict.usePcSr}
           </button>
           <button
             onClick={() => setDanmakuOn((v) => !v)}
@@ -286,9 +322,11 @@ export function PlayerPage({ context, dict, lanInfo, onBack, onToast }: Props) {
           </select>
           <button
             onClick={handoffToProjector}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-pink px-3.5 py-1.5 text-xs font-semibold text-white hover:opacity-90"
+            disabled={castingBusy}
+            className="inline-flex items-center gap-1.5 rounded-xl bg-pink px-3.5 py-1.5 text-xs font-semibold text-white hover:opacity-90 disabled:opacity-60"
           >
-            <Tv className="h-3.5 w-3.5" /> {dict.handoffToProjector}
+            {castingBusy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Tv className="h-3.5 w-3.5" />}{" "}
+            {castingBusy ? "Casting..." : dict.handoffToProjector}
           </button>
         </div>
       </div>
@@ -307,9 +345,24 @@ export function PlayerPage({ context, dict, lanInfo, onBack, onToast }: Props) {
             lastPosRef.current = t;
             setCurrentTime(t);
           }}
-          onPause={() => setPaused(true)}
+          onCanPlay={() => setBuffering(false)}
+          onWaiting={() => setBuffering(true)}
+          onPlaying={() => {
+            setPaused(false);
+            setBuffering(false);
+            setPlaybackError("");
+          }}
+          onPause={() => {
+            setPaused(true);
+            setBuffering(false);
+          }}
           onPlay={() => setPaused(false)}
-          onError={() => triggerFailover()}
+          onError={() => {
+            if (!triggerFailover()) {
+              setBuffering(false);
+              setPlaybackError("Video player failed to decode this stream URL.");
+            }
+          }}
         />
         <div data-ui-label="P02: DanmakuLayer" className="pointer-events-none absolute inset-0">
           <DanmakuCanvas
@@ -319,6 +372,38 @@ export function PlayerPage({ context, dict, lanInfo, onBack, onToast }: Props) {
             enabled={danmakuOn}
           />
         </div>
+
+        {buffering && !playbackError && !paused && (
+          <div className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center gap-2 bg-black/55 backdrop-blur-sm">
+            <Loader2 className="h-8 w-8 animate-spin text-[var(--m3-accent)]" />
+            <div className="text-xs font-semibold text-slate-100">
+              {plan.srSessionId
+                ? "Connecting to PC Anime4K Super-Resolution HLS..."
+                : "Buffering video stream..."}
+            </div>
+          </div>
+        )}
+
+        {playbackError && (
+          <div className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-3 bg-black/80 p-6 text-center backdrop-blur-sm">
+            <AlertCircle className="h-9 w-9 text-rose-400" />
+            <div className="max-w-md text-sm font-semibold text-slate-100">{playbackError}</div>
+            <div className="flex flex-wrap gap-2">
+              <button
+                onClick={() => setRetryNonce((n) => n + 1)}
+                className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[var(--m3-accent)] px-4 text-xs font-semibold text-white hover:opacity-90"
+              >
+                <RefreshCw className="h-3.5 w-3.5" /> Retry Stream
+              </button>
+              <button
+                onClick={onBack}
+                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-slate-700 bg-slate-900 px-4 text-xs font-semibold text-slate-200 hover:border-slate-500"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" /> Back to Sources
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
