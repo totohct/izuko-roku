@@ -78,6 +78,7 @@ fn main() -> eframe::Result<()> {
         ..Default::default()
     };
 
+    let _guard = rt.enter();
     let rt_handle = rt.handle().clone();
     let app_state = state.clone();
     eframe::run_native(

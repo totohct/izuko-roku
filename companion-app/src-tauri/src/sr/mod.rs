@@ -128,7 +128,7 @@ mod desktop_impl {
                 use_placebo,
             );
 
-            let mut cmd = Command::new("ffmpeg");
+            let mut cmd = Command::new(resolve_ffmpeg_bin());
             cmd.args(&args)
                 .stdin(Stdio::null())
                 .stdout(Stdio::null())
@@ -256,8 +256,22 @@ mod desktop_impl {
         }
     }
 
+    pub fn resolve_ffmpeg_bin() -> String {
+        #[cfg(windows)]
+        {
+            if let Ok(local) = std::env::var("LOCALAPPDATA") {
+                let winget = PathBuf::from(local).join("Microsoft").join("WinGet").join("Links").join("ffmpeg.exe");
+                if winget.exists() {
+                    return winget.to_string_lossy().to_string();
+                }
+            }
+        }
+        "ffmpeg".to_string()
+    }
+
     pub fn detect_sr_capabilities_sync() -> SrCapabilities {
-        let mut cmd = std::process::Command::new("ffmpeg");
+        let ff = resolve_ffmpeg_bin();
+        let mut cmd = std::process::Command::new(&ff);
         cmd.arg("-version");
         #[cfg(windows)]
         {
@@ -283,7 +297,7 @@ mod desktop_impl {
             };
         }
 
-        let mut enc_cmd = std::process::Command::new("ffmpeg");
+        let mut enc_cmd = std::process::Command::new(&ff);
         enc_cmd.args(["-hide_banner", "-encoders"]);
         #[cfg(windows)]
         {
@@ -306,7 +320,7 @@ mod desktop_impl {
             .cloned()
             .unwrap_or_else(|| "libx264".to_string());
 
-        let mut flt_cmd = std::process::Command::new("ffmpeg");
+        let mut flt_cmd = std::process::Command::new(&ff);
         flt_cmd.args(["-hide_banner", "-filters"]);
         #[cfg(windows)]
         {
