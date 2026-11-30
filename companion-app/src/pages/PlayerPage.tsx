@@ -1,0 +1,258 @@
+import { useEffect, useRef, useState } from "react";
+import Hls from "hls.js";
+import { ArrowLeft, Sparkles, Tv } from "lucide-react";
+import { api } from "../api/tauri";
+import { DanmakuCanvas } from "../components/DanmakuCanvas";
+import type { I18nDict } from "../i18n/en";
+import type { ActivePlayerContext, LanInfo } from "../types";
+
+interface Props {
+  context: ActivePlayerContext;
+  dict: I18nDict;
+  lanInfo: LanInfo | null;
+  onBack: () => void;
+  onToast: (msg: string) => void;
+}
+
+export function PlayerPage({ context, dict, lanInfo, onBack, onToast }: Props) {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [plan, setPlan] = useState(context.plan);
+  const [currentTime, setCurrentTime] = useState(context.resumeSec || 0);
+  const [paused, setPaused] = useState(false);
+  const [danmakuOn, setDanmakuOn] = useState(true);
+  const [rate, setRate] = useState(1);
+  const [didFailover, setDidFailover] = useState(false);
+  const lastPosRef = useRef(context.resumeSec || 0);
+  const missedHbRef = useRef(0);
+
+  const pcOnline = Boolean(
+    lanInfo &&
+      (!lanInfo.isAndroid
+        ? lanInfo.srCapabilities.ffmpegAvailable
+        : lanInfo.peers.some((p) => p.online && p.role === "pc" && p.superRes))
+  );
+
+  // Attach HLS or native playback
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    let hls: Hls | null = null;
+    const isHls = plan.streamFormat === "hls" || plan.streamUrl.includes(".m3u8");
+
+    if (isHls && Hls.isSupported()) {
+      hls = new Hls({ startPosition: lastPosRef.current > 2 ? lastPosRef.current : -1 });
+      hls.loadSource(plan.streamUrl);
+      hls.attachMedia(video);
+      hls.on(Hls.Events.MANIFEST_PARSED, () => {
+        video.play().catch(() => {});
+      });
+      hls.on(Hls.Events.ERROR, (_ev, data) => {
+        if (data.fatal) {
+          triggerFailover();
+        }
+      });
+    } else {
+      video.src = plan.streamUrl;
+      video.onloadedmetadata = () => {
+        if (lastPosRef.current > 2) {
+          video.currentTime = lastPosRef.current;
+        }
+        video.play().catch(() => {});
+      };
+    }
+
+    return () => {
+      if (hls) hls.destroy();
+    };
+  }, [plan.streamUrl]);
+
+  // Keep PC SR heartbeat alive & auto-failover if PC disconnects mid-stream
+  useEffect(() => {
+    if (!plan.srSessionId || !plan.srHost) return;
+    const timer = setInterval(async () => {
+      try {
+        const resp = await fetch(
+          `${plan.srHost.replace(/\/$/, "")}/api/sr/heartbeat/${plan.srSessionId}`,
+          { method: "POST" }
+        );
+        if (!resp.ok) throw new Error("hb failed");
+        const data = await resp.json();
+        missedHbRef.current = 0;
+        if (data.status === "fallback") {
+          triggerFailover();
+        }
+      } catch {
+        missedHbRef.current += 1;
+        if (missedHbRef.current >= 2) {
+          triggerFailover();
+        }
+      }
+    }, 10000);
+    return () => clearInterval(timer);
+  }, [plan.srSessionId, plan.srHost]);
+
+  // Save watch history every 10s & on unmount
+  useEffect(() => {
+    return () => {
+      api
+        .saveHistory({
+          subjectId: context.subject.id,
+          title: context.subject.title,
+          poster: context.subject.poster,
+          episodeNumber: context.episodeNumber,
+          episodeTitle: context.episodeTitle,
+          positionSec: Math.floor(lastPosRef.current),
+          durationSec: Math.floor(videoRef.current?.duration || 0),
+          updatedAt: new Date().toISOString(),
+        })
+        .catch(() => {});
+      if (plan.srSessionId) {
+        api.stopSrSession(plan.srSessionId, plan.srHost).catch(() => {});
+      }
+    };
+  }, []);
+
+  const triggerFailover = () => {
+    if (!plan.fallbackStreamUrl || plan.fallbackStreamUrl === plan.streamUrl) return;
+    setDidFailover(true);
+    onToast(dict.pcDroppedToast);
+    setPlan({
+      ...plan,
+      streamUrl: plan.fallbackStreamUrl,
+      origin: "online",
+      srSessionId: "",
+      srHost: "",
+    });
+  };
+
+  const togglePcSr = async () => {
+    const pos = Math.floor(lastPosRef.current);
+    if (plan.srSessionId) {
+      await api.stopSrSession(plan.srSessionId, plan.srHost);
+      setPlan({
+        ...plan,
+        streamUrl: plan.fallbackStreamUrl || context.onlineRawUrl,
+        origin: "online",
+        srSessionId: "",
+        srHost: "",
+      });
+      return;
+    }
+    const nextPlan = await api.planPlayback({
+      subjectId: context.subject.id,
+      episodeNumber: context.episodeNumber,
+      onlineStreamUrl: context.onlineRawUrl || plan.fallbackStreamUrl,
+      target: "self",
+      preferSr: true,
+      skipPhonePrompt: true,
+      resumeSec: pos,
+    });
+    setDidFailover(false);
+    setPlan(nextPlan);
+  };
+
+  const handoffToProjector = async () => {
+    const pos = Math.floor(lastPosRef.current);
+    const res = await api.castToRoku({
+      subjectId: context.subject.id,
+      episodeNumber: context.episodeNumber,
+      title: context.subject.title,
+      episodeTitle: context.episodeTitle,
+      streamUrl: plan.streamUrl,
+      fallbackStreamUrl: plan.fallbackStreamUrl,
+      streamFormat: plan.streamFormat,
+      resumeSec: pos,
+      danmakuId: 0,
+      srSessionId: plan.srSessionId,
+      srHost: plan.srHost,
+      origin: plan.origin,
+    });
+    onToast(res.message);
+  };
+
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <button
+          onClick={onBack}
+          className="inline-flex items-center gap-2 rounded-xl bg-[#161b26] px-3.5 py-2 text-sm text-slate-200 hover:bg-slate-800"
+        >
+          <ArrowLeft className="h-4 w-4" /> {context.subject.title} · EP {context.episodeNumber}
+        </button>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="rounded-lg bg-slate-800 px-2.5 py-1 text-xs font-semibold text-amber-300">
+            {plan.origin}
+          </span>
+          {didFailover && pcOnline && (
+            <span className="rounded-lg bg-emerald-950/60 px-2.5 py-1 text-xs text-emerald-300">
+              {dict.pcBackOnlineToast}
+            </span>
+          )}
+          <button
+            onClick={togglePcSr}
+            disabled={!pcOnline && !plan.srSessionId}
+            className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold ${
+              plan.srSessionId
+                ? "bg-accent text-white"
+                : "bg-[#161b26] text-slate-300 hover:bg-slate-800"
+            }`}
+          >
+            <Sparkles className="h-3.5 w-3.5" />
+            {plan.srSessionId ? "SR ON" : dict.usePcSr}
+          </button>
+          <button
+            onClick={() => setDanmakuOn((v) => !v)}
+            className="rounded-xl bg-[#161b26] px-3 py-1.5 text-xs font-semibold text-slate-200 hover:bg-slate-800"
+          >
+            {danmakuOn ? dict.danmakuOn : dict.danmakuOff} ({context.danmaku.length})
+          </button>
+          <select
+            value={rate}
+            onChange={(e) => {
+              const r = Number(e.target.value);
+              setRate(r);
+              if (videoRef.current) videoRef.current.playbackRate = r;
+            }}
+            className="rounded-xl bg-[#161b26] px-2.5 py-1.5 text-xs text-slate-200"
+          >
+            {[1, 1.25, 1.5, 2, 2.5].map((r) => (
+              <option key={r} value={r}>
+                {r}x
+              </option>
+            ))}
+          </select>
+          <button
+            onClick={handoffToProjector}
+            className="inline-flex items-center gap-1.5 rounded-xl bg-pink px-3.5 py-1.5 text-xs font-semibold text-white hover:opacity-90"
+          >
+            <Tv className="h-3.5 w-3.5" /> {dict.handoffToProjector}
+          </button>
+        </div>
+      </div>
+
+      <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-slate-800 bg-black">
+        <video
+          ref={videoRef}
+          controls
+          className="h-full w-full"
+          onTimeUpdate={(e) => {
+            const t = e.currentTarget.currentTime;
+            lastPosRef.current = t;
+            setCurrentTime(t);
+          }}
+          onPause={() => setPaused(true)}
+          onPlay={() => setPaused(false)}
+          onError={() => triggerFailover()}
+        />
+        <DanmakuCanvas
+          comments={context.danmaku}
+          currentTime={currentTime}
+          paused={paused}
+          enabled={danmakuOn}
+        />
+      </div>
+    </div>
+  );
+}
