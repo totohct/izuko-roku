@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
-import { ArrowLeft, Download, Heart, Play, Sparkles, Star, Tv } from "lucide-react";
+import { ArrowDownUp, ArrowLeft, Download, Heart, Play, RefreshCw, Search, Sparkles, Star, Tv } from "lucide-react";
 import { api } from "../api/tauri";
 import type { I18nDict } from "../i18n/en";
 import type {
   ActivePlayerContext,
+  AnimeCharacter,
   AnimeEpisode,
   AnimeSubject,
   DownloadRecord,
@@ -28,6 +29,8 @@ interface Props {
   onToast: (msg: string) => void;
 }
 
+type DetailTab = "episodes" | "characters" | "overview";
+
 export function AnimeDetailPage({
   subject,
   dict,
@@ -41,15 +44,40 @@ export function AnimeDetailPage({
 }: Props) {
   const [detail, setDetail] = useState<AnimeSubject>(subject);
   const [episodes, setEpisodes] = useState<AnimeEpisode[]>([]);
+  const [characters, setCharacters] = useState<AnimeCharacter[]>([]);
   const [roads, setRoads] = useState<SourceSearchRoad[]>([]);
+  const [searchingSources, setSearchingSources] = useState(true);
+  const [aliasKeyword, setAliasKeyword] = useState(subject.title);
   const [activeRoadIdx, setActiveRoadIdx] = useState(0);
   const [selectedEp, setSelectedEp] = useState(1);
+  const [sortDesc, setSortDesc] = useState(false);
+  const [detailTab, setDetailTab] = useState<DetailTab>("episodes");
   const [usePcSr, setUsePcSr] = useState(srDefault);
   const [isFav, setIsFav] = useState(false);
   const [downloads, setDownloads] = useState<DownloadRecord[]>([]);
   const [busyMsg, setBusyMsg] = useState("");
 
+  const runSourceLookup = async (kw: string, fallbackKw?: string) => {
+    setSearchingSources(true);
+    try {
+      let found = await api.searchSourcesForAnime(kw);
+      if (found.length === 0 && fallbackKw && fallbackKw !== kw) {
+        found = await api.searchSourcesForAnime(fallbackKw);
+      }
+      setRoads(found);
+      setActiveRoadIdx(0);
+    } catch {
+      // ignore
+    } finally {
+      setSearchingSources(false);
+    }
+  };
+
   useEffect(() => {
+    setAliasKeyword(subject.title);
+    setSelectedEp(1);
+    setDetailTab("episodes");
+
     api
       .fetchSubjectDetail(subject.id)
       .then(([s, eps]) => {
@@ -58,16 +86,8 @@ export function AnimeDetailPage({
       })
       .catch(() => {});
 
-    api
-      .searchSourcesForAnime(subject.title)
-      .then((found) => {
-        if (found.length === 0 && subject.originalTitle && subject.originalTitle !== subject.title) {
-          return api.searchSourcesForAnime(subject.originalTitle);
-        }
-        return found;
-      })
-      .then(setRoads)
-      .catch(() => {});
+    api.fetchSubjectCharacters(subject.id).then(setCharacters).catch(() => {});
+    runSourceLookup(subject.title, subject.originalTitle);
 
     api.listFavorites().then((favs) => {
       setIsFav(favs.some((f) => f.subjectId === subject.id));
@@ -214,7 +234,7 @@ export function AnimeDetailPage({
     setIsFav(added);
   };
 
-  const epList =
+  const baseEpList =
     episodes.length > 0
       ? episodes
       : Array.from({ length: Math.max(detail.eps || 12, 1) }, (_, i) => ({
@@ -225,36 +245,37 @@ export function AnimeDetailPage({
           duration: "",
           desc: "",
         }));
+  const epList = sortDesc ? [...baseEpList].reverse() : baseEpList;
 
   return (
-    <div className="animate-kazumi-in space-y-6 pb-8">
-      {/* Atmospheric Blurred Banner Header */}
-      <div className="relative overflow-hidden rounded-3xl border border-[var(--m3-border)] bg-[var(--m3-card)] p-5 md:p-7">
+    <div className="animate-kazumi-in space-y-6">
+      {/* Atmospheric Blurred Banner Header (concentric corners + uniform 24px padding) */}
+      <div className="relative overflow-hidden rounded-2xl border border-[var(--m3-border)] bg-[var(--m3-card)] p-5 md:p-6">
         {detail.poster && (
           <>
             <img
               src={detail.poster}
               alt=""
-              className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-25 blur-2xl"
+              className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-20 blur-2xl"
             />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[var(--m3-card)] via-[var(--m3-card)]/75 to-transparent" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[var(--m3-card)] via-[var(--m3-card)]/80 to-transparent" />
           </>
         )}
 
         <div className="relative z-10 space-y-5">
           <button
             onClick={onBack}
-            className="inline-flex h-9 items-center gap-2 rounded-full border border-[var(--m3-border)] bg-[var(--m3-card-elev)]/80 px-4 text-xs font-semibold text-[var(--m3-text)] backdrop-blur-md transition hover:border-[var(--m3-accent)]"
+            className="inline-flex h-9 items-center gap-2 rounded-full border border-[var(--m3-border)] bg-[var(--m3-card-elev)]/90 px-4 text-xs font-semibold text-[var(--m3-text)] transition hover:border-[var(--m3-accent)]"
           >
             <ArrowLeft className="h-3.5 w-3.5" /> Back
           </button>
 
           <div className="flex flex-col gap-6 md:flex-row">
             {detail.poster && (
-              <div className="relative aspect-[2/3] w-44 shrink-0 overflow-hidden rounded-2xl shadow-2xl">
+              <div className="relative aspect-[2/3] w-44 shrink-0 overflow-hidden rounded-xl shadow-2xl">
                 <img src={detail.poster} alt={detail.title} className="h-full w-full object-cover" />
                 {detail.score && detail.score !== "0.0" && (
-                  <span className="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1 rounded-lg bg-black/70 px-2 py-0.5 text-xs font-bold tabular-nums text-amber-300 backdrop-blur-sm">
+                  <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-md bg-black/75 px-2 py-0.5 text-xs font-bold tabular-nums text-amber-300">
                     <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
                     {detail.score}
                   </span>
@@ -268,7 +289,7 @@ export function AnimeDetailPage({
                   {detail.title}
                 </h1>
                 {detail.originalTitle && detail.originalTitle !== detail.title && (
-                  <p className="mt-0.5 text-xs text-[var(--m3-muted)]">{detail.originalTitle}</p>
+                  <p className="mt-1 text-xs text-[var(--m3-muted)]">{detail.originalTitle}</p>
                 )}
               </div>
 
@@ -281,7 +302,7 @@ export function AnimeDetailPage({
                 {detail.tags.map((tg) => (
                   <span
                     key={tg}
-                    className="rounded-full border border-[var(--m3-border)] bg-[var(--m3-surface)]/70 px-3 py-1 text-[var(--m3-muted)]"
+                    className="rounded-full border border-[var(--m3-border)] bg-[var(--m3-surface)]/80 px-3 py-1 text-[var(--m3-muted)]"
                   >
                     {tg}
                   </span>
@@ -346,72 +367,179 @@ export function AnimeDetailPage({
         </div>
       </div>
 
-      {/* Matched Sources */}
-      <div className="space-y-2.5">
-        <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--m3-muted)]">
-          {dict.sourcesFound}
-        </h3>
-        {roads.length === 0 ? (
-          <div className="rounded-2xl border border-[var(--m3-border)] bg-[var(--m3-card)] p-4 text-xs text-[var(--m3-muted)]">
-            {dict.noSourcesMatch}
-          </div>
-        ) : (
-          <div className="flex flex-wrap gap-2">
-            {roads.map((r, i) => (
-              <button
-                key={`${r.sourceId}-${r.roadName}-${i}`}
-                onClick={() => setActiveRoadIdx(i)}
-                className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
-                  activeRoadIdx === i
-                    ? "bg-[var(--m3-accent)] text-white"
-                    : "border border-[var(--m3-border)] bg-[var(--m3-card)] text-[var(--m3-muted)] hover:text-[var(--m3-text)]"
-                }`}
-              >
-                {r.sourceName} · {r.roadName} ({r.episodes.length})
-              </button>
-            ))}
-          </div>
-        )}
+      {/* Kazumi Detail Sub-Tabs */}
+      <div className="flex items-center gap-2 border-b border-[var(--m3-border)] pb-3">
+        {(
+          [
+            { id: "episodes", label: `${dict.episodes} & ${dict.sourcesFound}` },
+            { id: "characters", label: `Cast & CV (${characters.length})` },
+            { id: "overview", label: "Overview" },
+          ] as { id: DetailTab; label: string }[]
+        ).map((tb) => (
+          <button
+            key={tb.id}
+            onClick={() => setDetailTab(tb.id)}
+            className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
+              detailTab === tb.id
+                ? "bg-[var(--m3-accent)] text-white"
+                : "bg-[var(--m3-card)] text-[var(--m3-muted)] hover:text-[var(--m3-text)]"
+            }`}
+          >
+            {tb.label}
+          </button>
+        ))}
       </div>
 
-      {/* Episodes Grid */}
-      <div className="space-y-2.5">
-        <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--m3-muted)]">
-          {dict.episodes}
-        </h3>
-        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8">
-          {epList.map((ep) => {
-            const dl = downloads.find(
-              (d) =>
-                d.subjectId === detail.id &&
-                d.episodeNumber === ep.sort &&
-                d.status === "completed"
-            );
-            const selected = selectedEp === ep.sort;
-            return (
-              <button
-                key={ep.sort}
-                onClick={() => setSelectedEp(ep.sort)}
-                className={`flex flex-col rounded-2xl border p-3 text-left transition ${
-                  selected
-                    ? "border-[var(--m3-accent)] bg-[var(--m3-accent-soft)] text-[var(--m3-text)] shadow-sm"
-                    : "border-[var(--m3-border)] bg-[var(--m3-card)] text-[var(--m3-muted)] hover:border-[var(--m3-accent)]/40 hover:text-[var(--m3-text)]"
-                }`}
+      {detailTab === "episodes" && (
+        <div className="space-y-6">
+          {/* Matched Sources + Custom Alias Search */}
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--m3-muted)]">
+                {dict.sourcesFound} {searchingSources ? "(Searching...)" : `(${roads.length})`}
+              </h3>
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  if (aliasKeyword.trim()) runSourceLookup(aliasKeyword.trim());
+                }}
+                className="flex items-center gap-2"
               >
-                <div className="flex items-center justify-between text-xs font-bold">
-                  <span className="tabular-nums">EP {ep.sort}</span>
-                  {dl && (
-                    <span className="rounded-md bg-emerald-500/20 px-1.5 py-0.5 text-[10px] font-bold text-emerald-400">
-                      {dl.deviceRole.toUpperCase()}
-                    </span>
+                <div className="relative">
+                  <Search className="absolute left-3 top-2.5 h-3.5 w-3.5 text-[var(--m3-muted)]" />
+                  <input
+                    value={aliasKeyword}
+                    onChange={(e) => setAliasKeyword(e.target.value)}
+                    placeholder="Source search alias..."
+                    className="h-8 w-56 rounded-full border border-[var(--m3-border)] bg-[var(--m3-card)] pl-8 pr-3 text-xs text-[var(--m3-text)] outline-none focus:border-[var(--m3-accent)]"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  className="inline-flex h-8 items-center gap-1.5 rounded-full bg-[var(--m3-card-elev)] px-3.5 text-xs font-semibold text-[var(--m3-text)] hover:opacity-90"
+                >
+                  <RefreshCw className={`h-3 w-3 ${searchingSources ? "animate-spin" : ""}`} />
+                  Re-search
+                </button>
+              </form>
+            </div>
+
+            {roads.length === 0 ? (
+              <div className="rounded-2xl border border-[var(--m3-border)] bg-[var(--m3-card)] p-4 text-xs text-[var(--m3-muted)]">
+                {searchingSources
+                  ? "Searching ANi, girigiri, Kazumi rules, and configured sources..."
+                  : dict.noSourcesMatch}
+              </div>
+            ) : (
+              <div className="flex flex-wrap gap-2">
+                {roads.map((r, i) => (
+                  <button
+                    key={`${r.sourceId}-${r.roadName}-${i}`}
+                    onClick={() => setActiveRoadIdx(i)}
+                    className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
+                      activeRoadIdx === i
+                        ? "bg-[var(--m3-accent)] text-white"
+                        : "border border-[var(--m3-border)] bg-[var(--m3-card)] text-[var(--m3-muted)] hover:text-[var(--m3-text)]"
+                    }`}
+                  >
+                    {r.sourceName} · {r.roadName} ({r.episodes.length})
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Episodes Grid with Sort Toggle */}
+          <div className="space-y-3">
+            <div className="flex items-center justify-between">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--m3-muted)]">
+                {dict.episodes} ({epList.length})
+              </h3>
+              <button
+                onClick={() => setSortDesc((v) => !v)}
+                className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--m3-border)] bg-[var(--m3-card)] px-3 text-xs font-semibold text-[var(--m3-muted)] hover:text-[var(--m3-text)]"
+              >
+                <ArrowDownUp className="h-3.5 w-3.5" />
+                {sortDesc ? "N → 1" : "1 → N"}
+              </button>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8">
+              {epList.map((ep) => {
+                const dl = downloads.find(
+                  (d) =>
+                    d.subjectId === detail.id &&
+                    d.episodeNumber === ep.sort &&
+                    d.status === "completed"
+                );
+                const selected = selectedEp === ep.sort;
+                return (
+                  <button
+                    key={ep.sort}
+                    onClick={() => setSelectedEp(ep.sort)}
+                    className={`flex flex-col rounded-xl border p-3 text-left transition ${
+                      selected
+                        ? "border-[var(--m3-accent)] bg-[var(--m3-accent-soft)] text-[var(--m3-text)] shadow-sm"
+                        : "border-[var(--m3-border)] bg-[var(--m3-card)] text-[var(--m3-muted)] hover:border-[var(--m3-accent)]/40 hover:text-[var(--m3-text)]"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between text-xs font-bold">
+                      <span className="tabular-nums">EP {ep.sort}</span>
+                      {dl && (
+                        <span className="rounded-md bg-emerald-500/20 px-1.5 py-0.5 text-[10px] font-bold text-emerald-400">
+                          {dl.deviceRole.toUpperCase()}
+                        </span>
+                      )}
+                    </div>
+                    <div className="mt-1 truncate text-[11px] opacity-80">{ep.title}</div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {detailTab === "characters" && (
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+          {characters.length === 0 ? (
+            <div className="col-span-full rounded-2xl border border-[var(--m3-border)] bg-[var(--m3-card)] p-6 text-center text-xs text-[var(--m3-muted)]">
+              No character data from Bangumi.
+            </div>
+          ) : (
+            characters.map((c) => (
+              <div
+                key={c.id}
+                className="flex items-center gap-3 rounded-2xl border border-[var(--m3-border)] bg-[var(--m3-card)] p-3"
+              >
+                {c.image ? (
+                  <img src={c.image} alt={c.name} className="h-14 w-14 shrink-0 rounded-xl object-cover" />
+                ) : (
+                  <div className="h-14 w-14 shrink-0 rounded-xl bg-[var(--m3-card-elev)]" />
+                )}
+                <div className="min-w-0 flex-1">
+                  <div className="truncate text-sm font-bold text-[var(--m3-text)]">{c.name}</div>
+                  <div className="text-[11px] text-[var(--m3-accent)]">{c.relation}</div>
+                  {c.actors.length > 0 && (
+                    <div className="truncate text-[11px] text-[var(--m3-muted)]">
+                      CV: {c.actors.join(", ")}
+                    </div>
                   )}
                 </div>
-                <div className="mt-1 truncate text-[11px] opacity-80">{ep.title}</div>
-              </button>
-            );
-          })}
+              </div>
+            ))
+          )}
         </div>
-      </div>
+      )}
+
+      {detailTab === "overview" && (
+        <div className="space-y-3 rounded-2xl border border-[var(--m3-border)] bg-[var(--m3-card)] p-6 text-sm leading-relaxed text-[var(--m3-text)]">
+          <div className="text-xs text-[var(--m3-muted)]">
+            Bangumi ID: {detail.id} · Original: {detail.originalTitle} · Air Date: {detail.date || "N/A"}
+          </div>
+          <p className="whitespace-pre-line">{detail.summary || "No synopsis available."}</p>
+        </div>
+      )}
     </div>
   );
 }

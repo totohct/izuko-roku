@@ -46,6 +46,16 @@ pub struct DanmakuItem {
     pub text: String,
 }
 
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct AnimeCharacter {
+    pub id: i64,
+    pub name: String,
+    pub relation: String,
+    pub image: String,
+    pub actors: Vec<String>,
+}
+
 fn bgm_headers(token: &str) -> reqwest::header::HeaderMap {
     let mut map = reqwest::header::HeaderMap::new();
     map.insert(
@@ -278,6 +288,58 @@ pub async fn bgm_subject_detail(
     }
 
     Ok((subject, episodes))
+}
+
+pub async fn bgm_subject_characters(
+    client: &reqwest::Client,
+    subject_id: i64,
+    token: &str,
+) -> Result<Vec<AnimeCharacter>, String> {
+    let url = format!("https://api.bgm.tv/v0/subjects/{subject_id}/characters");
+    let resp = client
+        .get(&url)
+        .headers(bgm_headers(token))
+        .send()
+        .await
+        .map_err(|e| e.to_string())?;
+    let arr: Vec<serde_json::Value> = resp.json().await.map_err(|e| e.to_string())?;
+    let mut out = Vec::new();
+    for item in arr.into_iter().take(24) {
+        let id = item.get("id").and_then(|v| v.as_i64()).unwrap_or(0);
+        let name = item
+            .get("name")
+            .and_then(|v| v.as_str())
+            .unwrap_or("Unknown")
+            .to_string();
+        let relation = item
+            .get("relation")
+            .and_then(|v| v.as_str())
+            .unwrap_or("")
+            .to_string();
+        let image = item
+            .get("images")
+            .and_then(|i| i.get("medium").or_else(|| i.get("grid")).or_else(|| i.get("large")))
+            .and_then(|v| v.as_str())
+            .unwrap_or("")
+            .to_string();
+        let actors = item
+            .get("actors")
+            .and_then(|a| a.as_array())
+            .map(|a| {
+                a.iter()
+                    .filter_map(|x| x.get("name").and_then(|n| n.as_str()).map(|s| s.to_string()))
+                    .collect()
+            })
+            .unwrap_or_default();
+        out.push(AnimeCharacter {
+            id,
+            name,
+            relation,
+            image,
+            actors,
+        });
+    }
+    Ok(out)
 }
 
 fn dandan_headers(path: &str, cfg: &AppConfig) -> reqwest::header::HeaderMap {

@@ -101,6 +101,7 @@ pub fn start_lan_server(state: Arc<AppState>, port: u16) {
             .route("/api/downloads/index", get(api_download_index))
             .route("/api/downloads/index/sync", post(api_sync_download_index))
             .route("/api/sources", get(api_list_sources))
+            .route("/api/sources/sync", post(api_sync_sources))
             .route("/api/sources/resolve", post(api_resolve_sources))
             .route("/media/:id/:file", get(serve_media_file));
 
@@ -225,41 +226,54 @@ async fn api_list_sources(State(state): State<Arc<AppState>>) -> Json<Vec<crate:
     Json(sources)
 }
 
+async fn api_sync_sources(State(state): State<Arc<AppState>>) -> Json<serde_json::Value> {
+    match crate::sync_subscriptions_inner(&state).await {
+        Ok(synced) => Json(serde_json::json!({ "synced": synced })),
+        Err(e) => Json(serde_json::json!({ "synced": 0, "error": e })),
+    }
+}
+
 async fn api_resolve_sources(
     State(state): State<Arc<AppState>>,
     Json(req): Json<ResolveSourcesRequest>,
 ) -> Json<ResolveSourcesResponse> {
     let sources = {
-        let mut list = state.store.read().await.sources.clone();
-        list.retain(|s| s.enabled);
-        list.sort_by_key(|s| s.priority);
-        list
+        let store = state.store.read().await;
+        crate::select_top_enabled_sources(&store.sources, 8)
     };
-    let mut streams = Vec::new();
-    for src in sources.iter().take(5) {
-        let roads = resolve_source_roads(&state.http_client, src, &req.keyword).await;
-        for r in roads {
-            if let Some(ep) = r
-                .episodes
-                .iter()
-                .find(|e| e.episode_number == req.episode_number)
-                .or_else(|| r.episodes.get((req.episode_number.max(1) - 1) as usize))
-            {
-                if let Ok(url) = resolve_episode_play_url(&state.http_client, src, &ep.raw_ref).await {
-                    streams.push(ResolvedStream {
-                        source_id: src.id.clone(),
-                        source_name: format!("{} · {}", src.name, r.road_name),
-                        road_name: r.road_name,
-                        episode_number: req.episode_number,
-                        stream_format: crate::sources::engine::detect_stream_format(&url),
-                        stream_url: url,
-                        headers: HashMap::new(),
-                        origin: "online".to_string(),
-                    });
+    let futs = sources.into_iter().map(|src| {
+        let client = state.http_client.clone();
+        let keyword = req.keyword.clone();
+        let ep_num = req.episode_number;
+        async move {
+            let mut found = Vec::new();
+            let roads = resolve_source_roads(&client, &src, &keyword).await;
+            for r in roads {
+                if let Some(ep) = r
+                    .episodes
+                    .iter()
+                    .find(|e| e.episode_number == ep_num)
+                    .or_else(|| r.episodes.get((ep_num.max(1) - 1) as usize))
+                {
+                    if let Ok(url) = resolve_episode_play_url(&client, &src, &ep.raw_ref).await {
+                        found.push(ResolvedStream {
+                            source_id: src.id.clone(),
+                            source_name: format!("{} · {}", src.name, r.road_name),
+                            road_name: r.road_name,
+                            episode_number: ep_num,
+                            stream_format: crate::sources::engine::detect_stream_format(&url),
+                            stream_url: url,
+                            headers: HashMap::new(),
+                            origin: "online".to_string(),
+                        });
+                    }
                 }
             }
+            found
         }
-    }
+    });
+    let nested = futures_util::future::join_all(futs).await;
+    let streams = nested.into_iter().flatten().collect();
     Json(ResolveSourcesResponse { streams })
 }
 

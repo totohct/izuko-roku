@@ -31,7 +31,7 @@ export function SearchPage({ dict, onSelectAnime }: Props) {
 
   return (
     <div className="animate-kazumi-in space-y-5">
-      <div className="sticky top-0 z-10 -mx-4 border-b border-[var(--m3-border)] bg-[var(--m3-surface)]/85 px-4 pb-4 pt-2 backdrop-blur-xl md:-mx-7 md:px-7">
+      <div className="sticky top-0 z-10 -mx-4 -mt-4 border-b border-[var(--m3-border)] bg-[var(--m3-surface)]/85 px-4 pb-3.5 pt-4 backdrop-blur-xl md:-mx-6 md:-mt-6 md:px-6 md:pb-4 md:pt-5">
         <h1 className="text-2xl font-bold tracking-tight text-[var(--m3-text)]">{dict.navSearch}</h1>
         <form onSubmit={runSearch} className="mt-3 flex gap-2.5">
           <div className="relative flex-1">

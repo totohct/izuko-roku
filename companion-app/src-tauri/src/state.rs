@@ -189,10 +189,53 @@ pub struct PersistentStore {
     pub config: AppConfig,
     pub sources: Vec<VideoSource>,
     pub subscriptions: Vec<SourceSubscription>,
+    #[serde(default)]
+    pub dismissed_default_subs: Vec<String>,
     pub favorites: Vec<FavoriteItem>,
     pub history: Vec<HistoryItem>,
     pub downloads: Vec<DownloadRecord>,
     pub peer_index: Vec<PeerDownloadIndexItem>,
+}
+
+pub fn default_subscriptions() -> Vec<SourceSubscription> {
+    vec![
+        SourceSubscription {
+            id: "sub-izuko-official".to_string(),
+            name: "Izuko Direct Sources (weixianweide/sources)".to_string(),
+            url: "https://raw.githubusercontent.com/weixianweide/sources/main/subscription.json"
+                .to_string(),
+            enabled: true,
+            last_updated: None,
+            source_count: 0,
+        },
+        SourceSubscription {
+            id: "sub-animeko-creamycake".to_string(),
+            name: "Animeko Tiered Subs (creamycake-anime/animeko-subs)".to_string(),
+            url: "https://api.github.com/repos/creamycake-anime/animeko-subs/git/trees/main?recursive=1"
+                .to_string(),
+            enabled: true,
+            last_updated: None,
+            source_count: 0,
+        },
+        SourceSubscription {
+            id: "sub-animeko-majo".to_string(),
+            name: "Animeko Community Online (MajoSissi/animeko-source)".to_string(),
+            url: "https://raw.githubusercontent.com/MajoSissi/animeko-source/main/dist/online.json"
+                .to_string(),
+            enabled: true,
+            last_updated: None,
+            source_count: 0,
+        },
+        SourceSubscription {
+            id: "sub-kazumi-official".to_string(),
+            name: "Kazumi Official Rules (Predidit/KazumiRules)".to_string(),
+            url: "https://raw.githubusercontent.com/Predidit/KazumiRules/main/index.json"
+                .to_string(),
+            enabled: true,
+            last_updated: None,
+            source_count: 0,
+        },
+    ]
 }
 
 impl Default for PersistentStore {
@@ -200,7 +243,8 @@ impl Default for PersistentStore {
         Self {
             config: AppConfig::default(),
             sources: Vec::new(),
-            subscriptions: Vec::new(),
+            subscriptions: default_subscriptions(),
+            dismissed_default_subs: Vec::new(),
             favorites: Vec::new(),
             history: Vec::new(),
             downloads: Vec::new(),
@@ -235,6 +279,16 @@ impl AppState {
         // Ensure role matches current OS if fresh
         if store.config.device_id.is_empty() {
             store.config.device_id = uuid::Uuid::new_v4().to_string();
+        }
+        for def in default_subscriptions() {
+            if !store.dismissed_default_subs.contains(&def.id)
+                && !store
+                    .subscriptions
+                    .iter()
+                    .any(|s| s.id == def.id || s.url == def.url)
+            {
+                store.subscriptions.push(def);
+            }
         }
 
         let http_client = reqwest::Client::builder()

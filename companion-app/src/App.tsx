@@ -75,6 +75,32 @@ export function App() {
     return () => clearInterval(timer);
   }, []);
 
+  // Global Back navigation (Escape or Mouse Back button)
+  useEffect(() => {
+    const goBack = () => {
+      if (playerCtx) {
+        setPlayerCtx(null);
+      } else if (selectedAnime) {
+        setSelectedAnime(null);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") goBack();
+    };
+    const onMouseUp = (e: MouseEvent) => {
+      if (e.button === 3) {
+        e.preventDefault();
+        goBack();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("mouseup", onMouseUp);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("mouseup", onMouseUp);
+    };
+  }, [playerCtx, selectedAnime]);
+
   const showToast = (msg: string) => {
     setToast(msg);
     setTimeout(() => setToast((cur) => (cur === msg ? "" : cur)), 4000);
@@ -170,8 +196,8 @@ export function App() {
       </aside>
 
       {/* Main Rounded Elevated Kazumi Content Surface */}
-      <main className="flex-1 overflow-y-auto bg-[var(--m3-surface)] px-4 pb-24 pt-2 shadow-2xl md:mt-2 md:rounded-tl-[28px] md:border-l md:border-t md:border-[var(--m3-border)] md:px-7 md:pb-8">
-        {playerCtx ? (
+      <main className="flex-1 overflow-y-auto bg-[var(--m3-surface)] p-4 pb-24 shadow-2xl md:mt-2 md:rounded-tl-[24px] md:border-l md:border-t md:border-[var(--m3-border)] md:p-6">
+        {playerCtx && (
           <PlayerPage
             context={playerCtx}
             dict={dict}
@@ -179,7 +205,8 @@ export function App() {
             onBack={() => setPlayerCtx(null)}
             onToast={showToast}
           />
-        ) : selectedAnime ? (
+        )}
+        {!playerCtx && selectedAnime && (
           <AnimeDetailPage
             subject={selectedAnime}
             dict={dict}
@@ -195,47 +222,47 @@ export function App() {
             }
             onToast={showToast}
           />
-        ) : (
-          <>
-            {tab === "popular" && (
-              <PopularPage
-                dict={dict}
-                onSelectAnime={setSelectedAnime}
-                onQuickSearch={() => setTab("search")}
-              />
-            )}
-            {tab === "timeline" && <TimelinePage dict={dict} onSelectAnime={setSelectedAnime} />}
-            {tab === "search" && <SearchPage dict={dict} onSelectAnime={setSelectedAnime} />}
-            {tab === "collect" && <CollectPage dict={dict} onSelectAnime={setSelectedAnime} />}
-            {tab === "history" && <HistoryPage dict={dict} onSelectAnime={setSelectedAnime} />}
-            {tab === "downloads" && (
-              <DownloadsPage
-                dict={dict}
-                lanInfo={lanInfo}
-                onOpenPlayer={(ctx) => setPlayerCtx(ctx)}
-                onToast={showToast}
-              />
-            )}
-            {tab === "remote" && <RemotePage dict={dict} lanInfo={lanInfo} onToast={showToast} />}
-            {tab === "sources" && <SourcesPage dict={dict} onToast={showToast} />}
-            {tab === "settings" && (
-              <SettingsPage
-                dict={dict}
-                lanInfo={lanInfo}
-                themeMode={themeMode}
-                accentScheme={accentScheme}
-                onThemeChange={setThemeMode}
-                onAccentChange={setAccentScheme}
-                onConfigSaved={(next) => {
-                  setCfg(next);
-                  setLang(next.lang);
-                  refreshLan();
-                }}
-                onToast={showToast}
-              />
-            )}
-          </>
         )}
+        {/* Keep active tab mounted so Back preserves Search query, results & scroll */}
+        <div className={playerCtx || selectedAnime ? "hidden" : "block"}>
+          {tab === "popular" && (
+            <PopularPage
+              dict={dict}
+              onSelectAnime={setSelectedAnime}
+              onQuickSearch={() => setTab("search")}
+            />
+          )}
+          {tab === "timeline" && <TimelinePage dict={dict} onSelectAnime={setSelectedAnime} />}
+          {tab === "search" && <SearchPage dict={dict} onSelectAnime={setSelectedAnime} />}
+          {tab === "collect" && <CollectPage dict={dict} onSelectAnime={setSelectedAnime} />}
+          {tab === "history" && <HistoryPage dict={dict} onSelectAnime={setSelectedAnime} />}
+          {tab === "downloads" && (
+            <DownloadsPage
+              dict={dict}
+              lanInfo={lanInfo}
+              onOpenPlayer={(ctx) => setPlayerCtx(ctx)}
+              onToast={showToast}
+            />
+          )}
+          {tab === "remote" && <RemotePage dict={dict} lanInfo={lanInfo} onToast={showToast} />}
+          {tab === "sources" && <SourcesPage dict={dict} onToast={showToast} />}
+          {tab === "settings" && (
+            <SettingsPage
+              dict={dict}
+              lanInfo={lanInfo}
+              themeMode={themeMode}
+              accentScheme={accentScheme}
+              onThemeChange={setThemeMode}
+              onAccentChange={setAccentScheme}
+              onConfigSaved={(next) => {
+                setCfg(next);
+                setLang(next.lang);
+                refreshLan();
+              }}
+              onToast={showToast}
+            />
+          )}
+        </div>
       </main>
 
       {/* Mobile Material 3 Bottom NavigationBar */}

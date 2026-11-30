@@ -40,6 +40,14 @@ export interface AnimeEpisode {
   desc: string;
 }
 
+export interface AnimeCharacter {
+  id: number;
+  name: string;
+  relation: string;
+  image: string;
+  actors: string[];
+}
+
 export interface CalendarDay {
   weekdayId: number;
   items: AnimeSubject[];
@@ -55,7 +63,16 @@ export interface DanmakuItem {
 export interface VideoSource {
   id: string;
   name: string;
-  kind: "maccms_json" | "jellyfin" | "webdav" | "kazumi_rule" | "direct_hls";
+  kind:
+    | "maccms_json"
+    | "jellyfin"
+    | "webdav"
+    | "kazumi_rule"
+    | "direct_hls"
+    | "ani_rss"
+    | "izuko_rule"
+    | "izuko_json_api"
+    | "izuko_web_selector";
   baseUrl: string;
   enabled: boolean;
   priority: number;

@@ -1,5 +1,6 @@
 import { invoke } from "@tauri-apps/api/core";
 import type {
+  AnimeCharacter,
   AnimeEpisode,
   AnimeSubject,
   AppConfig,
@@ -30,6 +31,8 @@ export const api = {
   searchBangumi: (keyword: string) => invoke<AnimeSubject[]>("search_bangumi", { keyword }),
   fetchSubjectDetail: (subjectId: number) =>
     invoke<[AnimeSubject, AnimeEpisode[]]>("fetch_subject_detail", { subjectId }),
+  fetchSubjectCharacters: (subjectId: number) =>
+    invoke<AnimeCharacter[]>("fetch_subject_characters", { subjectId }),
   fetchDanmaku: (subjectId: number, episodeNumber: number) =>
     invoke<DanmakuItem[]>("fetch_danmaku", { subjectId, episodeNumber }),
 

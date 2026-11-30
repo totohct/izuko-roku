@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
+import { listen } from "@tauri-apps/api/event";
 import { Activity, Plus, RefreshCw, Trash2 } from "lucide-react";
 import { api } from "../api/tauri";
 import type { I18nDict } from "../i18n/en";
-import type { SourceSubscription, VideoSource } from "../types";
+import type { AppConfig, SourceSubscription, VideoSource } from "../types";
 
 interface Props {
   dict: I18nDict;
@@ -12,6 +13,8 @@ interface Props {
 export function SourcesPage({ dict, onToast }: Props) {
   const [sources, setSources] = useState<VideoSource[]>([]);
   const [subs, setSubs] = useState<SourceSubscription[]>([]);
+  const [config, setConfig] = useState<AppConfig | null>(null);
+  const [syncing, setSyncing] = useState(false);
   const [subName, setSubName] = useState("");
   const [subUrl, setSubUrl] = useState("");
   const [srcName, setSrcName] = useState("");
@@ -21,29 +24,58 @@ export function SourcesPage({ dict, onToast }: Props) {
   const [kazumiRaw, setKazumiRaw] = useState("");
 
   const reload = async () => {
-    const [s, sb] = await Promise.all([api.listSources(), api.listSubscriptions()]);
+    const [s, sb, cfg] = await Promise.all([
+      api.listSources(),
+      api.listSubscriptions(),
+      api.getConfig(),
+    ]);
     setSources(s);
     setSubs(sb);
+    setConfig(cfg);
   };
 
   useEffect(() => {
     reload().catch(() => {});
+    let unlisten: (() => void) | undefined;
+    try {
+      listen("sources-updated", () => {
+        reload().catch(() => {});
+      })
+        .then((fn) => {
+          unlisten = fn;
+        })
+        .catch(() => {});
+    } catch {
+      // Browser preview fallback when Tauri event bridge is unavailable
+    }
+    return () => {
+      if (unlisten) unlisten();
+    };
   }, []);
 
   return (
     <div className="animate-kazumi-in space-y-6">
-      <div className="sticky top-0 z-10 -mx-4 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--m3-border)] bg-[var(--m3-surface)]/85 px-4 pb-3.5 pt-2 backdrop-blur-xl md:-mx-7 md:px-7">
+      <div className="sticky top-0 z-10 -mx-4 -mt-4 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--m3-border)] bg-[var(--m3-surface)]/85 px-4 pb-3.5 pt-4 backdrop-blur-xl md:-mx-6 md:-mt-6 md:px-6 md:pb-4 md:pt-5">
         <h1 className="text-2xl font-bold tracking-tight text-[var(--m3-text)]">{dict.navSources}</h1>
         <div className="flex gap-2">
           <button
+            disabled={syncing}
             onClick={async () => {
-              const count = await api.updateAllSubscriptions();
-              await reload();
-              onToast(`Updated ${count} source entries from subscriptions`);
+              setSyncing(true);
+              try {
+                const count = await api.updateAllSubscriptions();
+                await reload();
+                onToast(`Updated ${count} source entries from GitHub subscriptions`);
+              } catch (err) {
+                onToast(String(err));
+              } finally {
+                setSyncing(false);
+              }
             }}
-            className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[var(--m3-accent)] px-4 text-xs font-semibold text-white"
+            className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[var(--m3-accent)] px-4 text-xs font-semibold text-white disabled:opacity-60"
           >
-            <RefreshCw className="h-3.5 w-3.5" /> {dict.updateSubsBtn}
+            <RefreshCw className={`h-3.5 w-3.5 ${syncing ? "animate-spin" : ""}`} />{" "}
+            {syncing ? "Syncing..." : dict.updateSubsBtn}
           </button>
           <button
             onClick={async () => {
@@ -60,7 +92,30 @@ export function SourcesPage({ dict, onToast }: Props) {
 
       {/* Dynamic Remote Subscriptions */}
       <div className="space-y-3 rounded-3xl border border-[var(--m3-border)] bg-[var(--m3-card)] p-5">
-        <h3 className="text-sm font-bold text-[var(--m3-text)]">Remote Source Subscriptions (Auto-Updating)</h3>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="text-sm font-bold text-[var(--m3-text)]">
+            Remote Source Subscriptions (GitHub Auto-Updating)
+          </h3>
+          {config && (
+            <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-[var(--m3-muted)]">
+              <input
+                type="checkbox"
+                checked={config.autoUpdateSources}
+                onChange={async (e) => {
+                  const next = { ...config, autoUpdateSources: e.target.checked };
+                  setConfig(next);
+                  await api.saveConfig(next);
+                  onToast(
+                    e.target.checked
+                      ? "GitHub source auto-update enabled (every 6h)"
+                      : "GitHub source auto-update paused"
+                  );
+                }}
+              />
+              Auto-update from GitHub
+            </label>
+          )}
+        </div>
         <div className="flex flex-wrap gap-2">
           <input
             value={subName}
@@ -71,7 +126,7 @@ export function SourcesPage({ dict, onToast }: Props) {
           <input
             value={subUrl}
             onChange={(e) => setSubUrl(e.target.value)}
-            placeholder="https://example.com/rules-index.json"
+            placeholder="https://github.com/owner/repo or raw JSON URL"
             className="h-9 flex-1 rounded-full border border-[var(--m3-border)] bg-[var(--m3-surface)] px-4 text-xs text-[var(--m3-text)]"
           />
           <button
@@ -88,17 +143,27 @@ export function SourcesPage({ dict, onToast }: Props) {
           </button>
         </div>
         {subs.map((sb) => (
-          <div key={sb.id} className="flex items-center justify-between rounded-2xl bg-[var(--m3-surface)] px-4 py-2.5 text-xs">
-            <div>
-              <span className="font-bold text-[var(--m3-text)]">{sb.name}</span>{" "}
-              <span className="text-[var(--m3-muted)]">({sb.url})</span>
+          <div key={sb.id} className="flex items-center justify-between gap-3 rounded-2xl bg-[var(--m3-surface)] px-4 py-2.5 text-xs">
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-bold text-[var(--m3-text)]">{sb.name}</span>
+                <span className="rounded-full bg-[var(--m3-card-elev)] px-2 py-0.5 text-[10px] font-semibold text-[var(--m3-accent-light)]">
+                  {sb.sourceCount} sources
+                </span>
+                {sb.lastUpdated && (
+                  <span className="text-[10px] text-[var(--m3-muted)]">
+                    Updated {new Date(sb.lastUpdated).toLocaleString()}
+                  </span>
+                )}
+              </div>
+              <div className="truncate text-[11px] text-[var(--m3-muted)]">{sb.url}</div>
             </div>
             <button
               onClick={async () => {
                 await api.deleteSubscription(sb.id);
                 reload();
               }}
-              className="text-rose-400"
+              className="shrink-0 text-rose-400"
             >
               <Trash2 className="h-4 w-4" />
             </button>

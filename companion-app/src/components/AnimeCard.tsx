@@ -15,15 +15,15 @@ export function AnimeCard({ item, onClick, bottomBadge, progressRatio }: Props) 
   return (
     <button
       onClick={onClick}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-[var(--m3-border)] bg-[var(--m3-card)] text-left transition-all duration-200 hover:-translate-y-1 hover:border-[var(--m3-accent)]/60 hover:shadow-xl hover:shadow-black/35 focus:outline-none focus:ring-2 focus:ring-[var(--m3-accent)]"
+      className="group relative isolate flex transform-gpu flex-col overflow-hidden rounded-2xl border border-[var(--m3-border)] bg-[var(--m3-card)] text-left will-change-transform transition-transform duration-200 ease-out hover:-translate-y-1 hover:border-[var(--m3-accent)]/60 hover:shadow-xl hover:shadow-black/35 focus:outline-none focus:ring-2 focus:ring-[var(--m3-accent)]"
     >
-      <div className="relative aspect-[2/3] w-full overflow-hidden bg-slate-900/60">
+      <div className="relative aspect-[2/3] w-full overflow-hidden rounded-t-2xl bg-slate-900/60">
         {item.poster ? (
           <img
             src={item.poster}
             alt={item.title}
             loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.05]"
+            className="h-full w-full transform-gpu object-cover transition-transform duration-300 ease-out group-hover:scale-[1.04]"
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center text-xs text-slate-500">
@@ -31,12 +31,12 @@ export function AnimeCard({ item, onClick, bottomBadge, progressRatio }: Props) 
           </div>
         )}
 
-        {/* Bottom Scrim & Bottom-Anchored Star Rating + Year */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/90 via-black/45 to-transparent" />
+        {/* Single-layer GPU scrim locked to poster container (zero backdrop-blur lag) */}
+        <div className="pointer-events-none absolute inset-x-0 -bottom-px h-20 bg-gradient-to-t from-black/90 via-black/45 to-transparent" />
 
-        <div className="absolute inset-x-2.5 bottom-2 flex items-center justify-between gap-1.5">
+        <div className="pointer-events-none absolute inset-x-2.5 bottom-2 flex items-center justify-between gap-1.5">
           {hasScore ? (
-            <span className="inline-flex items-center gap-1 rounded-md bg-black/55 px-1.5 py-0.5 text-[11px] font-semibold tabular-nums text-amber-300 backdrop-blur-sm">
+            <span className="inline-flex items-center gap-1 rounded-md bg-black/75 px-1.5 py-0.5 text-[11px] font-semibold tabular-nums text-amber-300">
               <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
               {item.score}
             </span>
@@ -45,14 +45,14 @@ export function AnimeCard({ item, onClick, bottomBadge, progressRatio }: Props) 
           )}
 
           {year && (
-            <span className="rounded-md bg-black/55 px-1.5 py-0.5 text-[10px] font-medium tabular-nums text-slate-200 backdrop-blur-sm">
+            <span className="rounded-md bg-black/75 px-1.5 py-0.5 text-[10px] font-medium tabular-nums text-slate-200">
               {year}
             </span>
           )}
         </div>
 
         {progressRatio !== undefined && progressRatio > 0 && (
-          <div className="absolute inset-x-0 bottom-0 h-1 bg-black/50">
+          <div className="absolute inset-x-0 bottom-0 h-1 bg-black/60">
             <div
               className="h-full bg-[var(--m3-accent)]"
               style={{ width: `${Math.min(100, Math.max(4, progressRatio * 100))}%` }}
@@ -61,7 +61,7 @@ export function AnimeCard({ item, onClick, bottomBadge, progressRatio }: Props) 
         )}
       </div>
 
-      <div className="flex min-h-[52px] flex-col justify-center px-2.5 py-2">
+      <div className="flex min-h-[52px] flex-col justify-center px-3 py-2">
         <div className="line-clamp-2 text-[13px] font-semibold leading-snug tracking-[0.01em] text-[var(--m3-text)] transition-colors group-hover:text-[var(--m3-accent)]">
           {item.title}
         </div>
@@ -74,7 +74,7 @@ export function AnimeCardSkeleton() {
   return (
     <div className="flex flex-col overflow-hidden rounded-2xl border border-[var(--m3-border)] bg-[var(--m3-card)]">
       <div className="aspect-[2/3] w-full animate-pulse bg-slate-700/30" />
-      <div className="space-y-1.5 p-2.5">
+      <div className="space-y-1.5 p-3">
         <div className="h-3.5 w-4/5 animate-pulse rounded bg-slate-700/35" />
         <div className="h-3 w-1/2 animate-pulse rounded bg-slate-700/25" />
       </div>

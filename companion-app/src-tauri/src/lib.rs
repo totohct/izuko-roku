@@ -12,14 +12,15 @@ use sources::engine::{
     fetch_subscription_sources, parse_kazumi_rule_json, resolve_episode_play_url,
     resolve_source_roads, test_source_health, SourceHealthResult, SourceSearchRoad,
 };
-use sources::{AnimeEpisode, AnimeSubject, CalendarDay, DanmakuItem};
+use sources::{AnimeCharacter, AnimeEpisode, AnimeSubject, CalendarDay, DanmakuItem};
 use sr::SrCapabilities;
 use state::{
     AppConfig, AppState, DownloadRecord, FavoriteItem, HistoryItem, PeerInfo, SourceSubscription,
     VideoSource,
 };
+use std::collections::HashSet;
 use std::sync::Arc;
-use tauri::{Manager, State};
+use tauri::{Emitter, Manager, State};
 
 #[tauri::command]
 async fn get_config(state: State<'_, Arc<AppState>>) -> Result<AppConfig, String> {
@@ -90,6 +91,15 @@ async fn fetch_subject_detail(
 ) -> Result<(AnimeSubject, Vec<AnimeEpisode>), String> {
     let token = state.store.read().await.config.bgm_token.clone();
     sources::bgm_subject_detail(&state.http_client, subject_id, &token).await
+}
+
+#[tauri::command]
+async fn fetch_subject_characters(
+    state: State<'_, Arc<AppState>>,
+    subject_id: i64,
+) -> Result<Vec<AnimeCharacter>, String> {
+    let token = state.store.read().await.config.bgm_token.clone();
+    sources::bgm_subject_characters(&state.http_client, subject_id, &token).await
 }
 
 #[tauri::command]
@@ -177,37 +187,94 @@ async fn add_subscription(
 async fn delete_subscription(state: State<'_, Arc<AppState>>, id: String) -> Result<(), String> {
     {
         let mut s = state.store.write().await;
+        if id.starts_with("sub-") && !s.dismissed_default_subs.contains(&id) {
+            s.dismissed_default_subs.push(id.clone());
+        }
         s.subscriptions.retain(|x| x.id != id);
     }
     state.persist().await
 }
 
-#[tauri::command]
-async fn update_all_subscriptions(state: State<'_, Arc<AppState>>) -> Result<usize, String> {
-    let subs = state.store.read().await.subscriptions.clone();
-    let mut added = 0usize;
-    for sub in subs.into_iter().filter(|s| s.enabled) {
-        if let Ok(fetched) = fetch_subscription_sources(&state.http_client, &sub).await {
-            let count = fetched.len();
-            let mut store = state.store.write().await;
-            for src in fetched {
-                if let Some(ex) = store.sources.iter_mut().find(|x| x.id == src.id) {
-                    ex.base_url = src.base_url;
-                    ex.kazumi_rule = src.kazumi_rule;
-                    ex.name = src.name;
-                } else {
-                    store.sources.push(src);
-                }
-                added += 1;
-            }
-            if let Some(s_entry) = store.subscriptions.iter_mut().find(|x| x.id == sub.id) {
-                s_entry.last_updated = Some(chrono::Utc::now().to_rfc3339());
-                s_entry.source_count = count;
+pub(crate) fn select_top_enabled_sources(sources: &[VideoSource], limit: usize) -> Vec<VideoSource> {
+    let mut list: Vec<VideoSource> = sources.iter().filter(|s| s.enabled).cloned().collect();
+    list.sort_by(|a, b| a.priority.cmp(&b.priority).then_with(|| a.name.cmp(&b.name)));
+    let mut seen_endpoints = HashSet::new();
+    let mut out = Vec::new();
+    for src in list {
+        let key = (src.base_url.trim_end_matches('/').to_lowercase(), src.kind.clone());
+        if seen_endpoints.insert(key) {
+            out.push(src);
+            if out.len() >= limit {
+                break;
             }
         }
     }
+    out
+}
+
+pub(crate) async fn sync_subscriptions_inner(state: &Arc<AppState>) -> Result<usize, String> {
+    let subs: Vec<SourceSubscription> = state
+        .store
+        .read()
+        .await
+        .subscriptions
+        .iter()
+        .filter(|s| s.enabled)
+        .cloned()
+        .collect();
+    let results = futures_util::future::join_all(subs.into_iter().map(|sub| {
+        let client = state.http_client.clone();
+        async move {
+            let res = fetch_subscription_sources(&client, &sub).await;
+            (sub, res)
+        }
+    }))
+    .await;
+
+    let mut total_synced = 0usize;
+    {
+        let mut store = state.store.write().await;
+        let now_iso = chrono::Utc::now().to_rfc3339();
+        for (sub, res) in results {
+            if let Ok(fetched) = res {
+                if fetched.is_empty() {
+                    continue;
+                }
+                let count = fetched.len();
+                let fetched_ids: HashSet<String> = fetched.iter().map(|s| s.id.clone()).collect();
+                store
+                    .sources
+                    .retain(|x| x.subscription_url != sub.url || fetched_ids.contains(&x.id));
+                for src in fetched {
+                    if let Some(ex) = store.sources.iter_mut().find(|x| x.id == src.id) {
+                        ex.base_url = src.base_url;
+                        ex.kazumi_rule = src.kazumi_rule;
+                        ex.name = src.name;
+                        ex.kind = src.kind;
+                        ex.priority = src.priority;
+                        ex.subscription_url = src.subscription_url;
+                    } else {
+                        store.sources.push(src);
+                    }
+                    total_synced += 1;
+                }
+                if let Some(s_entry) = store.subscriptions.iter_mut().find(|x| x.id == sub.id) {
+                    s_entry.last_updated = Some(now_iso.clone());
+                    s_entry.source_count = count;
+                }
+            }
+        }
+        store
+            .sources
+            .sort_by(|a, b| a.priority.cmp(&b.priority).then_with(|| a.name.cmp(&b.name)));
+    }
     state.persist().await?;
-    Ok(added)
+    Ok(total_synced)
+}
+
+#[tauri::command]
+async fn update_all_subscriptions(state: State<'_, Arc<AppState>>) -> Result<usize, String> {
+    sync_subscriptions_inner(state.inner()).await
 }
 
 #[tauri::command]
@@ -240,14 +307,17 @@ async fn search_sources_for_anime(
     keyword: String,
 ) -> Result<Vec<SourceSearchRoad>, String> {
     let sources = {
-        let mut list = state.store.read().await.sources.clone();
-        list.retain(|s| s.enabled);
-        list.sort_by_key(|s| s.priority);
-        list
+        let store = state.store.read().await;
+        select_top_enabled_sources(&store.sources, 16)
     };
+    let futs = sources.into_iter().map(|src| {
+        let client = state.http_client.clone();
+        let kw = keyword.clone();
+        async move { resolve_source_roads(&client, &src, &kw).await }
+    });
+    let nested = futures_util::future::join_all(futs).await;
     let mut out = Vec::new();
-    for src in sources.iter().take(6) {
-        let mut roads = resolve_source_roads(&state.http_client, src, &keyword).await;
+    for mut roads in nested {
         out.append(&mut roads);
     }
     Ok(out)
@@ -525,14 +595,53 @@ pub fn run() {
                 .unwrap_or_else(|_| std::env::temp_dir().join("izuko-companion"));
             let state = Arc::new(AppState::load_or_init(data_dir));
 
-            let port = state.store.blocking_read().config.lan_port;
+            let (port, needs_sync) = {
+                let st = state.store.blocking_read();
+                let six_hours_ago = chrono::Utc::now() - chrono::Duration::hours(6);
+                let stale = st.config.auto_update_sources
+                    && st.subscriptions.iter().filter(|s| s.enabled).any(|s| {
+                        s.last_updated
+                            .as_deref()
+                            .and_then(|ts| chrono::DateTime::parse_from_rfc3339(ts).ok())
+                            .map(|dt| dt.with_timezone(&chrono::Utc) < six_hours_ago)
+                            .unwrap_or(true)
+                    });
+                (st.config.lan_port, st.sources.is_empty() || stale)
+            };
 
             // Start Axum LAN HTTP server + UDP :19801 peer beacon on Tauri's async runtime
             let srv_state = state.clone();
             let handle = app.handle().clone();
             tauri::async_runtime::spawn(async move {
                 server::start_lan_server(srv_state.clone(), port);
-                server::beacon::spawn_peer_beacon(srv_state.clone(), handle);
+                server::beacon::spawn_peer_beacon(srv_state.clone(), handle.clone());
+
+                if needs_sync {
+                    let sync_state = srv_state.clone();
+                    let emit_handle = handle.clone();
+                    tokio::spawn(async move {
+                        if let Ok(count) = sync_subscriptions_inner(&sync_state).await {
+                            let _ = emit_handle.emit("sources-updated", count);
+                        }
+                    });
+                }
+
+                // Periodic GitHub auto-update every 6 hours while auto_update_sources is enabled
+                {
+                    let auto_state = srv_state.clone();
+                    let emit_handle = handle.clone();
+                    tokio::spawn(async move {
+                        loop {
+                            tokio::time::sleep(std::time::Duration::from_secs(6 * 3600)).await;
+                            let enabled = auto_state.store.read().await.config.auto_update_sources;
+                            if enabled {
+                                if let Ok(count) = sync_subscriptions_inner(&auto_state).await {
+                                    let _ = emit_handle.emit("sources-updated", count);
+                                }
+                            }
+                        }
+                    });
+                }
 
                 #[cfg(not(target_os = "android"))]
                 {
@@ -559,6 +668,7 @@ pub fn run() {
             fetch_calendar,
             search_bangumi,
             fetch_subject_detail,
+            fetch_subject_characters,
             fetch_danmaku,
             list_sources,
             save_source,
