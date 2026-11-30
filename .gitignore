@@ -2,7 +2,6 @@ node_modules/
 dist/
 companion-app/dist/
 companion-app/src-tauri/target/
-companion-egui/target/
 companion-app/src-tauri/gen/android/app/build/
 companion-app/src-tauri/gen/android/.gradle/
 *.apk

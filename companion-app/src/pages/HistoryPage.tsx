@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { api } from "../api/tauri";
+import { AnimeCard } from "../components/AnimeCard";
 import type { I18nDict } from "../i18n/en";
 import type { AnimeSubject, HistoryItem } from "../types";
 
@@ -22,46 +23,40 @@ export function HistoryPage({ dict, onSelectAnime }: Props) {
   };
 
   return (
-    <div className="space-y-4">
-      <h2 className="text-xl font-bold text-white">{dict.navHistory}</h2>
+    <div className="animate-kazumi-in space-y-5">
+      <div className="sticky top-0 z-10 -mx-4 border-b border-[var(--m3-border)] bg-[var(--m3-surface)]/85 px-4 pb-3.5 pt-2 backdrop-blur-xl md:-mx-7 md:px-7">
+        <h1 className="text-2xl font-bold tracking-tight text-[var(--m3-text)]">{dict.navHistory}</h1>
+      </div>
+
       {items.length === 0 ? (
-        <div className="rounded-xl border border-slate-800 bg-[#161b26] p-6 text-sm text-slate-400">
+        <div className="rounded-2xl border border-[var(--m3-border)] bg-[var(--m3-card)] p-8 text-center text-sm text-[var(--m3-muted)]">
           No watch history yet.
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
-          {items.map((h) => (
-            <button
-              key={`${h.subjectId}-${h.episodeNumber}`}
-              onClick={() =>
-                onSelectAnime({
-                  id: h.subjectId,
-                  title: h.title,
-                  originalTitle: h.title,
-                  poster: h.poster,
-                  score: "",
-                  summary: "",
-                  date: "",
-                  eps: 0,
-                  tags: [],
-                })
-              }
-              className="flex items-center gap-3 rounded-2xl border border-slate-800 bg-[#161b26] p-3 text-left hover:border-accent"
-            >
-              {h.poster && (
-                <img src={h.poster} alt={h.title} className="h-20 w-14 rounded-lg object-cover" />
-              )}
-              <div className="min-w-0 flex-1">
-                <div className="truncate text-sm font-bold text-white">{h.title}</div>
-                <div className="mt-1 text-xs text-accent">
-                  EP {h.episodeNumber} · {h.episodeTitle}
-                </div>
-                <div className="mt-1 text-xs text-slate-400">
-                  {fmtTime(h.positionSec)} / {fmtTime(h.durationSec)}
-                </div>
-              </div>
-            </button>
-          ))}
+        <div className="kazumi-grid">
+          {items.map((h) => {
+            const sub: AnimeSubject = {
+              id: h.subjectId,
+              title: h.title,
+              originalTitle: h.title,
+              poster: h.poster,
+              score: "",
+              summary: "",
+              date: "",
+              eps: 0,
+              tags: [],
+            };
+            const ratio = h.durationSec > 0 ? h.positionSec / h.durationSec : 0.08;
+            return (
+              <AnimeCard
+                key={`${h.subjectId}-${h.episodeNumber}`}
+                item={sub}
+                bottomBadge={`EP ${h.episodeNumber} · ${fmtTime(h.positionSec)}`}
+                progressRatio={ratio}
+                onClick={() => onSelectAnime(sub)}
+              />
+            );
+          })}
         </div>
       )}
     </div>

@@ -284,6 +284,25 @@ impl AppState {
                 return p2;
             }
         }
+        if let Ok(exe) = std::env::current_exe() {
+            if let Some(dir) = exe.parent() {
+                let p = dir.join("resources").join("shaders");
+                if p.exists() {
+                    return p;
+                }
+            }
+        }
+        let candidates = [
+            PathBuf::from("resources/shaders"),
+            PathBuf::from("src-tauri/resources/shaders"),
+            PathBuf::from("companion-app/src-tauri/resources/shaders"),
+            PathBuf::from(r"d:\TV_app\companion-app\src-tauri\resources\shaders"),
+        ];
+        for c in candidates {
+            if c.exists() {
+                return c;
+            }
+        }
         PathBuf::from("src-tauri/resources/shaders")
     }
 }

@@ -31,9 +31,9 @@ export function SourcesPage({ dict, onToast }: Props) {
   }, []);
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-xl font-bold text-white">{dict.navSources}</h2>
+    <div className="animate-kazumi-in space-y-6">
+      <div className="sticky top-0 z-10 -mx-4 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--m3-border)] bg-[var(--m3-surface)]/85 px-4 pb-3.5 pt-2 backdrop-blur-xl md:-mx-7 md:px-7">
+        <h1 className="text-2xl font-bold tracking-tight text-[var(--m3-text)]">{dict.navSources}</h1>
         <div className="flex gap-2">
           <button
             onClick={async () => {
@@ -41,7 +41,7 @@ export function SourcesPage({ dict, onToast }: Props) {
               await reload();
               onToast(`Updated ${count} source entries from subscriptions`);
             }}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-accent px-3.5 py-2 text-xs font-semibold text-white"
+            className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[var(--m3-accent)] px-4 text-xs font-semibold text-white"
           >
             <RefreshCw className="h-3.5 w-3.5" /> {dict.updateSubsBtn}
           </button>
@@ -51,7 +51,7 @@ export function SourcesPage({ dict, onToast }: Props) {
               await reload();
               onToast("Tested all sources");
             }}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#161b26] px-3.5 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-800"
+            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[var(--m3-border)] bg-[var(--m3-card)] px-4 text-xs font-semibold text-[var(--m3-text)] hover:border-[var(--m3-accent)]"
           >
             <Activity className="h-3.5 w-3.5" /> {dict.testHealthBtn}
           </button>
@@ -59,20 +59,20 @@ export function SourcesPage({ dict, onToast }: Props) {
       </div>
 
       {/* Dynamic Remote Subscriptions */}
-      <div className="space-y-3 rounded-2xl border border-slate-800 bg-[#161b26] p-4">
-        <h3 className="text-sm font-bold text-white">Remote Source Subscriptions (Auto-Updating)</h3>
+      <div className="space-y-3 rounded-3xl border border-[var(--m3-border)] bg-[var(--m3-card)] p-5">
+        <h3 className="text-sm font-bold text-[var(--m3-text)]">Remote Source Subscriptions (Auto-Updating)</h3>
         <div className="flex flex-wrap gap-2">
           <input
             value={subName}
             onChange={(e) => setSubName(e.target.value)}
             placeholder="Subscription Name"
-            className="rounded-xl border border-slate-700 bg-[#0e1117] px-3 py-2 text-xs text-white"
+            className="h-9 rounded-full border border-[var(--m3-border)] bg-[var(--m3-surface)] px-4 text-xs text-[var(--m3-text)]"
           />
           <input
             value={subUrl}
             onChange={(e) => setSubUrl(e.target.value)}
             placeholder="https://example.com/rules-index.json"
-            className="flex-1 rounded-xl border border-slate-700 bg-[#0e1117] px-3 py-2 text-xs text-white"
+            className="h-9 flex-1 rounded-full border border-[var(--m3-border)] bg-[var(--m3-surface)] px-4 text-xs text-[var(--m3-text)]"
           />
           <button
             onClick={async () => {
@@ -82,16 +82,16 @@ export function SourcesPage({ dict, onToast }: Props) {
               setSubUrl("");
               await reload();
             }}
-            className="inline-flex items-center gap-1 rounded-xl bg-accent px-3.5 py-2 text-xs font-semibold text-white"
+            className="inline-flex h-9 items-center gap-1 rounded-full bg-[var(--m3-accent)] px-4 text-xs font-semibold text-white"
           >
             <Plus className="h-3.5 w-3.5" /> {dict.addSubBtn}
           </button>
         </div>
         {subs.map((sb) => (
-          <div key={sb.id} className="flex items-center justify-between rounded-xl bg-[#0e1117] px-3 py-2 text-xs">
+          <div key={sb.id} className="flex items-center justify-between rounded-2xl bg-[var(--m3-surface)] px-4 py-2.5 text-xs">
             <div>
-              <span className="font-bold text-white">{sb.name}</span>{" "}
-              <span className="text-slate-400">({sb.url})</span>
+              <span className="font-bold text-[var(--m3-text)]">{sb.name}</span>{" "}
+              <span className="text-[var(--m3-muted)]">({sb.url})</span>
             </div>
             <button
               onClick={async () => {
@@ -107,19 +107,19 @@ export function SourcesPage({ dict, onToast }: Props) {
       </div>
 
       {/* Add Direct Source */}
-      <div className="space-y-3 rounded-2xl border border-slate-800 bg-[#161b26] p-4">
-        <h3 className="text-sm font-bold text-white">Add Direct Video Source (MacCMS / Jellyfin / WebDAV / HLS)</h3>
-        <div className="grid gap-2 md:grid-cols-4">
+      <div className="space-y-3 rounded-3xl border border-[var(--m3-border)] bg-[var(--m3-card)] p-5">
+        <h3 className="text-sm font-bold text-[var(--m3-text)]">Add Direct Video Source (MacCMS / Jellyfin / WebDAV / HLS)</h3>
+        <div className="grid gap-2.5 md:grid-cols-4">
           <input
             value={srcName}
             onChange={(e) => setSrcName(e.target.value)}
             placeholder="Source Name"
-            className="rounded-xl border border-slate-700 bg-[#0e1117] px-3 py-2 text-xs text-white"
+            className="h-9 rounded-full border border-[var(--m3-border)] bg-[var(--m3-surface)] px-4 text-xs text-[var(--m3-text)]"
           />
           <select
             value={srcKind}
             onChange={(e) => setSrcKind(e.target.value as VideoSource["kind"])}
-            className="rounded-xl border border-slate-700 bg-[#0e1117] px-3 py-2 text-xs text-white"
+            className="h-9 rounded-full border border-[var(--m3-border)] bg-[var(--m3-surface)] px-3 text-xs text-[var(--m3-text)]"
           >
             <option value="maccms_json">MacCMS v10 JSON API</option>
             <option value="jellyfin">Jellyfin / Emby</option>
@@ -130,13 +130,13 @@ export function SourcesPage({ dict, onToast }: Props) {
             value={srcUrl}
             onChange={(e) => setSrcUrl(e.target.value)}
             placeholder="https://api.example.com/api.php/provide/vod/"
-            className="rounded-xl border border-slate-700 bg-[#0e1117] px-3 py-2 text-xs text-white"
+            className="h-9 rounded-full border border-[var(--m3-border)] bg-[var(--m3-surface)] px-4 text-xs text-[var(--m3-text)]"
           />
           <input
             value={srcApiKey}
             onChange={(e) => setSrcApiKey(e.target.value)}
             placeholder="API Key (Jellyfin optional)"
-            className="rounded-xl border border-slate-700 bg-[#0e1117] px-3 py-2 text-xs text-white"
+            className="h-9 rounded-full border border-[var(--m3-border)] bg-[var(--m3-surface)] px-4 text-xs text-[var(--m3-text)]"
           />
         </div>
         <button
@@ -159,21 +159,21 @@ export function SourcesPage({ dict, onToast }: Props) {
             setSrcApiKey("");
             reload();
           }}
-          className="rounded-xl bg-accent px-4 py-2 text-xs font-semibold text-white"
+          className="h-9 rounded-full bg-[var(--m3-accent)] px-5 text-xs font-semibold text-white"
         >
           {dict.addSourceBtn}
         </button>
       </div>
 
       {/* Import Kazumi JSON Rule */}
-      <div className="space-y-2 rounded-2xl border border-slate-800 bg-[#161b26] p-4">
-        <h3 className="text-sm font-bold text-white">{dict.importKazumiBtn}</h3>
+      <div className="space-y-3 rounded-3xl border border-[var(--m3-border)] bg-[var(--m3-card)] p-5">
+        <h3 className="text-sm font-bold text-[var(--m3-text)]">{dict.importKazumiBtn}</h3>
         <textarea
           rows={3}
           value={kazumiRaw}
           onChange={(e) => setKazumiRaw(e.target.value)}
           placeholder='{"api":"1","name":"MySite","baseURL":"https://...","searchURL":"...","searchList":"..."}'
-          className="w-full rounded-xl border border-slate-700 bg-[#0e1117] p-3 font-mono text-xs text-white"
+          className="w-full rounded-2xl border border-[var(--m3-border)] bg-[var(--m3-surface)] p-3 font-mono text-xs text-[var(--m3-text)] outline-none focus:border-[var(--m3-accent)]"
         />
         <button
           onClick={async () => {
@@ -186,7 +186,7 @@ export function SourcesPage({ dict, onToast }: Props) {
               onToast(String(err));
             }
           }}
-          className="rounded-xl bg-pink px-4 py-2 text-xs font-semibold text-white"
+          className="h-9 rounded-full bg-pink px-5 text-xs font-semibold text-white"
         >
           {dict.importKazumiBtn}
         </button>
@@ -197,22 +197,22 @@ export function SourcesPage({ dict, onToast }: Props) {
         {sources.map((s) => (
           <div
             key={s.id}
-            className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-[#161b26] p-3 text-xs"
+            className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[var(--m3-border)] bg-[var(--m3-card)] px-4 py-3 text-xs"
           >
             <div>
-              <span className="font-bold text-white">{s.name}</span>{" "}
-              <span className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] text-slate-300">
+              <span className="font-bold text-[var(--m3-text)]">{s.name}</span>{" "}
+              <span className="rounded-full bg-[var(--m3-card-elev)] px-2 py-0.5 text-[10px] text-[var(--m3-muted)]">
                 {s.kind}
               </span>{" "}
-              <span className="text-slate-400">{s.baseUrl}</span>
+              <span className="text-[var(--m3-muted)]">{s.baseUrl}</span>
               {s.lastLatencyMs !== undefined && (
-                <span className={`ml-2 ${s.lastOk ? "text-emerald-400" : "text-rose-400"}`}>
+                <span className={`ml-2 font-semibold ${s.lastOk ? "text-emerald-400" : "text-rose-400"}`}>
                   {s.lastOk ? `OK ${s.lastLatencyMs}ms` : "Unreachable"}
                 </span>
               )}
             </div>
             <div className="flex items-center gap-3">
-              <label className="flex items-center gap-1 text-slate-300">
+              <label className="flex items-center gap-1.5 text-[var(--m3-muted)]">
                 <input
                   type="checkbox"
                   checked={s.enabled}

@@ -3,21 +3,37 @@ import { api } from "../api/tauri";
 import type { I18nDict } from "../i18n/en";
 import type { AppConfig, Language, LanInfo } from "../types";
 
+export type ThemeMode = "dark" | "light";
+export type AccentScheme = "indigo" | "sakura" | "emerald";
+
 interface Props {
   dict: I18nDict;
   lanInfo: LanInfo | null;
+  themeMode: ThemeMode;
+  accentScheme: AccentScheme;
+  onThemeChange: (m: ThemeMode) => void;
+  onAccentChange: (a: AccentScheme) => void;
   onConfigSaved: (cfg: AppConfig) => void;
   onToast: (msg: string) => void;
 }
 
-export function SettingsPage({ dict, lanInfo, onConfigSaved, onToast }: Props) {
+export function SettingsPage({
+  dict,
+  lanInfo,
+  themeMode,
+  accentScheme,
+  onThemeChange,
+  onAccentChange,
+  onConfigSaved,
+  onToast,
+}: Props) {
   const [cfg, setCfg] = useState<AppConfig | null>(null);
 
   useEffect(() => {
     api.getConfig().then(setCfg).catch(() => {});
   }, []);
 
-  if (!cfg) return <div className="text-sm text-slate-400">Loading...</div>;
+  if (!cfg) return <div className="text-sm text-[var(--m3-muted)]">Loading...</div>;
 
   const save = async () => {
     await api.saveConfig(cfg);
@@ -26,89 +42,137 @@ export function SettingsPage({ dict, lanInfo, onConfigSaved, onToast }: Props) {
   };
 
   return (
-    <div className="max-w-3xl space-y-6">
-      <h2 className="text-xl font-bold text-white">{dict.navSettings}</h2>
+    <div className="animate-kazumi-in max-w-3xl space-y-6 pb-8">
+      <div className="sticky top-0 z-10 -mx-4 border-b border-[var(--m3-border)] bg-[var(--m3-surface)]/85 px-4 pb-3.5 pt-2 backdrop-blur-xl md:-mx-7 md:px-7">
+        <h1 className="text-2xl font-bold tracking-tight text-[var(--m3-text)]">{dict.navSettings}</h1>
+      </div>
 
-      <div className="space-y-4 rounded-2xl border border-slate-800 bg-[#161b26] p-5 text-sm">
+      {/* Kazumi Appearance Card */}
+      <div className="space-y-4 rounded-3xl border border-[var(--m3-border)] bg-[var(--m3-card)] p-5 text-sm">
+        <h3 className="font-bold text-[var(--m3-text)]">Appearance · Kazumi Material 3</h3>
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex gap-2">
+            {(["dark", "light"] as ThemeMode[]).map((m) => (
+              <button
+                key={m}
+                onClick={() => onThemeChange(m)}
+                className={`rounded-full px-4 py-1.5 text-xs font-semibold capitalize transition ${
+                  themeMode === m
+                    ? "bg-[var(--m3-accent)] text-white"
+                    : "bg-[var(--m3-card-elev)] text-[var(--m3-muted)]"
+                }`}
+              >
+                {m}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex items-center gap-2">
+            {(
+              [
+                { id: "indigo", color: "#6c8cff", label: "Indigo" },
+                { id: "sakura", color: "#f472b6", label: "Sakura" },
+                { id: "emerald", color: "#34d399", label: "Emerald" },
+              ] as const
+            ).map((a) => (
+              <button
+                key={a.id}
+                onClick={() => onAccentChange(a.id)}
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition ${
+                  accentScheme === a.id
+                    ? "border-[var(--m3-accent)] bg-[var(--m3-accent-soft)] text-[var(--m3-text)]"
+                    : "border-[var(--m3-border)] bg-[var(--m3-card-elev)] text-[var(--m3-muted)]"
+                }`}
+              >
+                <span className="h-3 w-3 rounded-full" style={{ backgroundColor: a.color }} />
+                {a.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="space-y-5 rounded-3xl border border-[var(--m3-border)] bg-[var(--m3-card)] p-5 text-sm">
         <div className="grid gap-4 md:grid-cols-2">
-          <label className="space-y-1">
-            <span className="text-xs text-slate-400">Language / 語言</span>
+          <label className="space-y-1.5">
+            <span className="text-xs font-medium text-[var(--m3-muted)]">Language / 語言</span>
             <select
               value={cfg.lang}
               onChange={(e) => setCfg({ ...cfg, lang: e.target.value as Language })}
-              className="w-full rounded-xl border border-slate-700 bg-[#0e1117] px-3 py-2 text-white"
+              className="h-10 w-full rounded-2xl border border-[var(--m3-border)] bg-[var(--m3-surface)] px-3 text-[var(--m3-text)]"
             >
               <option value="en">English</option>
               <option value="zh-TW">繁體中文</option>
             </select>
           </label>
-          <label className="space-y-1">
-            <span className="text-xs text-slate-400">Device Role</span>
+          <label className="space-y-1.5">
+            <span className="text-xs font-medium text-[var(--m3-muted)]">Device Role</span>
             <select
               value={cfg.role}
               onChange={(e) => setCfg({ ...cfg, role: e.target.value as "pc" | "phone" })}
-              className="w-full rounded-xl border border-slate-700 bg-[#0e1117] px-3 py-2 text-white"
+              className="h-10 w-full rounded-2xl border border-[var(--m3-border)] bg-[var(--m3-surface)] px-3 text-[var(--m3-text)]"
             >
-              <option value="pc">PC Workstation (Anime4K/FSR Host)</option>
+              <option value="pc">PC Workstation (Anime4K / FSR Host)</option>
               <option value="phone">Phone (Android)</option>
             </select>
           </label>
         </div>
 
         <div className="grid gap-4 md:grid-cols-2">
-          <label className="space-y-1">
-            <span className="text-xs text-slate-400">This Device Name</span>
+          <label className="space-y-1.5">
+            <span className="text-xs font-medium text-[var(--m3-muted)]">This Device Name</span>
             <input
               value={cfg.deviceName}
               onChange={(e) => setCfg({ ...cfg, deviceName: e.target.value })}
-              className="w-full rounded-xl border border-slate-700 bg-[#0e1117] px-3 py-2 text-white"
+              className="h-10 w-full rounded-2xl border border-[var(--m3-border)] bg-[var(--m3-surface)] px-3 text-[var(--m3-text)]"
             />
           </label>
-          <label className="space-y-1">
-            <span className="text-xs text-slate-400">Saved Roku IP</span>
+          <label className="space-y-1.5">
+            <span className="text-xs font-medium text-[var(--m3-muted)]">Saved Roku IP</span>
             <input
               value={cfg.savedRokuIp}
               onChange={(e) => setCfg({ ...cfg, savedRokuIp: e.target.value })}
               placeholder="192.168.1.120"
-              className="w-full rounded-xl border border-slate-700 bg-[#0e1117] px-3 py-2 text-white"
+              className="h-10 w-full rounded-2xl border border-[var(--m3-border)] bg-[var(--m3-surface)] px-3 text-[var(--m3-text)]"
             />
           </label>
         </div>
 
         <div className="grid gap-4 md:grid-cols-2">
-          <label className="space-y-1">
-            <span className="text-xs text-slate-400">PC Companion LAN URL (Auto-detected via beacon)</span>
+          <label className="space-y-1.5">
+            <span className="text-xs font-medium text-[var(--m3-muted)]">PC LAN URL (Auto-detected)</span>
             <input
               value={cfg.peerPcUrl}
               onChange={(e) => setCfg({ ...cfg, peerPcUrl: e.target.value })}
               placeholder="http://192.168.1.50:19800"
-              className="w-full rounded-xl border border-slate-700 bg-[#0e1117] px-3 py-2 text-white"
+              className="h-10 w-full rounded-2xl border border-[var(--m3-border)] bg-[var(--m3-surface)] px-3 text-[var(--m3-text)]"
             />
           </label>
-          <label className="space-y-1">
-            <span className="text-xs text-slate-400">Phone Companion LAN URL (Auto-detected via beacon)</span>
+          <label className="space-y-1.5">
+            <span className="text-xs font-medium text-[var(--m3-muted)]">Phone LAN URL (Auto-detected)</span>
             <input
               value={cfg.peerPhoneUrl}
               onChange={(e) => setCfg({ ...cfg, peerPhoneUrl: e.target.value })}
               placeholder="http://192.168.1.77:19800"
-              className="w-full rounded-xl border border-slate-700 bg-[#0e1117] px-3 py-2 text-white"
+              className="h-10 w-full rounded-2xl border border-[var(--m3-border)] bg-[var(--m3-surface)] px-3 text-[var(--m3-text)]"
             />
           </label>
         </div>
 
-        <div className="space-y-3 border-t border-slate-800 pt-4">
+        <div className="space-y-3 border-t border-[var(--m3-border)] pt-4">
           <div className="flex items-center justify-between">
-            <span className="font-bold text-white">PC Super-Resolution (RTX 4060 / RX 9070 XT)</span>
+            <span className="font-bold text-[var(--m3-text)]">PC Super-Resolution (RTX 4060 / RX 9070 XT)</span>
             <input
               type="checkbox"
               checked={cfg.srEnabled}
               onChange={(e) => setCfg({ ...cfg, srEnabled: e.target.checked })}
+              className="h-4 w-4 accent-[var(--m3-accent)]"
             />
           </div>
           <select
             value={cfg.srPreset}
             onChange={(e) => setCfg({ ...cfg, srPreset: e.target.value as AppConfig["srPreset"] })}
-            className="w-full rounded-xl border border-slate-700 bg-[#0e1117] px-3 py-2 text-white"
+            className="h-10 w-full rounded-2xl border border-[var(--m3-border)] bg-[var(--m3-surface)] px-3 text-[var(--m3-text)]"
           >
             <option value="heavy">{dict.srHeavyDesc}</option>
             <option value="ultra">{dict.srUltraDesc}</option>
@@ -121,43 +185,43 @@ export function SettingsPage({ dict, lanInfo, onConfigSaved, onToast }: Props) {
           </select>
 
           {lanInfo && (
-            <div className="rounded-xl bg-[#0e1117] p-3 text-xs text-slate-300 space-y-1">
-              <div>LAN Server: {lanInfo.lanBaseUrl}</div>
+            <div className="space-y-1 rounded-2xl bg-[var(--m3-surface)] p-3.5 text-xs text-[var(--m3-muted)]">
+              <div>LAN Server: <span className="font-semibold text-[var(--m3-text)]">{lanInfo.lanBaseUrl}</span></div>
               <div>
-                FFmpeg: {lanInfo.srCapabilities.ffmpegAvailable ? "Ready" : "Not found (winget install Gyan.FFmpeg)"} ·{" "}
-                libplacebo Vulkan: {lanInfo.srCapabilities.libplaceboAvailable ? "Yes" : "Fallback"} ·{" "}
-                Encoder: {lanInfo.srCapabilities.gpuEncoder}
+                FFmpeg: <span className="font-semibold text-emerald-400">{lanInfo.srCapabilities.ffmpegAvailable ? "Ready" : "Missing"}</span> ·{" "}
+                libplacebo Vulkan: <span className="font-semibold text-[var(--m3-text)]">{lanInfo.srCapabilities.libplaceboAvailable ? "Yes" : "Fallback"}</span> ·{" "}
+                Encoder: <span className="font-semibold text-[var(--m3-accent)]">{lanInfo.srCapabilities.gpuEncoder}</span>
               </div>
             </div>
           )}
         </div>
 
-        <div className="space-y-3 border-t border-slate-800 pt-4">
-          <label className="block space-y-1">
-            <span className="text-xs text-slate-400">Bangumi Personal Access Token (Direct api.bgm.tv)</span>
+        <div className="space-y-3 border-t border-[var(--m3-border)] pt-4">
+          <label className="block space-y-1.5">
+            <span className="text-xs font-medium text-[var(--m3-muted)]">Bangumi Personal Access Token (Direct api.bgm.tv)</span>
             <input
               type="password"
               value={cfg.bgmToken}
               onChange={(e) => setCfg({ ...cfg, bgmToken: e.target.value })}
-              className="w-full rounded-xl border border-slate-700 bg-[#0e1117] px-3 py-2 text-white"
+              className="h-10 w-full rounded-2xl border border-[var(--m3-border)] bg-[var(--m3-surface)] px-3 text-[var(--m3-text)]"
             />
           </label>
           <div className="grid gap-4 md:grid-cols-2">
-            <label className="space-y-1">
-              <span className="text-xs text-slate-400">DandanPlay AppId (Optional)</span>
+            <label className="space-y-1.5">
+              <span className="text-xs font-medium text-[var(--m3-muted)]">DandanPlay AppId (Optional)</span>
               <input
                 value={cfg.dandanAppId}
                 onChange={(e) => setCfg({ ...cfg, dandanAppId: e.target.value })}
-                className="w-full rounded-xl border border-slate-700 bg-[#0e1117] px-3 py-2 text-white"
+                className="h-10 w-full rounded-2xl border border-[var(--m3-border)] bg-[var(--m3-surface)] px-3 text-[var(--m3-text)]"
               />
             </label>
-            <label className="space-y-1">
-              <span className="text-xs text-slate-400">DandanPlay AppSecret (Optional)</span>
+            <label className="space-y-1.5">
+              <span className="text-xs font-medium text-[var(--m3-muted)]">DandanPlay AppSecret (Optional)</span>
               <input
                 type="password"
                 value={cfg.dandanAppSecret}
                 onChange={(e) => setCfg({ ...cfg, dandanAppSecret: e.target.value })}
-                className="w-full rounded-xl border border-slate-700 bg-[#0e1117] px-3 py-2 text-white"
+                className="h-10 w-full rounded-2xl border border-[var(--m3-border)] bg-[var(--m3-surface)] px-3 text-[var(--m3-text)]"
               />
             </label>
           </div>
@@ -165,7 +229,7 @@ export function SettingsPage({ dict, lanInfo, onConfigSaved, onToast }: Props) {
 
         <button
           onClick={save}
-          className="rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-white hover:opacity-90"
+          className="h-10 rounded-full bg-[var(--m3-accent)] px-6 text-sm font-semibold text-white shadow-sm hover:opacity-90"
         >
           {dict.saveSettings}
         </button>

@@ -53,13 +53,15 @@ export function RemotePage({ dict, lanInfo, onToast }: Props) {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-xl font-bold text-white">{dict.navRemote} — Sharp TX-LJ222K</h2>
+    <div className="animate-kazumi-in space-y-6">
+      <div className="sticky top-0 z-10 -mx-4 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--m3-border)] bg-[var(--m3-surface)]/85 px-4 pb-3.5 pt-2 backdrop-blur-xl md:-mx-7 md:px-7">
+        <h1 className="text-2xl font-bold tracking-tight text-[var(--m3-text)]">
+          {dict.navRemote} · Sharp TX-LJ222K
+        </h1>
         <button
           onClick={scan}
           disabled={scanning}
-          className="inline-flex items-center gap-2 rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-white hover:opacity-90"
+          className="inline-flex h-10 items-center gap-2 rounded-full bg-[var(--m3-accent)] px-5 text-xs font-semibold text-white shadow-sm hover:opacity-90"
         >
           <RefreshCw className={`h-4 w-4 ${scanning ? "animate-spin" : ""}`} />
           {dict.discoverProjectors}
@@ -82,81 +84,82 @@ export function RemotePage({ dict, lanInfo, onToast }: Props) {
                 setCfg(next);
                 await api.saveConfig(next);
               }}
-              className="flex items-center justify-between rounded-2xl border border-slate-700 bg-[#161b26] p-4 text-left hover:border-accent"
+              className="flex items-center justify-between rounded-2xl border border-[var(--m3-border)] bg-[var(--m3-card)] p-4 text-left transition hover:border-[var(--m3-accent)]"
             >
               <div>
-                <div className="font-bold text-white">{d.friendlyName}</div>
-                <div className="text-xs text-slate-400">
+                <div className="font-bold text-[var(--m3-text)]">{d.friendlyName}</div>
+                <div className="text-xs text-[var(--m3-muted)]">
                   {d.modelName} ({d.modelNumber}) · {d.ip} · {d.powerMode}
                 </div>
               </div>
-              <Tv className="h-5 w-5 text-accent" />
+              <Tv className="h-5 w-5 text-[var(--m3-accent)]" />
             </button>
           ))}
         </div>
       )}
 
       <div className="grid gap-6 md:grid-cols-2">
-        {/* D-Pad Remote */}
-        <div className="space-y-4 rounded-2xl border border-slate-800 bg-[#161b26] p-5">
+        {/* Tactile D-Pad Remote */}
+        <div className="space-y-5 rounded-3xl border border-[var(--m3-border)] bg-[var(--m3-card)] p-6">
           <div className="flex items-center justify-between">
-            <span className="text-sm font-bold text-slate-200">
-              {cfg?.savedRokuName || "Sharp TX-LJ222K"} ({activeIp || "Not paired"})
+            <span className="text-sm font-bold text-[var(--m3-text)]">
+              {cfg?.savedRokuName || "Sharp TX-LJ222K"}{" "}
+              <span className="text-xs font-normal text-[var(--m3-muted)]">({activeIp || "Not paired"})</span>
             </span>
             <div className="flex gap-2">
               <button
                 onClick={() => key("PowerOn")}
-                className="inline-flex items-center gap-1 rounded-xl bg-emerald-600/20 px-3 py-1.5 text-xs font-semibold text-emerald-300"
+                className="inline-flex h-8 items-center gap-1 rounded-full bg-emerald-500/15 px-3 text-xs font-semibold text-emerald-400"
               >
                 <Power className="h-3.5 w-3.5" /> On
               </button>
               <button
                 onClick={() => key("PowerOff")}
-                className="inline-flex items-center gap-1 rounded-xl bg-rose-600/20 px-3 py-1.5 text-xs font-semibold text-rose-300"
+                className="inline-flex h-8 items-center gap-1 rounded-full bg-rose-500/15 px-3 text-xs font-semibold text-rose-400"
               >
                 <Power className="h-3.5 w-3.5" /> Off
               </button>
             </div>
           </div>
 
-          <div className="mx-auto grid w-48 grid-cols-3 gap-2">
-            <button onClick={() => key("Back")} className="rounded-xl bg-slate-800 p-3 text-xs font-bold">
+          <div className="mx-auto grid w-52 grid-cols-3 gap-2.5">
+            <button onClick={() => key("Back")} className="rounded-2xl bg-[var(--m3-card-elev)] p-3 text-xs font-bold hover:opacity-80">
               Back
             </button>
-            <button onClick={() => key("Up")} className="flex justify-center rounded-xl bg-slate-800 p-3">
+            <button onClick={() => key("Up")} className="flex justify-center rounded-2xl bg-[var(--m3-card-elev)] p-3 hover:opacity-80">
               <ArrowUp className="h-5 w-5" />
             </button>
-            <button onClick={() => key("Home")} className="flex justify-center rounded-xl bg-slate-800 p-3">
+            <button onClick={() => key("Home")} className="flex justify-center rounded-2xl bg-[var(--m3-card-elev)] p-3 hover:opacity-80">
               <Home className="h-5 w-5" />
             </button>
-            <button onClick={() => key("Left")} className="flex justify-center rounded-xl bg-slate-800 p-3">
+            <button onClick={() => key("Left")} className="flex justify-center rounded-2xl bg-[var(--m3-card-elev)] p-3 hover:opacity-80">
               <ArrowLeft className="h-5 w-5" />
             </button>
-            <button onClick={() => key("Select")} className="rounded-xl bg-accent p-3 text-xs font-bold text-white">
+            <button onClick={() => key("Select")} className="rounded-full bg-[var(--m3-accent)] p-3 text-xs font-bold text-white shadow-md hover:opacity-90">
               OK
             </button>
-            <button onClick={() => key("Right")} className="flex justify-center rounded-xl bg-slate-800 p-3">
+            <button onClick={() => key("Right")} className="flex justify-center rounded-2xl bg-[var(--m3-card-elev)] p-3 hover:opacity-80">
               <ArrowRight className="h-5 w-5" />
             </button>
-            <button onClick={() => key("Rev")} className="rounded-xl bg-slate-800 p-3 text-xs">
+            <button onClick={() => key("Rev")} className="rounded-2xl bg-[var(--m3-card-elev)] p-3 text-xs hover:opacity-80">
               Rev
             </button>
-            <button onClick={() => key("Down")} className="flex justify-center rounded-xl bg-slate-800 p-3">
+            <button onClick={() => key("Down")} className="flex justify-center rounded-2xl bg-[var(--m3-card-elev)] p-3 hover:opacity-80">
               <ArrowDown className="h-5 w-5" />
             </button>
-            <button onClick={() => key("Fwd")} className="rounded-xl bg-slate-800 p-3 text-xs">
+            <button onClick={() => key("Fwd")} className="rounded-2xl bg-[var(--m3-card-elev)] p-3 text-xs hover:opacity-80">
               Fwd
             </button>
           </div>
 
           <div className="flex justify-center gap-2">
-            <button onClick={() => key("Play")} className="rounded-xl bg-slate-800 px-4 py-2 text-xs font-semibold">
+            <button onClick={() => key("Play")} className="rounded-full bg-[var(--m3-card-elev)] px-4 py-2 text-xs font-semibold">
               Play/Pause
             </button>
-            <button onClick={() => key("VolumeDown")} className="rounded-xl bg-slate-800 px-4 py-2 text-xs">
+            <button onClick={() => key("VolumeDown")} className="rounded-full bg-[var(--m3-card-elev)] px-4 py-2 text-xs">
               Vol -
             </button>
-            <button onClick={() => key("VolumeUp")} className="rounded-xl bg-slate-800 px-4 py-2 text-xs">
+            <button onClick={() => key("VolumeUp")} className="rounded-full bg-[var(--m3-card-elev)] px-4 py-2 text-xs">
               Vol +
             </button>
           </div>
@@ -175,31 +178,31 @@ export function RemotePage({ dict, lanInfo, onToast }: Props) {
               value={textInput}
               onChange={(e) => setTextInput(e.target.value)}
               placeholder="Send keyboard text to Roku..."
-              className="flex-1 rounded-xl border border-slate-700 bg-[#0e1117] px-3 py-2 text-xs text-white"
+              className="h-9 flex-1 rounded-full border border-[var(--m3-border)] bg-[var(--m3-surface)] px-4 text-xs text-[var(--m3-text)] outline-none focus:border-[var(--m3-accent)]"
             />
-            <button type="submit" className="rounded-xl bg-accent px-4 py-2 text-xs font-semibold text-white">
+            <button type="submit" className="h-9 rounded-full bg-[var(--m3-accent)] px-4 text-xs font-semibold text-white">
               Send
             </button>
           </form>
         </div>
 
         {/* Config Sync + Desktop Sideload Deployer */}
-        <div className="space-y-4 rounded-2xl border border-slate-800 bg-[#161b26] p-5">
-          <h3 className="text-sm font-bold text-white">Pairing & Deployment</h3>
+        <div className="space-y-4 rounded-3xl border border-[var(--m3-border)] bg-[var(--m3-card)] p-6">
+          <h3 className="text-sm font-bold text-[var(--m3-text)]">Pairing & Deployment</h3>
           <button
             onClick={async () => {
               if (!activeIp) return onToast("Pair projector IP first.");
               await api.rokuSyncConfig(activeIp);
               onToast("Synced LAN URLs, tokens & sources to Sharp TX-LJ222K!");
             }}
-            className="w-full rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-white hover:opacity-90"
+            className="h-10 w-full rounded-full bg-[var(--m3-accent)] px-4 text-sm font-semibold text-white shadow-sm hover:opacity-90"
           >
             {dict.syncConfigBtn}
           </button>
 
           {!lanInfo?.isAndroid && (
-            <div className="space-y-2.5 border-t border-slate-800 pt-4">
-              <div className="text-xs font-semibold text-slate-300">
+            <div className="space-y-3 border-t border-[var(--m3-border)] pt-4">
+              <div className="text-xs font-semibold text-[var(--m3-muted)]">
                 Developer Mode Sideload (Username: rokudev)
               </div>
               <input
@@ -207,7 +210,7 @@ export function RemotePage({ dict, lanInfo, onToast }: Props) {
                 value={devPassword}
                 onChange={(e) => setDevPassword(e.target.value)}
                 placeholder="Roku Developer Mode Password"
-                className="w-full rounded-xl border border-slate-700 bg-[#0e1117] px-3 py-2 text-xs text-white"
+                className="h-10 w-full rounded-full border border-[var(--m3-border)] bg-[var(--m3-surface)] px-4 text-xs text-[var(--m3-text)] outline-none focus:border-[var(--m3-accent)]"
               />
               <button
                 onClick={async () => {
@@ -221,7 +224,7 @@ export function RemotePage({ dict, lanInfo, onToast }: Props) {
                     onToast(String(err));
                   }
                 }}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-pink px-4 py-2.5 text-sm font-semibold text-white hover:opacity-90"
+                className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-full bg-pink px-4 text-sm font-semibold text-white shadow-sm hover:opacity-90"
               >
                 <Upload className="h-4 w-4" /> {dict.deployRokuBtn}
               </button>

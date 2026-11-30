@@ -60,6 +60,15 @@ async fn fetch_trending(state: State<'_, Arc<AppState>>) -> Result<Vec<AnimeSubj
 }
 
 #[tauri::command]
+async fn fetch_by_tag(
+    state: State<'_, Arc<AppState>>,
+    tag: String,
+) -> Result<Vec<AnimeSubject>, String> {
+    let token = state.store.read().await.config.bgm_token.clone();
+    sources::bgm_by_tag(&state.http_client, &tag, &token).await
+}
+
+#[tauri::command]
 async fn fetch_calendar(state: State<'_, Arc<AppState>>) -> Result<Vec<CalendarDay>, String> {
     let token = state.store.read().await.config.bgm_token.clone();
     sources::bgm_calendar(&state.http_client, &token).await
@@ -480,7 +489,22 @@ async fn roku_deploy_channel(
     {
         let dir = channel_dir
             .map(std::path::PathBuf::from)
-            .unwrap_or_else(|| std::path::PathBuf::from("../roku-channel"));
+            .unwrap_or_else(|| {
+                let mut candidates = vec![
+                    std::path::PathBuf::from("../roku-channel"),
+                    std::path::PathBuf::from("roku-channel"),
+                    std::path::PathBuf::from(r"d:\TV_app\roku-channel"),
+                ];
+                if let Ok(exe) = std::env::current_exe() {
+                    if let Some(p) = exe.parent() {
+                        candidates.insert(0, p.join("roku-channel"));
+                    }
+                }
+                candidates
+                    .into_iter()
+                    .find(|c| c.join("manifest").exists())
+                    .unwrap_or_else(|| std::path::PathBuf::from("../roku-channel"))
+            });
         if !dir.join("manifest").exists() {
             return Err(format!("Could not find roku-channel/manifest at {}", dir.display()));
         }
@@ -531,6 +555,7 @@ pub fn run() {
             get_lan_info,
             get_sr_capabilities,
             fetch_trending,
+            fetch_by_tag,
             fetch_calendar,
             search_bangumi,
             fetch_subject_detail,

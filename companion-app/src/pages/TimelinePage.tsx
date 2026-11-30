@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { api } from "../api/tauri";
+import { AnimeCard, AnimeCardSkeleton } from "../components/AnimeCard";
 import type { I18nDict } from "../i18n/en";
 import type { AnimeSubject, CalendarDay } from "../types";
 
@@ -10,7 +11,7 @@ interface Props {
 
 export function TimelinePage({ dict, onSelectAnime }: Props) {
   const [days, setDays] = useState<CalendarDay[]>([]);
-  const [activeDay, setActiveDay] = useState(0);
+  const [activeDay, setActiveDay] = useState((new Date().getDay() + 6) % 7);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -18,8 +19,6 @@ export function TimelinePage({ dict, onSelectAnime }: Props) {
       .fetchCalendar()
       .then((res) => {
         setDays(res);
-        const jsDay = (new Date().getDay() + 6) % 7;
-        if (jsDay < res.length) setActiveDay(jsDay);
       })
       .finally(() => setLoading(false));
   }, []);
@@ -27,48 +26,34 @@ export function TimelinePage({ dict, onSelectAnime }: Props) {
   const currentItems = days[activeDay]?.items || [];
 
   return (
-    <div className="space-y-4">
-      <h2 className="text-xl font-bold text-white">{dict.navTimeline}</h2>
-      <div className="flex flex-wrap gap-2">
-        {dict.weekdays.map((label, idx) => (
-          <button
-            key={label}
-            onClick={() => setActiveDay(idx)}
-            className={`rounded-xl px-4 py-2 text-sm font-semibold transition ${
-              activeDay === idx
-                ? "bg-accent text-white"
-                : "bg-[#161b26] text-slate-300 hover:bg-slate-800"
-            }`}
-          >
-            {label}
-          </button>
-        ))}
+    <div className="animate-kazumi-in space-y-5">
+      <div className="sticky top-0 z-10 -mx-4 border-b border-[var(--m3-border)] bg-[var(--m3-surface)]/85 px-4 pb-3.5 pt-2 backdrop-blur-xl md:-mx-7 md:px-7">
+        <h1 className="text-2xl font-bold tracking-tight text-[var(--m3-text)]">
+          {dict.navTimeline}
+        </h1>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {dict.weekdays.map((label, idx) => (
+            <button
+              key={label}
+              onClick={() => setActiveDay(idx)}
+              className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all ${
+                activeDay === idx
+                  ? "bg-[var(--m3-accent)] text-white shadow-sm"
+                  : "border border-[var(--m3-border)] bg-[var(--m3-card)] text-[var(--m3-muted)] hover:bg-[var(--m3-card-elev)] hover:text-[var(--m3-text)]"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
       </div>
 
-      {loading && <div className="text-sm text-slate-400">Loading...</div>}
-
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-        {currentItems.map((item) => (
-          <button
-            key={item.id}
-            onClick={() => onSelectAnime(item)}
-            className="flex flex-col overflow-hidden rounded-2xl border border-slate-800 bg-[#161b26] text-left hover:border-accent"
-          >
-            <div className="relative aspect-[3/4] w-full bg-slate-900">
-              {item.poster && (
-                <img src={item.poster} alt={item.title} className="h-full w-full object-cover" />
-              )}
-              {item.score && item.score !== "0.0" && (
-                <span className="absolute right-2 top-2 rounded-lg bg-black/75 px-2 py-0.5 text-xs font-bold text-amber-300">
-                  ★ {item.score}
-                </span>
-              )}
-            </div>
-            <div className="p-2.5 text-sm font-semibold text-slate-100 line-clamp-2">
-              {item.title}
-            </div>
-          </button>
-        ))}
+      <div className="kazumi-grid">
+        {loading
+          ? Array.from({ length: 12 }).map((_, i) => <AnimeCardSkeleton key={i} />)
+          : currentItems.map((item) => (
+              <AnimeCard key={item.id} item={item} onClick={() => onSelectAnime(item)} />
+            ))}
       </div>
     </div>
   );

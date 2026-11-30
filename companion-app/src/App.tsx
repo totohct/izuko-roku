@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Calendar, Download, Flame, Heart, History, Layers, Search, Settings, Tv } from "lucide-react";
+import { Calendar, Download, Flame, Heart, History, Layers, Moon, Search, Settings, Sun, Tv } from "lucide-react";
 import { api } from "./api/tauri";
 import { PhoneOfflineModal } from "./components/PhoneOfflineModal";
 import { ProjectorUnreachableModal } from "./components/ProjectorUnreachableModal";
@@ -13,7 +13,7 @@ import { PlayerPage } from "./pages/PlayerPage";
 import { PopularPage } from "./pages/PopularPage";
 import { RemotePage } from "./pages/RemotePage";
 import { SearchPage } from "./pages/SearchPage";
-import { SettingsPage } from "./pages/SettingsPage";
+import { SettingsPage, type AccentScheme, type ThemeMode } from "./pages/SettingsPage";
 import { SourcesPage } from "./pages/SourcesPage";
 import { TimelinePage } from "./pages/TimelinePage";
 import type { ActivePlayerContext, AnimeSubject, AppConfig, Language, LanInfo } from "./types";
@@ -23,6 +23,12 @@ type TabId = "popular" | "timeline" | "search" | "collect" | "history" | "downlo
 export function App() {
   const [tab, setTab] = useState<TabId>("popular");
   const [lang, setLang] = useState<Language>("en");
+  const [themeMode, setThemeMode] = useState<ThemeMode>(
+    () => (localStorage.getItem("izuko_theme") as ThemeMode) || "dark"
+  );
+  const [accentScheme, setAccentScheme] = useState<AccentScheme>(
+    () => (localStorage.getItem("izuko_accent") as AccentScheme) || "indigo"
+  );
   const [cfg, setCfg] = useState<AppConfig | null>(null);
   const [lanInfo, setLanInfo] = useState<LanInfo | null>(null);
   const [selectedAnime, setSelectedAnime] = useState<AnimeSubject | null>(null);
@@ -45,6 +51,16 @@ export function App() {
 
   const dict = lang === "zh-TW" ? zhTW : en;
 
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", themeMode);
+    localStorage.setItem("izuko_theme", themeMode);
+  }, [themeMode]);
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-accent", accentScheme);
+    localStorage.setItem("izuko_accent", accentScheme);
+  }, [accentScheme]);
+
   const refreshLan = () => {
     api.getLanInfo().then(setLanInfo).catch(() => {});
   };
@@ -65,15 +81,15 @@ export function App() {
   };
 
   const navItems: { id: TabId; label: string; icon: React.ReactNode }[] = [
-    { id: "popular", label: dict.navPopular, icon: <Flame className="h-4 w-4" /> },
-    { id: "timeline", label: dict.navTimeline, icon: <Calendar className="h-4 w-4" /> },
-    { id: "search", label: dict.navSearch, icon: <Search className="h-4 w-4" /> },
-    { id: "collect", label: dict.navCollect, icon: <Heart className="h-4 w-4" /> },
-    { id: "history", label: dict.navHistory, icon: <History className="h-4 w-4" /> },
-    { id: "downloads", label: dict.navDownloads, icon: <Download className="h-4 w-4" /> },
-    { id: "remote", label: dict.navRemote, icon: <Tv className="h-4 w-4" /> },
-    { id: "sources", label: dict.navSources, icon: <Layers className="h-4 w-4" /> },
-    { id: "settings", label: dict.navSettings, icon: <Settings className="h-4 w-4" /> },
+    { id: "popular", label: dict.navPopular, icon: <Flame className="h-[18px] w-[18px]" /> },
+    { id: "timeline", label: dict.navTimeline, icon: <Calendar className="h-[18px] w-[18px]" /> },
+    { id: "search", label: dict.navSearch, icon: <Search className="h-[18px] w-[18px]" /> },
+    { id: "collect", label: dict.navCollect, icon: <Heart className="h-[18px] w-[18px]" /> },
+    { id: "history", label: dict.navHistory, icon: <History className="h-[18px] w-[18px]" /> },
+    { id: "downloads", label: dict.navDownloads, icon: <Download className="h-[18px] w-[18px]" /> },
+    { id: "remote", label: dict.navRemote, icon: <Tv className="h-[18px] w-[18px]" /> },
+    { id: "sources", label: dict.navSources, icon: <Layers className="h-[18px] w-[18px]" /> },
+    { id: "settings", label: dict.navSettings, icon: <Settings className="h-[18px] w-[18px]" /> },
   ];
 
   const pcOnline = Boolean(
@@ -87,44 +103,74 @@ export function App() {
   );
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#0e1117] text-slate-100 md:flex-row">
-      {/* Desktop Kazumi Side Rail */}
-      <aside className="hidden w-56 shrink-0 flex-col border-r border-slate-800 bg-[#121620] p-4 md:flex">
-        <div className="mb-6 px-2">
-          <div className="text-lg font-extrabold tracking-tight text-accent">{dict.appTitle}</div>
-          <div className="mt-2 flex flex-wrap gap-1.5 text-[10px]">
-            <span className={`rounded px-2 py-0.5 ${pcOnline ? "bg-emerald-500/20 text-emerald-300" : "bg-slate-800 text-slate-400"}`}>
-              {pcOnline ? dict.pcOnline : dict.pcOffline}
+    <div className="flex h-screen w-screen flex-col overflow-hidden bg-[var(--m3-rail)] text-[var(--m3-text)] md:flex-row">
+      {/* Slim Kazumi Material 3 NavigationRail (Desktop) */}
+      <aside className="hidden w-[82px] shrink-0 flex-col items-center justify-between py-4 md:flex">
+        <div className="flex w-full flex-col items-center gap-1.5">
+          <div
+            className="mb-3 flex h-10 w-10 items-center justify-center rounded-2xl bg-[var(--m3-accent)] text-sm font-black text-white shadow-md"
+            title={dict.appTitle}
+          >
+            IZ
+          </div>
+
+          {navItems.map((n) => {
+            const active = tab === n.id && !selectedAnime && !playerCtx;
+            return (
+              <button
+                key={n.id}
+                onClick={() => {
+                  setPlayerCtx(null);
+                  setSelectedAnime(null);
+                  setTab(n.id);
+                }}
+                className="group flex w-full flex-col items-center gap-1 py-1 focus:outline-none"
+              >
+                <div
+                  className={`flex h-8 w-14 items-center justify-center rounded-full transition-all duration-200 ${
+                    active
+                      ? "bg-[var(--m3-pill-bg)] text-[var(--m3-accent)] shadow-sm"
+                      : "text-[var(--m3-muted)] group-hover:bg-[var(--m3-card)] group-hover:text-[var(--m3-text)]"
+                  }`}
+                >
+                  {n.icon}
+                </div>
+                <span
+                  className={`max-w-[74px] truncate text-[11px] font-medium tracking-tight ${
+                    active ? "font-semibold text-[var(--m3-text)]" : "text-[var(--m3-muted)]"
+                  }`}
+                >
+                  {n.label}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Bottom Status Dots + Quick Theme Toggle */}
+        <div className="flex flex-col items-center gap-2.5">
+          <div className="flex flex-col items-center gap-1 text-[10px] text-[var(--m3-muted)]">
+            <span className="inline-flex items-center gap-1" title={pcOnline ? dict.pcOnline : dict.pcOffline}>
+              <span className={`h-2 w-2 rounded-full ${pcOnline ? "bg-emerald-400" : "bg-slate-600"}`} />
+              PC
             </span>
-            <span className={`rounded px-2 py-0.5 ${phoneOnline ? "bg-emerald-500/20 text-emerald-300" : "bg-slate-800 text-slate-400"}`}>
-              {phoneOnline ? dict.phoneOnline : dict.phoneOffline}
+            <span className="inline-flex items-center gap-1" title={phoneOnline ? dict.phoneOnline : dict.phoneOffline}>
+              <span className={`h-2 w-2 rounded-full ${phoneOnline ? "bg-emerald-400" : "bg-slate-600"}`} />
+              PH
             </span>
           </div>
+          <button
+            onClick={() => setThemeMode((m) => (m === "dark" ? "light" : "dark"))}
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--m3-border)] bg-[var(--m3-card)] text-[var(--m3-muted)] transition hover:text-[var(--m3-text)]"
+            title="Toggle Dark / Light"
+          >
+            {themeMode === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+          </button>
         </div>
-        <nav className="flex-1 space-y-1">
-          {navItems.map((n) => (
-            <button
-              key={n.id}
-              onClick={() => {
-                setPlayerCtx(null);
-                setSelectedAnime(null);
-                setTab(n.id);
-              }}
-              className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition ${
-                tab === n.id && !selectedAnime && !playerCtx
-                  ? "bg-accent text-white"
-                  : "text-slate-300 hover:bg-slate-800"
-              }`}
-            >
-              {n.icon}
-              <span>{n.label}</span>
-            </button>
-          ))}
-        </nav>
       </aside>
 
-      {/* Main Content */}
-      <main className="flex-1 overflow-y-auto p-4 pb-24 md:p-6 md:pb-6">
+      {/* Main Rounded Elevated Kazumi Content Surface */}
+      <main className="flex-1 overflow-y-auto bg-[var(--m3-surface)] px-4 pb-24 pt-2 shadow-2xl md:mt-2 md:rounded-tl-[28px] md:border-l md:border-t md:border-[var(--m3-border)] md:px-7 md:pb-8">
         {playerCtx ? (
           <PlayerPage
             context={playerCtx}
@@ -151,7 +197,13 @@ export function App() {
           />
         ) : (
           <>
-            {tab === "popular" && <PopularPage dict={dict} onSelectAnime={setSelectedAnime} />}
+            {tab === "popular" && (
+              <PopularPage
+                dict={dict}
+                onSelectAnime={setSelectedAnime}
+                onQuickSearch={() => setTab("search")}
+              />
+            )}
             {tab === "timeline" && <TimelinePage dict={dict} onSelectAnime={setSelectedAnime} />}
             {tab === "search" && <SearchPage dict={dict} onSelectAnime={setSelectedAnime} />}
             {tab === "collect" && <CollectPage dict={dict} onSelectAnime={setSelectedAnime} />}
@@ -170,6 +222,10 @@ export function App() {
               <SettingsPage
                 dict={dict}
                 lanInfo={lanInfo}
+                themeMode={themeMode}
+                accentScheme={accentScheme}
+                onThemeChange={setThemeMode}
+                onAccentChange={setAccentScheme}
                 onConfigSaved={(next) => {
                   setCfg(next);
                   setLang(next.lang);
@@ -182,42 +238,57 @@ export function App() {
         )}
       </main>
 
-      {/* Mobile Bottom Nav (Android) */}
-      <nav className="fixed bottom-0 left-0 right-0 z-30 flex justify-around border-t border-slate-800 bg-[#121620] py-2 md:hidden">
-        {navItems.slice(0, 6).map((n) => (
-          <button
-            key={n.id}
-            onClick={() => {
-              setPlayerCtx(null);
-              setSelectedAnime(null);
-              setTab(n.id);
-            }}
-            className={`flex flex-col items-center gap-0.5 px-2 py-1 text-[10px] ${
-              tab === n.id ? "text-accent" : "text-slate-400"
-            }`}
-          >
-            {n.icon}
-            <span>{n.label}</span>
-          </button>
-        ))}
+      {/* Mobile Material 3 Bottom NavigationBar */}
+      <nav className="fixed bottom-0 left-0 right-0 z-30 flex justify-around border-t border-[var(--m3-border)] bg-[var(--m3-rail)]/95 py-2 backdrop-blur-lg md:hidden">
+        {navItems.slice(0, 5).map((n) => {
+          const active = tab === n.id;
+          return (
+            <button
+              key={n.id}
+              onClick={() => {
+                setPlayerCtx(null);
+                setSelectedAnime(null);
+                setTab(n.id);
+              }}
+              className="flex flex-col items-center gap-1 px-2 py-0.5 text-[10px]"
+            >
+              <div
+                className={`flex h-7 w-12 items-center justify-center rounded-full ${
+                  active ? "bg-[var(--m3-pill-bg)] text-[var(--m3-accent)]" : "text-[var(--m3-muted)]"
+                }`}
+              >
+                {n.icon}
+              </div>
+              <span className={active ? "font-semibold text-[var(--m3-text)]" : "text-[var(--m3-muted)]"}>
+                {n.label}
+              </span>
+            </button>
+          );
+        })}
         <button
           onClick={() => {
             setPlayerCtx(null);
             setSelectedAnime(null);
             setTab(tab === "remote" ? "settings" : "remote");
           }}
-          className={`flex flex-col items-center gap-0.5 px-2 py-1 text-[10px] ${
-            tab === "remote" || tab === "settings" ? "text-accent" : "text-slate-400"
-          }`}
+          className="flex flex-col items-center gap-1 px-2 py-0.5 text-[10px]"
         >
-          <Tv className="h-4 w-4" />
-          <span>{dict.navRemote}</span>
+          <div
+            className={`flex h-7 w-12 items-center justify-center rounded-full ${
+              tab === "remote" || tab === "settings"
+                ? "bg-[var(--m3-pill-bg)] text-[var(--m3-accent)]"
+                : "text-[var(--m3-muted)]"
+            }`}
+          >
+            <Tv className="h-[18px] w-[18px]" />
+          </div>
+          <span className="text-[var(--m3-muted)]">{dict.navRemote}</span>
         </button>
       </nav>
 
       {/* Toast */}
       {toast && (
-        <div className="fixed right-4 top-4 z-50 rounded-xl border border-slate-700 bg-[#1c2333] px-4 py-2.5 text-sm font-medium text-white shadow-xl">
+        <div className="fixed right-5 top-5 z-50 rounded-full border border-[var(--m3-border)] bg-[var(--m3-card-elev)] px-5 py-2.5 text-xs font-semibold text-[var(--m3-text)] shadow-2xl">
           {toast}
         </div>
       )}

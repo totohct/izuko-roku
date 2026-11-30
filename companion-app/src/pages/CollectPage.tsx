@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { api } from "../api/tauri";
+import { AnimeCard } from "../components/AnimeCard";
 import type { I18nDict } from "../i18n/en";
 import type { AnimeSubject, FavoriteItem } from "../types";
 
@@ -16,38 +17,31 @@ export function CollectPage({ dict, onSelectAnime }: Props) {
   }, []);
 
   return (
-    <div className="space-y-4">
-      <h2 className="text-xl font-bold text-white">{dict.navCollect}</h2>
+    <div className="animate-kazumi-in space-y-5">
+      <div className="sticky top-0 z-10 -mx-4 border-b border-[var(--m3-border)] bg-[var(--m3-surface)]/85 px-4 pb-3.5 pt-2 backdrop-blur-xl md:-mx-7 md:px-7">
+        <h1 className="text-2xl font-bold tracking-tight text-[var(--m3-text)]">{dict.navCollect}</h1>
+      </div>
+
       {items.length === 0 ? (
-        <div className="rounded-xl border border-slate-800 bg-[#161b26] p-6 text-sm text-slate-400">
+        <div className="rounded-2xl border border-[var(--m3-border)] bg-[var(--m3-card)] p-8 text-center text-sm text-[var(--m3-muted)]">
           No collected anime yet.
         </div>
       ) : (
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-          {items.map((fav) => (
-            <button
-              key={fav.subjectId}
-              onClick={() =>
-                onSelectAnime({
-                  id: fav.subjectId,
-                  title: fav.title,
-                  originalTitle: fav.originalTitle,
-                  poster: fav.poster,
-                  score: fav.score,
-                  summary: fav.summary,
-                  date: "",
-                  eps: 0,
-                  tags: [],
-                })
-              }
-              className="flex flex-col overflow-hidden rounded-2xl border border-slate-800 bg-[#161b26] text-left hover:border-accent"
-            >
-              <div className="aspect-[3/4] w-full bg-slate-900">
-                {fav.poster && <img src={fav.poster} alt={fav.title} className="h-full w-full object-cover" />}
-              </div>
-              <div className="p-2.5 text-sm font-semibold text-slate-100 line-clamp-2">{fav.title}</div>
-            </button>
-          ))}
+        <div className="kazumi-grid">
+          {items.map((fav) => {
+            const sub: AnimeSubject = {
+              id: fav.subjectId,
+              title: fav.title,
+              originalTitle: fav.originalTitle,
+              poster: fav.poster,
+              score: fav.score,
+              summary: fav.summary,
+              date: "",
+              eps: 0,
+              tags: [],
+            };
+            return <AnimeCard key={fav.subjectId} item={sub} onClick={() => onSelectAnime(sub)} />;
+          })}
         </div>
       )}
     </div>

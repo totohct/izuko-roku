@@ -18,8 +18,8 @@
   ```powershell
   powershell -ExecutionPolicy Bypass -File d:\TV_app\scripts\deploy-roku.ps1 -RokuIp 192.168.1.120 -Password YOUR_DEV_PASSWORD
   ```
-- **Option B (From the Native Rust `egui` Windows App)**:
-  - Double-click `d:\TV_app\dist\izuko-companion.exe` (or run `cargo run --release` inside `companion-egui/`).
+- **Option B (From the Windows Companion App)**:
+  - Double-click `d:\TV_app\dist\izuko-companion.exe` (standalone Tauri v2 release binary — zero dev server required).
   - Open **Projector → Build & Sideload Izuko Roku (.zip)**, enter your Developer Password, and click Deploy.
 - **Option C (VS Code F5 Live Debugging)**:
   - Open `d:\TV_app` in **Visual Studio Code**, press **F5**, select **BrightScript: Launch on Sharp TX-LJ222K**, and enter your Roku IP + password.

@@ -138,13 +138,26 @@ pub async fn bgm_trending(
     client: &reqwest::Client,
     token: &str,
 ) -> Result<Vec<AnimeSubject>, String> {
+    bgm_by_tag(client, "", token).await
+}
+
+pub async fn bgm_by_tag(
+    client: &reqwest::Client,
+    tag: &str,
+    token: &str,
+) -> Result<Vec<AnimeSubject>, String> {
+    let filter = if tag.trim().is_empty() {
+        serde_json::json!({ "type": [2] })
+    } else {
+        serde_json::json!({ "type": [2], "tag": [tag.trim()] })
+    };
     let body = serde_json::json!({
         "keyword": "",
         "sort": "heat",
-        "filter": { "type": [2] }
+        "filter": filter
     });
     let resp = client
-        .post("https://api.bgm.tv/v0/search/subjects?limit=24&offset=0")
+        .post("https://api.bgm.tv/v0/search/subjects?limit=30&offset=0")
         .headers(bgm_headers(token))
         .json(&body)
         .send()

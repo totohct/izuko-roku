@@ -25,6 +25,7 @@ export const api = {
   getSrCapabilities: () => invoke<SrCapabilities>("get_sr_capabilities"),
 
   fetchTrending: () => invoke<AnimeSubject[]>("fetch_trending"),
+  fetchByTag: (tag: string) => invoke<AnimeSubject[]>("fetch_by_tag", { tag }),
   fetchCalendar: () => invoke<CalendarDay[]>("fetch_calendar"),
   searchBangumi: (keyword: string) => invoke<AnimeSubject[]>("search_bangumi", { keyword }),
   fetchSubjectDetail: (subjectId: number) =>
