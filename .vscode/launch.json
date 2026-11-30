@@ -9,14 +9,16 @@
       "outDir": "${workspaceFolder}/dist/vscode-roku-debug",
       "host": "${input:rokuIp}",
       "password": "${input:rokuPassword}",
-      "enableDebugProtocol": true,
-      "retainStagingDir": true
+      "enableDebugProtocol": true
     },
     {
       "name": "Companion App: Tauri Dev (Windows)",
-      "type": "lldb",
+      "type": "node",
       "request": "launch",
-      "preLaunchTask": "tauri:dev"
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "tauri", "dev"],
+      "cwd": "${workspaceFolder}/companion-app",
+      "console": "integratedTerminal"
     }
   ],
   "inputs": [
