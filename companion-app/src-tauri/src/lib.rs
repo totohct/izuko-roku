@@ -375,13 +375,13 @@ pub(crate) async fn search_sources_grouped_inner(
             select_top_enabled_sources(&store.sources, 16)
         }
     };
-    let futs = sources.into_iter().map(|src| {
+    let futs = sources.into_iter().enumerate().map(|(idx, src)| {
         let client = state.http_client.clone();
         let kw = keyword.clone();
-        async move { search_single_source_grouped(&client, &src, &kw).await }
+        async move { (idx, search_single_source_grouped(&client, &src, &kw).await) }
     });
-    let mut groups = futures_util::future::join_all(futs).await;
-    groups.sort_by(|a, b| {
+    let mut ranked = futures_util::future::join_all(futs).await;
+    ranked.sort_by(|(idx_a, a), (idx_b, b)| {
         let rank = |s: &str| match s {
             "success" => 0,
             "captcha" => 1,
@@ -390,10 +390,10 @@ pub(crate) async fn search_sources_grouped_inner(
         };
         rank(&a.status)
             .cmp(&rank(&b.status))
-            .then_with(|| b.items.len().cmp(&a.items.len()))
+            .then_with(|| idx_a.cmp(idx_b))
             .then_with(|| a.source_name.cmp(&b.source_name))
     });
-    groups
+    ranked.into_iter().map(|(_, g)| g).collect()
 }
 
 #[tauri::command]

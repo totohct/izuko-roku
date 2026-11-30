@@ -37,17 +37,37 @@ export function SourcePickerSheet({
   }, [keyword]);
 
   useEffect(() => {
-    const firstWithHits = groups.find((g) => g.items.length > 0);
-    if (firstWithHits) {
-      setExpanded((prev) =>
-        prev[firstWithHits.sourceId] ? prev : { ...prev, [firstWithHits.sourceId]: "preview" }
-      );
+    const withHits = groups.filter((g) => g.items.length > 0);
+    if (withHits.length > 0) {
+      setExpanded((prev) => {
+        const next = { ...prev };
+        for (const g of withHits) {
+          if (!next[g.sourceId]) {
+            next[g.sourceId] = "preview";
+          }
+        }
+        return next;
+      });
     }
-  }, [groups]);
+  }, [groups, open]);
 
   if (!open) return null;
 
   const totalResults = groups.reduce((acc, g) => acc + g.items.length, 0);
+  const hitGroups = groups.filter((g) => g.items.length > 0);
+  const allHitsExpanded =
+    hitGroups.length > 0 && hitGroups.every((g) => expanded[g.sourceId] && expanded[g.sourceId] !== "closed");
+
+  const toggleAllHits = () => {
+    setExpanded((prev) => {
+      const next = { ...prev };
+      const targetMode = allHitsExpanded ? "closed" : "preview";
+      for (const g of hitGroups) {
+        next[g.sourceId] = targetMode;
+      }
+      return next;
+    });
+  };
 
   return (
     <div
@@ -67,10 +87,20 @@ export function SourcePickerSheet({
               <h2 className="text-lg font-bold text-[var(--m3-text)]">
                 播放来源 · Verify Matched Anime
               </h2>
-              <p className="text-xs text-[var(--m3-muted)]">
-                {groups.length} 个来源 · {totalResults} 个结果{" "}
-                {loading ? "· Searching..." : "· Pick exact season/title"}
-              </p>
+              <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-[var(--m3-muted)]">
+                <span>
+                  {groups.length} 个来源 · {totalResults} 个结果{" "}
+                  {loading ? "· Searching..." : "· Pick exact season/title"}
+                </span>
+                {hitGroups.length > 0 && (
+                  <button
+                    onClick={toggleAllHits}
+                    className="rounded-full border border-[var(--m3-border)] bg-[var(--m3-card)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--m3-accent)] hover:border-[var(--m3-accent)]"
+                  >
+                    {allHitsExpanded ? "Collapse All" : "Expand All"}
+                  </button>
+                )}
+              </div>
             </div>
             <button
               onClick={onClose}
