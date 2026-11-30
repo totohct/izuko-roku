@@ -1,0 +1,35 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "BrightScript: Launch on Sharp TX-LJ222K",
+      "type": "brightscript",
+      "request": "launch",
+      "rootDir": "${workspaceFolder}/roku-channel",
+      "outDir": "${workspaceFolder}/dist/vscode-roku-debug",
+      "host": "${input:rokuIp}",
+      "password": "${input:rokuPassword}",
+      "enableDebugProtocol": true,
+      "retainStagingDir": true
+    },
+    {
+      "name": "Companion App: Tauri Dev (Windows)",
+      "type": "lldb",
+      "request": "launch",
+      "preLaunchTask": "tauri:dev"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "rokuIp",
+      "type": "promptString",
+      "description": "Sharp TX-LJ222K Roku IP Address (e.g. 192.168.1.120)"
+    },
+    {
+      "id": "rokuPassword",
+      "type": "promptString",
+      "description": "Roku Developer Mode Password",
+      "password": true
+    }
+  ]
+}

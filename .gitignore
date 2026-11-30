@@ -1,0 +1,16 @@
+node_modules/
+dist/
+companion-app/dist/
+companion-app/src-tauri/target/
+companion-app/src-tauri/gen/android/app/build/
+companion-app/src-tauri/gen/android/.gradle/
+*.apk
+*.aab
+*.keystore
+*.jks
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.*
+tmp/
