@@ -7,8 +7,8 @@
       "request": "launch",
       "rootDir": "${workspaceFolder}/roku-channel",
       "outDir": "${workspaceFolder}/dist/vscode-roku-debug",
-      "host": "${input:rokuIp}",
-      "password": "${input:rokuPassword}",
+      "host": "${promptForHost}",
+      "password": "${promptForPassword}",
       "enableDebugProtocol": true
     },
     {
@@ -19,19 +19,6 @@
       "runtimeArgs": ["run", "tauri", "dev"],
       "cwd": "${workspaceFolder}/companion-app",
       "console": "integratedTerminal"
-    }
-  ],
-  "inputs": [
-    {
-      "id": "rokuIp",
-      "type": "promptString",
-      "description": "Sharp TX-LJ222K Roku IP Address (e.g. 192.168.1.120)"
-    },
-    {
-      "id": "rokuPassword",
-      "type": "promptString",
-      "description": "Roku Developer Mode Password",
-      "password": true
     }
   ]
 }
