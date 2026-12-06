@@ -1,8 +1,10 @@
 package com.izuko.tv.ui.screens
 
 import android.net.Uri
+import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.widget.FrameLayout
+import com.izuko.tv.R
 import androidx.annotation.OptIn
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -379,10 +381,10 @@ fun PlayerScreen(vm: MainViewModel, ctrl: PlayerController) {
             .fillMaxSize()
             .background(Color(0xFF05070C))
     ) {
-        // 1. Hardware Video Surface (Media3)
+        // 1. Video Surface (Media3 TextureView — prevents green YUV overlay on emulators & enables screencap preview)
         AndroidView(
             factory = { ctx ->
-                Media3PlayerView(ctx).apply {
+                (LayoutInflater.from(ctx).inflate(R.layout.player_surface_view, null) as Media3PlayerView).apply {
                     useController = false
                     player = exoPlayer
                     layoutParams = FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
