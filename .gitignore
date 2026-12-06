@@ -9,6 +9,11 @@ __pycache__/
 *.aab
 *.keystore
 *.jks
+keystore.properties
+local.properties
+.gradle/
+.kotlin/
+android-tv/**/build/
 *.log
 .DS_Store
 Thumbs.db
