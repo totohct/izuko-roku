@@ -38,6 +38,12 @@ pub struct HealthCapabilities {
     pub gpu_encoder: String,
     pub libplacebo_available: bool,
     pub downloads: bool,
+    #[serde(default)]
+    pub rocm_available: bool,
+    #[serde(default)]
+    pub selected_gpu_name: String,
+    #[serde(default)]
+    pub selected_gpu_vram_mb: u64,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -46,6 +52,28 @@ pub struct ResolveSourcesRequest {
     pub subject_id: i64,
     pub keyword: String,
     pub episode_number: i32,
+    #[serde(default)]
+    pub original_title: String,
+    #[serde(default)]
+    pub preferred_source_id: String,
+    #[serde(default)]
+    pub raw_ref: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ResolveOneRequest {
+    pub source_id: String,
+    pub raw_ref: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ResolveOneResponse {
+    pub ok: bool,
+    pub stream_url: String,
+    pub stream_format: String,
+    pub error: String,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -74,6 +102,10 @@ pub struct PlaybackPlanRequest {
     pub target: String, // "self" | "roku"
     pub prefer_sr: bool,
     #[serde(default)]
+    pub sr_preset: Option<String>,
+    #[serde(default)]
+    pub sr_target_height: Option<u32>,
+    #[serde(default)]
     pub skip_phone_prompt: bool,
     #[serde(default)]
     pub resume_sec: i32,
@@ -94,6 +126,7 @@ pub struct PlaybackPlan {
 
 pub fn start_lan_server(state: Arc<AppState>, port: u16) {
     tokio::spawn(async move {
+        #[cfg_attr(target_os = "android", allow(unused_mut))]
         let mut app = Router::new()
             .route("/demo", get(serve_debug_demo))
             .route("/api/health", get(api_health))
@@ -106,6 +139,7 @@ pub fn start_lan_server(state: Arc<AppState>, port: u16) {
             .route("/api/sources/test", post(api_test_sources))
             .route("/api/sources/search-grouped", post(api_search_sources_grouped))
             .route("/api/sources/resolve", post(api_resolve_sources))
+            .route("/api/sources/resolve-one", post(api_resolve_one))
             .route("/media/:id/:file", get(serve_media_file));
 
         #[cfg(not(target_os = "android"))]
@@ -143,6 +177,17 @@ async fn api_health(State(state): State<Arc<AppState>>) -> Json<HealthResponse> 
             gpu_encoder: sr_caps.gpu_encoder,
             libplacebo_available: sr_caps.libplacebo_available,
             downloads: true,
+            rocm_available: sr_caps.rocm_available,
+            selected_gpu_name: sr_caps
+                .selected_gpu
+                .as_ref()
+                .map(|g| g.name.clone())
+                .unwrap_or_default(),
+            selected_gpu_vram_mb: sr_caps
+                .selected_gpu
+                .as_ref()
+                .map(|g| g.vram_mb)
+                .unwrap_or(0),
         },
         lan_base_url: AppState::local_lan_base_url(cfg.lan_port),
     })
@@ -266,21 +311,79 @@ async fn api_search_sources_grouped(
     Json(crate::search_sources_grouped_inner(&state, req.keyword, req.source_id).await)
 }
 
+async fn api_resolve_one(
+    State(state): State<Arc<AppState>>,
+    Json(req): Json<ResolveOneRequest>,
+) -> Json<ResolveOneResponse> {
+    let src_opt = {
+        let store = state.store.read().await;
+        store.sources.iter().find(|s| s.id == req.source_id).cloned()
+    };
+    let Some(src) = src_opt else {
+        return Json(ResolveOneResponse {
+            ok: false,
+            stream_url: String::new(),
+            stream_format: String::new(),
+            error: "Source not found on Companion".to_string(),
+        });
+    };
+    match resolve_verified_play_url(&state.http_client, &src, &req.raw_ref).await {
+        Ok((url, _ms)) => Json(ResolveOneResponse {
+            ok: true,
+            stream_format: crate::sources::engine::detect_stream_format(&url),
+            stream_url: url,
+            error: String::new(),
+        }),
+        Err(e) => Json(ResolveOneResponse {
+            ok: false,
+            stream_url: String::new(),
+            stream_format: String::new(),
+            error: e,
+        }),
+    }
+}
+
 async fn api_resolve_sources(
     State(state): State<Arc<AppState>>,
     Json(req): Json<ResolveSourcesRequest>,
 ) -> Json<ResolveSourcesResponse> {
-    let sources = {
+    let all_sources = {
         let store = state.store.read().await;
-        crate::select_top_enabled_sources(&store.sources, 6)
+        store.sources.clone()
     };
+
+    // Fast path: if Roku picked a specific matched source & raw_ref, resolve it directly first
+    if !req.preferred_source_id.is_empty() && !req.raw_ref.is_empty() {
+        if let Some(src) = all_sources.iter().find(|s| s.id == req.preferred_source_id) {
+            if let Ok((url, _ms)) = resolve_verified_play_url(&state.http_client, src, &req.raw_ref).await {
+                return Json(ResolveSourcesResponse {
+                    streams: vec![ResolvedStream {
+                        source_id: src.id.clone(),
+                        source_name: src.name.clone(),
+                        road_name: "Selected".to_string(),
+                        episode_number: req.episode_number,
+                        stream_format: crate::sources::engine::detect_stream_format(&url),
+                        stream_url: url,
+                        headers: HashMap::new(),
+                        origin: "online".to_string(),
+                    }],
+                });
+            }
+        }
+    }
+
+    let sources = crate::select_top_enabled_sources(&all_sources, 12);
     let futs = sources.into_iter().map(|src| {
         let client = state.http_client.clone();
         let keyword = req.keyword.clone();
+        let orig = req.original_title.clone();
         let ep_num = req.episode_number;
         async move {
             let mut found = Vec::new();
-            let roads = resolve_source_roads(&client, &src, &keyword).await;
+            let mut roads = resolve_source_roads(&client, &src, &keyword).await;
+            if roads.is_empty() && !orig.is_empty() && orig != keyword {
+                roads = resolve_source_roads(&client, &src, &orig).await;
+            }
             for r in roads.into_iter().take(2) {
                 if let Some(ep) = r
                     .episodes
@@ -535,10 +638,27 @@ pub fn decide_source_from_snapshot(
     }
 }
 
+fn format_sr_plan_note(effective_height: u32, sr_res: &crate::sr::StartSrResponse) -> String {
+    let mut details = vec![sr_res.preset.clone(), sr_res.encoder.clone()];
+    if !sr_res.gpu_name.is_empty() {
+        let gpu_label = match sr_res.backend.as_str() {
+            "rocm" => format!("{} · ROCm", sr_res.gpu_name),
+            "cuda" => format!("{} · CUDA", sr_res.gpu_name),
+            "vulkan" => format!("{} · Vulkan", sr_res.gpu_name),
+            _ => sr_res.gpu_name.clone(),
+        };
+        details.push(gpu_label);
+    }
+    if !sr_res.used_libplacebo {
+        details.push("lanczos fallback".to_string());
+    }
+    format!("Upscaled via PC Anime4K {}p ({})", effective_height, details.join(", "))
+}
+
 pub async fn resolve_playback_plan(
     state: &AppState,
     req: PlaybackPlanRequest,
-    shader_dir: Option<&PathBuf>,
+    #[cfg_attr(target_os = "android", allow(unused_variables))] shader_dir: Option<&PathBuf>,
 ) -> Result<PlaybackPlan, String> {
     let (store_snap, peers_snap, local_base) = {
         let s = state.store.read().await;
@@ -589,12 +709,27 @@ pub async fn resolve_playback_plan(
 
     // Apply PC Anime4K Super-Resolution if requested
     if req.prefer_sr {
+        let chosen_preset = req
+            .sr_preset
+            .clone()
+            .filter(|p| !p.trim().is_empty())
+            .unwrap_or_else(|| store_snap.config.sr_preset.clone());
+        let requested_height = req
+            .sr_target_height
+            .unwrap_or(store_snap.config.sr_target_height)
+            .clamp(720, 2160);
+        // Sharp Roku TV is 1080p FHD; cap Roku casts at 1080p while allowing up to 4K on PC/Phone
+        let effective_height = if req.target == "roku" {
+            requested_height.min(1080)
+        } else {
+            requested_height
+        };
         let start_req = StartSrRequest {
             stream_url: plan.stream_url.clone(),
             fallback_stream_url: plan.fallback_stream_url.clone(),
             headers: req.headers.clone(),
-            preset: store_snap.config.sr_preset.clone(),
-            target_height: 1080,
+            preset: chosen_preset.clone(),
+            target_height: effective_height,
             resume_sec: req.resume_sec,
         };
 
@@ -603,22 +738,28 @@ pub async fn resolve_playback_plan(
             let s_dir = shader_dir
                 .map(|p| p.as_path().to_path_buf())
                 .unwrap_or_else(|| AppState::shader_dir(None));
-            if let Ok(sr_res) = state
+            match state
                 .sr_manager
                 .start_session(start_req.clone(), &s_dir, &local_base)
                 .await
             {
-                plan.origin = if plan.origin == "phone_download" {
-                    "phone_pc_sr".to_string()
-                } else {
-                    "pc_sr".to_string()
-                };
-                plan.stream_url = sr_res.hls_url;
-                plan.stream_format = "hls".to_string();
-                plan.sr_session_id = sr_res.session_id;
-                plan.sr_host = local_base;
-                plan.note = format!("Upscaled via PC Anime4K ({})", sr_res.encoder);
-                return Ok(plan);
+                Ok(sr_res) => {
+                    plan.note = format_sr_plan_note(effective_height, &sr_res);
+                    plan.origin = if plan.origin == "phone_download" {
+                        "phone_pc_sr".to_string()
+                    } else {
+                        "pc_sr".to_string()
+                    };
+                    plan.stream_url = sr_res.hls_url;
+                    plan.stream_format = "hls".to_string();
+                    plan.sr_session_id = sr_res.session_id;
+                    plan.sr_host = local_base;
+                    return Ok(plan);
+                }
+                Err(e) => {
+                    plan.note = format!("PC Anime4K fallback: {e}");
+                    return Ok(plan);
+                }
             }
         }
 
@@ -637,7 +778,7 @@ pub async fn resolve_playback_plan(
 
         if let Some(pc_url) = pc_peer_url {
             let ep = format!("{}/api/sr/start", pc_url.trim_end_matches('/'));
-            if let Ok(resp) = state
+            match state
                 .http_client
                 .post(&ep)
                 .json(&start_req)
@@ -645,21 +786,41 @@ pub async fn resolve_playback_plan(
                 .send()
                 .await
             {
-                if resp.status().is_success() {
-                    if let Ok(sr_res) = resp.json::<crate::sr::StartSrResponse>().await {
-                        plan.origin = if plan.origin == "phone_download" {
-                            "phone_pc_sr".to_string()
-                        } else {
-                            "pc_sr".to_string()
-                        };
-                        plan.stream_url = sr_res.hls_url;
-                        plan.stream_format = "hls".to_string();
-                        plan.sr_session_id = sr_res.session_id;
-                        plan.sr_host = pc_url;
-                        plan.note = format!("Upscaled via PC Anime4K ({})", sr_res.encoder);
+                Ok(resp) if resp.status().is_success() => {
+                    match resp.json::<crate::sr::StartSrResponse>().await {
+                        Ok(sr_res) => {
+                            plan.note = format_sr_plan_note(effective_height, &sr_res);
+                            plan.origin = if plan.origin == "phone_download" {
+                                "phone_pc_sr".to_string()
+                            } else {
+                                "pc_sr".to_string()
+                            };
+                            plan.stream_url = sr_res.hls_url;
+                            plan.stream_format = "hls".to_string();
+                            plan.sr_session_id = sr_res.session_id;
+                            plan.sr_host = pc_url;
+                        }
+                        Err(e) => {
+                            plan.note = format!("PC Anime4K fallback: invalid SR response ({e})");
+                        }
                     }
                 }
+                Ok(resp) => {
+                    let status = resp.status();
+                    let body = resp.text().await.unwrap_or_default();
+                    let msg = body.trim();
+                    plan.note = if msg.is_empty() {
+                        format!("PC Anime4K fallback: PC returned HTTP {status}")
+                    } else {
+                        format!("PC Anime4K fallback: {msg}")
+                    };
+                }
+                Err(e) => {
+                    plan.note = format!("PC Anime4K fallback: PC unreachable ({e})");
+                }
             }
+        } else {
+            plan.note = "PC Anime4K fallback: No online PC peer found".to_string();
         }
     }
 
@@ -697,6 +858,8 @@ mod tests {
             headers: HashMap::new(),
             target: "roku".to_string(),
             prefer_sr: true,
+            sr_preset: None,
+            sr_target_height: Some(1080),
             skip_phone_prompt: false,
             resume_sec: 0,
         };

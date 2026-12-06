@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#111318;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-primary-fixed": "#001550", "on-error": "#690005", "on-secondary": "#232e57", "on-surface": "#e2e2e9", "outline": "#8e909f", "background": "#111318", "surface-container-high": "#282a2f", "on-primary-container": "#002376", "on-secondary-fixed": "#0c1841", "on-background": "#e2e2e9", "on-tertiary-container": "#412600", "on-primary-fixed-variant": "#0d3bad", "error-container": "#93000a", "surface": "#111318", "on-tertiary": "#472a00", "on-secondary-fixed-variant": "#3a456f", "surface-container-low": "#1a1b21", "surface-container-lowest": "#0c0e13", "tertiary-fixed": "#ffddb9", "surface-container-highest": "#33353a", "tertiary-fixed-dim": "#ffb962", "on-primary": "#002780", "on-secondary-container": "#abb6e8", "surface-bright": "#37393f", "inverse-on-surface": "#2e3036", "inverse-surface": "#e2e2e9", "on-surface-variant": "#c4c5d5", "error": "#ffb4ab", "primary-fixed": "#dce1ff", "on-tertiary-fixed": "#2b1700", "primary-fixed-dim": "#b6c4ff", "secondary": "#b9c4f7", "surface-variant": "#33353a", "secondary-fixed-dim": "#b9c4f7", "surface-dim": "#111318", "primary": "#b6c4ff", "tertiary-container": "#ce8200", "tertiary": "#ffb962", "primary-container": "#6c8cff", "on-tertiary-fixed-variant": "#663e00", "outline-variant": "#444653", "on-error-container": "#ffdad6", "secondary-fixed": "#dce1ff", "surface-container": "#1e1f25", "inverse-primary": "#3255c6", "secondary-container": "#3c4771", "surface-tint": "#b6c4ff" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": {}, "fontFamily": { "headline": ["Public Sans"], "display": ["Public Sans"], "body": ["Public Sans"], "label": ["Public Sans"] }, "fontSize": {} } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-4 flex items-center justify-between"><div class="flex items-center gap-2"><button aria-label="Go back" class="w-11 h-11 flex items-center justify-center text-on-surface hover:text-primary transition-colors" onclick="history.back()"><span class="material-symbols-outlined text-2xl">arrow_back</span></button><h1 class="text-base font-headline font-semibold tracking-tight text-on-surface truncate max-w-[200px]">Movie Details</h1></div><div class="flex items-center gap-1"><button class="w-11 h-11 flex items-center justify-center text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined">more_vert</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-1"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-safe bg-surface min-h-screen"><div class="flex flex-col w-full text-on-surface">
+<!-- Hero & Cinematic Visual Header -->
+<div class="relative w-full overflow-hidden bg-surface-container-lowest">
+<!-- Backdrop Media with Scrim -->
+<div class="relative w-full h-72 overflow-hidden">
+<div class="w-full h-full bg-cover bg-center scale-105 transform" data-alt="Cinematic still from fantasy anime featuring an elven silver-haired mage standing amidst tranquil starry meadows and luminous blue floating magic runes at twilight, deep indigo hues, mystical lighting, hyper-detailed anime aesthetic, OLED cinema grading." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA2s71Hmj9ecMitsfUfVosIRUaMntU1BT85L70sWH3wYSoLCATbeWUBdaV0NWKSxwgyLWcUuhpyopYZkjzcK5RWlpUVpm5EJ0wPKLUHLJCiPZ3WelTZbYEVj8GRJkQjVyU5Ls5XGdWp9LdozbU85h7l9GUVDRNDOn5cxpEgsVe60JiMbADujn5cfVAEFVHglv_QT04g4Ube7lwpiftAYA7aDAUxR3W4_fuYPbkFVwxo85T4FBTJbOc7OEolpGVY-MM')">
+</div>
+<!-- Multilayer cinematic scrims -->
+<div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/60 to-transparent"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-surface/80 via-transparent to-surface/40"></div>
+</div>
+<!-- Floating Navigation Action Bar (Within Hero) -->
+<div class="absolute top-3 left-4 right-4 flex items-center justify-between pointer-events-auto">
+<button aria-label="Go back" class="h-10 px-3.5 rounded-full bg-surface-container-high/60 backdrop-blur-md text-on-surface hover:text-primary flex items-center gap-1.5 transition-all shadow-md active:scale-95" onclick="history.back()">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+<span class="text-xs font-semibold tracking-wider font-label uppercase">Back</span>
+</button>
+<div class="flex items-center gap-2">
+<button aria-label="Bookmark" class="w-10 h-10 rounded-full bg-surface-container-high/60 backdrop-blur-md text-on-surface flex items-center justify-center transition-all shadow-md active:scale-90" id="bookmark-btn" onclick="toggleHeroBookmark()">
+<span class="material-symbols-outlined text-[20px] text-tertiary" id="hero-bookmark-icon" style="font-variation-settings: 'FILL' 1;">bookmark</span>
+</button>
+<button aria-label="Share" class="w-10 h-10 rounded-full bg-surface-container-high/60 backdrop-blur-md text-on-surface hover:text-primary flex items-center justify-center transition-all shadow-md active:scale-90">
+<span class="material-symbols-outlined text-[20px]">share</span>
+</button>
+</div>
+</div>
+<!-- Poster & Metadata Summary Block -->
+<div class="px-4 -mt-24 relative z-10 flex gap-4 items-end">
+<!-- 2:3 Vertical Poster Card with Glow -->
+<div class="relative flex-shrink-0 w-28 aspect-[2/3] rounded-xl overflow-hidden shadow-2xl bg-surface-container shadow-primary/10">
+<img class="w-full h-full object-cover" data-alt="Vertical anime key visual poster of an elven mage with twin silver pigtails and a golden trimmed magical staff, surrounded by blue floral motifs and nostalgic golden hour light, high fidelity Japanese key animation art." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaeqOkSZRMzv6CMNK7ZPvetje8vaHeitTFgOOEK-NTCS2VKXtwmw7N5dGAqqu7ns_OaobBfpDiHkWPeN5Tcd28D_MEel8PtUplNYgEjpksK4vUiaQVXK3G35VeDr-7AyHGdYQnFrCet8d77OgbbBq47mHHVadKTaJSYNoEulDKtR-Gj824-epbPOhexvz5DcpCPS9Hqv3HJmVCH7jJPquTCJENJsCt9aoLG92ky1t06f96LjfJ3hg2r3bzpI_2-zc"/>
+<div class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-surface-container-lowest/80 backdrop-blur-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-tertiary text-[11px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-[10px] font-bold text-on-surface">9.1</span>
+</div>
+</div>
+<!-- Core Titles & Info -->
+<div class="flex-1 min-w-0 pb-1">
+<div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-primary/15 text-primary text-[10px] font-semibold tracking-wide uppercase mb-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+          Broadcasting Completed
+        </div>
+<h1 class="text-lg font-headline font-bold text-on-surface leading-snug line-clamp-2">
+          葬送的芙莉蓮 · Frieren: Beyond Journey's End
+        </h1>
+<p class="text-xs text-on-surface-variant font-medium tracking-wide mt-0.5">
+          葬送のフリーレン <span class="opacity-40 mx-1">·</span> 2023–2024
+        </p>
+<!-- Rating & Format Chips -->
+<div class="flex flex-wrap items-center gap-1.5 mt-2">
+<span class="px-2 py-0.5 rounded bg-tertiary-container/30 text-tertiary text-[10px] font-semibold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">star</span>
+            8.8 MAL
+          </span>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant text-[10px] font-medium">
+            28 Ep
+          </span>
+<span class="px-2 py-0.5 rounded bg-primary-container/20 text-primary-fixed-dim text-[10px] font-semibold">
+            4K HDR
+          </span>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant text-[10px]">
+            Madhouse
+          </span>
+</div>
+</div>
+</div>
+</div>
+<!-- Primary CTA & Action Grid -->
+<div class="px-4 mt-5 flex flex-col gap-3">
+<!-- Watch Primary CTA Button -->
+<button class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-primary-container via-primary to-primary-container text-on-primary-fixed font-headline font-bold text-sm tracking-wide shadow-lg shadow-primary/20 flex items-center justify-center gap-2.5 active:scale-[0.99] transition-transform">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+<span>Resume Ep 21 · The Magic of Magic</span>
+<span class="text-[11px] font-medium opacity-80 ml-auto bg-on-primary-fixed/15 px-2 py-0.5 rounded">24m left</span>
+</button>
+<!-- Quick Tool Action Row -->
+<div class="grid grid-cols-3 gap-2">
+<button class="py-2.5 px-2 rounded-xl bg-surface-container-high/70 hover:bg-surface-container-highest text-on-surface flex flex-col items-center justify-center gap-1 transition-colors active:scale-95">
+<span class="material-symbols-outlined text-[20px] text-secondary">cast</span>
+<span class="text-[11px] font-medium">Cast to TV</span>
+</button>
+<button class="py-2.5 px-2 rounded-xl bg-surface-container-high/70 hover:bg-surface-container-highest text-on-surface flex flex-col items-center justify-center gap-1 transition-colors active:scale-95">
+<span class="material-symbols-outlined text-[20px] text-tertiary">download</span>
+<span class="text-[11px] font-medium">Download All</span>
+</button>
+<button class="py-2.5 px-2 rounded-xl bg-surface-container-high/70 hover:bg-surface-container-highest text-on-surface flex flex-col items-center justify-center gap-1 transition-colors active:scale-95" id="watchlist-toggle" onclick="toggleWatchlist()">
+<span class="material-symbols-outlined text-[20px] text-primary" id="watchlist-icon" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-[11px] font-medium" id="watchlist-text">In Library</span>
+</button>
+</div>
+</div>
+<!-- Source Provider Selector (Kazumi Multi-Engine) -->
+<div class="mt-6 flex flex-col">
+<div class="px-4 flex items-center justify-between mb-2.5">
+<div class="flex items-center gap-2">
+<span class="text-xs font-headline font-bold uppercase tracking-wider text-on-surface">Streaming Source</span>
+<span class="flex h-2 w-2 relative">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+</div>
+<span class="text-[11px] text-primary font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">bolt</span>
+        Auto-Fallback: ON
+      </span>
+</div>
+<!-- Horizontal Swipeable Sources -->
+<div class="flex gap-2.5 overflow-x-auto px-4 pb-2 pt-0.5 no-scrollbar">
+<!-- Active Source (NVMe Cache) -->
+<div class="flex-shrink-0 w-44 p-3 rounded-xl bg-surface-container-highest text-on-surface relative shadow-md">
+<div class="flex items-center justify-between mb-1.5">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary">dns</span>
+<span class="text-xs font-semibold">NVMe Direct</span>
+</div>
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+</div>
+<div class="text-[10px] text-primary font-mono font-semibold">12ms · 4K TrueHD</div>
+<div class="text-[9px] text-on-surface-variant mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[11px]">verified</span> Local Peer Node
+        </div>
+</div>
+<!-- Alternate Source 1 -->
+<div class="flex-shrink-0 w-44 p-3 rounded-xl bg-surface-container-low text-on-surface opacity-80 hover:opacity-100 transition-opacity">
+<div class="flex items-center justify-between mb-1.5">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">live_tv</span>
+<span class="text-xs font-medium">Girigiri 動畫</span>
+</div>
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+</div>
+<div class="text-[10px] text-secondary font-mono font-medium">45ms · 1080p Web-DL</div>
+<div class="text-[9px] text-on-surface-variant mt-1">Multi-Threaded HLS</div>
+</div>
+<!-- Alternate Source 2 -->
+<div class="flex-shrink-0 w-44 p-3 rounded-xl bg-surface-container-low text-on-surface opacity-80 hover:opacity-100 transition-opacity">
+<div class="flex items-center justify-between mb-1.5">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">cloud_download</span>
+<span class="text-xs font-medium">XiFan Anime</span>
+</div>
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+</div>
+<div class="text-[10px] text-on-surface-variant font-mono font-medium">88ms · Multi-Audio</div>
+<div class="text-[9px] text-on-surface-variant mt-1">Japanese &amp; Chinese FLAC</div>
+</div>
+<!-- Alternate Source 3 -->
+<div class="flex-shrink-0 w-44 p-3 rounded-xl bg-surface-container-low text-on-surface opacity-80 hover:opacity-100 transition-opacity">
+<div class="flex items-center justify-between mb-1.5">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">language</span>
+<span class="text-xs font-medium">Yinghua Stream</span>
+</div>
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+</div>
+<div class="text-[10px] text-on-surface-variant font-mono font-medium">110ms · Auto-Sub</div>
+<div class="text-[9px] text-on-surface-variant mt-1">Bilingual Softsub ASS</div>
+</div>
+</div>
+</div>
+<!-- Episode Selector Section -->
+<div class="mt-5 px-4 flex flex-col">
+<!-- Section Header & Filter Controls -->
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2">
+<h2 class="text-sm font-headline font-bold text-on-surface">Episodes</h2>
+<span class="text-xs text-on-surface-variant font-mono">15–28</span>
+</div>
+<div class="flex items-center gap-1.5">
+<button class="px-2.5 py-1 rounded-full bg-surface-container-high text-[11px] font-medium text-on-surface flex items-center gap-1">
+<span>Season 1</span>
+<span class="material-symbols-outlined text-[13px]">expand_more</span>
+</button>
+<button class="w-7 h-7 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px]">swap_vert</span>
+</button>
+</div>
+</div>
+<!-- Episode Cards Grid (Ep 15 - 28 representation) -->
+<div class="grid grid-cols-2 gap-2.5">
+<!-- Ep 19 (Watched) -->
+<div class="p-2.5 rounded-xl bg-surface-container-low flex flex-col justify-between h-24 relative overflow-hidden group">
+<div>
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold text-on-surface">EP 19</span>
+<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<p class="text-[11px] text-on-surface-variant truncate mt-0.5">Well-Laid Plans</p>
+</div>
+<div class="flex items-center justify-between text-[10px] text-on-surface-variant font-mono">
+<span>24:00</span>
+<span class="text-primary font-medium">Watched</span>
+</div>
+<!-- Progress bar completed -->
+<div class="absolute bottom-0 left-0 right-0 h-1 bg-surface-container-highest">
+<div class="h-full bg-primary w-full"></div>
+</div>
+</div>
+<!-- Ep 20 (Watched) -->
+<div class="p-2.5 rounded-xl bg-surface-container-low flex flex-col justify-between h-24 relative overflow-hidden group">
+<div>
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold text-on-surface">EP 20</span>
+<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<p class="text-[11px] text-on-surface-variant truncate mt-0.5">Necessary Killing</p>
+</div>
+<div class="flex items-center justify-between text-[10px] text-on-surface-variant font-mono">
+<span>24:00</span>
+<span class="text-primary font-medium">Watched</span>
+</div>
+<div class="absolute bottom-0 left-0 right-0 h-1 bg-surface-container-highest">
+<div class="h-full bg-primary w-full"></div>
+</div>
+</div>
+<!-- Ep 21 (ACTIVE / RESUME) -->
+<div class="p-2.5 rounded-xl bg-surface-container-high flex flex-col justify-between h-24 relative overflow-hidden shadow-lg shadow-primary/5">
+<div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="text-xs font-bold text-primary">EP 21</span>
+<span class="px-1.5 py-0.2 rounded bg-primary text-on-primary-fixed text-[8px] font-bold uppercase tracking-wider">Now</span>
+</div>
+<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+</div>
+<p class="text-[11px] font-medium text-on-surface truncate mt-0.5">The Magic of Magic</p>
+</div>
+<div class="flex items-center justify-between text-[10px] font-mono">
+<span class="text-primary">14:20 / 24:00</span>
+<span class="text-primary font-semibold">60%</span>
+</div>
+<!-- Progress bar in progress -->
+<div class="absolute bottom-0 left-0 right-0 h-1 bg-surface-container-highest">
+<div class="h-full bg-primary w-[60%]"></div>
+</div>
+</div>
+<!-- Ep 22 (Cached / Ready) -->
+<div class="p-2.5 rounded-xl bg-surface-container-low flex flex-col justify-between h-24 relative overflow-hidden group">
+<div>
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold text-on-surface">EP 22</span>
+<span class="px-1.5 py-0.2 rounded bg-secondary-container/40 text-secondary text-[8px] font-semibold">Cached</span>
+</div>
+<p class="text-[11px] text-on-surface-variant truncate mt-0.5">Future Enemies</p>
+</div>
+<div class="flex items-center justify-between text-[10px] text-on-surface-variant font-mono">
+<span>24:00</span>
+<span class="text-on-surface-variant">Ready</span>
+</div>
+<div class="absolute bottom-0 left-0 right-0 h-1 bg-surface-container-highest">
+<div class="h-full bg-outline-variant w-0"></div>
+</div>
+</div>
+<!-- Ep 23 -->
+<div class="p-2.5 rounded-xl bg-surface-container-low flex flex-col justify-between h-24 relative overflow-hidden group">
+<div>
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold text-on-surface">EP 23</span>
+<span class="material-symbols-outlined text-[14px] text-on-surface-variant">download_done</span>
+</div>
+<p class="text-[11px] text-on-surface-variant truncate mt-0.5">Conquering the Labyrinth</p>
+</div>
+<div class="flex items-center justify-between text-[10px] text-on-surface-variant font-mono">
+<span>24:00</span>
+<span class="text-on-surface-variant">1080p</span>
+</div>
+</div>
+<!-- Ep 24 -->
+<div class="p-2.5 rounded-xl bg-surface-container-low flex flex-col justify-between h-24 relative overflow-hidden group">
+<div>
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold text-on-surface">EP 24</span>
+<span class="material-symbols-outlined text-[14px] text-on-surface-variant">cloud_queue</span>
+</div>
+<p class="text-[11px] text-on-surface-variant truncate mt-0.5">Perfect Replicas</p>
+</div>
+<div class="flex items-center justify-between text-[10px] text-on-surface-variant font-mono">
+<span>24:00</span>
+<span class="text-on-surface-variant">Stream</span>
+</div>
+</div>
+</div>
+<!-- More Episodes Drawer Pill Toggle -->
+<button class="mt-3 py-2 rounded-lg bg-surface-container text-xs font-medium text-on-surface-variant hover:text-on-surface flex items-center justify-center gap-1 transition-colors">
+<span>View All 28 Episodes</span>
+<span class="material-symbols-outlined text-[16px]">keyboard_arrow_down</span>
+</button>
+</div>
+<!-- Synopsis & Technical Media Specs -->
+<div class="mt-6 px-4 mb-8 flex flex-col gap-3">
+<!-- Expandable Story Synopsis -->
+<div class="p-4 rounded-2xl bg-surface-container-low flex flex-col">
+<div class="flex items-center justify-between mb-2">
+<h3 class="text-xs font-headline font-bold text-on-surface uppercase tracking-wider">Synopsis</h3>
+<span class="text-[10px] text-secondary font-medium">Fantasy · Drama · Adventure</span>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed line-clamp-3 transition-all duration-300" id="synopsis-paragraph">
+        The mage Frieren defeated the Demon King alongside the hero Himmel's party after a 10-year quest. Peace was restored to the realm. As an elf, Frieren can live for over a thousand years. She promises Himmel and her friends she will return to visit them. Fifty years later, she returns to find humanity has aged drastically, leading her on a heartfelt journey to understand mortal life and cherish transient bonds.
+      </p>
+<button class="mt-2 text-xs font-semibold text-primary self-start flex items-center gap-0.5" id="synopsis-toggle-btn" onclick="toggleSynopsis()">
+<span id="synopsis-btn-text">Read More</span>
+<span class="material-symbols-outlined text-[14px]" id="synopsis-btn-icon">expand_more</span>
+</button>
+</div>
+<!-- Audio & Subtitle Stream Chips Bento -->
+<div class="p-3.5 rounded-2xl bg-surface-container-low flex flex-col gap-2.5">
+<div class="flex items-center gap-1.5 text-xs font-semibold text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-primary">graphic_eq</span>
+<span>Stream Specs &amp; Manifest</span>
+</div>
+<div class="grid grid-cols-2 gap-2 text-[11px]">
+<div class="p-2 rounded-xl bg-surface-container flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">volume_up</span>
+<div class="min-w-0">
+<div class="text-on-surface font-medium truncate">Japanese (TrueHD 5.1)</div>
+<div class="text-[10px] text-on-surface-variant font-mono">FLAC · 448 kbps</div>
+</div>
+</div>
+<div class="p-2 rounded-xl bg-surface-container flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">subtitles</span>
+<div class="min-w-0">
+<div class="text-on-surface font-medium truncate">TC / SC / EN</div>
+<div class="text-[10px] text-on-surface-variant font-mono">Ass Styling V4+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+  function toggleSynopsis() {
+    const p = document.getElementById('synopsis-paragraph');
+    const text = document.getElementById('synopsis-btn-text');
+    const icon = document.getElementById('synopsis-btn-icon');
+    if (p.classList.contains('line-clamp-3')) {
+      p.classList.remove('line-clamp-3');
+      text.innerText = 'Show Less';
+      icon.innerText = 'expand_less';
+    } else {
+      p.classList.add('line-clamp-3');
+      text.innerText = 'Read More';
+      icon.innerText = 'expand_more';
+    }
+  }
+
+  function toggleWatchlist() {
+    const icon = document.getElementById('watchlist-icon');
+    const text = document.getElementById('watchlist-text');
+    const isAdded = icon.innerText === 'check_circle';
+    if (isAdded) {
+      icon.innerText = 'bookmark_add';
+      icon.style.fontVariationSettings = "'FILL' 0";
+      icon.className = "material-symbols-outlined text-[20px] text-on-surface-variant";
+      text.innerText = "Add to List";
+    } else {
+      icon.innerText = 'check_circle';
+      icon.style.fontVariationSettings = "'FILL' 1";
+      icon.className = "material-symbols-outlined text-[20px] text-primary";
+      text.innerText = "In Library";
+    }
+  }
+
+  function toggleHeroBookmark() {
+    const icon = document.getElementById('hero-bookmark-icon');
+    const isFilled = icon.style.fontVariationSettings.includes("'FILL' 1");
+    if (isFilled) {
+      icon.style.fontVariationSettings = "'FILL' 0";
+      icon.className = "material-symbols-outlined text-[20px] text-on-surface-variant";
+    } else {
+      icon.style.fontVariationSettings = "'FILL' 1";
+      icon.className = "material-symbols-outlined text-[20px] text-tertiary";
+    }
+  }
+</script></main></body></html>

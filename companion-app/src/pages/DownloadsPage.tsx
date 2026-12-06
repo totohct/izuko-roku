@@ -2,16 +2,18 @@ import { useEffect, useState } from "react";
 import { Loader2, Play, RefreshCw, Sparkles, Trash2, Tv } from "lucide-react";
 import { api } from "../api/tauri";
 import type { I18nDict } from "../i18n/en";
-import type { ActivePlayerContext, DownloadRecord, LanInfo } from "../types";
+import type { ActivePlayerContext, AppConfig, DownloadRecord, LanInfo } from "../types";
 
 interface Props {
   dict: I18nDict;
   lanInfo: LanInfo | null;
+  srPreset: AppConfig["srPreset"];
+  srTargetHeight: AppConfig["srTargetHeight"];
   onOpenPlayer: (ctx: ActivePlayerContext) => void;
   onToast: (msg: string) => void;
 }
 
-export function DownloadsPage({ dict, lanInfo, onOpenPlayer, onToast }: Props) {
+export function DownloadsPage({ dict, lanInfo, srPreset, srTargetHeight, onOpenPlayer, onToast }: Props) {
   const [items, setItems] = useState<DownloadRecord[]>([]);
   const [busyId, setBusyId] = useState<string | null>(null);
 
@@ -49,6 +51,8 @@ export function DownloadsPage({ dict, lanInfo, onOpenPlayer, onToast }: Props) {
         onlineStreamUrl: d.mediaUrl,
         target,
         preferSr: useSr && pcOnline,
+        srPreset,
+        srTargetHeight,
         skipPhonePrompt: true,
       });
       const danmaku = await api.fetchDanmaku(d.subjectId, d.episodeNumber).catch(() => []);
@@ -71,6 +75,8 @@ export function DownloadsPage({ dict, lanInfo, onOpenPlayer, onToast }: Props) {
           onlineRawUrl: d.mediaUrl,
           danmaku,
           resumeSec: 0,
+          srPreset,
+          srTargetHeight,
         });
       } else {
         const res = await api.castToRoku({
@@ -108,7 +114,7 @@ export function DownloadsPage({ dict, lanInfo, onOpenPlayer, onToast }: Props) {
         </button>
       </div>
 
-      <div className="space-y-6 p-4 pb-24 md:p-6">
+      <div className="space-y-6 p-4 pb-8 md:p-6">
 
       {items.length === 0 ? (
         <div className="rounded-2xl border border-[var(--m3-border)] bg-[var(--m3-card)] p-8 text-center text-sm text-[var(--m3-muted)]">

@@ -1485,7 +1485,8 @@ pub async fn verify_stream_playable_1s(
         let start = Instant::now();
         let ff = crate::sr::resolve_ffmpeg_bin();
         let mut cmd = tokio::process::Command::new(&ff);
-        cmd.args(["-v", "error", "-nostdin", "-rw_timeout", "6000000"]);
+        cmd.args(["-v", "error", "-nostdin", "-rw_timeout", "6000000"])
+            .kill_on_drop(true);
         if !headers.is_empty() {
             let mut hdr_blob = String::new();
             for (k, v) in headers {

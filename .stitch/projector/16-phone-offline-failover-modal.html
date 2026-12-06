@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>16 - Phone Offline Download Prompt & Stream Failover Modal</title>
+  <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300..900;1,300..900&family=JetBrains+Mono:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+    }
+    body {
+      font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow: hidden;
+      margin: 0;
+      padding: 0;
+      background-color: #090B10;
+      color: #FFFFFF;
+      width: 1920px;
+      height: 1080px;
+      max-width: 1920px;
+      max-height: 1080px;
+    }
+    .font-mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+      line-height: 1;
+    }
+    .material-symbols-outlined.fill-1 {
+      font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="relative w-[1920px] h-[1080px] bg-[#090B10] overflow-hidden">
+
+  <!-- 1. Full-Bleed Cinema Backdrop with Fantasy Anime Frame & Multi-Stop Scrims -->
+  <div class="absolute inset-0 w-full h-full overflow-hidden pointer-events-none z-0">
+    <!-- Starry Meadow / Anime Scene Image -->
+    <img 
+      src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2QXJU602XBNTNg8zeToStOlJTk_Vn4ebTCsoJKTmOwQaym3y2VZ0rPnwozzg4KMOJthHwJVowYPguTi3y_2-dVYuoHMQ0RF20kPQIbVZtjhD5vcTLY-WzxaZy9Xi8rNPYRBDWThQHbWkBqvn-_OJC27aU-iy1MfUCuZTngqyWcBXY3yaQF-JLI876KAKF37p7m_BtnlX7YguCbkA3CFrfUzKuK8LqG3rwnjpslUyPAUqN5Z57dUhxH_f_ABwhfw" 
+      alt="Anime Cinema Still" 
+      class="w-full h-full object-cover object-center filter blur-[10px] scale-105 brightness-[0.38] contrast-[1.15]"
+    />
+
+    <!-- Multi-stop Cinema Vignettes & Dark Scrims -->
+    <div class="absolute inset-0 bg-[#090B10]/75 backdrop-blur-sm"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(9,11,16,0.5)_0%,rgba(9,11,16,0.92)_85%)]"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-[#090B10] via-transparent to-[#090B10]/80"></div>
+  </div>
+
+  <!-- Background Player UI Context Hint (Subtle Watermark in Distance) -->
+  <header class="fixed top-6 left-12 right-12 z-10 flex justify-between items-center opacity-40 pointer-events-none">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-full bg-[#151B28]/80 border border-[#232B3E] flex items-center justify-center text-slate-300">
+        <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+      </div>
+      <span class="text-base font-extrabold text-white tracking-tight">葬送的芙莉蓮 · S1:E28</span>
+      <span class="px-2 py-0.5 rounded bg-[#151B28]/90 border border-[#232B3E] text-[11px] font-mono font-bold text-[#6C8CFF]">EPISODE FINALE</span>
+    </div>
+    <div class="flex items-center gap-3 font-mono text-xs">
+      <span class="px-3 py-1 rounded-full bg-[#151B28]/80 border border-[#232B3E] text-slate-300">14:28 / 24:10</span>
+      <span class="px-3 py-1 rounded-full bg-[#151B28]/80 border border-[#232B3E] text-slate-300 flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+        FAILOVER ARBITER
+      </span>
+    </div>
+  </header>
+
+  <!-- 2. Top-Center Non-Blocking Cinema Failover Toast Banner -->
+  <aside class="fixed top-6 inset-x-0 z-30 flex justify-center pointer-events-none">
+    <div class="pointer-events-auto bg-[#0E121B]/95 backdrop-blur-2xl border border-amber-500/40 rounded-full px-7 py-3 flex items-center gap-3.5 shadow-[0_12px_36px_rgba(0,0,0,0.8),0_0_24px_rgba(245,158,11,0.22)]">
+      <div class="w-7 h-7 rounded-full bg-amber-500/15 border border-amber-500/30 flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-amber-400 text-[18px]">warning</span>
+      </div>
+      <div class="flex items-center gap-2 text-sm font-semibold tracking-wide whitespace-nowrap">
+        <span class="text-white font-medium">PC disconnected — switching to direct playback</span>
+        <span class="font-mono text-xs text-amber-400 font-bold bg-amber-400/10 px-2 py-0.5 rounded border border-amber-400/25">(14:28)</span>
+        <span class="text-slate-500 text-xs">·</span>
+        <span class="text-slate-300 font-normal">電腦已離線，自動切換直連播放</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 3. Centered 10-Foot ActionDialog Modal Card -->
+  <main class="fixed inset-0 z-40 flex items-center justify-center p-8 pointer-events-none">
+    <div class="pointer-events-auto w-[980px] bg-[#0E121B]/95 backdrop-blur-3xl border border-[#232B3E] rounded-[28px] p-8 shadow-[0_24px_60px_rgba(0,0,0,0.92),0_0_36px_rgba(108,140,255,0.12)] flex flex-col gap-6 relative">
+      
+      <!-- Top Decorative Subtle Glow Line -->
+      <div class="absolute top-0 left-12 right-12 h-[2px] bg-gradient-to-r from-transparent via-[#6C8CFF]/50 to-transparent"></div>
+
+      <!-- Modal Header Row -->
+      <div class="flex items-center justify-between pb-1 border-b border-[#1B2232]">
+        <div class="flex items-center gap-4">
+          <!-- Smartphone-Off Badge -->
+          <div class="w-12 h-12 rounded-2xl bg-[#1A202C] border border-[#2D3748] flex items-center justify-center shadow-inner shrink-0">
+            <span class="material-symbols-outlined text-[#6C8CFF] text-[28px]">phonelink_off</span>
+          </div>
+
+          <!-- Bilingual Title -->
+          <div class="flex flex-col">
+            <h1 class="text-[22px] font-black text-white tracking-tight flex items-center gap-2.5 leading-tight">
+              <span>Episode Downloaded on Phone</span>
+              <span class="text-slate-500 font-light text-lg">·</span>
+              <span class="text-[19px] font-bold text-slate-200">此集數已下載於手機</span>
+            </h1>
+            <p class="text-xs font-mono text-slate-400 font-medium tracking-wide mt-0.5">
+              HCT TV CINEMA OS · LAN REPOSITORY RESOLUTION
+            </p>
+          </div>
+        </div>
+
+        <!-- 3-Device Failover Badge (No Wrap) -->
+        <span class="px-3 py-1.5 rounded-full bg-[#151B28] border border-[#232B3E] text-xs font-mono font-bold text-[#6C8CFF] tracking-wider uppercase shrink-0">
+          3-DEVICE FAILOVER
+        </span>
+      </div>
+
+      <!-- Episode & Source Summary Sub-Card -->
+      <div class="bg-[#151B28]/95 border border-[#232B3E] rounded-2xl p-4 flex items-center justify-between gap-5 shadow-inner">
+        <!-- Left: Thumbnail & Episode Title -->
+        <div class="flex items-center gap-4 min-w-0">
+          <!-- 16:9 Thumbnail -->
+          <div class="relative w-[156px] h-[88px] rounded-xl overflow-hidden shrink-0 border border-[#232B3E] bg-[#090B10]">
+            <img 
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2QXJU602XBNTNg8zeToStOlJTk_Vn4ebTCsoJKTmOwQaym3y2VZ0rPnwozzg4KMOJthHwJVowYPguTi3y_2-dVYuoHMQ0RF20kPQIbVZtjhD5vcTLY-WzxaZy9Xi8rNPYRBDWThQHbWkBqvn-_OJC27aU-iy1MfUCuZTngqyWcBXY3yaQF-JLI876KAKF37p7m_BtnlX7YguCbkA3CFrfUzKuK8LqG3rwnjpslUyPAUqN5Z57dUhxH_f_ABwhfw" 
+              alt="Episode Thumbnail" 
+              class="w-full h-full object-cover object-top"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+            <span class="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded bg-black/80 font-mono text-[10px] font-bold text-slate-200 border border-white/10">
+              24:10
+            </span>
+          </div>
+
+          <!-- Titles & Metadata -->
+          <div class="flex flex-col min-w-0 pr-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-[#6C8CFF]/15 border border-[#6C8CFF]/30 text-[#6C8CFF] font-mono text-[11px] font-bold">
+                EP 28 FINALE
+              </span>
+              <span class="text-xs font-mono text-slate-400">Madhouse · 2024</span>
+            </div>
+            <h2 class="text-lg font-bold text-white truncate tracking-tight mt-1">
+              葬送的芙莉蓮 · Frieren: Beyond Journey's End
+            </h2>
+            <p class="text-xs font-mono text-slate-300 truncate mt-0.5">
+              S1:E28 — It Would Be Embarrassing When We Met Again · 24:10
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: Status Pills -->
+        <div class="flex flex-col items-end gap-2 shrink-0">
+          <div class="px-3.5 py-1.5 rounded-full bg-[#1E2536] border border-[#2D3748] flex items-center gap-2 text-xs font-mono font-semibold text-slate-200 whitespace-nowrap shadow-sm">
+            <span class="material-symbols-outlined text-[16px] text-emerald-400">download_done</span>
+            <span>1.42 GB Cached on Pixel Phone</span>
+          </div>
+          <div class="px-3.5 py-1.5 rounded-full bg-rose-950/40 border border-rose-500/30 flex items-center gap-2 text-xs font-mono font-semibold text-rose-300 whitespace-nowrap shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-rose-400 shrink-0"></span>
+            <span>Phone App Offline</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Explanation Body (10-Foot Projector Sizing, Max 2 Lines) -->
+      <p class="text-[15px] leading-relaxed text-slate-200 font-normal">
+        This episode is cached on your Phone, but the Phone Companion app is currently closed on LAN. Open the Phone app on Wi-Fi to stream locally or upscale via PC Anime4K, or switch to an online stream immediately.
+      </p>
+
+      <!-- 3 Horizontal 10-Foot Action Pill Buttons -->
+      <div class="grid grid-cols-3 gap-4 pt-1">
+        
+        <!-- Button 1: Actively Focused Primary Button -->
+        <button class="relative h-[58px] px-5 rounded-full bg-[#6C8CFF] text-[#090B10] font-bold text-[15px] flex items-center justify-center gap-2.5 shadow-[0_0_24px_rgba(108,140,255,0.65)] ring-2 ring-[#6C8CFF] ring-offset-2 ring-offset-[#0E121B] transition-transform active:scale-95 whitespace-nowrap">
+          <span class="material-symbols-outlined text-[22px] font-bold">refresh</span>
+          <span class="tracking-tight">Retry Phone · 重試手機</span>
+        </button>
+
+        <!-- Button 2: Secondary Resting Action -->
+        <button class="h-[58px] px-5 rounded-full bg-[#151B28] hover:bg-[#1E2536] border border-[#232B3E] text-slate-100 font-bold text-[15px] flex items-center justify-center gap-2.5 transition-colors whitespace-nowrap shadow-md">
+          <span class="material-symbols-outlined text-[22px] text-[#6C8CFF]">cloud_queue</span>
+          <span class="tracking-tight">Stream Online · 改用線上片源</span>
+        </button>
+
+        <!-- Button 3: Secondary Subtle Cancel Action -->
+        <button class="h-[58px] px-5 rounded-full bg-[#151B28] hover:bg-[#1E2536] border border-[#232B3E] text-slate-300 font-bold text-[15px] flex items-center justify-center gap-2.5 transition-colors whitespace-nowrap shadow-md">
+          <span class="material-symbols-outlined text-[20px] text-slate-400">close</span>
+          <span class="tracking-tight">Cancel · 取消</span>
+        </button>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- 4. Bottom Floating Hardware Remote Legend Bar (Strictly 4 Controls, Spec Compliant) -->
+  <footer class="fixed bottom-4 left-0 right-0 flex justify-center z-50 pointer-events-none">
+    <div class="pointer-events-auto bg-[#0E121B]/95 backdrop-blur-xl border border-[#1F273A] rounded-full px-7 py-2.5 flex items-center gap-5 shadow-2xl">
+      
+      <!-- 1. Return / Cancel -->
+      <div class="flex items-center gap-2">
+        <span class="px-3 py-1 rounded-full bg-[#1A202C] border border-[#2D3748] text-slate-200 text-xs font-mono flex items-center">
+          <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+        </span>
+        <span class="text-xs font-mono font-semibold text-slate-200 whitespace-nowrap">Cancel</span>
+      </div>
+
+      <!-- Divider -->
+      <span class="text-slate-600 text-xs select-none">|</span>
+
+      <!-- 2. OK Confirm -->
+      <div class="flex items-center gap-2">
+        <span class="px-2 py-0.5 rounded bg-[#6C8CFF] text-[#090B10] text-xs font-mono font-black">OK</span>
+        <span class="text-xs font-mono font-bold text-slate-100 whitespace-nowrap">Confirm</span>
+      </div>
+
+      <!-- Divider -->
+      <span class="text-slate-600 text-xs select-none">|</span>
+
+      <!-- 3. Browse Options -->
+      <div class="flex items-center gap-2">
+        <span class="text-slate-200 text-xs font-mono font-bold">◀ ▶</span>
+        <span class="text-xs font-mono font-semibold text-slate-200 whitespace-nowrap">Switch Option</span>
+      </div>
+
+      <!-- Divider -->
+      <span class="text-slate-600 text-xs select-none">|</span>
+
+      <!-- 4. Dismiss -->
+      <div class="flex items-center gap-2">
+        <span class="text-slate-200 text-xs font-mono font-bold">▲ / ▼</span>
+        <span class="text-xs font-mono font-semibold text-slate-200 whitespace-nowrap">Dismiss</span>
+      </div>
+
+    </div>
+  </footer>
+
+</body>
+</html>

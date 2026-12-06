@@ -1,13 +1,60 @@
 ' URL, Stream Format, and String Helpers for Izuko Roku
+' Pure BrightScript implementations safe on both SceneGraph render thread and Task threads.
+
+function HexNibbleVal(b as Integer) as Integer
+    if b >= 48 and b <= 57 then return b - 48 ' 0-9
+    if b >= 65 and b <= 70 then return b - 55 ' A-F
+    if b >= 97 and b <= 102 then return b - 87 ' a-f
+    return -1
+end function
 
 function UrlEncodeStr(text as String) as String
-    xfer = CreateObject("roUrlTransfer")
-    return xfer.Escape(text)
+    if text = "" then return ""
+    ba = CreateObject("roByteArray")
+    ba.FromAsciiString(text)
+    hexChars = "0123456789ABCDEF"
+    out = ""
+    count = ba.Count()
+    for i = 0 to count - 1
+        b = ba[i]
+        isUnreserved = (b >= 65 and b <= 90) or (b >= 97 and b <= 122) or (b >= 48 and b <= 57) or b = 45 or b = 95 or b = 46 or b = 126
+        if isUnreserved then
+            out = out + Chr(b)
+        else
+            out = out + "%" + Mid(hexChars, Int(b / 16) + 1, 1) + Mid(hexChars, (b mod 16) + 1, 1)
+        end if
+    end for
+    return out
 end function
 
 function UrlDecodeStr(text as String) as String
-    xfer = CreateObject("roUrlTransfer")
-    return xfer.Unescape(text)
+    if text = "" then return ""
+    inBa = CreateObject("roByteArray")
+    inBa.FromAsciiString(text)
+    outBa = CreateObject("roByteArray")
+    count = inBa.Count()
+    i = 0
+    while i < count
+        b = inBa[i]
+        if b = 43 then ' '+' -> space
+            outBa.Push(32)
+            i = i + 1
+        else if b = 37 and i + 2 < count then ' '%XX'
+            h1 = HexNibbleVal(inBa[i + 1])
+            h2 = HexNibbleVal(inBa[i + 2])
+            if h1 >= 0 and h2 >= 0 then
+                outBa.Push(h1 * 16 + h2)
+                i = i + 3
+            else
+                outBa.Push(b)
+                i = i + 1
+            end if
+        else
+            outBa.Push(b)
+            i = i + 1
+        end if
+    end while
+    return outBa.ToAsciiString()
 end function
 
 function DetectStreamFormat(url as String) as String

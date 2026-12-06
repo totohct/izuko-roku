@@ -2,8 +2,9 @@ node_modules/
 dist/
 companion-app/dist/
 companion-app/src-tauri/target/
-companion-app/src-tauri/gen/android/app/build/
-companion-app/src-tauri/gen/android/.gradle/
+companion-app/src-tauri/gen/android/
+build/
+__pycache__/
 *.apk
 *.aab
 *.keystore

@@ -22,7 +22,7 @@ export function CollectPage({ dict, onSelectAnime }: Props) {
         <h1 className="text-2xl font-bold tracking-tight text-[var(--m3-text)]">{dict.navCollect}</h1>
       </div>
 
-      <div className="space-y-5 p-4 pb-24 md:p-6">
+      <div className="space-y-5 p-4 pb-8 md:p-6">
         {items.length === 0 ? (
           <div className="rounded-2xl border border-[var(--m3-border)] bg-[var(--m3-card)] p-8 text-center text-sm text-[var(--m3-muted)]">
             No collected anime yet.

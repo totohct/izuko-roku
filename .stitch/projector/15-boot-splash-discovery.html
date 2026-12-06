@@ -1,0 +1,283 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0">
+  <title>15 - Boot Splash &amp; Companion LAN Discovery Screen</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Public Sans, JetBrains Mono, Material Symbols Outlined -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800;900&amp;family=Public+Sans:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Public Sans', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+          },
+          colors: {
+            dark: '#090B10',
+            surface: '#0E121B',
+            'surface-container': '#151B28',
+            'surface-container-high': '#1E2536',
+            primary: '#6C8CFF',
+            'primary-glow': 'rgba(108,140,255,0.45)',
+            status: {
+              online: '#34D399',
+              amber: '#FFD166',
+            },
+            card: {
+              border: '#232B3E',
+              footer: '#1F273A',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+    }
+    body {
+      width: 1920px;
+      height: 1080px;
+      max-width: 1920px;
+      max-height: 1080px;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #090B10;
+      color: #FFFFFF;
+      font-family: 'Public Sans', sans-serif;
+      position: relative;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .fill-icon {
+      font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 24;
+    }
+    /* Ambient projector glow */
+    .hero-glow {
+      box-shadow: 0 0 80px -10px rgba(225, 29, 72, 0.35), 0 0 140px -20px rgba(108, 140, 255, 0.25);
+    }
+    .active-card-glow {
+      box-shadow: 0 0 35px -5px rgba(108, 140, 255, 0.35);
+    }
+  </style>
+<style wxt-shadow-root-document-styles="6ig8ebfkc8b">@property --tw-rotate-x{syntax:"*";inherits:false}@property --tw-rotate-y{syntax:"*";inherits:false}@property --tw-rotate-z{syntax:"*";inherits:false}@property --tw-skew-x{syntax:"*";inherits:false}@property --tw-skew-y{syntax:"*";inherits:false}@property --tw-space-y-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-gradient-position{syntax:"*";inherits:false}@property --tw-gradient-from{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-via{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-to{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-stops{syntax:"*";inherits:false}@property --tw-gradient-via-stops{syntax:"*";inherits:false}@property --tw-gradient-from-position{syntax:"<length-percentage>";inherits:false;initial-value:0%}@property --tw-gradient-via-position{syntax:"<length-percentage>";inherits:false;initial-value:50%}@property --tw-gradient-to-position{syntax:"<length-percentage>";inherits:false;initial-value:100%}@property --tw-leading{syntax:"*";inherits:false}@property --tw-font-weight{syntax:"*";inherits:false}@property --tw-tracking{syntax:"*";inherits:false}@property --tw-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-shadow-color{syntax:"*";inherits:false}@property --tw-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-inset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-shadow-color{syntax:"*";inherits:false}@property --tw-inset-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-ring-color{syntax:"*";inherits:false}@property --tw-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-ring-color{syntax:"*";inherits:false}@property --tw-inset-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-ring-inset{syntax:"*";inherits:false}@property --tw-ring-offset-width{syntax:"<length>";inherits:false;initial-value:0}@property --tw-ring-offset-color{syntax:"*";inherits:false;initial-value:#fff}@property --tw-ring-offset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-outline-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-blur{syntax:"*";inherits:false}@property --tw-brightness{syntax:"*";inherits:false}@property --tw-contrast{syntax:"*";inherits:false}@property --tw-grayscale{syntax:"*";inherits:false}@property --tw-hue-rotate{syntax:"*";inherits:false}@property --tw-invert{syntax:"*";inherits:false}@property --tw-opacity{syntax:"*";inherits:false}@property --tw-saturate{syntax:"*";inherits:false}@property --tw-sepia{syntax:"*";inherits:false}@property --tw-drop-shadow{syntax:"*";inherits:false}@property --tw-drop-shadow-color{syntax:"*";inherits:false}@property --tw-drop-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-drop-shadow-size{syntax:"*";inherits:false}@property --tw-backdrop-blur{syntax:"*";inherits:false}@property --tw-backdrop-brightness{syntax:"*";inherits:false}@property --tw-backdrop-contrast{syntax:"*";inherits:false}@property --tw-backdrop-grayscale{syntax:"*";inherits:false}@property --tw-backdrop-hue-rotate{syntax:"*";inherits:false}@property --tw-backdrop-invert{syntax:"*";inherits:false}@property --tw-backdrop-opacity{syntax:"*";inherits:false}@property --tw-backdrop-saturate{syntax:"*";inherits:false}@property --tw-backdrop-sepia{syntax:"*";inherits:false}@property --tw-duration{syntax:"*";inherits:false}@property --tw-ease{syntax:"*";inherits:false}@property --tw-content{syntax:"*";inherits:false;initial-value:""}</style><style wxt-shadow-root-document-styles="edc2qpu36g4">@property --tw-rotate-x{syntax:"*";inherits:false}@property --tw-rotate-y{syntax:"*";inherits:false}@property --tw-rotate-z{syntax:"*";inherits:false}@property --tw-skew-x{syntax:"*";inherits:false}@property --tw-skew-y{syntax:"*";inherits:false}@property --tw-space-y-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-gradient-position{syntax:"*";inherits:false}@property --tw-gradient-from{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-via{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-to{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-stops{syntax:"*";inherits:false}@property --tw-gradient-via-stops{syntax:"*";inherits:false}@property --tw-gradient-from-position{syntax:"<length-percentage>";inherits:false;initial-value:0%}@property --tw-gradient-via-position{syntax:"<length-percentage>";inherits:false;initial-value:50%}@property --tw-gradient-to-position{syntax:"<length-percentage>";inherits:false;initial-value:100%}@property --tw-leading{syntax:"*";inherits:false}@property --tw-font-weight{syntax:"*";inherits:false}@property --tw-tracking{syntax:"*";inherits:false}@property --tw-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-shadow-color{syntax:"*";inherits:false}@property --tw-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-inset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-shadow-color{syntax:"*";inherits:false}@property --tw-inset-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-ring-color{syntax:"*";inherits:false}@property --tw-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-ring-color{syntax:"*";inherits:false}@property --tw-inset-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-ring-inset{syntax:"*";inherits:false}@property --tw-ring-offset-width{syntax:"<length>";inherits:false;initial-value:0}@property --tw-ring-offset-color{syntax:"*";inherits:false;initial-value:#fff}@property --tw-ring-offset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-outline-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-blur{syntax:"*";inherits:false}@property --tw-brightness{syntax:"*";inherits:false}@property --tw-contrast{syntax:"*";inherits:false}@property --tw-grayscale{syntax:"*";inherits:false}@property --tw-hue-rotate{syntax:"*";inherits:false}@property --tw-invert{syntax:"*";inherits:false}@property --tw-opacity{syntax:"*";inherits:false}@property --tw-saturate{syntax:"*";inherits:false}@property --tw-sepia{syntax:"*";inherits:false}@property --tw-drop-shadow{syntax:"*";inherits:false}@property --tw-drop-shadow-color{syntax:"*";inherits:false}@property --tw-drop-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-drop-shadow-size{syntax:"*";inherits:false}@property --tw-backdrop-blur{syntax:"*";inherits:false}@property --tw-backdrop-brightness{syntax:"*";inherits:false}@property --tw-backdrop-contrast{syntax:"*";inherits:false}@property --tw-backdrop-grayscale{syntax:"*";inherits:false}@property --tw-backdrop-hue-rotate{syntax:"*";inherits:false}@property --tw-backdrop-invert{syntax:"*";inherits:false}@property --tw-backdrop-opacity{syntax:"*";inherits:false}@property --tw-backdrop-saturate{syntax:"*";inherits:false}@property --tw-backdrop-sepia{syntax:"*";inherits:false}@property --tw-duration{syntax:"*";inherits:false}@property --tw-ease{syntax:"*";inherits:false}@property --tw-content{syntax:"*";inherits:false;initial-value:""}</style></head>
+<body class="relative flex flex-col justify-between p-0 overflow-hidden bg-[#090B10]">
+
+  <!-- Ambient Cinema Lighting Gradient Canvas Background -->
+  <div class="absolute inset-0 pointer-events-none z-0">
+    <!-- Top-center subtle indigo projector beam -->
+    <div class="absolute -top-[120px] left-1/2 -translate-x-1/2 w-[1100px] h-[550px] bg-[radial-gradient(ellipse_at_center,rgba(108,140,255,0.16),rgba(9,11,16,0)_70%)]"></div>
+    <!-- Center-behind rose brand halo -->
+    <div class="absolute top-[180px] left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-[radial-gradient(circle,rgba(225,29,72,0.14),rgba(9,11,16,0)_68%)]"></div>
+    <!-- Bottom ambient dark scrim -->
+    <div class="absolute bottom-0 inset-x-0 h-[280px] bg-gradient-to-t from-[#090B10] via-[#090B10]/80 to-transparent"></div>
+    <!-- Fine projector grain / grid accent line -->
+    <div class="absolute inset-x-0 top-16 h-px bg-gradient-to-r from-transparent via-[#232B3E]/60 to-transparent"></div>
+  </div>
+
+  <!-- STAGE CONTAINER (Relative, z-10, Full 1920x1080 Viewport Height) -->
+  <div class="relative z-10 w-full h-full flex flex-col justify-between pt-6 pb-20 px-12">
+
+    <!-- 1. TOP HARDWARE TELEMETRY STRIP (Full Width, Single Line) -->
+    <header class="w-full flex items-center justify-between px-2">
+      <!-- Left Hardware Pill -->
+      <div class="flex items-center gap-3 px-4 py-2 rounded-full bg-[#151B28]/85 border border-[#232B3E] backdrop-blur-md shadow-lg">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#34D399] shadow-[0_0_8px_#34D399]"></span>
+        <span class="text-xs font-mono font-medium tracking-wide text-slate-300">
+          Sharp Roku TX-LJ222K <span class="text-slate-600 mx-1.5">•</span> 1080p 10-Foot Cinema Engine
+        </span>
+      </div>
+
+      <!-- Right System Build Pill -->
+      <div class="flex items-center gap-3 px-4 py-2 rounded-full bg-[#151B28]/85 border border-[#232B3E] backdrop-blur-md shadow-lg">
+        <span class="material-symbols-outlined text-[16px] text-[#6C8CFF]">wifi_tethering</span>
+        <span class="text-xs font-mono font-medium tracking-wide text-slate-300">
+          Build v2.4 <span class="text-slate-600 mx-1.5">•</span> 10GbE LAN Auto-Discovery
+        </span>
+      </div>
+    </header>
+
+    <!-- 2. CENTERED BRAND HERO IDENTITY (Upper-Center) -->
+    <div class="flex flex-col items-center justify-center text-center -mt-2">
+      <!-- Luminous Square TV Icon Emblem (56x56 scaled to 76x76 for 10-foot boot) -->
+      <div class="relative mb-5">
+        <div class="w-[76px] h-[76px] rounded-3xl bg-gradient-to-br from-rose-600 via-rose-500 to-rose-700 p-0.5 shadow-2xl hero-glow flex items-center justify-center border border-rose-400/30">
+          <div class="w-full h-full rounded-[22px] bg-gradient-to-br from-[#E11D48] to-[#BE123C] flex items-center justify-center">
+            <span class="material-symbols-outlined text-[42px] text-white">tv_gen</span>
+          </div>
+        </div>
+        <!-- Concentric pulse ring -->
+        <div class="absolute -inset-2 rounded-[28px] border border-rose-500/20 animate-pulse pointer-events-none"></div>
+      </div>
+
+      <!-- Brand Wordmark & Subtitle -->
+      <h1 class="text-4xl font-black tracking-widest uppercase text-white drop-shadow-[0_4px_16px_rgba(0,0,0,0.8)]">
+        HCT TV
+      </h1>
+      <p class="mt-1 text-sm font-bold tracking-[0.28em] text-[#6C8CFF] uppercase font-mono">
+        CINEMA OS <span class="text-slate-500 mx-1">·</span> 影院系統啟動中
+      </p>
+
+      <!-- Status Headline -->
+      <div class="mt-4 flex items-center gap-2.5 px-5 py-1.5 rounded-full bg-[#151B28]/60 border border-[#232B3E]/80 backdrop-blur-sm">
+        <span class="inline-block w-2 h-2 rounded-full bg-[#6C8CFF] animate-ping"></span>
+        <span class="text-sm font-medium tracking-wide text-slate-200">
+          Initializing 10-Foot Cinema Theater &amp; Companion LAN...
+        </span>
+      </div>
+    </div>
+
+    <!-- 3. 4-COLUMN HORIZONTAL BOOT & TELEMETRY CHECKLIST ROW (Centered, Max-Width 1560px) -->
+    <div class="w-full max-w-[1560px] mx-auto grid grid-cols-4 gap-6 px-2">
+
+      <!-- CARD 1: CJK Font Engine (Complete) -->
+      <div class="flex flex-col justify-between p-5 rounded-2xl bg-[#0E121B]/95 border border-[#232B3E] backdrop-blur-xl shadow-xl hover:border-slate-600 transition-all">
+        <!-- Top row: Icon + Status Pill -->
+        <div class="flex items-center justify-between gap-2">
+          <div class="w-10 h-10 rounded-xl bg-[#151B28] border border-[#232B3E] flex items-center justify-center text-[#34D399]">
+            <span class="material-symbols-outlined text-[22px]">translate</span>
+          </div>
+          <!-- Status Pill (Single line) -->
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#34D399]/15 border border-[#34D399]/30 text-[#34D399]">
+            <span class="material-symbols-outlined text-[13px] fill-icon">check_circle</span>
+            <span class="text-[11px] font-mono font-bold tracking-wider uppercase whitespace-nowrap">VERIFIED</span>
+          </div>
+        </div>
+
+        <!-- Text Stack -->
+        <div class="mt-5">
+          <h3 class="text-[17px] font-bold text-white tracking-tight truncate">
+            CJK Font Engine
+          </h3>
+          <p class="mt-1 text-xs font-mono text-slate-400 truncate">
+            pkg:/fonts/cjk.ttf · 21,738 Glyphs
+          </p>
+        </div>
+      </div>
+
+      <!-- CARD 2: PC Companion LAN (Complete) -->
+      <div class="flex flex-col justify-between p-5 rounded-2xl bg-[#0E121B]/95 border border-[#232B3E] backdrop-blur-xl shadow-xl hover:border-slate-600 transition-all">
+        <!-- Top row: Icon + Status Pill -->
+        <div class="flex items-center justify-between gap-2">
+          <div class="w-10 h-10 rounded-xl bg-[#151B28] border border-[#232B3E] flex items-center justify-center text-[#34D399]">
+            <span class="material-symbols-outlined text-[22px]">desktop_windows</span>
+          </div>
+          <!-- Status Pill (Single line) -->
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#34D399]/15 border border-[#34D399]/30 text-[#34D399]">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#34D399] shadow-[0_0_6px_#34D399]"></span>
+            <span class="text-[11px] font-mono font-bold tracking-wider uppercase whitespace-nowrap">ONLINE · 0.4ms</span>
+          </div>
+        </div>
+
+        <!-- Text Stack -->
+        <div class="mt-5">
+          <h3 class="text-[17px] font-bold text-white tracking-tight truncate">
+            PC Companion LAN
+          </h3>
+          <p class="mt-1 text-xs font-mono text-slate-400 truncate">
+            DESKTOP-IZUKO · RX 9070 XT HIP
+          </p>
+        </div>
+      </div>
+
+      <!-- CARD 3: Phone Companion (Active / Probing) -->
+      <div class="flex flex-col justify-between p-5 rounded-2xl bg-[#0E121B]/95 border-2 border-[#6C8CFF] active-card-glow backdrop-blur-xl shadow-2xl transition-all relative">
+        <!-- Subtle Active Glow Indicator Pill -->
+        <div class="absolute -top-3 left-5 px-2.5 py-0.5 rounded-full bg-[#6C8CFF] text-[#090B10] text-[10px] font-mono font-black uppercase tracking-wider shadow-md">
+          ACTIVE FOCUS
+        </div>
+
+        <!-- Top row: Icon + Status Pill -->
+        <div class="flex items-center justify-between gap-2">
+          <div class="w-10 h-10 rounded-xl bg-[#151B28] border border-[#6C8CFF]/50 flex items-center justify-center text-[#6C8CFF]">
+            <span class="material-symbols-outlined text-[22px]">smartphone</span>
+          </div>
+          <!-- Status Pill (Single line) -->
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#6C8CFF]/20 border border-[#6C8CFF]/40 text-[#6C8CFF]">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#6C8CFF] animate-pulse"></span>
+            <span class="text-[11px] font-mono font-bold tracking-wider uppercase whitespace-nowrap">PROBING...</span>
+          </div>
+        </div>
+
+        <!-- Text Stack -->
+        <div class="mt-5">
+          <h3 class="text-[17px] font-bold text-white tracking-tight truncate">
+            Phone Companion
+          </h3>
+          <p class="mt-1 text-xs font-mono text-slate-300 truncate">
+            mDNS Scanning LAN for Mobile Cast
+          </p>
+        </div>
+      </div>
+
+      <!-- CARD 4: Catalog & Kazumi Rules (Syncing) -->
+      <div class="flex flex-col justify-between p-5 rounded-2xl bg-[#0E121B]/95 border border-[#232B3E] backdrop-blur-xl shadow-xl hover:border-slate-600 transition-all">
+        <!-- Top row: Icon + Status Pill -->
+        <div class="flex items-center justify-between gap-2">
+          <div class="w-10 h-10 rounded-xl bg-[#151B28] border border-[#232B3E] flex items-center justify-center text-[#FFD166]">
+            <span class="material-symbols-outlined text-[22px] animate-spin" style="animation-duration: 3s;">sync</span>
+          </div>
+          <!-- Status Pill (Single line) -->
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FFD166]/15 border border-[#FFD166]/30 text-[#FFD166]">
+            <span class="text-[11px] font-mono font-bold tracking-wider uppercase whitespace-nowrap">SYNCING 84%</span>
+          </div>
+        </div>
+
+        <!-- Text Stack -->
+        <div class="mt-5">
+          <h3 class="text-[17px] font-bold text-white tracking-tight truncate">
+            Catalog &amp; Kazumi Rules
+          </h3>
+          <p class="mt-1 text-xs font-mono text-slate-400 truncate">
+            Bangumi Trending + 23 Sources
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 4. SLEEK BOOT PROGRESS BAR & COMPANION TIP (Lower-Center, Max-Width 1100px) -->
+    <div class="w-full max-w-[1100px] mx-auto flex flex-col items-center">
+      <!-- Progress Bar + Percentage Row -->
+      <div class="w-full flex items-center gap-5">
+        <!-- Track container -->
+        <div class="flex-1 h-2 rounded-full bg-[#151B28] border border-[#232B3E] overflow-hidden p-0.5">
+          <div class="h-full rounded-full bg-gradient-to-r from-[#6C8CFF] to-[#34D399] shadow-[0_0_12px_rgba(108,140,255,0.7)] transition-all duration-500" style="width: 84%;"></div>
+        </div>
+        <!-- Tabular Percentage -->
+        <span class="text-sm font-mono font-bold text-white tracking-tight tabular-nums whitespace-nowrap">
+          84%
+        </span>
+      </div>
+
+      <!-- Single-line muted companion tip -->
+      <p class="mt-3 text-xs font-mono text-slate-400 text-center tracking-wide truncate max-w-full">
+        <span class="text-[#6C8CFF] font-semibold">Tip:</span> Keep <span class="text-slate-200 font-semibold">DESKTOP-IZUKO</span> or Android Companion open on Wi-Fi for 4K Disk Direct &amp; Anime4K GPU Super-Resolution.
+      </p>
+    </div>
+
+  </div>
+
+  <!-- 5. FLOATING HARDWARE REMOTE LEGEND BAR (Bottom Centered, Strictly 4 Controls) -->
+  <div class="fixed bottom-4 left-0 right-0 flex justify-center z-50 pointer-events-none">
+    
+  </div>
+
+
+
+
+</body></html>

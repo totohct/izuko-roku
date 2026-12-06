@@ -101,7 +101,7 @@ export function SourcesPage({ dict, onToast }: Props) {
         </div>
       </div>
 
-      <div className="space-y-6 p-4 pb-24 md:p-6">
+      <div className="space-y-6 p-4 pb-8 md:p-6">
       {/* Dynamic Remote Subscriptions */}
       <div className="space-y-3 rounded-3xl border border-[var(--m3-border)] bg-[var(--m3-card)] p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">

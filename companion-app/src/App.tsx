@@ -1,5 +1,21 @@
 import { useEffect, useRef, useState } from "react";
-import { Bug, Calendar, Download, Flame, Heart, History, Layers, Moon, Search, Settings, Sun, Tv, X } from "lucide-react";
+import {
+  Bug,
+  Calendar,
+  Download,
+  Flame,
+  Heart,
+  History,
+  Layers,
+  Moon,
+  PanelLeftClose,
+  PanelLeftOpen,
+  Search,
+  Settings,
+  Sun,
+  Tv,
+  X,
+} from "lucide-react";
 import { api } from "./api/tauri";
 import { PhoneOfflineModal } from "./components/PhoneOfflineModal";
 import { ProjectorUnreachableModal } from "./components/ProjectorUnreachableModal";
@@ -18,7 +34,28 @@ import { SourcesPage } from "./pages/SourcesPage";
 import { TimelinePage } from "./pages/TimelinePage";
 import type { ActivePlayerContext, AnimeSubject, AppConfig, Language, LanInfo } from "./types";
 
-type TabId = "popular" | "timeline" | "search" | "collect" | "history" | "downloads" | "remote" | "sources" | "settings";
+type TabId =
+  | "popular"
+  | "timeline"
+  | "search"
+  | "collect"
+  | "history"
+  | "downloads"
+  | "remote"
+  | "sources"
+  | "settings";
+
+interface AndroidBridge {
+  setImmersiveFullscreen?: (enable: boolean, lockLandscape: boolean) => void;
+  setOrientationMode?: (landscape: boolean) => void;
+  refreshInsets?: () => void;
+}
+
+declare global {
+  interface Window {
+    __IZUKO_ANDROID__?: AndroidBridge;
+  }
+}
 
 export function App() {
   const [tab, setTab] = useState<TabId>("popular");
@@ -33,6 +70,8 @@ export function App() {
   const [lanInfo, setLanInfo] = useState<LanInfo | null>(null);
   const [selectedAnime, setSelectedAnime] = useState<AnimeSubject | null>(null);
   const [playerCtx, setPlayerCtx] = useState<ActivePlayerContext | null>(null);
+  const [playerFullscreen, setPlayerFullscreen] = useState(false);
+  const [navCollapsed, setNavCollapsed] = useState(false);
   const [toast, setToast] = useState("");
   const toastTimerRef = useRef<number | null>(null);
   const [debugUi, setDebugUi] = useState(false);
@@ -77,18 +116,34 @@ export function App() {
       setLang(c.lang);
     });
     refreshLan();
+    window.__IZUKO_ANDROID__?.refreshInsets?.();
     const timer = setInterval(refreshLan, 8000);
     return () => clearInterval(timer);
   }, []);
 
-  // Global Back navigation (Escape or Mouse Back button)
+  // Push history entries so Android hardware/gesture Back steps cleanly out of Player -> Detail -> Home
+  const openAnime = (item: AnimeSubject) => {
+    window.history.pushState({ view: "detail" }, "");
+    setSelectedAnime(item);
+  };
+
+  const openPlayer = (ctx: ActivePlayerContext) => {
+    window.history.pushState({ view: "player" }, "");
+    setPlayerCtx(ctx);
+  };
+
   useEffect(() => {
     const goBack = () => {
       if (playerCtx) {
         setPlayerCtx(null);
+        setPlayerFullscreen(false);
+        window.__IZUKO_ANDROID__?.setImmersiveFullscreen?.(false, false);
       } else if (selectedAnime) {
         setSelectedAnime(null);
       }
+    };
+    const onPopState = () => {
+      goBack();
     };
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "d") {
@@ -96,7 +151,7 @@ export function App() {
         setDebugUi((v) => !v);
         return;
       }
-      if (e.key === "Escape") goBack();
+      if (e.key === "Escape" && !document.fullscreenElement) goBack();
     };
     const onMouseUp = (e: MouseEvent) => {
       if (e.button === 3) {
@@ -104,9 +159,11 @@ export function App() {
         goBack();
       }
     };
+    window.addEventListener("popstate", onPopState);
     window.addEventListener("keydown", onKeyDown);
     window.addEventListener("mouseup", onMouseUp);
     return () => {
+      window.removeEventListener("popstate", onPopState);
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("mouseup", onMouseUp);
     };
@@ -121,6 +178,24 @@ export function App() {
       setToast("");
       toastTimerRef.current = null;
     }, 4500);
+  };
+
+  const handleSrConfigChange = (next: {
+    enabled: boolean;
+    preset: AppConfig["srPreset"];
+    targetHeight: AppConfig["srTargetHeight"];
+  }) => {
+    setCfg((prev) => {
+      if (!prev) return prev;
+      const updated: AppConfig = {
+        ...prev,
+        srEnabled: next.enabled,
+        srPreset: next.preset,
+        srTargetHeight: next.targetHeight,
+      };
+      api.saveConfig(updated).catch(() => {});
+      return updated;
+    });
   };
 
   const navItems: { id: TabId; label: string; icon: React.ReactNode }[] = [
@@ -145,107 +220,171 @@ export function App() {
     lanInfo && (lanInfo.isAndroid || lanInfo.peers.some((p) => p.online && p.role === "phone"))
   );
 
+  // Hide left navigation panel while watching in fullscreen or Android player
+  const hideLeftRail = Boolean(playerCtx && (playerFullscreen || lanInfo?.isAndroid));
+
   return (
-    <div className="flex h-screen w-screen flex-col overflow-hidden bg-[var(--m3-rail)] text-[var(--m3-text)] md:flex-row">
-      {/* Slim Kazumi Material 3 NavigationRail (Desktop) */}
-      <aside data-ui-label="L01: NavRail" className="hidden w-[82px] shrink-0 flex-col items-center justify-between py-4 md:flex">
-        <div className="flex w-full flex-col items-center gap-1.5">
-          <div
-            className="mb-3 flex h-10 w-10 items-center justify-center rounded-2xl bg-[var(--m3-accent)] text-sm font-black text-white shadow-md"
-            title={dict.appTitle}
-          >
-            IZ
+    <div className="flex h-[100dvh] w-[100dvw] max-h-[100dvh] max-w-[100dvw] flex-row overflow-hidden bg-[var(--m3-rail)] text-[var(--m3-text)]">
+      {/* Unified Left NavigationView Panel (Desktop + Android Portrait & Landscape, respects front camera cutout) */}
+      {!hideLeftRail && (
+        <aside
+          data-ui-label="L01: NavRail"
+          style={{
+            paddingLeft: "max(0.25rem, var(--safe-left))",
+            paddingTop: "max(0.5rem, var(--safe-top))",
+            paddingBottom: "max(0.5rem, var(--safe-bottom))",
+          }}
+          className={`flex h-full shrink-0 flex-col items-center justify-between border-r border-[var(--m3-border)] bg-[var(--m3-rail)] pr-1 transition-all duration-200 ${
+            navCollapsed ? "w-[48px]" : "w-[66px] sm:w-[78px]"
+          }`}
+        >
+          {/* Brand + Collapse Toggle */}
+          <div className="mb-1.5 flex shrink-0 flex-col items-center gap-1.5">
+            <div
+              className="flex h-9 w-9 items-center justify-center rounded-2xl bg-[var(--m3-accent)] text-xs font-black text-white shadow-md sm:h-10 sm:w-10 sm:text-sm"
+              title={dict.appTitle}
+            >
+              IZ
+            </div>
+            <button
+              onClick={() => setNavCollapsed((v) => !v)}
+              className="flex h-7 w-7 items-center justify-center rounded-full text-[var(--m3-muted)] hover:bg-[var(--m3-card)] hover:text-[var(--m3-text)] md:hidden"
+              title={navCollapsed ? "Expand Navigation" : "Compact Navigation"}
+            >
+              {navCollapsed ? (
+                <PanelLeftOpen className="h-3.5 w-3.5" />
+              ) : (
+                <PanelLeftClose className="h-3.5 w-3.5" />
+              )}
+            </button>
           </div>
 
-          {navItems.map((n) => {
-            const active = tab === n.id && !selectedAnime && !playerCtx;
-            return (
-              <button
-                key={n.id}
-                onClick={() => {
-                  setPlayerCtx(null);
-                  setSelectedAnime(null);
-                  setTab(n.id);
-                }}
-                className="group flex w-full flex-col items-center gap-1 py-1 focus:outline-none"
-              >
-                <div
-                  className={`flex h-8 w-14 items-center justify-center rounded-full transition-all duration-200 ${
-                    active
-                      ? "bg-[var(--m3-pill-bg)] text-[var(--m3-accent)] shadow-sm"
-                      : "text-[var(--m3-muted)] group-hover:bg-[var(--m3-card)] group-hover:text-[var(--m3-text)]"
-                  }`}
+          {/* Vertically Scrollable Navigation Items (hidden scrollbar, fits 360px landscape height cleanly) */}
+          <div className="flex min-h-0 w-full flex-1 flex-col items-center gap-1 overflow-y-auto py-1">
+            {navItems.map((n) => {
+              const active = tab === n.id && !selectedAnime && !playerCtx;
+              return (
+                <button
+                  key={n.id}
+                  onClick={() => {
+                    setPlayerCtx(null);
+                    setPlayerFullscreen(false);
+                    setSelectedAnime(null);
+                    setTab(n.id);
+                  }}
+                  title={n.label}
+                  className="group flex w-full shrink-0 flex-col items-center gap-0.5 py-1 focus:outline-none"
                 >
-                  {n.icon}
-                </div>
-                <span
-                  className={`max-w-[74px] truncate text-[11px] font-medium tracking-tight ${
-                    active ? "font-semibold text-[var(--m3-text)]" : "text-[var(--m3-muted)]"
-                  }`}
-                >
-                  {n.label}
+                  <div
+                    className={`flex h-8 items-center justify-center rounded-full transition-all duration-200 ${
+                      navCollapsed ? "w-9" : "w-11 sm:w-14"
+                    } ${
+                      active
+                        ? "bg-[var(--m3-pill-bg)] text-[var(--m3-accent)] shadow-sm"
+                        : "text-[var(--m3-muted)] group-hover:bg-[var(--m3-card)] group-hover:text-[var(--m3-text)]"
+                    }`}
+                  >
+                    {n.icon}
+                  </div>
+                  {!navCollapsed && (
+                    <span
+                      className={`max-w-[60px] truncate text-[10px] font-medium tracking-tight sm:max-w-[72px] sm:text-[11px] ${
+                        active ? "font-semibold text-[var(--m3-text)]" : "text-[var(--m3-muted)]"
+                      }`}
+                    >
+                      {n.label}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Bottom Status Dots + Theme Toggle */}
+          <div className="mt-1 flex shrink-0 flex-col items-center gap-1.5">
+            {!navCollapsed && (
+              <div className="flex flex-col items-center gap-0.5 text-[9px] text-[var(--m3-muted)] sm:text-[10px]">
+                <span className="inline-flex items-center gap-1" title={pcOnline ? dict.pcOnline : dict.pcOffline}>
+                  <span className={`h-1.5 w-1.5 rounded-full ${pcOnline ? "bg-emerald-400" : "bg-slate-600"}`} />
+                  PC
                 </span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Bottom Status Dots + Quick Theme Toggle */}
-        <div className="flex flex-col items-center gap-2.5">
-          <div className="flex flex-col items-center gap-1 text-[10px] text-[var(--m3-muted)]">
-            <span className="inline-flex items-center gap-1" title={pcOnline ? dict.pcOnline : dict.pcOffline}>
-              <span className={`h-2 w-2 rounded-full ${pcOnline ? "bg-emerald-400" : "bg-slate-600"}`} />
-              PC
-            </span>
-            <span className="inline-flex items-center gap-1" title={phoneOnline ? dict.phoneOnline : dict.phoneOffline}>
-              <span className={`h-2 w-2 rounded-full ${phoneOnline ? "bg-emerald-400" : "bg-slate-600"}`} />
-              PH
-            </span>
+                <span className="inline-flex items-center gap-1" title={phoneOnline ? dict.phoneOnline : dict.phoneOffline}>
+                  <span className={`h-1.5 w-1.5 rounded-full ${phoneOnline ? "bg-emerald-400" : "bg-slate-600"}`} />
+                  PH
+                </span>
+              </div>
+            )}
+            <button
+              data-ui-label="L03: DebugToggle"
+              onClick={() => setDebugUi((v) => !v)}
+              className={`hidden h-8 w-8 items-center justify-center rounded-full border transition md:flex ${
+                debugUi
+                  ? "border-sky-400 bg-sky-500/20 text-sky-300"
+                  : "border-[var(--m3-border)] bg-[var(--m3-card)] text-[var(--m3-muted)] hover:text-[var(--m3-text)]"
+              }`}
+              title="Toggle UI Element Labels (Ctrl+Shift+D)"
+            >
+              <Bug className="h-3.5 w-3.5" />
+            </button>
+            <button
+              onClick={() => setThemeMode((m) => (m === "dark" ? "light" : "dark"))}
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--m3-border)] bg-[var(--m3-card)] text-[var(--m3-muted)] transition hover:text-[var(--m3-text)]"
+              title="Toggle Dark / Light"
+            >
+              {themeMode === "dark" ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
+            </button>
           </div>
-          <button
-            data-ui-label="L03: DebugToggle"
-            onClick={() => setDebugUi((v) => !v)}
-            className={`flex h-9 w-9 items-center justify-center rounded-full border transition ${
-              debugUi
-                ? "border-sky-400 bg-sky-500/20 text-sky-300"
-                : "border-[var(--m3-border)] bg-[var(--m3-card)] text-[var(--m3-muted)] hover:text-[var(--m3-text)]"
-            }`}
-            title="Toggle UI Element Labels (Ctrl+Shift+D) · Live Demo at :19800/demo"
-          >
-            <Bug className="h-4 w-4" />
-          </button>
-          <button
-            onClick={() => setThemeMode((m) => (m === "dark" ? "light" : "dark"))}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--m3-border)] bg-[var(--m3-card)] text-[var(--m3-muted)] transition hover:text-[var(--m3-text)]"
-            title="Toggle Dark / Light"
-          >
-            {themeMode === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-          </button>
-        </div>
-      </aside>
+        </aside>
+      )}
 
-      {/* Main Rounded Elevated Kazumi Content Surface */}
-      <main data-ui-label="L02: MainSurface" className="relative flex-1 overflow-y-auto bg-[var(--m3-surface)] shadow-2xl md:mt-2 md:rounded-tl-[24px] md:border-l md:border-t md:border-[var(--m3-border)]">
+      {/* Main Content Surface (strictly bounded, respects right/top/bottom camera & gesture insets) */}
+      <main
+        data-ui-label="L02: MainSurface"
+        style={
+          playerCtx
+            ? undefined
+            : {
+                paddingTop: "var(--safe-top)",
+                paddingRight: "var(--safe-right)",
+                paddingBottom: "var(--safe-bottom)",
+              }
+        }
+        className={`relative min-h-0 min-w-0 flex-1 bg-[var(--m3-surface)] shadow-2xl ${
+          playerCtx
+            ? "flex h-full w-full flex-col overflow-hidden bg-black"
+            : "overflow-y-auto md:mt-1.5 md:rounded-tl-[22px] md:border-l md:border-t md:border-[var(--m3-border)]"
+        }`}
+      >
         {playerCtx && (
-          <div className="p-4 pb-24 md:p-6">
+          <div className="flex h-full w-full min-h-0 min-w-0 flex-1 overflow-hidden md:p-3 lg:p-4">
             <PlayerPage
               context={playerCtx}
               dict={dict}
               lanInfo={lanInfo}
-              onBack={() => setPlayerCtx(null)}
+              onBack={() => {
+                setPlayerCtx(null);
+                setPlayerFullscreen(false);
+                window.__IZUKO_ANDROID__?.setImmersiveFullscreen?.(false, false);
+              }}
+              onUpdateContext={(nextCtx) => setPlayerCtx(nextCtx)}
+              onFullscreenChange={setPlayerFullscreen}
+              onSrConfigChange={handleSrConfigChange}
               onToast={showToast}
             />
           </div>
         )}
         {!playerCtx && selectedAnime && (
-          <div className="p-4 pb-24 md:p-6">
+          <div className="p-3 pb-8 sm:p-4 md:p-6">
             <AnimeDetailPage
               subject={selectedAnime}
               dict={dict}
               lanInfo={lanInfo}
               srDefault={cfg?.srEnabled ?? true}
+              srPreset={cfg?.srPreset ?? "heavy"}
+              srTargetHeight={cfg?.srTargetHeight ?? 1080}
+              onSrConfigChange={handleSrConfigChange}
               onBack={() => setSelectedAnime(null)}
-              onOpenPlayer={(ctx) => setPlayerCtx(ctx)}
+              onOpenPlayer={openPlayer}
               onNeedPhonePrompt={(onRetry, onOnline) =>
                 setPhoneModal({ open: true, onRetry, onOnline })
               }
@@ -257,23 +396,25 @@ export function App() {
           </div>
         )}
         {/* Keep active tab mounted so Back preserves Search query, results & scroll */}
-        <div className={playerCtx || selectedAnime ? "hidden" : "block"}>
+        <div className={playerCtx || selectedAnime ? "hidden" : "block pb-6"}>
           {tab === "popular" && (
             <PopularPage
               dict={dict}
-              onSelectAnime={setSelectedAnime}
+              onSelectAnime={openAnime}
               onQuickSearch={() => setTab("search")}
             />
           )}
-          {tab === "timeline" && <TimelinePage dict={dict} onSelectAnime={setSelectedAnime} />}
-          {tab === "search" && <SearchPage dict={dict} onSelectAnime={setSelectedAnime} />}
-          {tab === "collect" && <CollectPage dict={dict} onSelectAnime={setSelectedAnime} />}
-          {tab === "history" && <HistoryPage dict={dict} onSelectAnime={setSelectedAnime} />}
+          {tab === "timeline" && <TimelinePage dict={dict} onSelectAnime={openAnime} />}
+          {tab === "search" && <SearchPage dict={dict} onSelectAnime={openAnime} />}
+          {tab === "collect" && <CollectPage dict={dict} onSelectAnime={openAnime} />}
+          {tab === "history" && <HistoryPage dict={dict} onSelectAnime={openAnime} />}
           {tab === "downloads" && (
             <DownloadsPage
               dict={dict}
               lanInfo={lanInfo}
-              onOpenPlayer={(ctx) => setPlayerCtx(ctx)}
+              srPreset={cfg?.srPreset ?? "heavy"}
+              srTargetHeight={cfg?.srTargetHeight ?? 1080}
+              onOpenPlayer={openPlayer}
               onToast={showToast}
             />
           )}
@@ -298,59 +439,15 @@ export function App() {
         </div>
       </main>
 
-      {/* Mobile Material 3 Bottom NavigationBar */}
-      <nav className="fixed bottom-0 left-0 right-0 z-30 flex justify-around border-t border-[var(--m3-border)] bg-[var(--m3-surface-glass)] py-2 backdrop-blur-lg md:hidden">
-        {navItems.slice(0, 5).map((n) => {
-          const active = tab === n.id;
-          return (
-            <button
-              key={n.id}
-              onClick={() => {
-                setPlayerCtx(null);
-                setSelectedAnime(null);
-                setTab(n.id);
-              }}
-              className="flex flex-col items-center gap-1 px-2 py-0.5 text-[10px]"
-            >
-              <div
-                className={`flex h-7 w-12 items-center justify-center rounded-full ${
-                  active ? "bg-[var(--m3-pill-bg)] text-[var(--m3-accent)]" : "text-[var(--m3-muted)]"
-                }`}
-              >
-                {n.icon}
-              </div>
-              <span className={active ? "font-semibold text-[var(--m3-text)]" : "text-[var(--m3-muted)]"}>
-                {n.label}
-              </span>
-            </button>
-          );
-        })}
-        <button
-          onClick={() => {
-            setPlayerCtx(null);
-            setSelectedAnime(null);
-            setTab(tab === "remote" ? "settings" : "remote");
-          }}
-          className="flex flex-col items-center gap-1 px-2 py-0.5 text-[10px]"
-        >
-          <div
-            className={`flex h-7 w-12 items-center justify-center rounded-full ${
-              tab === "remote" || tab === "settings"
-                ? "bg-[var(--m3-pill-bg)] text-[var(--m3-accent)]"
-                : "text-[var(--m3-muted)]"
-            }`}
-          >
-            <Tv className="h-[18px] w-[18px]" />
-          </div>
-          <span className="text-[var(--m3-muted)]">{dict.navRemote}</span>
-        </button>
-      </nav>
-
-      {/* Toast */}
+      {/* Toast (respects top & right camera cutout safe insets) */}
       {toast && (
         <div
           role="status"
-          className="fixed right-5 top-5 z-50 flex max-w-md items-center gap-2.5 rounded-full border border-[var(--m3-border)] bg-[var(--m3-card-elev)] py-2 pl-4 pr-3 text-xs font-semibold text-[var(--m3-text)] shadow-2xl"
+          style={{
+            top: "max(0.75rem, var(--safe-top))",
+            right: "max(0.75rem, var(--safe-right))",
+          }}
+          className="fixed z-50 flex max-w-[85vw] items-center gap-2.5 rounded-full border border-[var(--m3-border)] bg-[var(--m3-card-elev)] py-2 pl-4 pr-3 text-xs font-semibold text-[var(--m3-text)] shadow-2xl sm:max-w-md"
         >
           <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--m3-accent)]" />
           <span className="truncate">{toast}</span>

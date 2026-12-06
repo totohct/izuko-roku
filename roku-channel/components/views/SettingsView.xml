@@ -1,18 +1,342 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <component name="SettingsView" extends="Group">
     <interface>
+        <!-- Preserved MainScene.brs contract -->
         <field id="lang" type="string" value="en" onChange="refreshItems" />
         <field id="pcOnline" type="boolean" value="false" onChange="refreshItems" />
         <field id="phoneOnline" type="boolean" value="false" onChange="refreshItems" />
         <field id="configUpdated" type="assocarray" alwaysNotify="true" />
         <field id="refreshSourcesRequested" type="boolean" value="false" alwaysNotify="true" />
+        <function name="FocusContent" />
+        <function name="refreshItems" />
+
+        <!-- Additive M3B / M4 fields & signals -->
+        <field id="pcName" type="string" value="HCT TV PC" onChange="refreshItems" />
+        <field id="pcLatencyMs" type="integer" value="-1" onChange="refreshItems" />
+        <field id="externalSubViews" type="boolean" value="false" />
+        <field id="railOffset" type="integer" value="252" onChange="onLayoutPropsChanged" />
+        <field id="showLegend" type="boolean" value="true" onChange="onLayoutPropsChanged" />
+        <field id="openPairingRequested" type="boolean" value="false" alwaysNotify="true" />
+        <field id="openSourceSyncRequested" type="boolean" value="false" alwaysNotify="true" />
+        <field id="benchmarkRequested" type="boolean" value="false" alwaysNotify="true" />
+        <field id="resetDefaultsRequested" type="boolean" value="false" alwaysNotify="true" />
+        <field id="wolRequested" type="boolean" value="false" alwaysNotify="true" />
     </interface>
     <children>
-        <Label id="headerLbl" translation="[40, 34]" width="800" height="48" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" text="Settings" />
-        <Label id="pairingLbl" translation="[40, 92]" width="1500" height="42" wrap="true" font="font:SmallSystemFont" color="0x8B949EFF" text="" />
-        <LabelList id="settingsList" translation="[40, 156]" itemSize="[1520, 74]" numRows="8" color="0xE6EDF3FF" focusedColor="0xFFFFFFFF" />
-        <Label id="toastLbl" translation="[40, 820]" width="1200" height="40" font="font:SmallBoldSystemFont" color="0x5B8CFFFF" text="" />
+        <!-- 1. Top Header ([40, 20], w=1560) -->
+        <Group translation="[40, 20]">
+            <Poster translation="[0, 12]" width="12" height="28" uri="pkg:/images/icons/bar_pill_12x28.png" blendColor="0x6C8CFFFF" />
+            <Label id="headerLbl" translation="[24, 4]" width="520" height="44" vertAlign="center" color="0xFFFFFFFF" text="System Settings · 系統與效能設定">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="26" />
+            </Label>
+            <Poster translation="[556, 9]" width="286" height="36" uri="pkg:/images/ui/pill_surface.9.png">
+                <Label width="286" height="36" horizAlign="center" vertAlign="center" color="0xCBD5E1FF" text="HARDWARE &amp; COMPANION CONFIG">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                </Label>
+            </Poster>
+            <Poster translation="[1096, 9]" width="464" height="36" uri="pkg:/images/ui/pill_glass.9.png">
+                <Poster translation="[16, 13]" width="10" height="10" uri="pkg:/images/icons/dot_16.png" blendColor="0x34D399FF" />
+                <Label translation="[34, 0]" width="418" height="36" vertAlign="center" color="0xE2E8F0FF" text="Sharp Roku TX-LJ222K · 1920x1080 · 10-Foot">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                </Label>
+            </Poster>
+        </Group>
+
+        <!-- 2. 2x2 Panel Grid (770x438 panels at [40,92], [830,92], [40,550], [830,550]) -->
+        <!-- CARD 0: Companion PC Link -->
+        <Group translation="[40, 92]">
+            <Poster width="770" height="438" uri="pkg:/images/ui/panel_dark.9.png" />
+            <Poster translation="[24, 18]" width="26" height="26" uri="pkg:/images/icons/desktop_windows.png" blendColor="0x6C8CFFFF" />
+            <Label id="c0Title" translation="[58, 16]" width="430" height="28" vertAlign="center" color="0xFFFFFFFF" text="Companion PC Link · 主機通訊">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="19" />
+            </Label>
+            <Poster id="c0BadgeBg" translation="[520, 14]" width="226" height="32" uri="pkg:/images/ui/pill_glass.9.png">
+                <Poster id="c0BadgeDot" translation="[12, 11]" width="10" height="10" uri="pkg:/images/icons/dot_16.png" blendColor="0x34D399FF" />
+                <Label id="c0BadgeLbl" translation="[28, 0]" width="186" height="32" vertAlign="center" color="0xCBD5E1FF" text="PC Offline">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                </Label>
+            </Poster>
+            <Label id="c0Sub" translation="[58, 50]" width="686" height="20" vertAlign="center" maxLines="1" color="0x94A3B8FF" text="LAN Auto-Discovery + Manual URL Config">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+            </Label>
+
+            <!-- Rows (0,0), (0,1), (0,2), CTA (0,3) -->
+            <Group id="item_0_0" translation="[24, 82]">
+                <Poster id="bg_0_0" width="722" height="72" uri="pkg:/images/ui/section_bg.9.png" />
+                <Label id="lbl_0_0" translation="[18, 12]" width="440" height="24" vertAlign="center" color="0xFFFFFFFF" text="Auto-Discover Companion LAN">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="15" />
+                </Label>
+                <Label id="sub_0_0" translation="[18, 38]" width="440" height="20" vertAlign="center" color="0x94A3B8FF" text="UDP Broadcast Discovery">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                </Label>
+                <Poster id="valBg_0_0" translation="[490, 18]" width="212" height="36" uri="pkg:/images/ui/pill_surface.9.png">
+                    <Label id="val_0_0" width="212" height="36" horizAlign="center" vertAlign="center" color="0x6C8CFFFF" text="ON">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                    </Label>
+                </Poster>
+            </Group>
+            <Group id="item_0_1" translation="[24, 164]">
+                <Poster id="bg_0_1" width="722" height="72" uri="pkg:/images/ui/section_bg.9.png" />
+                <Label id="lbl_0_1" translation="[18, 12]" width="400" height="24" vertAlign="center" color="0xFFFFFFFF" text="PC Companion LAN URL">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="15" />
+                </Label>
+                <Label id="sub_0_1" translation="[18, 38]" width="400" height="20" vertAlign="center" color="0x94A3B8FF" text="http://IP:19800">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                </Label>
+                <Poster id="valBg_0_1" translation="[430, 18]" width="272" height="36" uri="pkg:/images/ui/pill_surface.9.png">
+                    <Label id="val_0_1" translation="[10, 0]" width="252" height="36" horizAlign="center" vertAlign="center" maxLines="1" color="0xE2E8F0FF" text="(auto)">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                    </Label>
+                </Poster>
+            </Group>
+            <Group id="item_0_2" translation="[24, 246]">
+                <Poster id="bg_0_2" width="722" height="72" uri="pkg:/images/ui/section_bg.9.png" />
+                <Label id="lbl_0_2" translation="[18, 12]" width="400" height="24" vertAlign="center" color="0xFFFFFFFF" text="Phone Companion LAN URL">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="15" />
+                </Label>
+                <Label id="sub_0_2" translation="[18, 38]" width="400" height="20" vertAlign="center" color="0x94A3B8FF" text="Mobile Cast &amp; Cache Peer">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                </Label>
+                <Poster id="valBg_0_2" translation="[430, 18]" width="272" height="36" uri="pkg:/images/ui/pill_surface.9.png">
+                    <Label id="val_0_2" translation="[10, 0]" width="252" height="36" horizAlign="center" vertAlign="center" maxLines="1" color="0xE2E8F0FF" text="(not set)">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                    </Label>
+                </Poster>
+            </Group>
+            <Group id="item_0_3" translation="[24, 364]">
+                <Poster id="bg_0_3" width="722" height="50" uri="pkg:/images/ui/pill_surface.9.png" />
+                <Poster id="ico_0_3" translation="[180, 15]" width="20" height="20" uri="pkg:/images/icons/sync.png" blendColor="0x6C8CFFFF" />
+                <Label id="lbl_0_3" translation="[210, 0]" width="380" height="50" vertAlign="center" color="0xFFFFFFFF" text="Reconnect &amp; Pair Companion · 裝置配對">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="14" />
+                </Label>
+            </Group>
+        </Group>
+
+        <!-- CARD 1: GPU Upscaling & Audio -->
+        <Group translation="[830, 92]">
+            <Poster width="770" height="438" uri="pkg:/images/ui/panel_dark.9.png" />
+            <Poster translation="[24, 18]" width="26" height="26" uri="pkg:/images/icons/auto_awesome.png" blendColor="0x6C8CFFFF" />
+            <Label id="c1Title" translation="[58, 16]" width="430" height="28" vertAlign="center" color="0xFFFFFFFF" text="GPU Upscaling &amp; Audio · 算力增強">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="19" />
+            </Label>
+            <Poster translation="[520, 14]" width="226" height="32" uri="pkg:/images/ui/pill_glass.9.png">
+                <Label id="c1BadgeLbl" width="226" height="32" horizAlign="center" vertAlign="center" color="0x6C8CFFFF" text="Anime4K · ROCm HIP">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                </Label>
+            </Poster>
+            <Label id="c1Sub" translation="[58, 50]" width="686" height="20" vertAlign="center" maxLines="1" color="0x94A3B8FF" text="Vulkan Compute / ROCm HIP Real-Time Anime4K Engine">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+            </Label>
+
+            <!-- Rows (1,0), (1,1), (1,2), CTA (1,3) -->
+            <Group id="item_1_0" translation="[24, 82]">
+                <Poster id="bg_1_0" width="722" height="72" uri="pkg:/images/ui/section_bg.9.png" />
+                <Label id="lbl_1_0" translation="[18, 12]" width="440" height="24" vertAlign="center" color="0xFFFFFFFF" text="Anime4K Super-Resolution Mode">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="15" />
+                </Label>
+                <Label id="sub_1_0" translation="[18, 38]" width="440" height="20" vertAlign="center" color="0x94A3B8FF" text="auto / on / off">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                </Label>
+                <Poster id="valBg_1_0" translation="[490, 18]" width="212" height="36" uri="pkg:/images/ui/pill_accent.9.png">
+                    <Label id="val_1_0" width="212" height="36" horizAlign="center" vertAlign="center" color="0x090B10FF" text="AUTO">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                    </Label>
+                </Poster>
+            </Group>
+            <Group id="item_1_1" translation="[24, 164]">
+                <Poster id="bg_1_1" width="722" height="72" uri="pkg:/images/ui/section_bg.9.png" />
+                <Label id="lbl_1_1" translation="[18, 12]" width="440" height="24" vertAlign="center" color="0xFFFFFFFF" text="Anime4K Shader Preset">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="15" />
+                </Label>
+                <Label id="sub_1_1" translation="[18, 38]" width="440" height="20" vertAlign="center" color="0x94A3B8FF" text="heavy / ultra / fsrcnnx / fsr / balanced / fast / soft">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                </Label>
+                <Poster id="valBg_1_1" translation="[490, 18]" width="212" height="36" uri="pkg:/images/ui/pill_surface.9.png">
+                    <Label id="val_1_1" width="212" height="36" horizAlign="center" vertAlign="center" color="0x6C8CFFFF" text="HEAVY">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                    </Label>
+                </Poster>
+            </Group>
+            <Group id="item_1_2" translation="[24, 246]">
+                <Poster id="bg_1_2" width="722" height="72" uri="pkg:/images/ui/section_bg.9.png" />
+                <Label id="lbl_1_2" translation="[18, 12]" width="440" height="24" vertAlign="center" color="0xFFFFFFFF" text="Target Output &amp; Lossless Audio">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="15" />
+                </Label>
+                <Label id="sub_1_2" translation="[18, 38]" width="440" height="20" vertAlign="center" color="0x94A3B8FF" text="1080p Native / 4K Projector Output">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                </Label>
+                <Poster id="valBg_1_2" translation="[490, 18]" width="212" height="36" uri="pkg:/images/ui/pill_emerald.9.png">
+                    <Label id="val_1_2" width="212" height="36" horizAlign="center" vertAlign="center" color="0x34D399FF" text="1080p Cinema">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                    </Label>
+                </Poster>
+            </Group>
+            <Group id="item_1_3" translation="[24, 364]">
+                <Poster id="bg_1_3" width="722" height="50" uri="pkg:/images/ui/pill_surface.9.png" />
+                <Poster id="ico_1_3" translation="[170, 15]" width="20" height="20" uri="pkg:/images/icons/speed.png" blendColor="0xFFD166FF" />
+                <Label id="lbl_1_3" translation="[200, 0]" width="400" height="50" vertAlign="center" color="0xFFFFFFFF" text="Benchmark Companion RTT · 延遲測試">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="14" />
+                </Label>
+            </Group>
+        </Group>
+
+        <!-- CARD 2: Sources & Rule Sync -->
+        <Group translation="[40, 550]">
+            <Poster width="770" height="438" uri="pkg:/images/ui/panel_dark.9.png" />
+            <Poster translation="[24, 18]" width="26" height="26" uri="pkg:/images/icons/sync.png" blendColor="0x6C8CFFFF" />
+            <Label id="c2Title" translation="[58, 16]" width="430" height="28" vertAlign="center" color="0xFFFFFFFF" text="Sources &amp; Rule Sync · 片源同步">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="19" />
+            </Label>
+            <Poster translation="[520, 14]" width="226" height="32" uri="pkg:/images/ui/pill_emerald.9.png">
+                <Label id="c2BadgeLbl" width="226" height="32" horizAlign="center" vertAlign="center" color="0x34D399FF" text="5 Standalone Ready">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                </Label>
+            </Poster>
+            <Label id="c2Sub" translation="[58, 50]" width="686" height="20" vertAlign="center" maxLines="1" color="0x94A3B8FF" text="5 Standalone Roku Sources + Companion Kazumi Rules">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+            </Label>
+
+            <!-- Rows (0,4), (0,5), (0,6), CTA (0,7) -->
+            <Group id="item_0_4" translation="[24, 82]">
+                <Poster id="bg_0_4" width="722" height="72" uri="pkg:/images/ui/section_bg.9.png" />
+                <Label id="lbl_0_4" translation="[18, 12]" width="400" height="24" vertAlign="center" color="0xFFFFFFFF" text="Kazumi Rules Sync URL">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="15" />
+                </Label>
+                <Label id="sub_0_4" translation="[18, 38]" width="400" height="20" vertAlign="center" color="0x94A3B8FF" text="Custom JSON Source Feed">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                </Label>
+                <Poster id="valBg_0_4" translation="[430, 18]" width="272" height="36" uri="pkg:/images/ui/pill_surface.9.png">
+                    <Label id="val_0_4" translation="[10, 0]" width="252" height="36" horizAlign="center" vertAlign="center" maxLines="1" color="0xE2E8F0FF" text="(default)">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                    </Label>
+                </Poster>
+            </Group>
+            <Group id="item_0_5" translation="[24, 164]">
+                <Poster id="bg_0_5" width="722" height="72" uri="pkg:/images/ui/section_bg.9.png" />
+                <Label id="lbl_0_5" translation="[18, 12]" width="400" height="24" vertAlign="center" color="0xFFFFFFFF" text="Bangumi Personal Token">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="15" />
+                </Label>
+                <Label id="sub_0_5" translation="[18, 38]" width="400" height="20" vertAlign="center" color="0x94A3B8FF" text="Sync Watchlist Collections">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                </Label>
+                <Poster id="valBg_0_5" translation="[430, 18]" width="272" height="36" uri="pkg:/images/ui/pill_surface.9.png">
+                    <Label id="val_0_5" translation="[10, 0]" width="252" height="36" horizAlign="center" vertAlign="center" maxLines="1" color="0xE2E8F0FF" text="(not set)">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                    </Label>
+                </Poster>
+            </Group>
+            <Group id="item_0_6" translation="[24, 246]">
+                <Poster id="bg_0_6" width="722" height="72" uri="pkg:/images/ui/section_bg.9.png" />
+                <Label id="lbl_0_6" translation="[18, 12]" width="440" height="24" vertAlign="center" color="0xFFFFFFFF" text="Priority Playback Source">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="15" />
+                </Label>
+                <Label id="sub_0_6" translation="[18, 38]" width="440" height="20" vertAlign="center" color="0x94A3B8FF" text="Disk Direct &gt; Girigiri &gt; XiFan &gt; Yinghua">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                </Label>
+                <Poster id="valBg_0_6" translation="[490, 18]" width="212" height="36" uri="pkg:/images/ui/pill_surface.9.png">
+                    <Label id="val_0_6" width="212" height="36" horizAlign="center" vertAlign="center" color="0x6C8CFFFF" text="Disk First (0ms)">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                    </Label>
+                </Poster>
+            </Group>
+            <Group id="item_0_7" translation="[24, 364]">
+                <Poster id="bg_0_7" width="722" height="50" uri="pkg:/images/ui/pill_accent.9.png" />
+                <Poster id="ico_0_7" translation="[160, 15]" width="20" height="20" uri="pkg:/images/icons/cloud_sync.png" blendColor="0x090B10FF" />
+                <Label id="lbl_0_7" translation="[190, 0]" width="420" height="50" vertAlign="center" color="0x090B10FF" text="Manage &amp; Sync All Sources →">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="14" />
+                </Label>
+            </Group>
+        </Group>
+
+        <!-- CARD 3: Interface & Danmaku -->
+        <Group translation="[830, 550]">
+            <Poster width="770" height="438" uri="pkg:/images/ui/panel_dark.9.png" />
+            <Poster translation="[24, 18]" width="26" height="26" uri="pkg:/images/icons/tune.png" blendColor="0x6C8CFFFF" />
+            <Label id="c3Title" translation="[58, 16]" width="430" height="28" vertAlign="center" color="0xFFFFFFFF" text="Interface &amp; Danmaku · 顯示與彈幕">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="19" />
+            </Label>
+            <Poster translation="[520, 14]" width="226" height="32" uri="pkg:/images/ui/pill_glass.9.png">
+                <Label width="226" height="32" horizAlign="center" vertAlign="center" color="0xCBD5E1FF" text="10-Foot Projector Mode">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                </Label>
+            </Poster>
+            <Label id="c3Sub" translation="[58, 50]" width="686" height="20" vertAlign="center" maxLines="1" color="0x94A3B8FF" text="Custom CJK Font Engine · Zero Tofu Glyph Rendering">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+            </Label>
+
+            <!-- Rows (1,4), (1,5), (1,6), CTA (1,7) -->
+            <Group id="item_1_4" translation="[24, 82]">
+                <Poster id="bg_1_4" width="722" height="72" uri="pkg:/images/ui/section_bg.9.png" />
+                <Label id="lbl_1_4" translation="[18, 12]" width="440" height="24" vertAlign="center" color="0xFFFFFFFF" text="Display UI Language">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="15" />
+                </Label>
+                <Label id="sub_1_4" translation="[18, 38]" width="440" height="20" vertAlign="center" color="0x94A3B8FF" text="English / 繁體中文">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                </Label>
+                <Poster id="valBg_1_4" translation="[490, 18]" width="212" height="36" uri="pkg:/images/ui/pill_surface.9.png">
+                    <Label id="val_1_4" width="212" height="36" horizAlign="center" vertAlign="center" color="0xFFFFFFFF" text="English (en)">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                    </Label>
+                </Poster>
+            </Group>
+            <Group id="item_1_5" translation="[24, 164]">
+                <Poster id="bg_1_5" width="722" height="72" uri="pkg:/images/ui/section_bg.9.png" />
+                <Label id="lbl_1_5" translation="[18, 12]" width="440" height="24" vertAlign="center" color="0xFFFFFFFF" text="CJK Font Engine (cjk.ttf)">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="15" />
+                </Label>
+                <Label id="sub_1_5" translation="[18, 38]" width="440" height="20" vertAlign="center" color="0x94A3B8FF" text="21,738 SC / TC / JP glyphs loaded">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                </Label>
+                <Poster id="valBg_1_5" translation="[490, 18]" width="212" height="36" uri="pkg:/images/ui/pill_emerald.9.png">
+                    <Label id="val_1_5" width="212" height="36" horizAlign="center" vertAlign="center" color="0x34D399FF" text="Active · No Tofu">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                    </Label>
+                </Poster>
+            </Group>
+            <Group id="item_1_6" translation="[24, 246]">
+                <Poster id="bg_1_6" width="722" height="72" uri="pkg:/images/ui/section_bg.9.png" />
+                <Label id="lbl_1_6" translation="[18, 12]" width="440" height="24" vertAlign="center" color="0xFFFFFFFF" text="Live Danmaku Overlay">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="15" />
+                </Label>
+                <Label id="sub_1_6" translation="[18, 38]" width="440" height="20" vertAlign="center" color="0x94A3B8FF" text="DanDanPlay Comment Stream">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                </Label>
+                <Poster id="valBg_1_6" translation="[490, 18]" width="212" height="36" uri="pkg:/images/ui/pill_surface.9.png">
+                    <Label id="val_1_6" width="212" height="36" horizAlign="center" vertAlign="center" color="0x6C8CFFFF" text="ON (75%)">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                    </Label>
+                </Poster>
+            </Group>
+            <Group id="item_1_7" translation="[24, 364]">
+                <Poster id="bg_1_7" width="722" height="50" uri="pkg:/images/ui/pill_surface.9.png" />
+                <Poster id="ico_1_7" translation="[178, 15]" width="20" height="20" uri="pkg:/images/icons/restore.png" blendColor="0xCBD5E1FF" />
+                <Label id="lbl_1_7" translation="[208, 0]" width="390" height="50" vertAlign="center" color="0xE2E8F0FF" text="Reset Cinema Defaults · 重設預設值">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="14" />
+                </Label>
+            </Group>
+        </Group>
+
+        <!-- Toast Banner -->
+        <Poster id="toastPill" translation="[520, 964]" width="600" height="38" uri="pkg:/images/ui/pill_emerald.9.png" visible="false">
+            <Label id="toastLbl" width="600" height="38" horizAlign="center" vertAlign="center" color="0xFFFFFFFF" text="">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="15" />
+            </Label>
+        </Poster>
+        <Timer id="toastTimer" duration="2.8" repeat="false" />
+
+        <Group id="legendWrap" translation="[-252, 0]">
+            <FloatingRemoteLegend id="legend" fullBleed="false" backText="Return" okText="Toggle / Edit" lrText="Switch Panel" udText="Rows" showUd="true" />
+        </Group>
+
+        <!-- Embedded Modals & Sub-views -->
+        <SourceSyncView id="sourceSyncView" visible="false" />
+        <CjkKeyboardDialog id="kbDlg" visible="false" />
+        <PairingModal id="pairingDlg" visible="false" />
+        <Group id="dlgHost" translation="[-252, 0]">
+            <ActionDialog id="resetDlg" visible="false" />
+        </Group>
     </children>
+    <script type="text/brightscript" uri="pkg:/source/FontUtils.brs" />
     <script type="text/brightscript" uri="pkg:/source/I18n.brs" />
     <script type="text/brightscript" uri="pkg:/source/Registry.brs" />
     <script type="text/brightscript" uri="pkg:/source/UrlUtils.brs" />

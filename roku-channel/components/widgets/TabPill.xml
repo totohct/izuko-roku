@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="TabPill" extends="Group">
+    <interface>
+        <field id="itemContent" type="node" onChange="onItemChanged" />
+        <field id="focusPercent" type="float" onChange="onFocusChanged" />
+        <field id="width" type="float" value="200" onChange="onSizeChanged" />
+        <field id="height" type="float" value="46" onChange="onSizeChanged" />
+    </interface>
+    <children>
+        <Group id="pillScale" scaleRotateCenter="[100, 23]">
+            <Poster id="bg" width="200" height="46" uri="pkg:/images/ui/pill_surface.9.png" />
+            <LayoutGroup id="contentRow" translation="[100, 23]" layoutDirection="horiz" horizAlignment="center" vertAlignment="center" itemSpacings="[8]">
+                <Poster id="dot" width="8" height="8" uri="pkg:/images/icons/dot_16.png" blendColor="0x34D399FF" visible="false" />
+                <Poster id="icon" width="20" height="20" uri="" blendColor="0xCBD5E1FF" visible="false" />
+                <Label id="titleLabel" height="46" vertAlign="center" ellipsizeOnBoundary="true" maxWidth="176" color="0xCBD5E1FF" text="">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="20" />
+                </Label>
+            </LayoutGroup>
+        </Group>
+    </children>
+    <script type="text/brightscript" uri="pkg:/components/widgets/TabPill.brs" />
+</component>

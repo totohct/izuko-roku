@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="CategoryGridView" extends="Group">
+    <interface>
+        <field id="lang" type="string" value="en" onChange="onDataChanged" />
+        <field id="categoryId" type="string" value="trending" onChange="onDataChanged" />
+        <field id="categoryTitle" type="string" value="" onChange="onDataChanged" />
+        <field id="items" type="array" onChange="onDataChanged" />
+        <field id="lanDownloads" type="array" onChange="onDataChanged" />
+        <field id="totalCount" type="integer" value="0" onChange="onDataChanged" />
+        <field id="page" type="integer" value="1" onChange="onPagePropsChanged" />
+        <field id="totalPages" type="integer" value="1" onChange="onPagePropsChanged" />
+        <field id="activeFilter" type="string" value="popular" onChange="onFilterPropChanged" />
+        <field id="railOffset" type="integer" value="252" onChange="onLayoutPropsChanged" />
+        <field id="showLegend" type="boolean" value="true" onChange="onLayoutPropsChanged" />
+
+        <field id="selectedItem" type="assocarray" alwaysNotify="true" />
+        <field id="backRequested" type="boolean" value="false" alwaysNotify="true" />
+        <field id="filterChanged" type="assocarray" alwaysNotify="true" />
+        <field id="pageRequested" type="integer" value="1" alwaysNotify="true" />
+        <function name="FocusContent" />
+    </interface>
+    <children>
+        <!-- Top Header (x=40..1600, y=20..64) -->
+        <Group id="backBtn" translation="[40, 22]" scaleRotateCenter="[78, 20]">
+            <Poster id="backBtnBg" width="156" height="40" uri="pkg:/images/ui/pill_surface.9.png" />
+            <Poster id="backBtnIcon" translation="[18, 11]" width="18" height="18" uri="pkg:/images/icons/arrow_back.png" blendColor="0xCBD5E1FF" />
+            <Label id="backBtnLbl" translation="[42, 0]" width="102" height="40" horizAlign="center" vertAlign="center" color="0xCBD5E1FF" text="Explore">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="15" />
+            </Label>
+        </Group>
+
+        <Poster translation="[212, 28]" width="12" height="28" uri="pkg:/images/icons/bar_pill_12x28.png" blendColor="0x6C8CFFFF" />
+        <Label id="titleLbl" translation="[236, 20]" width="1140" height="44" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0xFFFFFFFF" text="Trending Anime · 本季熱門">
+            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="28" />
+        </Label>
+
+        <Poster translation="[1412, 24]" width="188" height="36" uri="pkg:/images/ui/pill_glass.9.png">
+            <Label id="pageLbl" width="188" height="36" horizAlign="center" vertAlign="center" color="0xCBD5E1FF" text="PAGE 1 OF 1">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="14" />
+            </Label>
+        </Poster>
+
+        <!-- Filter Chip Strip (y=80, w=1560) -->
+        <RowList id="filterRow" translation="[40, 80]" itemComponentName="TabPill" numRows="1" itemSize="[1560, 46]" rowItemSize="[[246, 42]]" rowItemSpacing="[[16, 0]]" drawFocusFeedback="false" />
+
+        <!-- 5-Column Poster Grid (y=148..1016, 5*296 + 4*20 = 1560px) -->
+        <MarkupGrid id="grid" translation="[40, 148]" itemComponentName="PosterCard" numColumns="5" numRows="2" itemSize="[296, 508]" itemSpacing="[20, 20]" drawFocusFeedback="false" clippingRect="[-18, -18, 1596, 886]" />
+
+        <!-- Empty Filter State -->
+        <Group id="emptyGroup" translation="[40, 240]" visible="false">
+            <Poster width="1560" height="260" uri="pkg:/images/ui/panel_dark.9.png" />
+            <Poster translation="[752, 46]" width="56" height="56" uri="pkg:/images/icons/circle_56.png" blendColor="0x151B28FF" />
+            <Poster translation="[766, 60]" width="28" height="28" uri="pkg:/images/icons/tune.png" blendColor="0x6C8CFFFF" />
+            <Label id="emptyLbl" translation="[180, 118]" width="1200" height="36" horizAlign="center" vertAlign="center" color="0xFFFFFFFF" text="No titles match this filter.">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="22" />
+            </Label>
+            <Group id="resetFilterBtn" translation="[660, 176]" scaleRotateCenter="[120, 22]">
+                <Poster id="resetFilterBg" width="240" height="44" uri="pkg:/images/ui/pill_accent_focus.9.png" />
+                <Label id="resetFilterLbl" width="240" height="44" horizAlign="center" vertAlign="center" color="0x090B10FF" text="Reset Filters">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="16" />
+                </Label>
+            </Group>
+        </Group>
+
+        <Group id="legendWrap" translation="[-252, 0]">
+            <FloatingRemoteLegend id="legend" fullBleed="false" backText="Return to Explore" okText="Select Anime" lrText="Browse" udText="Rows / Filters" showUd="true" />
+        </Group>
+    </children>
+    <script type="text/brightscript" uri="pkg:/source/FontUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/I18n.brs" />
+    <script type="text/brightscript" uri="pkg:/source/UrlUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/views/CategoryGridView.brs" />
+</component>

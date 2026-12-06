@@ -25,6 +25,10 @@ impl Default for DeviceRole {
     }
 }
 
+fn default_sr_target_height() -> u32 {
+    1080
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct AppConfig {
@@ -43,6 +47,8 @@ pub struct AppConfig {
     pub peer_phone_url: String,
     pub sr_enabled: bool,
     pub sr_preset: String,
+    #[serde(default = "default_sr_target_height")]
+    pub sr_target_height: u32,
     pub auto_update_sources: bool,
 }
 
@@ -69,6 +75,7 @@ impl Default for AppConfig {
             peer_phone_url: String::new(),
             sr_enabled: true,
             sr_preset: "heavy".to_string(),
+            sr_target_height: 1080,
             auto_update_sources: true,
         }
     }

@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "primary": "#b6c4ff", "surface-bright": "#37393f", "surface-container-low": "#1a1b21", "tertiary-container": "#ce8200", "on-secondary-fixed-variant": "#3a456f", "tertiary-fixed": "#ffddb9", "on-surface-variant": "#c4c5d5", "inverse-surface": "#e2e2e9", "on-background": "#e2e2e9", "secondary-fixed": "#dce1ff", "on-tertiary-fixed": "#2b1700", "on-tertiary-container": "#412600", "on-primary-fixed": "#001550", "tertiary": "#ffb962", "on-primary-fixed-variant": "#0d3bad", "surface-container": "#1e1f25", "primary-container": "#6c8cff", "on-surface": "#e2e2e9", "background": "#111318", "on-tertiary-fixed-variant": "#663e00", "surface-container-highest": "#33353a", "surface-dim": "#111318", "outline-variant": "#444653", "error-container": "#93000a", "on-primary": "#002780", "on-primary-container": "#002376", "on-error-container": "#ffdad6", "secondary": "#b9c4f7", "secondary-fixed-dim": "#b9c4f7", "on-secondary": "#232e57", "inverse-primary": "#3255c6", "secondary-container": "#3c4771", "error": "#ffb4ab", "inverse-on-surface": "#2e3036", "outline": "#8e909f", "surface-container-lowest": "#0c0e13", "on-tertiary": "#472a00", "surface-container-high": "#282a2f", "surface-tint": "#b6c4ff", "on-secondary-container": "#abb6e8", "surface": "#111318", "tertiary-fixed-dim": "#ffb962", "on-error": "#690005", "surface-variant": "#33353a", "primary-fixed-dim": "#b6c4ff", "on-secondary-fixed": "#0c1841", "primary-fixed": "#dce1ff" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": {}, "fontFamily": { "headline": [ "Public Sans" ], "display": [ "Public Sans" ], "body": [ "Public Sans" ], "label": [ "Public Sans" ] }, "fontSize": {} } } }</script></head><body class="bg-surface font-body text-on-surface select-none antialiased"><div class="fixed top-0 left-0 right-0 h-8 bg-surface-container-lowest z-[60] flex items-center justify-between px-3 select-none" style="-webkit-app-region: drag;"><div class="flex items-center gap-2" style="-webkit-app-region: no-drag;"><div class="flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-container text-[11px] font-mono tracking-wider text-primary"><span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span><span>TAURI CORE</span></div><span class="text-xs font-medium text-on-surface-variant">HCT TV Companion · v2.4.0 Engine</span></div><div class="flex items-center gap-1" style="-webkit-app-region: no-drag;"><button aria-label="Minimize" class="w-7 h-5 flex items-center justify-center rounded hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[14px]">remove</span></button><button aria-label="Maximize" class="w-7 h-5 flex items-center justify-center rounded hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[12px]">check_box_outline_blank</span></button><button aria-label="Close" class="w-7 h-5 flex items-center justify-center rounded hover:bg-error-container text-on-surface-variant hover:text-on-error-container transition-colors"><span class="material-symbols-outlined text-[14px]">close</span></button></div></div><aside class="fixed left-0 top-8 bottom-0 w-72 bg-surface-container-low z-50 flex flex-col justify-between py-4 shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col gap-5"><div class="flex items-center justify-between px-5"><div class="flex items-center gap-3"><img alt="HCT TV Emblem" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrC6uJaaykIcVvmktDibr-MO4sw1pLmLoJSW4mF9_xa3yDLbOIeI62RB8mm1k1IEc3AZrt4Lnpx01iTyV26RlGUwBzG9z-ytf0LhDKtdZdiqoOUEyL-yrEovQF00KSv7SR-U9r1TFf8rMu9-JKf5v1ihK4DgxRA_t5no455BOz5yCQh2yaTfrfTz2pxgXvjjwRNhucDybkTaEBan91i0Tz9OOcTN3nUJpXMvWwo0YERS"/><div class="flex flex-col"><span class="text-sm font-headline font-bold tracking-tight text-on-surface leading-tight">HCT TV</span><span class="text-[10px] tracking-widest font-semibold text-primary uppercase">Desktop Companion</span></div></div><button aria-label="Collapse Navigation" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[18px]">menu_open</span></button></div><nav class="flex flex-col gap-1 px-3" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-xl shadow-sm"><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="popular" href="#"><span class="material-symbols-outlined text-[20px]">local_fire_department</span><span>Popular</span></a><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="schedule" href="#"><span class="material-symbols-outlined text-[20px]">calendar_month</span><span>Schedule</span></a><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="search" href="#"><span class="material-symbols-outlined text-[20px]">travel_explore</span><span>Search</span></a><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="watchlist" href="#"><span class="material-symbols-outlined text-[20px]">bookmark_border</span><span>Watchlist</span></a><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="history" href="#"><span class="material-symbols-outlined text-[20px]">history</span><span>History</span></a><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="downloads" href="#"><span class="material-symbols-outlined text-[20px]">download_for_offline</span><span>Downloads</span></a><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="tv-remote" href="#"><span class="material-symbols-outlined text-[20px]">settings_remote</span><span>TV Remote</span></a><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="sources" href="#"><span class="material-symbols-outlined text-[20px]">dns</span><span>Sources</span></a><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="settings" href="#"><span class="material-symbols-outlined text-[20px]">tune</span><span>Settings</span></a></nav></div><div class="px-3 flex flex-col gap-2"><div class="p-3 rounded-xl bg-surface-container flex flex-col gap-1.5 shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex items-center justify-between text-xs"><span class="font-medium text-on-surface flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>GPU SR Engine</span><span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-surface-container-high text-primary">READY</span></div><p class="text-[11px] text-on-surface-variant leading-tight">RX 9070 XT HIP + RTX 4060 CUDA Active</p></div><div class="p-3 rounded-xl bg-surface-container flex flex-col gap-1.5 shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex items-center justify-between text-xs"><span class="font-medium text-on-surface flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-tertiary"></span>Projector Link</span><span class="text-[10px] font-mono text-on-surface-variant">60 FPS</span></div><p class="text-[11px] font-mono text-on-surface-variant leading-tight">192.168.4.24 · 4K HEVC</p></div></div></aside><div class="pl-72"><header class="fixed top-8 left-72 right-0 h-16 bg-surface/80 backdrop-blur-xl z-40 px-8 flex items-center justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="relative w-96 flex items-center"><span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-[20px]">search</span><input class="w-full pl-10 pr-4 py-2 bg-surface-container-high rounded-full text-xs text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-container-highest transition-all" placeholder="搜尋動畫 / Search Bangumi &amp; Kazumi..." type="text"/></div><div class="flex items-center gap-4"><div class="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-high text-xs font-medium text-primary"><span class="material-symbols-outlined text-[16px]">auto_awesome</span><span>Anime4K HIP + CUDA Ready</span></div><div class="flex items-center p-1 rounded-full bg-surface-container-high text-xs font-medium"><button class="px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container text-[11px] font-bold">EN</button><button class="px-2.5 py-1 rounded-full text-on-surface-variant hover:text-on-surface text-[11px]">繁中</button></div><button aria-label="Toggle Theme" class="p-2 rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[18px]">dark_mode</span></button><div class="flex items-center gap-2 pl-2"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuADqJgKvvzjPpMusBl-7YmLch6A9mrJd7yzgG48eCNHOugPIijfgHHOwJISNe90C-PKHgakRjAVkXbsgfcGPyNxjwyDgAUGmd0KwqKuLEFRSsYPmz0ZriYnaar14Qkl22IQjGsulWMCeMUCNL5832AxY1A62jNGlzkwyezFhcmSA4E634pJ2knMDWNFgHczrlnRelW7M1vZOBPWso01-k14p4W12seJkL_eNpHSJEQSh8McjNVUizTcSr0M-ONMWA"/><div class="hidden md:flex flex-col text-left"><span class="text-xs font-semibold text-on-surface leading-none">Admin Core</span><span class="text-[10px] text-primary leading-tight font-mono">Tauri Host</span></div></div></div></header><main class="relative pt-24 bg-surface w-full px-8 pb-12"><div class="flex flex-col w-full gap-5 text-on-surface">
+<!-- TOP SEARCH & SCOPE DOCK -->
+<div class="flex flex-col gap-3 p-4 rounded-xl bg-surface-container shadow-md">
+<div class="flex flex-wrap items-center gap-3">
+<!-- Search Input Container -->
+<div class="relative flex-1 min-w-[340px] flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-primary text-[22px]">search</span>
+<input class="w-full pl-11 pr-24 py-2.5 bg-surface-container-high rounded-lg text-sm text-on-surface placeholder:text-outline font-medium focus:outline-none focus:bg-surface-container-highest transition-colors" id="search-input" placeholder="搜尋中文/日文/英文標題、Bangumi ID 或 Kazumi 規則..." type="text" value="葬送的芙莉蓮 · Frieren: Beyond Journey's End"/>
+<div class="absolute right-2.5 flex items-center gap-1.5">
+<button aria-label="Clear input" class="w-6 h-6 flex items-center justify-center rounded hover:bg-surface-variant text-on-surface-variant hover:text-on-surface text-xs font-mono transition-colors" id="clear-search-btn">
+<span class="material-symbols-outlined text-[15px]">close</span>
+</button>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-lowest text-[10px] font-mono text-outline tracking-wider">⌘K</span>
+</div>
+</div>
+<!-- Scope Selector Segment -->
+<div class="flex items-center gap-1 bg-surface-container-high px-2 py-1 rounded-lg text-xs">
+<span class="material-symbols-outlined text-primary text-[18px] ml-1">travel_explore</span>
+<select class="bg-transparent text-on-surface py-1 pr-6 pl-1.5 text-xs font-medium focus:outline-none cursor-pointer">
+<option class="bg-surface-container-high text-on-surface">All Sources (Bangumi + 18 Kazumi Scrapers + Local NVMe)</option>
+<option class="bg-surface-container-high text-on-surface">Bangumi.tv Official Catalog</option>
+<option class="bg-surface-container-high text-on-surface">Kazumi Scraper Aggregator (18 Hubs)</option>
+<option class="bg-surface-container-high text-on-surface">Local NVMe Cache &amp; Storage</option>
+<option class="bg-surface-container-high text-on-surface">AniList GraphQL Index</option>
+</select>
+</div>
+<!-- Quick Action Buttons & View Mode -->
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-xs font-medium text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[16px]">bookmark_add</span>
+<span>Save Query</span>
+</button>
+<button class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-xs font-medium text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[16px]">filter_alt_off</span>
+<span>Reset Filters</span>
+</button>
+<!-- View Switcher -->
+<div class="flex items-center p-0.5 bg-surface-container-high rounded-lg ml-1">
+<button class="p-1.5 rounded-md bg-primary-container text-on-primary-container shadow-sm" title="Grid View">
+<span class="material-symbols-outlined text-[16px]">grid_view</span>
+</button>
+<button class="p-1.5 rounded-md text-on-surface-variant hover:text-on-surface transition-colors" title="Compact List">
+<span class="material-symbols-outlined text-[16px]">view_agenda</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Telemetry Bar -->
+<div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] font-mono text-on-surface-variant">
+<div class="flex items-center gap-3">
+<span class="flex items-center gap-1.5 text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+<span>Index Sync: 32ms ago</span>
+</span>
+<span>•</span>
+<span>24,190 Total Anime Indexed</span>
+<span>•</span>
+<span class="text-secondary-fixed">18/18 Scrapers Online</span>
+</div>
+<div class="flex items-center gap-2 text-[10px]">
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-primary font-semibold">BILINGUAL REGEX ACTIVE</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-on-surface">JP / ZH-TW / EN DUAL-QUERY</span>
+</div>
+</div>
+</div>
+<!-- MULTI-ROW FILTER MATRIX -->
+<div class="flex flex-col gap-2.5 p-3.5 rounded-xl bg-surface-container-low shadow-sm">
+<!-- Row 1: Genre -->
+<div class="flex items-center gap-2 text-xs overflow-x-auto pb-0.5">
+<span class="font-headline font-bold text-[11px] uppercase tracking-wider text-outline shrink-0 w-28 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">category</span> 類型 / Genre
+      </span>
+<div class="flex items-center gap-1.5 shrink-0">
+<button class="px-2.5 py-1 rounded-full bg-primary text-on-primary font-semibold shadow-sm text-xs">全部 All (24)</button>
+<button class="px-2.5 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors text-xs">奇幻 Fantasy (14)</button>
+<button class="px-2.5 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors text-xs">冒險 Adventure (11)</button>
+<button class="px-2.5 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors text-xs">劇情 Drama (8)</button>
+<button class="px-2.5 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors text-xs">日常 Slice of Life (5)</button>
+<button class="px-2.5 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors text-xs">動作 Action (6)</button>
+<button class="px-2.5 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors text-xs">懸疑 Mystery (3)</button>
+</div>
+</div>
+<!-- Row 2: Season & Year -->
+<div class="flex items-center gap-2 text-xs overflow-x-auto pb-0.5">
+<span class="font-headline font-bold text-[11px] uppercase tracking-wider text-outline shrink-0 w-28 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">calendar_view_day</span> 季度 / Season
+      </span>
+<div class="flex items-center gap-1.5 shrink-0">
+<button class="px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-semibold text-xs">All Years</button>
+<button class="px-2.5 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors text-xs">2024 春 (Spring)</button>
+<button class="px-2.5 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors text-xs flex items-center gap-1">
+<span>2023 秋 (放送期)</span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+</button>
+<button class="px-2.5 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors text-xs">2023 冬 (Winter)</button>
+<button class="px-2.5 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors text-xs">Classic 經典名作</button>
+<button class="px-2.5 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors text-xs">Movies 劇場版</button>
+</div>
+</div>
+<!-- Row 3: Studio -->
+<div class="flex items-center gap-2 text-xs overflow-x-auto pb-0.5">
+<span class="font-headline font-bold text-[11px] uppercase tracking-wider text-outline shrink-0 w-28 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">movie_edit</span> 製作者 / Studio
+      </span>
+<div class="flex items-center gap-1.5 shrink-0">
+<button class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface font-semibold text-xs">All Studios</button>
+<button class="px-2.5 py-1 rounded-full bg-primary/20 text-primary font-medium text-xs flex items-center gap-1">
+<span>Madhouse (マッドハウス)</span>
+<span class="material-symbols-outlined text-[12px]">check</span>
+</button>
+<button class="px-2.5 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors text-xs">Studio Trigger</button>
+<button class="px-2.5 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors text-xs">Studio Bind</button>
+<button class="px-2.5 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors text-xs">ufotable</button>
+<button class="px-2.5 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors text-xs">Kyoto Animation (京阿尼)</button>
+<button class="px-2.5 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors text-xs">MAPPA</button>
+</div>
+</div>
+<!-- Row 4: Playback & Hardware Capabilities -->
+<div class="flex items-center gap-2 text-xs overflow-x-auto pt-1">
+<span class="font-headline font-bold text-[11px] uppercase tracking-wider text-outline shrink-0 w-28 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">tune</span> 規格 / Pipeline
+      </span>
+<div class="flex flex-wrap items-center gap-2 shrink-0">
+<button class="px-3 py-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface flex items-center gap-1.5 text-xs transition-colors">
+<span class="material-symbols-outlined text-[15px] text-tertiary">memory</span>
+<span>NVMe DirectIO Cached Only (本機快取)</span>
+</button>
+<button class="px-3 py-1 rounded-lg bg-primary-container text-on-primary-container font-medium flex items-center gap-1.5 text-xs shadow-sm">
+<span class="material-symbols-outlined text-[15px]">auto_awesome</span>
+<span>4K UHD / AI Super-Resolution Ready (Anime4K HIP)</span>
+</button>
+<button class="px-3 py-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface flex items-center gap-1.5 text-xs transition-colors">
+<span class="material-symbols-outlined text-[15px] text-secondary">hdr_on</span>
+<span>Dolby Vision / Atmos 杜比視界</span>
+</button>
+<button class="px-3 py-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface flex items-center gap-1.5 text-xs transition-colors">
+<span class="material-symbols-outlined text-[15px] text-primary">equalizer</span>
+<span>FLAC 24-bit Lossless Audio</span>
+</button>
+</div>
+</div>
+</div>
+<!-- SEARCH RESULTS HEADER & SORT CONTROLS -->
+<div class="flex flex-wrap items-center justify-between gap-3 px-1 pt-1">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<h2 class="text-base font-headline font-bold text-on-surface">
+          Found 24 Matched Anime for “<span class="text-primary">葬送的芙莉蓮 · Frieren</span>”
+        </h2>
+<span class="px-2 py-0.5 rounded bg-primary/10 text-primary text-[10px] font-mono font-semibold">
+          99.8% Bangumi Exact Match
+        </span>
+</div>
+<p class="text-xs text-on-surface-variant">Kazumi Multi-Source verified across 18 scrapers with losslessly indexed metadata</p>
+</div>
+<!-- Active Filter Badges & Sort Dropdown -->
+<div class="flex items-center gap-3">
+<div class="hidden lg:flex items-center gap-1.5 text-xs bg-surface-container px-2.5 py-1 rounded-lg">
+<span class="text-[11px] text-outline">Active:</span>
+<span class="font-mono text-primary font-medium text-[11px]">4K SR Ready × Fantasy × Madhouse</span>
+<button class="text-outline hover:text-on-surface ml-1 text-xs">✕</button>
+</div>
+<div class="flex items-center gap-1.5 text-xs bg-surface-container px-3 py-1.5 rounded-lg text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-outline">sort</span>
+<span class="text-outline">Sort:</span>
+<select class="bg-transparent text-on-surface font-medium focus:outline-none cursor-pointer text-xs pr-4">
+<option class="bg-surface-container text-on-surface">Best Match (最匹配) · 99.8%</option>
+<option class="bg-surface-container text-on-surface">Bangumi / MAL Score (評分高至低)</option>
+<option class="bg-surface-container text-on-surface">Airing Date (最新放送日期)</option>
+<option class="bg-surface-container text-on-surface">Source Quality (4K HDR 優先)</option>
+<option class="bg-surface-container text-on-surface">Local NVMe Cache Status</option>
+</select>
+</div>
+</div>
+</div>
+<!-- 5-COLUMN ANIME POSTER WORKSPACE GRID -->
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+<!-- CARD 1: HERO TOP MATCH (Frieren) -->
+<div class="group flex flex-col rounded-xl bg-surface-container overflow-hidden shadow-lg transition-transform hover:-translate-y-1 duration-200">
+<!-- Poster container -->
+<div class="relative w-full aspect-[16/10] bg-surface-container-high overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="An ethereal high-fidelity anime fantasy scene from Frieren Beyond Journey's End. An elven mage girl with twintails in a white mantle carrying a staff stands amidst a vast field of luminescent blue flowers blooming under a night sky with a crescent moon, starry cosmos, and distant ancient arched stone ruins. High resolution cinematic anime background art with vibrant cyan and violet floral highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZEnP3fBvmRgPggX4-W4NhtKdQwfFruGCRtGcKDJO1V9PObEMadIuc3ihdlh8ouLtj5__Asvo-GXtzyXBTetxzAwxT_TS1AOrHT-Of8WYL_3U_yw_gC18uy9d4hlp6GttTVMGXQh6V9wb2i2JbZUdJYF1mMS8hAEeoInOBxZcs6jTWJPmgOyDnvoJoxgs4_jwboBME4Lx0F19s4LXvOjdRiEami34BPw4T5vwqgkV_mtvpIID5PfasHOFfuB6-OQ"/>
+<!-- Top Overlay Badges -->
+<div class="absolute top-2 left-2 flex flex-col gap-1 z-10">
+<span class="px-2 py-0.5 rounded bg-primary text-on-primary text-[10px] font-mono font-bold tracking-wide shadow-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">verified</span> TOP MATCH · 99.8%
+          </span>
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest/80 backdrop-blur-md text-tertiary text-[10px] font-mono font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px] text-tertiary">star</span> 9.38 MAL #1
+          </span>
+</div>
+<div class="absolute top-2 right-2 flex flex-col items-end gap-1 z-10">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-lowest/90 backdrop-blur text-[10px] font-mono text-primary font-bold">4K UHD</span>
+<span class="px-1.5 py-0.5 rounded bg-tertiary-container text-on-tertiary-container text-[9px] font-mono font-bold">NVMe 1.48GB</span>
+</div>
+<!-- Bottom gradient scrim -->
+<div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-surface-container to-transparent"></div>
+</div>
+<!-- Content -->
+<div class="p-3.5 flex flex-col flex-1 justify-between gap-3">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-1.5 text-[11px] text-primary font-mono font-medium">
+<span>2023 秋</span>
+<span>•</span>
+<span>28 集全 (完結)</span>
+<span>•</span>
+<span>Madhouse</span>
+</div>
+<h3 class="font-headline font-bold text-sm text-on-surface line-clamp-1 group-hover:text-primary transition-colors">
+            葬送的芙莉蓮
+          </h3>
+<p class="text-[11px] text-on-surface-variant font-mono truncate">
+            Frieren: Beyond Journey's End · 葬送のフリーレン
+          </p>
+<div class="mt-1 flex items-center gap-1 text-[10px] text-outline font-mono">
+<span class="material-symbols-outlined text-[13px] text-secondary">dns</span>
+<span class="truncate">18 Kazumi Sources · 4K 60fps AV1 · FLAC 24-bit</span>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex flex-col gap-1.5 pt-1">
+<button class="w-full py-1.5 px-3 rounded-lg bg-primary text-on-primary font-semibold text-xs flex items-center justify-center gap-1.5 hover:bg-primary-fixed-dim transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[16px]">play_arrow</span>
+<span>Play on PC (Anime4K)</span>
+</button>
+<div class="grid grid-cols-2 gap-1.5">
+<button class="py-1 px-2 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-[11px] font-medium flex items-center justify-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[13px] text-tertiary">cast</span>
+<span class="truncate">Optoma 4K</span>
+</button>
+<button class="py-1 px-2 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface text-[11px] font-medium flex items-center justify-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[13px]">bookmark_add</span>
+<span>Watchlist</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- CARD 2: Delicious in Dungeon -->
+<div class="group flex flex-col rounded-xl bg-surface-container overflow-hidden shadow-sm transition-transform hover:-translate-y-1 duration-200">
+<div class="relative w-full aspect-[16/10] bg-surface-container-high overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Anime illustration of dungeon fantasy characters gathered around a boiling hotpot stew inside an ancient stone labyrinth torchlit dungeon. Detailed dishes of fantasy monster cuisine, warm cozy lighting contrasting cool dungeon shadows, high detailed Japanese animation art style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdzO6YS2KEo6rYLGR7uEmhYSlBG4liFo00bsuhCTYqd-BcacSOH3b7PMUWP2vUe6KnU3mGZs6Ehe1DtzKej1-RYtO0hO6KxjyfqjH_XsnQrBAk3gBWMHTdLvsVmflR5CEeZVNz2Wk-KbwliiyRcrAEp-4ujftx_eqI5MKHpUacSSei3_uHrQsKX3BbGPFqIf5lQIJAF2AmAXkx__RbETJsjp-7tiKBi0uK26iwQ3j_6Ec2txIiWR3wbMtyTXUp8w"/>
+<div class="absolute top-2 left-2 flex items-center gap-1 z-10">
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest/80 backdrop-blur text-tertiary text-[10px] font-mono font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px] text-tertiary">star</span> 8.9 MAL
+          </span>
+</div>
+<div class="absolute top-2 right-2 z-10">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-lowest/90 backdrop-blur text-[10px] font-mono text-on-surface-variant font-bold">1080p FHD</span>
+</div>
+<div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-surface-container to-transparent"></div>
+</div>
+<div class="p-3.5 flex flex-col flex-1 justify-between gap-3">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-1.5 text-[11px] text-on-surface-variant font-mono">
+<span>2024 冬</span>
+<span>•</span>
+<span>24 集</span>
+<span>•</span>
+<span>Studio Trigger</span>
+</div>
+<h3 class="font-headline font-bold text-sm text-on-surface line-clamp-1 group-hover:text-primary transition-colors">
+            迷宮飯
+          </h3>
+<p class="text-[11px] text-on-surface-variant font-mono truncate">
+            Delicious in Dungeon · ダンジョン飯
+          </p>
+<div class="mt-1 flex items-center gap-1 text-[10px] text-outline font-mono">
+<span class="material-symbols-outlined text-[13px] text-secondary">dns</span>
+<span class="truncate">14 Sources · HEVC 10-bit · AAC 5.1</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5 pt-1">
+<button class="w-full py-1.5 px-3 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[16px] text-primary">play_arrow</span>
+<span>Quick Stream</span>
+</button>
+<div class="grid grid-cols-2 gap-1.5">
+<button class="py-1 px-2 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-[11px] font-medium flex items-center justify-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[13px] text-tertiary">cast</span>
+<span>Projector</span>
+</button>
+<button class="py-1 px-2 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface text-[11px] font-medium flex items-center justify-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[13px]">bookmark_add</span>
+<span>Add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- CARD 3: Mushoku Tensei Season 2 -->
+<div class="group flex flex-col rounded-xl bg-surface-container overflow-hidden shadow-sm transition-transform hover:-translate-y-1 duration-200">
+<div class="relative w-full aspect-[16/10] bg-surface-container-high overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Cinematic fantasy anime wallpaper of a young sorcerer in robes standing on a grassy hill overlooking a vast European fantasy academy city with soaring towers and magical glowing sky under afternoon golden hour light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeZ3K7XfdSxfcrxvPjUq2kwNfh3a2UStcc1yWAkYzqyCuXkJ0rp02DsV7hVaO4ik0cCaaByNZglncKU4qXgHQZ8TrI9akY0yfT_4xW8wUodQy52w1HkpgSMl67un9-MbWNqBIUa7a_7F-W6kC3DmhgBLkVZ08vzUCZBNKfev24SIInHIXkHXHvhzNqtDh-2EV4yLRtYUWLiWZI14Df_AGflkWvnVpcyzim_fyRSBn3aw0Nu6joyPy6KqV4TO52UA"/>
+<div class="absolute top-2 left-2 z-10">
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest/80 backdrop-blur text-tertiary text-[10px] font-mono font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px] text-tertiary">star</span> 8.8 MAL
+          </span>
+</div>
+<div class="absolute top-2 right-2 flex flex-col items-end gap-1 z-10">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-lowest/90 backdrop-blur text-[10px] font-mono text-primary font-bold">4K Remaster</span>
+</div>
+<div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-surface-container to-transparent"></div>
+</div>
+<div class="p-3.5 flex flex-col flex-1 justify-between gap-3">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-1.5 text-[11px] text-on-surface-variant font-mono">
+<span>2024 春</span>
+<span>•</span>
+<span>24 集</span>
+<span>•</span>
+<span>Studio Bind</span>
+</div>
+<h3 class="font-headline font-bold text-sm text-on-surface line-clamp-1 group-hover:text-primary transition-colors">
+            無職轉生 ～到了異世界就拿出真本事～ S2
+          </h3>
+<p class="text-[11px] text-on-surface-variant font-mono truncate">
+            Mushoku Tensei: Jobless Reincarnation S2
+          </p>
+<div class="mt-1 flex items-center gap-1 text-[10px] text-outline font-mono">
+<span class="material-symbols-outlined text-[13px] text-secondary">dns</span>
+<span class="truncate">16 Sources · 1080p High-Bitrate · Atmos</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5 pt-1">
+<button class="w-full py-1.5 px-3 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[16px] text-primary">play_arrow</span>
+<span>Quick Stream</span>
+</button>
+<div class="grid grid-cols-2 gap-1.5">
+<button class="py-1 px-2 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-[11px] font-medium flex items-center justify-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[13px] text-tertiary">cast</span>
+<span>Projector</span>
+</button>
+<button class="py-1 px-2 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface text-[11px] font-medium flex items-center justify-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[13px]">bookmark_add</span>
+<span>Add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- CARD 4: Demon Slayer -->
+<div class="group flex flex-col rounded-xl bg-surface-container overflow-hidden shadow-sm transition-transform hover:-translate-y-1 duration-200">
+<div class="relative w-full aspect-[16/10] bg-surface-container-high overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Japanese samurai anime scene featuring swirling flame and water sword breathing visual effects, cherry blossoms flying against a traditional wooden dojo at moonlit twilight, rich colors with vibrant ember orange and cyan." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDW_ME7IY0qeZ7Ztks9rxQNjGUS4jGF12l0OXhQ2mE270vdgI3-pPo-gYQobE8ACnHODU0Tos1nB8ndk7ZYCDxixvGFD6F0XbS0wetrxFUgoKPA_D741LNepqZn48RO6onvtYGSkAOwa2I3fklW9lrz80_vvAjroAugFEkPxC4-OVvFNWKX7JmEnFGnCVnxzC7nPWJofUAKwCRj29WWDZl-KIXplvzZ9r-DnX4FTlmLD405jFyEQu4FVjIS-0Ftvg"/>
+<div class="absolute top-2 left-2 z-10">
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest/80 backdrop-blur text-tertiary text-[10px] font-mono font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px] text-tertiary">star</span> 9.0 MAL
+          </span>
+</div>
+<div class="absolute top-2 right-2 z-10">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-lowest/90 backdrop-blur text-[10px] font-mono text-secondary font-bold">4K HDR</span>
+</div>
+<div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-surface-container to-transparent"></div>
+</div>
+<div class="p-3.5 flex flex-col flex-1 justify-between gap-3">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-1.5 text-[11px] text-on-surface-variant font-mono">
+<span>2024 春</span>
+<span>•</span>
+<span>8 集</span>
+<span>•</span>
+<span>ufotable</span>
+</div>
+<h3 class="font-headline font-bold text-sm text-on-surface line-clamp-1 group-hover:text-primary transition-colors">
+            鬼滅之刃 柱訓練篇
+          </h3>
+<p class="text-[11px] text-on-surface-variant font-mono truncate">
+            Demon Slayer: Hashira Training Arc
+          </p>
+<div class="mt-1 flex items-center gap-1 text-[10px] text-outline font-mono">
+<span class="material-symbols-outlined text-[13px] text-secondary">dns</span>
+<span class="truncate">12 Sources · Dolby Vision 4K · TrueHD 7.1</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5 pt-1">
+<button class="w-full py-1.5 px-3 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[16px] text-primary">play_arrow</span>
+<span>Quick Stream</span>
+</button>
+<div class="grid grid-cols-2 gap-1.5">
+<button class="py-1 px-2 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-[11px] font-medium flex items-center justify-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[13px] text-tertiary">cast</span>
+<span>Projector</span>
+</button>
+<button class="py-1 px-2 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface text-[11px] font-medium flex items-center justify-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[13px]">bookmark_add</span>
+<span>Add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- CARD 5: The Apothecary Diaries -->
+<div class="group flex flex-col rounded-xl bg-surface-container overflow-hidden shadow-sm transition-transform hover:-translate-y-1 duration-200">
+<div class="relative w-full aspect-[16/10] bg-surface-container-high overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="An ancient imperial East Asian palace setting anime visual. A clever green-haired apothecary maiden inspecting medicinal herbs and jade vials in a moonlit courtyard with lantern glow, ornate Chinese architecture and soft mist." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYxMtFX1XtibEUC9hAwoHGEfH2R5ZzBWYA4ye-5TJZVO_GNAV-VThsGVj2BAizr6V7-lwj9t2fRmDim1fW2aDFS4taU5RNgYSlUeSOwyz8aXaxWW3GNTJs3_iQxGgIz9pgGt6vN_maL3ipOEk2Kd1JaJrQQmlKJ3wruyuoFN7OQNItgtWPlUqlEBL0_Yt1ELe1w0JC0OK1B8JXJmepr-iPh6aogEKC4H9dEvHkICGEB3zovPdPxyAE6Z_cw2JxXw"/>
+<div class="absolute top-2 left-2 z-10">
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest/80 backdrop-blur text-tertiary text-[10px] font-mono font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px] text-tertiary">star</span> 8.7 MAL
+          </span>
+</div>
+<div class="absolute top-2 right-2 z-10">
+<span class="px-1.5 py-0.5 rounded bg-tertiary-container text-on-tertiary-container text-[9px] font-mono font-bold">Local Cached</span>
+</div>
+<div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-surface-container to-transparent"></div>
+</div>
+<div class="p-3.5 flex flex-col flex-1 justify-between gap-3">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-1.5 text-[11px] text-on-surface-variant font-mono">
+<span>2023 秋</span>
+<span>•</span>
+<span>24 集</span>
+<span>•</span>
+<span>OLM / TOHO</span>
+</div>
+<h3 class="font-headline font-bold text-sm text-on-surface line-clamp-1 group-hover:text-primary transition-colors">
+            藥師少女的獨語
+          </h3>
+<p class="text-[11px] text-on-surface-variant font-mono truncate">
+            The Apothecary Diaries · 薬屋のひとりごと
+          </p>
+<div class="mt-1 flex items-center gap-1 text-[10px] text-outline font-mono">
+<span class="material-symbols-outlined text-[13px] text-secondary">dns</span>
+<span class="truncate">15 Sources · DirectIO Cached · FLAC 2.0</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5 pt-1">
+<button class="w-full py-1.5 px-3 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[16px] text-primary">play_arrow</span>
+<span>Quick Stream</span>
+</button>
+<div class="grid grid-cols-2 gap-1.5">
+<button class="py-1 px-2 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-[11px] font-medium flex items-center justify-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[13px] text-tertiary">cast</span>
+<span>Projector</span>
+</button>
+<button class="py-1 px-2 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface text-[11px] font-medium flex items-center justify-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[13px]">bookmark_add</span>
+<span>Add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- CARD 6: Dan Da Dan -->
+<div class="group flex flex-col rounded-xl bg-surface-container overflow-hidden shadow-sm transition-transform hover:-translate-y-1 duration-200">
+<div class="relative w-full aspect-[16/10] bg-surface-container-high overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Modern supernatural Japanese action anime visual. Electric neon cyber aesthetics with energetic ghosts and alien energy bursts over a Tokyo suburban nighttime street with bold contrast lines and dynamic perspective." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgkg7sJULJDKOqEEVr5gGOJ9fzqOn8t50RW5SMOGy9Uajk329Po5jViKzqjc_Hz6FTaBhLb-iJFSzhVnDQkRBPRsMt7jisktfLHWuMb4EY8yB4PW_zMc2EKoXVqirtWA81YvN1S5fTnQcVgGU8ONtO9Ds6ge4BnGoNZpTx9Mz1d50s_ZVy5J-b7D0kZ7JpmQcqHb8fRYqBoL6u4uKAzvmzUAGnELBx0YqXRQ8Ety4P7l-k3swGbbcHmgWRVpslew"/>
+<div class="absolute top-2 left-2 z-10">
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest/80 backdrop-blur text-tertiary text-[10px] font-mono font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px] text-tertiary">star</span> 8.6
+          </span>
+</div>
+<div class="absolute top-2 right-2 z-10">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-lowest/90 backdrop-blur text-[10px] font-mono text-primary font-bold">4K AI SR</span>
+</div>
+<div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-surface-container to-transparent"></div>
+</div>
+<div class="p-3.5 flex flex-col flex-1 justify-between gap-3">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-1.5 text-[11px] text-on-surface-variant font-mono">
+<span>2024 秋</span>
+<span>•</span>
+<span>12 集</span>
+<span>•</span>
+<span>Science SARU</span>
+</div>
+<h3 class="font-headline font-bold text-sm text-on-surface line-clamp-1 group-hover:text-primary transition-colors">
+            膽大黨
+          </h3>
+<p class="text-[11px] text-on-surface-variant font-mono truncate">
+            DAN DA DAN · ダンダダン
+          </p>
+<div class="mt-1 flex items-center gap-1 text-[10px] text-outline font-mono">
+<span class="material-symbols-outlined text-[13px] text-secondary">dns</span>
+<span class="truncate">12 Sources · HEVC 1080p · Opus</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5 pt-1">
+<button class="w-full py-1.5 px-3 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[16px] text-primary">play_arrow</span>
+<span>Quick Stream</span>
+</button>
+<div class="grid grid-cols-2 gap-1.5">
+<button class="py-1 px-2 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-[11px] font-medium flex items-center justify-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[13px] text-tertiary">cast</span>
+<span>Projector</span>
+</button>
+<button class="py-1 px-2 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface text-[11px] font-medium flex items-center justify-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[13px]">bookmark_add</span>
+<span>Add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- CARD 7: Re:Zero Season 3 -->
+<div class="group flex flex-col rounded-xl bg-surface-container overflow-hidden shadow-sm transition-transform hover:-translate-y-1 duration-200">
+<div class="relative w-full aspect-[16/10] bg-surface-container-high overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Anime fantasy illustration of a silver-haired half-elf maiden with purple eyes in a grand white gown against a dramatic twilight sky with water canals and water gate city architecture, moody atmospheric lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIMYaLUjd5qp3Aqgt2zL5lYSraN2WC992Q8JaMe_tEwVMrxFcgrXtseRQrwOtOUsRx3yMrvDtF9hBXVsCJgXj4qR3SWzIyhCIMjYj9iCkMVoLZXAnvFDPt4kwCvQoNHYO8QHOtlbWcTOltvIodue3F0jMe0BP2Mw6i03aU500eKCWLp9UWNG8-1rV-yxO-bvU-6RmuU-jVpVCp7u-ornwEl1gKlaNZXpZ_xvmAgXodMJjN1UrOFelqvvDjhdRp4w"/>
+<div class="absolute top-2 left-2 z-10">
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest/80 backdrop-blur text-tertiary text-[10px] font-mono font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px] text-tertiary">star</span> 8.5
+          </span>
+</div>
+<div class="absolute top-2 right-2 z-10">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-lowest/90 backdrop-blur text-[10px] font-mono text-on-surface-variant font-bold">1080p FHD</span>
+</div>
+<div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-surface-container to-transparent"></div>
+</div>
+<div class="p-3.5 flex flex-col flex-1 justify-between gap-3">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-1.5 text-[11px] text-on-surface-variant font-mono">
+<span>2024 秋</span>
+<span>•</span>
+<span>16 集</span>
+<span>•</span>
+<span>White Fox</span>
+</div>
+<h3 class="font-headline font-bold text-sm text-on-surface line-clamp-1 group-hover:text-primary transition-colors">
+            Re:從零開始的異世界生活 S3
+          </h3>
+<p class="text-[11px] text-on-surface-variant font-mono truncate">
+            Re:Zero - Starting Life in Another World S3
+          </p>
+<div class="mt-1 flex items-center gap-1 text-[10px] text-outline font-mono">
+<span class="material-symbols-outlined text-[13px] text-secondary">dns</span>
+<span class="truncate">10 Sources · 1080p · AAC 2.0</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5 pt-1">
+<button class="w-full py-1.5 px-3 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[16px] text-primary">play_arrow</span>
+<span>Quick Stream</span>
+</button>
+<div class="grid grid-cols-2 gap-1.5">
+<button class="py-1 px-2 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-[11px] font-medium flex items-center justify-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[13px] text-tertiary">cast</span>
+<span>Projector</span>
+</button>
+<button class="py-1 px-2 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface text-[11px] font-medium flex items-center justify-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[13px]">bookmark_add</span>
+<span>Add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- CARD 8: Oshi no Ko Season 2 -->
+<div class="group flex flex-col rounded-xl bg-surface-container overflow-hidden shadow-sm transition-transform hover:-translate-y-1 duration-200">
+<div class="relative w-full aspect-[16/10] bg-surface-container-high overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Vibrant theatrical stage anime performance illustration. Dynamic theatrical spotlight lighting illuminating actors in modern fantasy costumes with star-shaped eye reflections, dark rich theater backdrop with glowing stage dust particles." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXQb86_5TZYtp6uSSfwuuDIs3Xb5BuNtlV_jgg7gXaI38aloWbX-hjuQI100yS_pudbIpvEsHkZXIkyCnpbHnvzFZSmEa-oy1j_9QobTNHx5VjdmxFK4-fF8GcylcuDjsrgiXcO5Fg3GK-a9LI_Tvgi2G9tLYBZwQP-ej_vT8JgnVVaCGXka6D7-oT9xI1WAtDNTXcyQgEe4cdsQp_zw2OEpHAVtTo_m_gc7SAyJYiRLmw0mRHtGyS85Vy-u37jQ"/>
+<div class="absolute top-2 left-2 z-10">
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest/80 backdrop-blur text-tertiary text-[10px] font-mono font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px] text-tertiary">star</span> 8.7
+          </span>
+</div>
+<div class="absolute top-2 right-2 z-10">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-lowest/90 backdrop-blur text-[10px] font-mono text-primary font-bold">1080p 60fps</span>
+</div>
+<div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-surface-container to-transparent"></div>
+</div>
+<div class="p-3.5 flex flex-col flex-1 justify-between gap-3">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-1.5 text-[11px] text-on-surface-variant font-mono">
+<span>2024 夏</span>
+<span>•</span>
+<span>13 集</span>
+<span>•</span>
+<span>Doga Kobo</span>
+</div>
+<h3 class="font-headline font-bold text-sm text-on-surface line-clamp-1 group-hover:text-primary transition-colors">
+            我推的孩子 第二季
+          </h3>
+<p class="text-[11px] text-on-surface-variant font-mono truncate">
+            Oshi no Ko Season 2 · 【推しの子】
+          </p>
+<div class="mt-1 flex items-center gap-1 text-[10px] text-outline font-mono">
+<span class="material-symbols-outlined text-[13px] text-secondary">dns</span>
+<span class="truncate">14 Sources · 1080p 60fps · FLAC</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5 pt-1">
+<button class="w-full py-1.5 px-3 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[16px] text-primary">play_arrow</span>
+<span>Quick Stream</span>
+</button>
+<div class="grid grid-cols-2 gap-1.5">
+<button class="py-1 px-2 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-[11px] font-medium flex items-center justify-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[13px] text-tertiary">cast</span>
+<span>Projector</span>
+</button>
+<button class="py-1 px-2 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface text-[11px] font-medium flex items-center justify-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[13px]">bookmark_add</span>
+<span>Add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- CARD 9: Kaiju No. 8 -->
+<div class="group flex flex-col rounded-xl bg-surface-container overflow-hidden shadow-sm transition-transform hover:-translate-y-1 duration-200">
+<div class="relative w-full aspect-[16/10] bg-surface-container-high overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Science-fiction kaiju monster anime scene with a massive bio-mechanical creature roaring amidst destroyed city skyscrapers under an ominous stormy sky, cyan energy crackling along spine plates, high visual impact." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhDKGaastS7qb5oifEKntpuQ2PU2e0vYfTdfRTfNYoJ0YbmVNsWd3hXFPRYVv6PjeBu-oTGFlFxcU6uLpY4ypLniUjXtfEikNRLsWsp-RAD7rftJNkxvAPXmpHuJljUCOTfLYB3h3rCAleKbejLU7ozeiE55gT7n7VIB0aB8RqvIHcsTJDY57XJ1nF2aUX7YZpktBXel88mvcWe18FTHPlTz36E_RT-Va-y2XObWOR_LpcBHfbJwWtc77NwYfyAA"/>
+<div class="absolute top-2 left-2 z-10">
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest/80 backdrop-blur text-tertiary text-[10px] font-mono font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px] text-tertiary">star</span> 8.4
+          </span>
+</div>
+<div class="absolute top-2 right-2 z-10">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-lowest/90 backdrop-blur text-[10px] font-mono text-secondary font-bold">4K HDR10+</span>
+</div>
+<div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-surface-container to-transparent"></div>
+</div>
+<div class="p-3.5 flex flex-col flex-1 justify-between gap-3">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-1.5 text-[11px] text-on-surface-variant font-mono">
+<span>2024 春</span>
+<span>•</span>
+<span>12 集</span>
+<span>•</span>
+<span>Production I.G</span>
+</div>
+<h3 class="font-headline font-bold text-sm text-on-surface line-clamp-1 group-hover:text-primary transition-colors">
+            怪獸 8 號
+          </h3>
+<p class="text-[11px] text-on-surface-variant font-mono truncate">
+            Kaiju No. 8 · 怪獣8号
+          </p>
+<div class="mt-1 flex items-center gap-1 text-[10px] text-outline font-mono">
+<span class="material-symbols-outlined text-[13px] text-secondary">dns</span>
+<span class="truncate">11 Sources · 4K HDR10+ · 5.1</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5 pt-1">
+<button class="w-full py-1.5 px-3 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[16px] text-primary">play_arrow</span>
+<span>Quick Stream</span>
+</button>
+<div class="grid grid-cols-2 gap-1.5">
+<button class="py-1 px-2 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-[11px] font-medium flex items-center justify-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[13px] text-tertiary">cast</span>
+<span>Projector</span>
+</button>
+<button class="py-1 px-2 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface text-[11px] font-medium flex items-center justify-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[13px]">bookmark_add</span>
+<span>Add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- CARD 10: Spice and Wolf -->
+<div class="group flex flex-col rounded-xl bg-surface-container overflow-hidden shadow-sm transition-transform hover:-translate-y-1 duration-200">
+<div class="relative w-full aspect-[16/10] bg-surface-container-high overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Cozy pastoral medieval fantasy anime landscape. A wolf-deity girl with ears and bushy tail riding a wooden horse-drawn merchant cart laden with wheat bushels across golden sunny rolling hills and medieval stone bridge." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9kpwIQ4eOZyhI4ZaDsMUXg_6MZ7QvA-V-ow7mufNoK6CmGwX77ZhVDAbomhXvad5ONFi8-tYnPWm1gUQ96nkSB1VkdvDWzvyuQ944vPZiKiRi8G1cHuOBu5LTjN68bJ4U2JqZ8rEFCML1DFsoP7MskljWPB_FaXXs8Lls1Ypk-mJV9QpjHtO1H_h9cMMOgXTxoMEz9H6kCQavh_03CRpaI5JpklA3mYS0VuhTeB-eEEclI4TiOgkwii4fo2GxNg"/>
+<div class="absolute top-2 left-2 z-10">
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest/80 backdrop-blur text-tertiary text-[10px] font-mono font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px] text-tertiary">star</span> 8.5
+          </span>
+</div>
+<div class="absolute top-2 right-2 z-10">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-lowest/90 backdrop-blur text-[10px] font-mono text-on-surface-variant font-bold">1080p FHD</span>
+</div>
+<div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-surface-container to-transparent"></div>
+</div>
+<div class="p-3.5 flex flex-col flex-1 justify-between gap-3">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-1.5 text-[11px] text-on-surface-variant font-mono">
+<span>2024 春</span>
+<span>•</span>
+<span>25 集</span>
+<span>•</span>
+<span>Passione</span>
+</div>
+<h3 class="font-headline font-bold text-sm text-on-surface line-clamp-1 group-hover:text-primary transition-colors">
+            狼與辛香料 MERCHANT MEETS
+          </h3>
+<p class="text-[11px] text-on-surface-variant font-mono truncate">
+            Spice and Wolf: MERCHANT MEETS THE WISE WOLF
+          </p>
+<div class="mt-1 flex items-center gap-1 text-[10px] text-outline font-mono">
+<span class="material-symbols-outlined text-[13px] text-secondary">dns</span>
+<span class="truncate">9 Sources · 1080p · Lossless Audio</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5 pt-1">
+<button class="w-full py-1.5 px-3 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[16px] text-primary">play_arrow</span>
+<span>Quick Stream</span>
+</button>
+<div class="grid grid-cols-2 gap-1.5">
+<button class="py-1 px-2 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-[11px] font-medium flex items-center justify-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[13px] text-tertiary">cast</span>
+<span>Projector</span>
+</button>
+<button class="py-1 px-2 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface text-[11px] font-medium flex items-center justify-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[13px]">bookmark_add</span>
+<span>Add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- BOTTOM HARDWARE STATUS & CAST QUICK-BAR -->
+<div class="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl bg-surface-container-low shadow-sm">
+<!-- Fast IO / Cache status -->
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="text-xs font-semibold text-on-surface">DirectIO Fast Pipeline</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container-highest text-[10px] font-mono text-primary font-bold">NVMe 7450 MB/s</span>
+</div>
+<span class="text-[11px] text-on-surface-variant font-mono">Samsung 990 Pro 2TB · 3 Anime Pre-cached (4.2GB)</span>
+</div>
+</div>
+<!-- Active Upscaler Core -->
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="text-xs font-semibold text-on-surface">Active GPU Upscaler</span>
+<span class="px-1.5 py-0.2 rounded bg-primary-container text-on-primary-container text-[10px] font-mono font-bold">HIP MODE A+A</span>
+</div>
+<span class="text-[11px] text-on-surface-variant font-mono">AMD Radeon RX 9070 XT + RTX 4060 CUDA Co-Processor</span>
+</div>
+</div>
+<!-- Projector Direct Link / Sink -->
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[18px]">settings_remote</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="text-xs font-semibold text-on-surface">Sharp Optoma Roku Cinema 4K</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container-highest text-[10px] font-mono text-tertiary font-bold">4ms · 60Hz HDR</span>
+</div>
+<span class="text-[11px] text-on-surface-variant font-mono">1920x1080 -&gt; 3840x2160 Low Latency Pipe</span>
+</div>
+<button class="ml-2 px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-xs font-medium text-primary flex items-center gap-1 transition-colors">
+<span>Open Remote</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<script>
+  // Micro-interaction: Clear Search Input
+  const clearBtn = document.getElementById('clear-search-btn');
+  const searchInput = document.getElementById('search-input');
+  if (clearBtn && searchInput) {
+    clearBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      searchInput.focus();
+    });
+  }
+
+  // Hotkey support for quick focusing
+  window.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (searchInput) {
+        searchInput.focus();
+        searchInput.select();
+      }
+    }
+  });
+</script></main></div></body></html>

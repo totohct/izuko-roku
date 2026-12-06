@@ -88,6 +88,30 @@ pub fn spawn_peer_beacon(state: Arc<AppState>, app_handle: tauri::AppHandle) {
                 tokio::time::sleep(Duration::from_millis(200)).await;
                 continue;
             };
+            // Fast active discovery response for Roku / mobile LAN probes
+            if buf[..len].starts_with(b"IZUKO_DISCOVER_V1") {
+                let (cfg, sr_cap) = {
+                    let s = state_rx.store.read().await;
+                    let cfg = s.config.clone();
+                    let sr = cfg.role == DeviceRole::Pc && cfg.sr_enabled;
+                    (cfg, sr)
+                };
+                let reply_pkt = BeaconPacket {
+                    magic: "IZUKO_PEER_V1".to_string(),
+                    device_id: cfg.device_id,
+                    device_name: cfg.device_name,
+                    role: match cfg.role {
+                        DeviceRole::Pc => "pc".to_string(),
+                        DeviceRole::Phone => "phone".to_string(),
+                    },
+                    http_port: cfg.lan_port,
+                    super_res: sr_cap,
+                };
+                if let Ok(bytes) = serde_json::to_vec(&reply_pkt) {
+                    let _ = async_sock.send_to(&bytes, src_addr).await;
+                }
+                continue;
+            }
             let Ok(pkt) = serde_json::from_slice::<BeaconPacket>(&buf[..len]) else {
                 continue;
             };

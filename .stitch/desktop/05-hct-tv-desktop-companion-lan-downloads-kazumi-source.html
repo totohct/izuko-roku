@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"inverse-on-surface":"#2e3036","surface-container-lowest":"#0c0e13","on-secondary":"#232e57","on-tertiary-fixed":"#2b1700","on-background":"#e2e2e9","error-container":"#93000a","primary-fixed-dim":"#b6c4ff","on-primary":"#002780","on-surface-variant":"#c4c5d5","on-primary-container":"#002376","tertiary-fixed":"#ffddb9","surface-dim":"#111318","primary":"#b6c4ff","secondary":"#b9c4f7","tertiary":"#ffb962","background":"#111318","on-surface":"#e2e2e9","on-secondary-fixed-variant":"#3a456f","on-error-container":"#ffdad6","tertiary-container":"#ce8200","primary-container":"#6c8cff","surface-container":"#1e1f25","on-primary-fixed":"#001550","on-primary-fixed-variant":"#0d3bad","error":"#ffb4ab","on-tertiary-fixed-variant":"#663e00","on-secondary-fixed":"#0c1841","surface-variant":"#33353a","primary-fixed":"#dce1ff","surface-container-high":"#282a2f","secondary-fixed-dim":"#b9c4f7","on-tertiary":"#472a00","surface-container-low":"#1a1b21","inverse-surface":"#e2e2e9","tertiary-fixed-dim":"#ffb962","on-tertiary-container":"#412600","inverse-primary":"#3255c6","secondary-fixed":"#dce1ff","surface":"#111318","outline":"#8e909f","surface-bright":"#37393f","secondary-container":"#3c4771","surface-container-highest":"#33353a","surface-tint":"#b6c4ff","outline-variant":"#444653","on-error":"#690005","on-secondary-container":"#abb6e8"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{},"fontFamily":{"headline":["Public Sans"],"display":["Public Sans"],"body":["Public Sans"],"label":["Public Sans"]},"fontSize":{}}}}</script></head><body class="bg-surface font-body text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-lowest/95 backdrop-blur-2xl z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col flex-1 min-h-0"><div class="h-16 px-5 flex items-center justify-between bg-surface-container-lowest/50"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container shadow-[0_0_12px_rgba(108,140,255,0.35)]"><span class="material-symbols-outlined text-[20px]">tv</span></div><div class="flex flex-col leading-tight"><span class="text-xs font-bold tracking-widest uppercase text-primary font-headline">HCT TV</span><span class="text-[10px] tracking-wider text-on-surface-variant uppercase font-medium">Companion · 桌面助手</span></div></div><button aria-label="Collapse Navigation" class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" type="button"><span class="material-symbols-outlined text-[18px]">menu_open</span></button></div><nav class="flex-1 px-3 py-4 space-y-1 overflow-y-auto" data-active-classes="bg-primary-container text-on-primary-container font-semibold shadow-sm"><a class="flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all group" data-path="popular" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px] transition-colors">local_fire_department</span><span>热门内容 <span class="text-xs opacity-75 font-normal">Popular</span></span></div></a><a class="flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all group" data-path="schedule" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px] transition-colors">calendar_month</span><span>节目排期 <span class="text-xs opacity-75 font-normal">Schedule</span></span></div></a><a class="flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all group" data-path="search" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px] transition-colors">search</span><span>全域检索 <span class="text-xs opacity-75 font-normal">Search</span></span></div></a><a class="flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all group" data-path="watchlist" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px] transition-colors">bookmark</span><span>我的片单 <span class="text-xs opacity-75 font-normal">Watchlist</span></span></div></a><a class="flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all group" data-path="history" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px] transition-colors">history</span><span>播放历史 <span class="text-xs opacity-75 font-normal">History</span></span></div></a><a class="flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all group" data-path="downloads" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px] transition-colors">download_for_offline</span><span>离线缓存 <span class="text-xs opacity-75 font-normal">Downloads</span></span></div></a><a class="flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all group" data-path="tv-remote" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px] transition-colors">settings_remote</span><span>遥控投屏 <span class="text-xs opacity-75 font-normal">TV Remote</span></span></div></a><a class="flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all group" data-path="sources" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px] transition-colors">podcasts</span><span>流媒体源 <span class="text-xs opacity-75 font-normal">Sources</span></span></div></a><a class="flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all group" data-path="settings" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px] transition-colors">settings</span><span>系统配置 <span class="text-xs opacity-75 font-normal">Settings</span></span></div></a></nav></div><div class="p-3.5 space-y-2 bg-surface-container-low/70"><div class="p-2.5 rounded-lg bg-surface-container-lowest/80 flex flex-col gap-1"><div class="flex items-center gap-2 text-[11px] font-semibold text-primary"><span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span><span>GPU SR Ready</span></div><div class="text-[10px] text-on-surface-variant truncate font-mono">RX 9070 XT HIP + RTX 4060 CUDA</div></div><div class="p-2.5 rounded-lg bg-surface-container-lowest/80 flex flex-col gap-1"><div class="flex items-center justify-between text-[11px] font-semibold text-secondary"><div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span><span>Projector Linked</span></div><span class="material-symbols-outlined text-[14px]">cast_connected</span></div><div class="text-[10px] text-on-surface-variant font-mono">192.168.4.24 · 4K60 HDR</div></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/80 backdrop-blur-xl z-40 flex items-center justify-between px-8 shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex items-center gap-4"><div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-low text-xs text-on-surface-variant"><span class="material-symbols-outlined text-[16px] text-primary">monitor</span><span class="font-mono">1920×1080 120Hz</span></div><div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-low text-xs text-on-surface-variant"><span class="material-symbols-outlined text-[16px] text-tertiary">hdr_on</span><span class="font-mono">Dolby Vision / Atmos</span></div></div><div class="flex items-center gap-4"><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-[18px]">search</span><input class="h-9 pl-9 pr-4 rounded-lg bg-surface-container text-xs text-on-surface placeholder:text-outline focus:outline-none focus:ring-1 focus:ring-primary w-64 transition-all" placeholder="Quick search media or channels (Ctrl+K)..." type="text"/></div><button aria-label="Notifications" class="w-8 h-8 rounded-lg flex items-center justify-center bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" type="button"><span class="material-symbols-outlined text-[18px]">notifications</span></button><button aria-label="Device Controls" class="w-8 h-8 rounded-lg flex items-center justify-center bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" type="button"><span class="material-symbols-outlined text-[18px]">tune</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-sm"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-16 bg-surface w-full px-8"><div class="flex flex-col w-full pb-16 space-y-8">
+<!-- Desktop App Window Topbar / Telemetry Strip -->
+<div class="flex flex-wrap items-center justify-between gap-4 px-5 py-3 rounded-xl bg-surface-container-low shadow-md backdrop-blur-xl">
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-container-highest text-[11px] font-mono font-medium text-primary tracking-wider">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span>TAURI CORE v2.4.0</span>
+</div>
+<span class="text-outline text-xs">/</span>
+<span class="text-xs text-on-surface-variant font-mono">Engine: HIP-ROCm 6.2 + CUDA 12.4 DirectIO</span>
+<span class="text-outline text-xs hidden lg:inline">/</span>
+<div class="hidden lg:flex items-center gap-1.5 text-xs text-on-surface-variant font-mono">
+<span class="material-symbols-outlined text-[14px] text-tertiary">swap_driving_apps</span>
+<span>Mesh Node: Tokyo-HND-01</span>
+</div>
+</div>
+<!-- Right Window State Controls & Telemetry -->
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-3 text-xs font-mono">
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-secondary">lan</span>
+<span>LAN Throughput: <strong class="text-secondary font-semibold">942.8 MB/s</strong></span>
+</div>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-tertiary">router</span>
+<span>Optoma Link: <strong class="text-on-surface font-semibold">12ms · 4K60 HDR</strong></span>
+</div>
+</div>
+<div class="flex items-center gap-1 pl-3 border-l-0">
+<button class="w-6 h-6 rounded flex items-center justify-center text-outline hover:text-on-surface hover:bg-surface-container-high transition-colors" title="Minimize">
+<span class="material-symbols-outlined text-[15px]">minimize</span>
+</button>
+<button class="w-6 h-6 rounded flex items-center justify-center text-outline hover:text-on-surface hover:bg-surface-container-high transition-colors" title="Maximize">
+<span class="material-symbols-outlined text-[15px]">crop_square</span>
+</button>
+<button class="w-6 h-6 rounded flex items-center justify-center text-outline hover:text-error hover:bg-error-container/40 transition-colors" title="Close Window">
+<span class="material-symbols-outlined text-[15px]">close</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Page Header & Global Command Deck -->
+<div class="flex flex-col xl:flex-row xl:items-end justify-between gap-6 pb-2">
+<div class="space-y-1.5 max-w-3xl">
+<div class="flex items-center gap-2.5">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold tracking-widest uppercase bg-primary/10 text-primary">Core Subsystem</span>
+<span class="text-xs text-outline font-mono">RPC port: 8765 · IPv4/IPv6 Dual Stack</span>
+</div>
+<h1 class="text-3xl font-bold tracking-tight text-on-surface font-headline flex items-center gap-3">
+<span>Kazumi Rules &amp; Subscriptions</span>
+<span class="text-lg font-normal text-on-surface-variant font-body">· 片源規則與下載管理</span>
+</h1>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+        Manage scraper endpoints, custom regex parsing rules, and high-speed LAN NVMe caching pipelines for seamless local playback &amp; Optoma 4K Projector zero-latency streaming.
+      </p>
+</div>
+<!-- Global CTA Cluster -->
+<div class="flex flex-wrap items-center gap-2.5 shrink-0">
+<button class="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-surface-container-high hover:bg-surface-bright text-xs font-medium text-on-surface transition-all shadow-sm group">
+<span class="material-symbols-outlined text-[16px] text-primary group-hover:rotate-45 transition-transform">commit</span>
+<span>Check GitHub Updates</span>
+<span class="px-1.5 py-0.5 rounded-full text-[10px] bg-primary/20 text-primary font-mono font-semibold">v2.4.2</span>
+</button>
+<button class="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-surface-container-high hover:bg-surface-bright text-xs font-medium text-on-surface transition-all shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-secondary">file_upload</span>
+<span>Import Kazumi JSON</span>
+</button>
+<button class="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-surface-container-high hover:bg-surface-bright text-xs font-medium text-on-surface transition-all shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-tertiary">add_circle</span>
+<span>Add Scraper Rule</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary-container text-on-primary-container hover:brightness-110 text-xs font-semibold shadow-md transition-all">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-on-primary-container"></span>
+</span>
+<span class="material-symbols-outlined text-[16px]">cast_connected</span>
+<span>Sync to Projector (192.168.4.24)</span>
+</button>
+</div>
+</div>
+<!-- Subscription Master Deck -->
+<div class="p-6 rounded-2xl bg-surface-container-low shadow-lg relative overflow-hidden">
+<div class="absolute -right-20 -bottom-20 w-80 h-80 rounded-full bg-primary/5 blur-3xl pointer-events-none"></div>
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
+<div class="space-y-3">
+<div class="flex flex-wrap items-center gap-3">
+<div class="flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container text-xs text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-primary">rss_feed</span>
+<span class="font-medium font-headline">Predidit/KazumiRules · Official Community Feed</span>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-secondary-container/40 text-on-secondary-container text-xs font-mono font-medium">Izuko / Kazumi-Core v2.4.1</span>
+<span class="flex items-center gap-1.5 text-xs font-mono text-outline">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+            Last synced: 2m ago · Auto-sync every 6h enabled
+          </span>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<div class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-surface-container-lowest font-mono text-xs text-on-surface-variant max-w-xl truncate select-all">
+<span class="material-symbols-outlined text-[15px] text-outline">link</span>
+<span class="truncate">https://raw.githubusercontent.com/Predidit/Kazumi/rules/bundle.json</span>
+</div>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-xs font-mono text-primary transition-all" id="copyUrlBtn" onclick="navigator.clipboard.writeText('https://raw.githubusercontent.com/Predidit/Kazumi/rules/bundle.json'); this.innerText='Copied!';">
+            Copy Endpoint
+          </button>
+</div>
+</div>
+<!-- Subscription Metadata Chips -->
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-3 shrink-0">
+<div class="p-3 rounded-xl bg-surface-container flex flex-col justify-center">
+<span class="text-[10px] font-mono uppercase tracking-wider text-outline">Git Branch / SHA</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="material-symbols-outlined text-[14px] text-primary">source</span>
+<span class="text-xs font-mono font-semibold text-on-surface">main (9f4a81c)</span>
+</div>
+</div>
+<div class="p-3 rounded-xl bg-surface-container flex flex-col justify-center">
+<span class="text-[10px] font-mono uppercase tracking-wider text-outline">Active Scrapers</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="material-symbols-outlined text-[14px] text-secondary">explore</span>
+<span class="text-xs font-mono font-semibold text-on-surface">18 Endpoints</span>
+</div>
+</div>
+<div class="p-3 rounded-xl bg-surface-container flex flex-col justify-center col-span-2 sm:col-span-1">
+<span class="text-[10px] font-mono uppercase tracking-wider text-outline">Parser Regexes</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="material-symbols-outlined text-[14px] text-tertiary">code</span>
+<span class="text-xs font-mono font-semibold text-on-surface">142 Compiled</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Panel 1: Scraper Plugins & Parser Engine Grid -->
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<h2 class="text-lg font-bold text-on-surface font-headline tracking-tight">Active Scraper Nodes &amp; Parsing Engines</h2>
+<span class="px-2 py-0.5 rounded text-[11px] font-mono bg-surface-container text-on-surface-variant">5/6 Healthy</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1 rounded bg-surface-container text-xs text-on-surface-variant hover:text-on-surface transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">refresh</span>
+<span>Ping All Nodes</span>
+</button>
+</div>
+</div>
+<!-- Scraper Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+<!-- Card 1: Girigiri -->
+<div class="p-5 rounded-2xl bg-surface-container-low shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-4 group">
+<div class="space-y-3">
+<div class="flex items-start justify-between gap-3">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary shadow-[0_0_8px_rgba(182,196,255,0.7)]"></span>
+<h3 class="font-bold text-on-surface font-headline text-base">Girigiri 動畫</h3>
+</div>
+<p class="text-xs font-mono text-outline">Node Tokyo-02 · QUIC v1 (HTTP/3)</p>
+</div>
+<!-- Custom Toggle Switch -->
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+<!-- Metrics Row -->
+<div class="grid grid-cols-2 gap-2 pt-1 font-mono text-xs">
+<div class="p-2 rounded-lg bg-surface-container">
+<span class="text-[10px] uppercase text-outline block">Latency</span>
+<span class="font-semibold text-primary">42ms · Excellent</span>
+</div>
+<div class="p-2 rounded-lg bg-surface-container">
+<span class="text-[10px] uppercase text-outline block">Avg Throughput</span>
+<span class="font-semibold text-on-surface">18.4 MB/s</span>
+</div>
+</div>
+<!-- Codec / Profile Tagging -->
+<div class="space-y-1.5">
+<div class="text-[11px] text-on-surface-variant flex items-center justify-between">
+<span>Stream Target</span>
+<span class="font-mono text-on-surface">1080p FHD 60fps · AAC 5.1</span>
+</div>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-primary/10 text-primary">VIP Direct</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-surface-container text-on-surface-variant">HLS TS</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-surface-container text-on-surface-variant">Cloudflare Anycast</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-3 border-t-0">
+<button class="text-xs font-medium text-primary hover:text-primary-fixed-dim transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">network_check</span>
+<span>Test Rule</span>
+</button>
+<button class="px-3 py-1 rounded bg-surface-container hover:bg-surface-container-high text-xs font-medium text-on-surface transition-colors">
+            Edit Scraper
+          </button>
+</div>
+</div>
+<!-- Card 2: XiFan -->
+<div class="p-5 rounded-2xl bg-surface-container-low shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-4 group">
+<div class="space-y-3">
+<div class="flex items-start justify-between gap-3">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary shadow-[0_0_8px_rgba(182,196,255,0.7)]"></span>
+<h3 class="font-bold text-on-surface font-headline text-base">XiFan 稀飯動漫</h3>
+</div>
+<p class="text-xs font-mono text-outline">CDN Fast-HK · AliCloud CDN HLS</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+<div class="grid grid-cols-2 gap-2 pt-1 font-mono text-xs">
+<div class="p-2 rounded-lg bg-surface-container">
+<span class="text-[10px] uppercase text-outline block">Latency</span>
+<span class="font-semibold text-secondary">68ms · Stable</span>
+</div>
+<div class="p-2 rounded-lg bg-surface-container">
+<span class="text-[10px] uppercase text-outline block">Peak Rate</span>
+<span class="font-semibold text-on-surface">118.4 MB/s</span>
+</div>
+</div>
+<div class="space-y-1.5">
+<div class="text-[11px] text-on-surface-variant flex items-center justify-between">
+<span>Stream Target</span>
+<span class="font-mono text-on-surface">1080p High@L4.1 · AAC 2.0</span>
+</div>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-secondary-container/40 text-on-secondary-container">Fast Parse</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-surface-container text-on-surface-variant">Direct Stream</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-surface-container text-on-surface-variant">Chunked TLS</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-3 border-t-0">
+<button class="text-xs font-medium text-primary hover:text-primary-fixed-dim transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">network_check</span>
+<span>Test Rule</span>
+</button>
+<button class="px-3 py-1 rounded bg-surface-container hover:bg-surface-container-high text-xs font-medium text-on-surface transition-colors">
+            Edit Scraper
+          </button>
+</div>
+</div>
+<!-- Card 3: Local NVMe Storage -->
+<div class="p-5 rounded-2xl bg-surface-container-low shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-4 relative overflow-hidden">
+<div class="absolute -top-12 -right-12 w-28 h-28 rounded-full bg-secondary/10 blur-xl pointer-events-none"></div>
+<div class="space-y-3">
+<div class="flex items-start justify-between gap-3">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary shadow-[0_0_8px_rgba(255,185,98,0.7)]"></span>
+<h3 class="font-bold text-on-surface font-headline text-base">Local NVMe Storage Scraper</h3>
+</div>
+<p class="text-xs font-mono text-outline">Samsung 990 Pro · PCIe 4.0 DirectIO</p>
+</div>
+<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-tertiary-container/30 text-tertiary-fixed font-semibold">LOCKED ON</span>
+</div>
+<div class="grid grid-cols-2 gap-2 pt-1 font-mono text-xs">
+<div class="p-2 rounded-lg bg-surface-container">
+<span class="text-[10px] uppercase text-outline block">Bus Latency</span>
+<span class="font-semibold text-tertiary">&lt; 1ms · Direct NVMe</span>
+</div>
+<div class="p-2 rounded-lg bg-surface-container">
+<span class="text-[10px] uppercase text-outline block">Read Buffer</span>
+<span class="font-semibold text-on-surface">7,450 MB/s</span>
+</div>
+</div>
+<div class="space-y-1.5">
+<div class="text-[11px] text-on-surface-variant flex items-center justify-between">
+<span>Media Engine</span>
+<span class="font-mono text-tertiary">4K Lossless Remux · FLAC 24-bit</span>
+</div>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-tertiary/15 text-tertiary">Offline Priority</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-surface-container text-on-surface-variant">Zero Latency</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-surface-container text-on-surface-variant">DirectIO Buffer</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-3 border-t-0">
+<span class="text-xs font-mono text-outline">Volume: /Volumes/NVMe-990Pro</span>
+<button class="px-3 py-1 rounded bg-secondary-container text-xs font-medium text-on-secondary-container hover:brightness-110 transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">folder_open</span>
+<span>Browse Files</span>
+</button>
+</div>
+</div>
+<!-- Card 4: Yinghua -->
+<div class="p-5 rounded-2xl bg-surface-container-low shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-4 group">
+<div class="space-y-3">
+<div class="flex items-start justify-between gap-3">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary shadow-[0_0_8px_rgba(182,196,255,0.7)]"></span>
+<h3 class="font-bold text-on-surface font-headline text-base">Yinghua 櫻花動漫</h3>
+</div>
+<p class="text-xs font-mono text-outline">Fallback Mirror · Multi-threaded m3u8</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+<div class="grid grid-cols-2 gap-2 pt-1 font-mono text-xs">
+<div class="p-2 rounded-lg bg-surface-container">
+<span class="text-[10px] uppercase text-outline block">Latency</span>
+<span class="font-semibold text-secondary">84ms · Operational</span>
+</div>
+<div class="p-2 rounded-lg bg-surface-container">
+<span class="text-[10px] uppercase text-outline block">Failover Pool</span>
+<span class="font-semibold text-on-surface">3 Gateways</span>
+</div>
+</div>
+<div class="space-y-1.5">
+<div class="text-[11px] text-on-surface-variant flex items-center justify-between">
+<span>Stream Target</span>
+<span class="font-mono text-on-surface">1080p · AAC Stereo</span>
+</div>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-surface-container text-on-surface-variant">Auto-Failover</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-surface-container text-on-surface-variant">Backup Mirror</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-3 border-t-0">
+<button class="text-xs font-medium text-primary hover:text-primary-fixed-dim transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">network_check</span>
+<span>Test Rule</span>
+</button>
+<button class="px-3 py-1 rounded bg-surface-container hover:bg-surface-container-high text-xs font-medium text-on-surface transition-colors">
+            Edit Scraper
+          </button>
+</div>
+</div>
+<!-- Card 5: 7sefun / 動漫瘋 -->
+<div class="p-5 rounded-2xl bg-surface-container-low shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-4 group">
+<div class="space-y-3">
+<div class="flex items-start justify-between gap-3">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary shadow-[0_0_8px_rgba(182,196,255,0.7)]"></span>
+<h3 class="font-bold text-on-surface font-headline text-base">7sefun / 動漫瘋</h3>
+</div>
+<p class="text-xs font-mono text-outline">TW Relay Proxy · Encrypted WSS</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+<div class="grid grid-cols-2 gap-2 pt-1 font-mono text-xs">
+<div class="p-2 rounded-lg bg-surface-container">
+<span class="text-[10px] uppercase text-outline block">Latency</span>
+<span class="font-semibold text-primary">52ms · Good</span>
+</div>
+<div class="p-2 rounded-lg bg-surface-container">
+<span class="text-[10px] uppercase text-outline block">Proxy Route</span>
+<span class="font-semibold text-on-surface">TW-TPE-01</span>
+</div>
+</div>
+<div class="space-y-1.5">
+<div class="text-[11px] text-on-surface-variant flex items-center justify-between">
+<span>Stream Target</span>
+<span class="font-mono text-on-surface">1080p Master · AAC 320k</span>
+</div>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-primary/10 text-primary">Proxy Tunneled</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-surface-container text-on-surface-variant">Geo-Unlocked</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-surface-container text-on-surface-variant">WSS Header Inject</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-3 border-t-0">
+<button class="text-xs font-medium text-primary hover:text-primary-fixed-dim transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">network_check</span>
+<span>Test Rule</span>
+</button>
+<button class="px-3 py-1 rounded bg-surface-container hover:bg-surface-container-high text-xs font-medium text-on-surface transition-colors">
+            Edit Scraper
+          </button>
+</div>
+</div>
+<!-- Card 6: Bangumi Archive (Paused/Degraded) -->
+<div class="p-5 rounded-2xl bg-surface-container-low/60 shadow-sm transition-all flex flex-col justify-between space-y-4 opacity-75 hover:opacity-100">
+<div class="space-y-3">
+<div class="flex items-start justify-between gap-3">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-outline"></span>
+<h3 class="font-bold text-on-surface font-headline text-base">Ani.open / Bangumi</h3>
+</div>
+<p class="text-xs font-mono text-outline">Bangumi Archive · WebDAV / HTTP</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+<div class="grid grid-cols-2 gap-2 pt-1 font-mono text-xs">
+<div class="p-2 rounded-lg bg-surface-container">
+<span class="text-[10px] uppercase text-outline block">Status</span>
+<span class="font-semibold text-error">120ms · Degraded</span>
+</div>
+<div class="p-2 rounded-lg bg-surface-container">
+<span class="text-[10px] uppercase text-outline block">Rate Limit</span>
+<span class="font-semibold text-outline">HTTP 429 Throttle</span>
+</div>
+</div>
+<div class="space-y-1.5">
+<div class="text-[11px] text-on-surface-variant flex items-center justify-between">
+<span>Stream Target</span>
+<span class="font-mono text-outline">720p / 1080p Archive</span>
+</div>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-surface-container text-on-surface-variant">Archival</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-error/15 text-error">Rate Limited</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-3 border-t-0">
+<span class="text-xs text-outline font-mono">Standby mode</span>
+<button class="px-3 py-1 rounded bg-surface-container hover:bg-surface-container-high text-xs font-medium text-on-surface transition-colors">
+            Configure
+          </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Panel 2: LAN NVMe Cache, Download Queue & HTTP Media Share -->
+<div class="space-y-4">
+<!-- Header with storage telemetry & server beacon -->
+<div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4 p-5 rounded-2xl bg-surface-container-low shadow-sm">
+<div class="space-y-1.5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined text-[20px]">hard_drive</span>
+</div>
+<div>
+<h2 class="text-base font-bold text-on-surface font-headline">LAN NVMe Cache &amp; Downloads</h2>
+<p class="text-xs text-on-surface-variant">本機快取下載 · High performance multi-threaded caching &amp; LAN projector relay</p>
+</div>
+</div>
+</div>
+<!-- Segmented NVMe SSD Storage Bar -->
+<div class="flex items-center gap-4 bg-surface-container px-4 py-2.5 rounded-xl">
+<div class="flex flex-col gap-1 w-56 sm:w-72">
+<div class="flex justify-between text-[11px] font-mono">
+<span class="text-on-surface font-medium">Samsung 990 Pro 2TB</span>
+<span class="text-primary font-semibold">42.4 GB / 1.8 TB</span>
+</div>
+<!-- Segmented Bar -->
+<div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden flex gap-0.5">
+<div class="h-full bg-primary rounded-l-full" style="width: 14%" title="Anime Cache: 248 GB"></div>
+<div class="h-full bg-tertiary" style="width: 8%" title="4K Lossless Remux: 140 GB"></div>
+<div class="h-full bg-secondary-container" style="width: 3%" title="In-flight Transfers: 42.4 GB"></div>
+<div class="h-full bg-transparent flex-1" title="Free: 1.4 TB"></div>
+</div>
+</div>
+<div class="hidden md:flex items-center gap-2 pl-4 border-l-0 text-xs font-mono">
+<span class="relative flex h-2.5 w-2.5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary"></span>
+</span>
+<div class="flex flex-col">
+<span class="text-[10px] text-outline uppercase">HTTP Media Share</span>
+<span class="text-xs font-semibold text-on-surface">192.168.4.15:8765</span>
+</div>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-2 self-end xl:self-auto">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-xs font-medium text-on-surface transition-colors flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">pause_circle</span>
+<span>Pause All</span>
+</button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-xs font-medium text-on-surface transition-colors flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">play_circle</span>
+<span>Resume All</span>
+</button>
+<button class="p-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors" title="Open Download Directory">
+<span class="material-symbols-outlined text-[18px]">folder</span>
+</button>
+</div>
+</div>
+<!-- Transfer Queue List -->
+<div class="space-y-3">
+<!-- Item 1: Frieren - Completed & Cached -->
+<div class="p-4 sm:p-5 rounded-2xl bg-surface-container-low shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+<div class="flex items-start sm:items-center gap-4 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-surface-container-highest shrink-0 flex items-center justify-center text-primary shadow-inner">
+<span class="material-symbols-outlined text-[24px]">movie</span>
+</div>
+<div class="space-y-1 min-w-0">
+<div class="flex flex-wrap items-center gap-2">
+<h3 class="text-sm sm:text-base font-bold text-on-surface truncate font-headline">葬送的芙莉蓮 (Frieren: Beyond Journey's End) — EP 28 (Season Finale)</h3>
+<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-primary/10 text-primary font-semibold">CACHED · COMPLETED</span>
+</div>
+<div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono text-on-surface-variant">
+<span>Stream: <strong class="text-on-surface font-normal">4K UHD Lossless (HEVC 10-bit · FLAC 24-bit 96kHz)</strong></span>
+<span>•</span>
+<span>Source: Girigiri Node Tokyo-02</span>
+<span>•</span>
+<span class="text-outline truncate">/Volumes/NVMe-990Pro/Anime/Frieren/EP28.mkv</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between lg:justify-end gap-4 shrink-0">
+<div class="space-y-1 sm:text-right">
+<div class="flex sm:justify-end items-center gap-2">
+<span class="text-xs font-mono font-semibold text-primary">1.48 GB / 1.48 GB</span>
+<span class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-surface-container text-on-surface">SHA-256 OK</span>
+</div>
+<div class="w-48 h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full w-full"></div>
+</div>
+<div class="text-[10px] font-mono text-outline">Verified on NVMe DirectIO Buffer</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-xs font-medium text-on-surface transition-colors flex items-center gap-1.5 shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-primary">play_arrow</span>
+<span>Play on PC</span>
+</button>
+<button class="px-3.5 py-1.5 rounded-lg bg-primary-container text-on-primary-container hover:brightness-110 text-xs font-semibold transition-all flex items-center gap-1.5 shadow-md">
+<span class="material-symbols-outlined text-[16px]">cast</span>
+<span>Stream to Projector</span>
+</button>
+<button class="p-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-outline hover:text-on-surface transition-colors" title="Reveal in Finder / Explorer">
+<span class="material-symbols-outlined text-[18px]">folder</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Item 2: Solo Leveling - In Flight 78% -->
+<div class="p-4 sm:p-5 rounded-2xl bg-surface-container-low shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4 relative overflow-hidden">
+<div class="flex items-start sm:items-center gap-4 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-surface-container-highest shrink-0 flex items-center justify-center text-secondary shadow-inner">
+<span class="material-symbols-outlined text-[24px]">downloading</span>
+</div>
+<div class="space-y-1 min-w-0">
+<div class="flex flex-wrap items-center gap-2">
+<h3 class="text-sm sm:text-base font-bold text-on-surface truncate font-headline">我獨自升級 第二季 (Solo Leveling: Arise) — EP 19</h3>
+<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-secondary-container/40 text-on-secondary-container font-semibold">DOWNLOADING</span>
+</div>
+<div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono text-on-surface-variant">
+<span>Stream: <strong class="text-on-surface font-normal">1080p High Bitrate (AV1 · AAC 5.1)</strong></span>
+<span>•</span>
+<span>Source: XiFan Fast-HK</span>
+<span>•</span>
+<span class="text-secondary font-semibold">118.4 MB/s · ETA: 3s</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between lg:justify-end gap-4 shrink-0">
+<div class="space-y-1.5 sm:text-right">
+<div class="flex sm:justify-end items-center gap-2">
+<span class="text-xs font-mono font-semibold text-on-surface">1.12 GB / 1.44 GB</span>
+<span class="text-xs font-mono text-secondary font-bold">78%</span>
+</div>
+<!-- Animated glowing progress bar -->
+<div class="w-48 h-2 bg-surface-container rounded-full overflow-hidden relative">
+<div class="h-full bg-gradient-to-r from-primary to-secondary rounded-full relative" style="width: 78%">
+<div class="absolute inset-0 bg-white/20 animate-pulse"></div>
+</div>
+</div>
+<div class="text-[10px] font-mono text-outline">16 Concurrent Chunks · TLS1.3</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-xs font-medium text-on-surface transition-colors flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">pause</span>
+<span>Pause</span>
+</button>
+<button class="px-2.5 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-xs font-medium text-tertiary transition-colors flex items-center gap-1" title="Allocate More Engine Threads">
+<span class="material-symbols-outlined text-[16px]">bolt</span>
+<span>Boost</span>
+</button>
+<button class="p-1.5 rounded-lg bg-surface-container hover:bg-error-container hover:text-on-error-container text-outline transition-colors" title="Cancel Download">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Item 3: The Apothecary Diaries - In Flight 34% -->
+<div class="p-4 sm:p-5 rounded-2xl bg-surface-container-low shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+<div class="flex items-start sm:items-center gap-4 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-surface-container-highest shrink-0 flex items-center justify-center text-on-surface-variant shadow-inner">
+<span class="material-symbols-outlined text-[24px]">download</span>
+</div>
+<div class="space-y-1 min-w-0">
+<div class="flex flex-wrap items-center gap-2">
+<h3 class="text-sm sm:text-base font-bold text-on-surface truncate font-headline">藥師少女的獨語 第2期 (The Apothecary Diaries S2) — EP 17</h3>
+<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-surface-container-high text-on-surface font-semibold">TRANSFERRING</span>
+</div>
+<div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono text-on-surface-variant">
+<span>Stream: <strong class="text-on-surface font-normal">1080p FHD (HEVC · AAC 2.0)</strong></span>
+<span>•</span>
+<span>Source: Girigiri Tokyo-02</span>
+<span>•</span>
+<span class="text-on-surface">94.2 MB/s · ETA: 10s</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between lg:justify-end gap-4 shrink-0">
+<div class="space-y-1 sm:text-right">
+<div class="flex sm:justify-end items-center gap-2">
+<span class="text-xs font-mono font-semibold text-on-surface">480 MB / 1.38 GB</span>
+<span class="text-xs font-mono text-on-surface-variant">34%</span>
+</div>
+<div class="w-48 h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 34%"></div>
+</div>
+<div class="text-[10px] font-mono text-outline">DirectIO Direct Write (Zero Copy)</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-xs font-medium text-on-surface transition-colors flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">pause</span>
+<span>Pause</span>
+</button>
+<button class="p-1.5 rounded-lg bg-surface-container hover:bg-error-container hover:text-on-error-container text-outline transition-colors" title="Cancel Download">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Item 4: DAN DA DAN Batch - Queued -->
+<div class="p-4 sm:p-5 rounded-2xl bg-surface-container-low shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4 opacity-85">
+<div class="flex items-start sm:items-center gap-4 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-surface-container-highest shrink-0 flex items-center justify-center text-outline shadow-inner">
+<span class="material-symbols-outlined text-[24px]">hourglass_empty</span>
+</div>
+<div class="space-y-1 min-w-0">
+<div class="flex flex-wrap items-center gap-2">
+<h3 class="text-sm sm:text-base font-bold text-on-surface truncate font-headline">膽大黨 (DAN DA DAN) — Batch S01 (EP 01 - 12 Complete)</h3>
+<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-surface-container-high text-outline font-semibold">QUEUED</span>
+</div>
+<div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono text-outline">
+<span>Batch Archive · 12 Episodes</span>
+<span>•</span>
+<span>Total Volume: 16.2 GB</span>
+<span>•</span>
+<span>Waiting for slot (Thread 4 of 6 active)</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between lg:justify-end gap-4 shrink-0">
+<div class="space-y-1 sm:text-right">
+<div class="text-xs font-mono text-outline">0 / 12 Files Prepared</div>
+<div class="w-48 h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-outline rounded-full w-0"></div>
+</div>
+<div class="text-[10px] font-mono text-outline">Standby behind Solo Leveling</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-xs font-medium text-on-surface transition-colors flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary">play_arrow</span>
+<span>Start Now</span>
+</button>
+<button class="p-1.5 rounded-lg bg-surface-container hover:bg-error-container hover:text-on-error-container text-outline transition-colors" title="Remove from Queue">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom System Status & Diagnostic Trace -->
+<div class="p-4 rounded-xl bg-surface-container-lowest font-mono text-xs text-on-surface-variant flex flex-wrap items-center justify-between gap-4">
+<div class="flex items-center gap-4 flex-wrap">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="text-on-surface">HIP ROCm Super-Resolution:</span>
+<span class="text-primary font-semibold">Active (FSR 3.1 4K AI Scaling)</span>
+</div>
+<span class="text-outline">|</span>
+<div>Scraper Engine Threadpool: <strong class="text-on-surface font-normal">8 / 12 Cores Allocated</strong></div>
+<span class="text-outline">|</span>
+<div>Projector Multicast Ping: <strong class="text-on-surface font-normal">0.4ms (Optoma UHZ65LV)</strong></div>
+</div>
+<div class="flex items-center gap-3 text-[11px] text-outline">
+<span>Auto-Flush NVMe Cache: Disabled</span>
+<span>•</span>
+<button class="hover:text-primary transition-colors">Export Diagnostics (.log)</button>
+</div>
+</div>
+</div>
+<script>
+  // Script to highlight active navigation item in the shell
+  (function initActiveNav() {
+    const sourcesNav = document.querySelector('nav a[data-path="sources"]');
+    if (sourcesNav) {
+      document.querySelectorAll('nav a').forEach(a => {
+        a.classList.remove('bg-primary-container', 'text-on-primary-container', 'font-semibold', 'shadow-sm');
+        a.classList.add('text-on-surface-variant');
+      });
+      sourcesNav.classList.add('bg-primary-container', 'text-on-primary-container', 'font-semibold', 'shadow-sm');
+      sourcesNav.classList.remove('text-on-surface-variant');
+    }
+  })();
+</script></main></div></body></html>

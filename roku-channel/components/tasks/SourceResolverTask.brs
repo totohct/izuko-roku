@@ -137,27 +137,60 @@ function ResolveJellyfin(src as Object, keyword as String, epNum as Integer) as 
     return streams
 end function
 
-function ResolveViaCompanion(baseUrl as String, sid as Integer, keyword as String, epNum as Integer) as Object
+function ResolveOneViaCompanion(baseUrl as String, sid as String, rawRef as String) as Dynamic
+    clean = NormalizeBaseUrl(baseUrl)
+    if clean = "" or sid = "" or rawRef = "" then return invalid
+    body = FormatJson({ sourceId: sid, rawRef: rawRef })
+    res = DoHttpRequest(clean + "/api/sources/resolve-one", "POST", body, { "Content-Type": "application/json" }, 15000)
+    if not res.ok then return invalid
+    parsed = ParseJson(res.text)
+    if parsed <> invalid and parsed.ok = true and SafeStr(parsed.streamUrl, "") <> "" then
+        hdrs = {}
+        if Type(parsed.headers) = "roAssociativeArray" then hdrs = parsed.headers
+        return {
+            sourceName: sid
+            origin: "online"
+            streamUrl: SafeStr(parsed.streamUrl, "")
+            streamFormat: SafeStr(parsed.streamFormat, DetectStreamFormat(SafeStr(parsed.streamUrl, "")))
+            headers: hdrs
+        }
+    end if
+    return invalid
+end function
+
+function ResolveViaCompanion(baseUrl as String, sid as Integer, keyword as String, origTitle as String, epNum as Integer, prefId as String, prefRef as String) as Object
     streams = []
     clean = NormalizeBaseUrl(baseUrl)
     if clean = "" then return streams
+    if prefId <> "" and prefRef <> "" then
+        fastHit = ResolveOneViaCompanion(clean, prefId, prefRef)
+        if fastHit <> invalid then
+            streams.Push(fastHit)
+            return streams
+        end if
+    end if
     body = FormatJson({
         subjectId: sid
         keyword: keyword
+        originalTitle: origTitle
         episodeNumber: epNum
+        preferredSourceId: prefId
+        rawRef: prefRef
     })
-    res = DoHttpRequest(clean + "/api/sources/resolve", "POST", body, { "Content-Type": "application/json" }, 9000)
+    res = DoHttpRequest(clean + "/api/sources/resolve", "POST", body, { "Content-Type": "application/json" }, 20000)
     if not res.ok then return streams
     parsed = ParseJson(res.text)
     if parsed <> invalid and parsed.streams <> invalid and Type(parsed.streams) = "roArray" then
         for each s in parsed.streams
             if s <> invalid and SafeStr(s.streamUrl, "") <> "" then
+                hdrs = {}
+                if Type(s.headers) = "roAssociativeArray" then hdrs = s.headers
                 streams.Push({
                     sourceName: SafeStr(s.sourceName, "Companion")
                     origin: SafeStr(s.origin, "online")
                     streamUrl: SafeStr(s.streamUrl, "")
                     streamFormat: DetectStreamFormat(SafeStr(s.streamUrl, ""))
-                    headers: {}
+                    headers: hdrs
                 })
             end if
         end for
@@ -170,6 +203,8 @@ sub execute()
     epNum = m.top.episodeNumber
     title = m.top.animeTitle
     origTitle = m.top.originalTitle
+    prefId = SafeStr(m.top.preferredSourceId, "")
+    prefRef = SafeStr(m.top.preferredRawRef, "")
     pcUrl = NormalizeBaseUrl(m.top.pcUrl)
     phoneUrl = NormalizeBaseUrl(m.top.phoneUrl)
 
@@ -190,6 +225,21 @@ sub execute()
     phoneOfflineHit = false
     if not phoneDl.online and pcDl.match = invalid then
         phoneOfflineHit = IsKnownOnPhoneOffline(sid, epNum)
+    end if
+
+    ' Direct standalone Roku preferred source resolution (no PC needed)
+    isStandalonePref = (Left(prefId, 11) = "standalone_")
+    if isStandalonePref and prefRef <> "" then
+        sRes = StandaloneResolveEpisode(prefId, prefRef)
+        if sRes.ok = true and SafeStr(sRes.streamUrl, "") <> "" then
+            allStreams.Push({
+                sourceName: SafeStr(sRes.sourceName, StandaloneSourceNameFromId(prefId))
+                origin: "online"
+                streamUrl: sRes.streamUrl
+                streamFormat: SafeStr(sRes.streamFormat, DetectStreamFormat(sRes.streamUrl))
+                headers: sRes.headers
+            })
+        end if
     end if
 
     ' Direct standalone Roku sources configured in registry
@@ -228,16 +278,30 @@ sub execute()
         end for
     end if
 
-    ' Also ask PC or Phone companion to resolve Kazumi rules / dynamic subscriptions
-    if pcUrl <> "" then
-        compStreams = ResolveViaCompanion(pcUrl, sid, title, epNum)
+    ' Also ask PC or Phone companion to resolve Kazumi rules / dynamic subscriptions when online
+    compPrefId = prefId
+    compPrefRef = prefRef
+    if isStandalonePref then
+        compPrefId = ""
+        compPrefRef = ""
+    end if
+    if pcDl.online and pcUrl <> "" then
+        compStreams = ResolveViaCompanion(pcUrl, sid, title, origTitle, epNum, compPrefId, compPrefRef)
         for each cs in compStreams
             allStreams.Push(cs)
         end for
-    else if phoneUrl <> "" then
-        compStreams = ResolveViaCompanion(phoneUrl, sid, title, epNum)
+    else if phoneDl.online and phoneUrl <> "" then
+        compStreams = ResolveViaCompanion(phoneUrl, sid, title, origTitle, epNum, compPrefId, compPrefRef)
         for each cs in compStreams
             allStreams.Push(cs)
+        end for
+    end if
+
+    ' Fallback to built-in standalone Roku sources whenever PC is offline or returned 0 streams
+    if allStreams.Count() = 0 then
+        standaloneStreams = StandaloneResolveForAnime(title, origTitle, epNum)
+        for each ss in standaloneStreams
+            allStreams.Push(ss)
         end for
     end if
 

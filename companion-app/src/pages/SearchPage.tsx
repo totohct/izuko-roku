@@ -65,7 +65,7 @@ export function SearchPage({ dict, onSelectAnime }: Props) {
         </form>
       </div>
 
-      <div className="space-y-5 p-4 pb-24 md:p-6">
+      <div className="space-y-5 p-4 pb-8 md:p-6">
         {!loading && searched && results.length === 0 && (
           <div className="rounded-2xl border border-[var(--m3-border)] bg-[var(--m3-card)] p-8 text-center text-sm text-[var(--m3-muted)]">
             No matching anime found on Bangumi.

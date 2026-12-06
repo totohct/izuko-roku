@@ -8,6 +8,7 @@
     "manifest",
     "source/**/*",
     "components/**/*",
-    "images/**/*"
+    "images/**/*",
+    "fonts/**/*"
   ]
 }

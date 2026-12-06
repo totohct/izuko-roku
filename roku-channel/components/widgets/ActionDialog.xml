@@ -1,19 +1,100 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <component name="ActionDialog" extends="Group">
     <interface>
-        <field id="title" type="string" onChange="onTextChanged" />
-        <field id="message" type="string" onChange="onTextChanged" />
+        <field id="title" type="string" value="" onChange="onPropsChanged" />
+        <field id="message" type="string" value="" onChange="onPropsChanged" />
         <field id="buttons" type="array" onChange="onButtonsChanged" />
         <field id="selectedIndex" type="integer" value="-1" alwaysNotify="true" />
         <field id="dismissed" type="boolean" value="false" alwaysNotify="true" />
+        <field id="subtitle" type="string" value="" onChange="onPropsChanged" />
+        <field id="badgeText" type="string" value="" onChange="onPropsChanged" />
+        <field id="targetLabel" type="string" value="TARGET SERIES" onChange="onPropsChanged" />
+        <field id="targetTitle" type="string" value="" onChange="onPropsChanged" />
+        <field id="targetSubtitle" type="string" value="" onChange="onPropsChanged" />
+        <field id="targetMetric" type="string" value="" onChange="onPropsChanged" />
+        <field id="detailLine1" type="string" value="" onChange="onPropsChanged" />
+        <field id="detailLine2" type="string" value="" onChange="onPropsChanged" />
+        <field id="tone" type="string" value="danger" onChange="onPropsChanged" />
+        <field id="defaultIndex" type="integer" value="-1" onChange="onPropsChanged" />
+        <function name="FocusContent" />
     </interface>
     <children>
-        <Rectangle width="1920" height="1080" color="0x05070BCC" />
-        <Rectangle translation="[460, 290]" width="1000" height="460" color="0x161B26FF" />
-        <Rectangle translation="[460, 290]" width="1000" height="6" color="0x5B8CFFFF" />
-        <Label id="titleLbl" translation="[510, 330]" width="900" height="48" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
-        <Label id="msgLbl" translation="[510, 396]" width="900" height="150" wrap="true" maxLines="5" font="font:SmallSystemFont" color="0xC9D1D9FF" />
-        <LabelList id="btnList" translation="[510, 560]" itemSize="[900, 52]" numRows="3" color="0xE6EDF3FF" focusedColor="0xFFFFFFFF" focusBitmapUri="" />
+        <Rectangle width="1920" height="1080" color="0x05070CD9" />
+        <Group id="cardGroup" translation="[610, 335]">
+            <Poster id="cardBg" width="700" height="410" uri="pkg:/images/ui/panel_dark.9.png" />
+
+            <!-- Header -->
+            <Poster id="iconBox" translation="[32, 28]" width="48" height="48" uri="pkg:/images/ui/section_bg.9.png">
+                <Poster id="hdrIcon" translation="[10, 10]" width="28" height="28" uri="pkg:/images/icons/delete_forever.png" blendColor="0xFB7185FF" />
+            </Poster>
+            <Label id="titleLbl" translation="[94, 24]" width="430" height="32" vertAlign="center" color="0xFFFFFFFF" text="">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="24" />
+            </Label>
+            <Poster id="badgePill" translation="[534, 28]" width="134" height="48" uri="pkg:/images/ui/pill_rose.9.png" visible="false">
+                <Label id="badgeLbl" width="134" height="48" horizAlign="center" vertAlign="center" color="0xFFFFFFFF" text="">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                </Label>
+            </Poster>
+            <Label id="subtitleLbl" translation="[94, 56]" width="574" height="24" vertAlign="center" color="0xFB7185FF" text="" visible="false">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="16" />
+            </Label>
+
+            <!-- Optional Target Summary Box (Screen 10) -->
+            <Group id="targetBox" translation="[32, 104]" visible="false">
+                <Poster width="636" height="156" uri="pkg:/images/ui/section_bg.9.png" />
+                <Label id="targetLabelLbl" translation="[18, 12]" width="430" height="20" vertAlign="center" color="0x94A3B8FF" text="TARGET SERIES">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                </Label>
+                <Label id="targetTitleLbl" translation="[18, 34]" width="430" height="28" vertAlign="center" color="0xFFFFFFFF" text="">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="19" />
+                </Label>
+                <Label id="targetSubLbl" translation="[18, 62]" width="430" height="22" vertAlign="center" color="0x6C8CFFFF" text="">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                </Label>
+                <Poster id="metricPill" translation="[462, 16]" width="156" height="32" uri="pkg:/images/ui/pill_glass.9.png" visible="false">
+                    <Poster translation="[12, 8]" width="16" height="16" uri="pkg:/images/icons/hard_drive.png" blendColor="0x34D399FF" />
+                    <Label id="metricLbl" translation="[34, 0]" width="112" height="32" vertAlign="center" color="0xFFFFFFFF" text="">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                    </Label>
+                </Poster>
+                <Rectangle translation="[18, 92]" width="600" height="1" color="0x232B3EFF" />
+                <Poster id="detail1Icon" translation="[18, 102]" width="18" height="18" uri="pkg:/images/icons/check_circle.png" blendColor="0x34D399FF" visible="false" />
+                <Label id="detail1Lbl" translation="[42, 100]" width="576" height="22" vertAlign="center" color="0xE2E8F0FF" text="">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="14" />
+                </Label>
+                <Poster id="detail2Icon" translation="[18, 128]" width="18" height="18" uri="pkg:/images/icons/sync.png" blendColor="0x6C8CFFFF" visible="false" />
+                <Label id="detail2Lbl" translation="[42, 126]" width="576" height="22" vertAlign="center" color="0x94A3B8FF" text="">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                </Label>
+            </Group>
+
+            <!-- Explanation Message -->
+            <Label id="msgLbl" translation="[32, 104]" width="636" height="190" wrap="true" maxLines="5" color="0x94A3B8FF" text="">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="18" />
+            </Label>
+
+            <!-- Horizontal Action Pill Row (h=48 >= 36px) -->
+            <Group id="btnRow" translation="[32, 326]">
+                <Group id="btn0" visible="false">
+                    <Poster id="btn0Bg" width="308" height="48" uri="pkg:/images/ui/pill_surface.9.png" />
+                    <Label id="btn0Lbl" width="308" height="48" horizAlign="center" vertAlign="center" color="0xFB7185FF" text="">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="17" />
+                    </Label>
+                </Group>
+                <Group id="btn1" visible="false">
+                    <Poster id="btn1Bg" width="308" height="48" uri="pkg:/images/ui/pill_surface.9.png" />
+                    <Label id="btn1Lbl" width="308" height="48" horizAlign="center" vertAlign="center" color="0xCBD5E1FF" text="">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="17" />
+                    </Label>
+                </Group>
+                <Group id="btn2" visible="false">
+                    <Poster id="btn2Bg" width="202" height="48" uri="pkg:/images/ui/pill_surface.9.png" />
+                    <Label id="btn2Lbl" width="202" height="48" horizAlign="center" vertAlign="center" color="0xCBD5E1FF" text="">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="17" />
+                    </Label>
+                </Group>
+            </Group>
+        </Group>
     </children>
     <script type="text/brightscript" uri="pkg:/components/widgets/ActionDialog.brs" />
 </component>

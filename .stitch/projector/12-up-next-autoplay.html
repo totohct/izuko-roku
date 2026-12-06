@@ -1,0 +1,312 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<meta content="cinema_player" name="shell-type">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300..900;1,300..900&amp;family=JetBrains+Mono:wght@400;500;600;700;800&amp;family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+  @layer base {
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #090B10;
+      font-family: 'Public Sans', sans-serif;
+      color: #F8FAFC;
+    }
+    body {
+      overscroll-behavior: none;
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+  }
+</style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          primary: "#6C8CFF",
+          "primary-focus": "#85A1FF",
+          surface: "#0E121B",
+          "surface-container": "#151B28",
+          "surface-container-high": "#1E2536"
+        },
+        fontFamily: {
+          sans: ["Public Sans", "sans-serif"],
+          headline: ["Public Sans", "sans-serif"],
+          body: ["Public Sans", "sans-serif"],
+          mono: ["JetBrains Mono", "monospace"]
+        }
+      }
+    }
+  }
+</script>
+<style wxt-shadow-root-document-styles="51daj10yw2">@property --tw-rotate-x{syntax:"*";inherits:false}@property --tw-rotate-y{syntax:"*";inherits:false}@property --tw-rotate-z{syntax:"*";inherits:false}@property --tw-skew-x{syntax:"*";inherits:false}@property --tw-skew-y{syntax:"*";inherits:false}@property --tw-space-y-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-gradient-position{syntax:"*";inherits:false}@property --tw-gradient-from{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-via{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-to{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-stops{syntax:"*";inherits:false}@property --tw-gradient-via-stops{syntax:"*";inherits:false}@property --tw-gradient-from-position{syntax:"<length-percentage>";inherits:false;initial-value:0%}@property --tw-gradient-via-position{syntax:"<length-percentage>";inherits:false;initial-value:50%}@property --tw-gradient-to-position{syntax:"<length-percentage>";inherits:false;initial-value:100%}@property --tw-leading{syntax:"*";inherits:false}@property --tw-font-weight{syntax:"*";inherits:false}@property --tw-tracking{syntax:"*";inherits:false}@property --tw-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-shadow-color{syntax:"*";inherits:false}@property --tw-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-inset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-shadow-color{syntax:"*";inherits:false}@property --tw-inset-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-ring-color{syntax:"*";inherits:false}@property --tw-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-ring-color{syntax:"*";inherits:false}@property --tw-inset-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-ring-inset{syntax:"*";inherits:false}@property --tw-ring-offset-width{syntax:"<length>";inherits:false;initial-value:0}@property --tw-ring-offset-color{syntax:"*";inherits:false;initial-value:#fff}@property --tw-ring-offset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-outline-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-blur{syntax:"*";inherits:false}@property --tw-brightness{syntax:"*";inherits:false}@property --tw-contrast{syntax:"*";inherits:false}@property --tw-grayscale{syntax:"*";inherits:false}@property --tw-hue-rotate{syntax:"*";inherits:false}@property --tw-invert{syntax:"*";inherits:false}@property --tw-opacity{syntax:"*";inherits:false}@property --tw-saturate{syntax:"*";inherits:false}@property --tw-sepia{syntax:"*";inherits:false}@property --tw-drop-shadow{syntax:"*";inherits:false}@property --tw-drop-shadow-color{syntax:"*";inherits:false}@property --tw-drop-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-drop-shadow-size{syntax:"*";inherits:false}@property --tw-backdrop-blur{syntax:"*";inherits:false}@property --tw-backdrop-brightness{syntax:"*";inherits:false}@property --tw-backdrop-contrast{syntax:"*";inherits:false}@property --tw-backdrop-grayscale{syntax:"*";inherits:false}@property --tw-backdrop-hue-rotate{syntax:"*";inherits:false}@property --tw-backdrop-invert{syntax:"*";inherits:false}@property --tw-backdrop-opacity{syntax:"*";inherits:false}@property --tw-backdrop-saturate{syntax:"*";inherits:false}@property --tw-backdrop-sepia{syntax:"*";inherits:false}@property --tw-duration{syntax:"*";inherits:false}@property --tw-ease{syntax:"*";inherits:false}@property --tw-content{syntax:"*";inherits:false;initial-value:""}</style><style wxt-shadow-root-document-styles="5xynaett5yv">@property --tw-rotate-x{syntax:"*";inherits:false}@property --tw-rotate-y{syntax:"*";inherits:false}@property --tw-rotate-z{syntax:"*";inherits:false}@property --tw-skew-x{syntax:"*";inherits:false}@property --tw-skew-y{syntax:"*";inherits:false}@property --tw-space-y-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-gradient-position{syntax:"*";inherits:false}@property --tw-gradient-from{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-via{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-to{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-stops{syntax:"*";inherits:false}@property --tw-gradient-via-stops{syntax:"*";inherits:false}@property --tw-gradient-from-position{syntax:"<length-percentage>";inherits:false;initial-value:0%}@property --tw-gradient-via-position{syntax:"<length-percentage>";inherits:false;initial-value:50%}@property --tw-gradient-to-position{syntax:"<length-percentage>";inherits:false;initial-value:100%}@property --tw-leading{syntax:"*";inherits:false}@property --tw-font-weight{syntax:"*";inherits:false}@property --tw-tracking{syntax:"*";inherits:false}@property --tw-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-shadow-color{syntax:"*";inherits:false}@property --tw-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-inset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-shadow-color{syntax:"*";inherits:false}@property --tw-inset-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-ring-color{syntax:"*";inherits:false}@property --tw-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-ring-color{syntax:"*";inherits:false}@property --tw-inset-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-ring-inset{syntax:"*";inherits:false}@property --tw-ring-offset-width{syntax:"<length>";inherits:false;initial-value:0}@property --tw-ring-offset-color{syntax:"*";inherits:false;initial-value:#fff}@property --tw-ring-offset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-outline-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-blur{syntax:"*";inherits:false}@property --tw-brightness{syntax:"*";inherits:false}@property --tw-contrast{syntax:"*";inherits:false}@property --tw-grayscale{syntax:"*";inherits:false}@property --tw-hue-rotate{syntax:"*";inherits:false}@property --tw-invert{syntax:"*";inherits:false}@property --tw-opacity{syntax:"*";inherits:false}@property --tw-saturate{syntax:"*";inherits:false}@property --tw-sepia{syntax:"*";inherits:false}@property --tw-drop-shadow{syntax:"*";inherits:false}@property --tw-drop-shadow-color{syntax:"*";inherits:false}@property --tw-drop-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-drop-shadow-size{syntax:"*";inherits:false}@property --tw-backdrop-blur{syntax:"*";inherits:false}@property --tw-backdrop-brightness{syntax:"*";inherits:false}@property --tw-backdrop-contrast{syntax:"*";inherits:false}@property --tw-backdrop-grayscale{syntax:"*";inherits:false}@property --tw-backdrop-hue-rotate{syntax:"*";inherits:false}@property --tw-backdrop-invert{syntax:"*";inherits:false}@property --tw-backdrop-opacity{syntax:"*";inherits:false}@property --tw-backdrop-saturate{syntax:"*";inherits:false}@property --tw-backdrop-sepia{syntax:"*";inherits:false}@property --tw-duration{syntax:"*";inherits:false}@property --tw-ease{syntax:"*";inherits:false}@property --tw-content{syntax:"*";inherits:false;initial-value:""}</style>
+<style id="hct-qa-polish">
+  button, a, kbd, [class*="rounded-full"], [class*="rounded-md"], [class*="rounded-lg"] {
+    word-break: keep-all;
+  }
+  [class*="rounded-full"] > span, button > span {
+    white-space: nowrap;
+  }
+  .hct-nowrap {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+  
+      #countdown-badge, #btn-watch-credits, button, span[class*="rounded"], div[class*="rounded-full"] {
+        white-space: nowrap !important;
+        flex-shrink: 0;
+      }
+      /* Give Up Next header & metadata badges clean breathing room */
+      h3 { margin-top: 2px; }
+    
+</style>
+</head>
+<body class="bg-[#090B10] text-slate-100 font-sans antialiased overflow-hidden select-none" style="width: 1920px; height: 1080px; max-width: 1920px; max-height: 1080px; margin: 0px; padding: 0px;">
+<!-- Full-Bleed 16:9 Cinema Canvas & Multi-Stop Scrims -->
+<div class="fixed inset-0 w-[1920px] h-[1080px] overflow-hidden pointer-events-none z-0">
+<!-- Background Cinema Still -->
+<div class="absolute inset-0 w-full h-full bg-cover bg-center transition-transform duration-1000 scale-105" data-alt="Anime fantasy scene inspired by Frieren Beyond Journey's End under a luminous starry night sky with ethereal blue auroras and glowing meadow flowers" style="background-image: url('https://lh3.googleusercontent.com/aida/ALJJyrCJfj8iBmTciiGAXOmcFu1vBbZaHwsTMBGjQ9bdyxahXWmBwBs6bJFlyTX7eGYbcbjFKRlQQolMU0E3cGjG2iWraP73xXzv96iggipoRBYrJd3A96mOX55TkjHPmimAla7-9P4qau5TxpdPIb1_IT2EvmmUpBntkOj-W8gAlvOXYSJjQo7x1e8dzcQxDT2ZKY6i6SiBEPv2_n7vSi8cZ-_cHgieIVGrcM57ffJm268');">
+</div>
+<!-- Scrim Gradients for 10-foot legibility -->
+<div class="absolute inset-0 bg-gradient-to-t from-[#090B10] via-[#090B10]/80 via-30% to-transparent"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-[#090B10]/95 via-[#090B10]/65 to-[#090B10]/90"></div>
+<div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_20%,#090B10_90%)] opacity-85"></div>
+</div>
+<!-- Top Status / Player Stream Telemetry Bar -->
+<header class="fixed top-6 left-12 right-12 flex justify-between items-center z-30 pointer-events-none">
+<!-- Top-Left Transparent Lockup -->
+<div class="pointer-events-auto flex items-center gap-3.5 px-4 py-2 rounded-full bg-[#0E121B]/90 backdrop-blur-xl border border-[#232B3E] shadow-xl">
+<div class="w-8 h-8 rounded-full bg-[#151B28]/80 text-[#6C8CFF] flex items-center justify-center border border-[#232B3E]">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="text-white font-black text-lg drop-shadow-md tracking-wide">葬送的芙莉蓮 · S1:E28</span>
+<span class="px-2.5 py-0.5 bg-[#151B28]/80 border border-[#232B3E] text-[11px] font-bold text-[#6C8CFF] rounded-md font-mono tracking-wider">EPISODE FINALE</span>
+</div>
+</div>
+<!-- Top-Right Direct Stream Telemetry Badges -->
+<div class="pointer-events-auto flex items-center gap-3">
+<div class="flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#0E121B]/90 backdrop-blur-xl border border-[#232B3E] shadow-xl">
+<span class="w-2.5 h-2.5 rounded-full bg-[#34D399] animate-pulse shadow-[0_0_8px_#34D399]"></span>
+<span class="text-xs font-mono font-bold text-[#34D399] tracking-wide">DESKTOP-IZUKO Disk · 0ms DIRECT</span>
+</div>
+<div class="flex items-center gap-2 px-4 py-2 rounded-full bg-[#0E121B]/90 backdrop-blur-xl border border-[#232B3E] shadow-xl">
+<span class="material-symbols-outlined text-slate-300 text-[18px]">hd</span>
+<span class="text-xs font-mono font-medium text-white">4K 60FPS · Direct NVMe Stream</span>
+</div>
+
+</div>
+</header>
+<!-- Rolling / Active Post-Credit End Credits Layer (Center-Left) -->
+<section class="fixed top-28 left-16 w-[760px] max-w-[50vw] flex flex-col gap-7 z-20 pointer-events-none">
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-3">
+<span class="text-xs font-mono tracking-[0.25em] text-[#6C8CFF] uppercase font-bold">End Credits · 劇終演職員</span>
+<span class="px-2.5 py-0.5 rounded-md bg-[#151B28]/90 border border-[#232B3E] font-mono text-[11px] font-bold text-slate-300">
+          FINALE CREDITS · 24:00 / 24:10
+        </span>
+</div>
+<h1 class="text-3xl font-black text-white/95 tracking-wide font-headline drop-shadow-lg">
+        葬送的芙莉蓮 · 第28話 (最終回)
+      </h1>
+</div>
+<!-- Elegant Credit Crawl Section -->
+<div class="grid grid-cols-2 gap-y-6 gap-x-12 text-sm font-medium">
+<div class="flex flex-col gap-1">
+<span class="text-[11px] font-mono tracking-widest uppercase text-slate-400">Director</span>
+<span class="text-slate-100 font-bold text-base drop-shadow-sm">Keiichirō Saitō (斎藤 圭一郎)</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-[11px] font-mono tracking-widest uppercase text-slate-400">Character Design</span>
+<span class="text-slate-100 font-bold text-base drop-shadow-sm">Reiko Nagasawa (長澤 礼子)</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-[11px] font-mono tracking-widest uppercase text-slate-400">Original Soundtrack</span>
+<span class="text-[#6C8CFF] font-bold text-base drop-shadow-sm">Evan Call (エヴァン・コール)</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-[11px] font-mono tracking-widest uppercase text-slate-400">Chief Animation Directors</span>
+<span class="text-slate-100 font-bold text-base drop-shadow-sm">Reiko Nagasawa, Ayaka Minoshima</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-[11px] font-mono tracking-widest uppercase text-slate-400">Series Composition</span>
+<span class="text-slate-200 font-bold text-base">Tomohiro Suzuki (鈴木 智尋)</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-[11px] font-mono tracking-widest uppercase text-slate-400">Production</span>
+<span class="text-slate-200 font-bold text-base">Madhouse (マッドハウス)</span>
+</div>
+</div>
+<!-- Subtle Indicator Bar -->
+<div class="pt-2 flex items-center gap-3 text-xs font-mono">
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#151B28]/90 border border-[#232B3E] shadow-sm">
+<span class="w-2 h-2 rounded-full bg-[#6C8CFF] animate-ping"></span>
+<span class="text-[#6C8CFF] font-semibold">Post-Credit Scene in Progress · 00:10 remaining</span>
+</div>
+<span class="px-2.5 py-1.5 rounded-lg bg-[#0E121B]/80 border border-[#1F273A] text-slate-400">ASS Subtitles: JPN / CHT / ENG</span>
+</div>
+</section>
+<!-- Up Next Auto-Play Interactive Card (fixed bottom-16 right-16 z-40 w-[540px]) -->
+<aside class="fixed bottom-16 z-40 w-[540px] bg-[#0E121B]/95 backdrop-blur-2xl border border-[#232B3E] rounded-3xl p-6 flex flex-col gap-4 shadow-[0_20px_50px_rgba(0,0,0,0.85)] ring-1 ring-white/10 transition-all duration-300 right-12" id="up-next-card" style="bottom: 112px;">
+<!-- Top Status Row -->
+<div class="flex items-center justify-between pb-3.5 border-b border-[#1B2232]">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-[#34D399] shadow-[0_0_8px_#34D399]"></span>
+<span class="text-xs font-mono text-[#34D399] font-bold">4K Disk Direct · Zero Buffer</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-mono uppercase tracking-wider text-slate-400 font-bold">AUTO-PLAYING NEXT</span>
+<span class="px-2.5 py-0.5 bg-[#151B28] text-[#6C8CFF] border border-[#232B3E] rounded-full font-mono text-xs font-black shadow-[0_0_10px_rgba(108,140,255,0.4)]" id="countdown-badge">00s</span>
+</div>
+</div>
+<!-- Preview Media Block -->
+<div class="flex gap-4 items-center">
+<!-- 16:9 Preview Thumbnail -->
+<div class="w-48 h-28 rounded-2xl overflow-hidden relative border border-[#232B3E] flex-shrink-0 bg-[#151B28] group">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-500 scale-100 group-hover:scale-105" data-alt="Anime preview still of next journey stage" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCs9x6noTxqqtyUZObJDvIN7fm9p9HSOye3QgJBgm5iuKCtciTpbXsuqLDT2Yuzis9Sc_JELiitpcIAyg4fCOjbyaBmAf7ohnADY1sDXU2LYR-A_TNwyixNrMWxt7dukrVvysYEwkF0cK5FlCNryu7eOMWYTKmk8DL5gkAGwNisMnkzbwE76I8ozUZS53EnW1yYEf0uTjFgGj29Ei6YTixUrsdGEnuGB6d3s0RkPvx4bl8U40VWc4je5Ofz5Nuodw');"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+<div class="absolute top-2 left-2 px-2 py-0.5 bg-[#090B10]/90 rounded text-[10px] font-mono font-bold text-[#6C8CFF] border border-[#232B3E]">
+          EP 29
+        </div>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-8 h-8 rounded-full bg-black/60 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<div class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-black/80 border border-white/10 text-[9px] font-mono font-bold text-slate-200">
+          4K HDR
+        </div>
+</div>
+<!-- Right Episode Details -->
+<div class="flex-1 flex flex-col gap-1 min-w-0">
+<div class="flex items-center">
+<span class="text-[11px] font-mono font-bold text-[#34D399] tracking-wider">NEXT EPISODE · 下一集</span>
+<span class="text-[10px] font-mono text-[#34D399] ml-2 font-bold px-1.5 py-0.5 whitespace-nowrap shrink-0 bg-[#34D399]/10 rounded border border-[#34D399]/30">CACHED 100%</span>
+</div>
+<h3 class="text-lg font-black text-white leading-snug line-clamp-1 drop-shadow-sm">
+          S1 E29 · 新的旅程開始
+        </h3>
+<div class="text-xs font-mono text-slate-400 flex items-center gap-1.5">
+<span>24 min</span>
+<span class="text-slate-600">•</span>
+<span class="text-slate-300 font-semibold">FLAC 24-bit</span>
+<span class="text-slate-600">•</span>
+<span>繁中 ASS</span>
+</div>
+<p class="text-xs text-slate-300 line-clamp-2 leading-relaxed mt-0.5">
+          Frieren and Fern depart the magical city of Äußerst as their journey northward to Ende resumes...
+        </p>
+</div>
+</div>
+<!-- Action Buttons Row -->
+<div class="flex items-center gap-3 pt-1">
+<!-- Primary Action (Play Now / Auto-Play Next) -->
+<button class="flex-1 py-3 px-5 rounded-full bg-[#6C8CFF] text-[#090B10] font-black text-sm flex items-center justify-center gap-2 shadow-[0_0_24px_rgba(108,140,255,0.7)] ring-2 ring-[#6C8CFF] cursor-pointer active:scale-95 transition-all focus:outline-none" id="btn-play-next"><span class="material-symbols-outlined text-[20px] animate-spin">progress_activity</span><span>Loading Episode 29...</span></button>
+<!-- Secondary Action (Stay / Watch Credits) -->
+<button class="py-3 px-5 rounded-full bg-[#151B28] hover:bg-[#1E2536] border border-[#232B3E] text-slate-200 font-bold text-sm flex items-center gap-2 cursor-pointer active:scale-95 transition-all focus:outline-none" id="btn-watch-credits">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+<span>Watch Credits</span>
+</button>
+</div>
+</aside>
+<!-- Floating Hardware Remote Legend Bar (Document 2 Specification - Strictly 4 Controls) -->
+<nav class="fixed bottom-4 left-0 right-0 flex justify-center z-50 pointer-events-none">
+<div class="pointer-events-auto bg-[#0E121B]/95 backdrop-blur-xl border border-[#1F273A] rounded-full px-7 py-2.5 flex items-center gap-5 shadow-2xl">
+<!-- 1. Return Keycap -->
+<div class="flex items-center gap-2">
+<span class="px-3 py-1 rounded-full bg-[#1A202C] border border-[#2D3748] text-slate-200 text-xs font-mono flex items-center">
+<span class="material-symbols-outlined text-[16px]">arrow_back</span>
+</span>
+<span class="text-xs font-mono font-semibold text-slate-200">Stay in Credits</span>
+</div>
+<!-- Divider -->
+<span class="text-slate-600 text-xs">|</span>
+<!-- 2. Select Keycap (OK) -->
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-[#6C8CFF] text-[#090B10] text-xs font-mono font-black">OK</span>
+<span class="text-xs font-mono font-bold text-slate-100">Play Next Episode</span>
+</div>
+<!-- Divider -->
+<span class="text-slate-600 text-xs">|</span>
+<!-- 3. Directional Horizontal -->
+<div class="flex items-center gap-2">
+<span class="text-slate-200 text-xs font-mono font-bold">◀ ▶</span>
+<span class="text-xs font-mono font-semibold text-slate-200">Switch Action</span>
+</div>
+<!-- Divider -->
+<span class="text-slate-600 text-xs">|</span>
+<!-- 4. Directional Vertical -->
+<div class="flex items-center gap-2">
+<span class="text-slate-200 text-xs font-mono font-bold">▲ / ▼</span>
+<span class="text-xs font-mono font-semibold text-slate-200">Dismiss / Credits</span>
+</div>
+</div>
+</nav>
+<!-- Countdown & D-pad Navigation Handler Script -->
+<script>
+    (function initCinemaUpNext() {
+      let seconds = 8;
+      const badge = document.getElementById('countdown-badge');
+      const playBtn = document.getElementById('btn-play-next');
+      const creditsBtn = document.getElementById('btn-watch-credits');
+      const card = document.getElementById('up-next-card');
+
+      let focusedIndex = 0; // 0 = play next, 1 = watch credits
+
+      function renderFocus() {
+        if (focusedIndex === 0) {
+          playBtn.className = "flex-1 py-3 px-5 rounded-full bg-[#6C8CFF] text-[#090B10] font-black text-sm flex items-center justify-center gap-2 shadow-[0_0_24px_rgba(108,140,255,0.7)] ring-2 ring-[#6C8CFF] cursor-pointer active:scale-95 transition-all focus:outline-none";
+          creditsBtn.className = "py-3 px-5 rounded-full bg-[#151B28] hover:bg-[#1E2536] border border-[#232B3E] text-slate-200 font-bold text-sm flex items-center gap-2 cursor-pointer active:scale-95 transition-all focus:outline-none";
+        } else {
+          creditsBtn.className = "py-3 px-5 rounded-full bg-[#6C8CFF] text-[#090B10] font-black text-sm flex items-center gap-2 shadow-[0_0_24px_rgba(108,140,255,0.7)] ring-2 ring-[#6C8CFF] cursor-pointer active:scale-95 transition-all focus:outline-none";
+          playBtn.className = "flex-1 py-3 px-5 rounded-full bg-[#151B28] hover:bg-[#1E2536] border border-[#232B3E] text-slate-200 font-bold text-sm flex items-center justify-center gap-2 cursor-pointer active:scale-95 transition-all focus:outline-none";
+        }
+      }
+
+      const timer = setInterval(() => {
+        seconds--;
+        if (seconds >= 0) {
+          badge.textContent = (seconds < 10 ? '0' : '') + seconds + 's';
+        }
+        if (seconds <= 0) {
+          clearInterval(timer);
+          executePlayNext();
+        }
+      }, 1000);
+
+      function executePlayNext() {
+        badge.textContent = '00s';
+        playBtn.innerHTML = '<span class="material-symbols-outlined text-[20px] animate-spin">progress_activity</span><span>Loading Episode 29...</span>';
+      }
+
+      function dismissToCredits() {
+        clearInterval(timer);
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(30px)';
+        card.style.pointerEvents = 'none';
+      }
+
+      playBtn.addEventListener('click', executePlayNext);
+      creditsBtn.addEventListener('click', dismissToCredits);
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          focusedIndex = focusedIndex === 0 ? 1 : 0;
+          renderFocus();
+        } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown' || e.key === 'Escape' || e.key === 'Backspace') {
+          dismissToCredits();
+        } else if (e.key === 'Enter') {
+          if (focusedIndex === 0) executePlayNext();
+          else dismissToCredits();
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

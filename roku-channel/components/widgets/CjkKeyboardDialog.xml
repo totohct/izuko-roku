@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="CjkKeyboardDialog" extends="Group">
+    <interface>
+        <field id="title" type="string" value="" onChange="onPropsChanged" />
+        <field id="text" type="string" value="" onChange="onPropsChanged" />
+        <field id="confirmText" type="string" value="OK" onChange="onPropsChanged" />
+        <field id="cancelText" type="string" value="Cancel" onChange="onPropsChanged" />
+        <field id="placeholder" type="string" value="" onChange="onPropsChanged" />
+        <field id="buttonSelected" type="integer" value="-1" alwaysNotify="true" />
+        <field id="mode" type="string" value="" onChange="onPropsChanged" />
+        <field id="hint" type="string" value="" onChange="onPropsChanged" />
+        <field id="statusText" type="string" value="" onChange="onPropsChanged" />
+        <field id="fieldOptions" type="array" onChange="onPropsChanged" />
+        <field id="activeFieldIndex" type="integer" value="0" onChange="onPropsChanged" />
+        <field id="railOffset" type="integer" value="252" onChange="onPropsChanged" />
+        <field id="submitted" type="boolean" value="false" alwaysNotify="true" />
+        <field id="cancelled" type="boolean" value="false" alwaysNotify="true" />
+        <field id="fieldSwitched" type="integer" value="-1" alwaysNotify="true" />
+        <function name="FocusContent" />
+    </interface>
+    <children>
+        <Group id="stageRoot" translation="[-252, 0]">
+            <Rectangle id="scrim" translation="[252, 0]" width="1668" height="1080" color="0x05070CD9" />
+            <Group id="modal" translation="[460, 130]">
+                <Poster width="1280" height="820" uri="pkg:/images/ui/panel_dark.9.png" />
+
+                <!-- 1. Modal Header -->
+                <Poster translation="[32, 24]" width="44" height="44" uri="pkg:/images/ui/section_bg.9.png">
+                    <Poster id="hdrIcon" translation="[9, 9]" width="26" height="26" uri="pkg:/images/icons/keyboard.png" blendColor="0x6C8CFFFF" />
+                </Poster>
+                <Label id="titleLbl" translation="[90, 20]" width="700" height="32" vertAlign="center" color="0xFFFFFFFF" text="Search Anime">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="24" />
+                </Label>
+                <Label id="subLbl" translation="[90, 52]" width="700" height="22" vertAlign="center" color="0x94A3B8FF" text="PC LAN CLUSTER + STANDALONE DISK INDEX">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="14" />
+                </Label>
+                <Poster id="statusPillBg" translation="[816, 26]" width="432" height="38" uri="pkg:/images/ui/pill_surface.9.png">
+                    <Poster id="statusDot" translation="[14, 14]" width="10" height="10" uri="pkg:/images/icons/dot_16.png" blendColor="0x34D399FF" />
+                    <Label id="statusLbl" translation="[32, 0]" width="388" height="38" vertAlign="center" color="0xCBD5E1FF" text="pkg:/fonts/cjk.ttf · 5 Standalone Online">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="14" />
+                    </Label>
+                </Poster>
+
+                <!-- 2. Input Display Bar -->
+                <Poster id="inputBoxBg" translation="[32, 92]" width="1216" height="68" uri="pkg:/images/ui/section_focus.9.png">
+                    <Poster id="inputIcon" translation="[18, 22]" width="24" height="24" uri="pkg:/images/icons/search.png" blendColor="0x6C8CFFFF" />
+                    <Label id="inputLbl" translation="[54, 0]" width="640" height="68" vertAlign="center" color="0xFFFFFFFF" text="|">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="24" />
+                    </Label>
+                    <Poster id="imePillBg" translation="[710, 15]" width="244" height="38" uri="pkg:/images/ui/pill_surface.9.png" visible="false">
+                        <Label id="imePillLbl" translation="[14, 0]" width="216" height="38" vertAlign="center" color="0xE2E8F0FF" text="">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="14" />
+                        </Label>
+                    </Poster>
+                    <Poster id="reachablePill" translation="[710, 15]" width="356" height="38" uri="pkg:/images/ui/pill_emerald.9.png" visible="false">
+                        <Poster translation="[14, 14]" width="10" height="10" uri="pkg:/images/icons/dot_16.png" blendColor="0x34D399FF" />
+                        <Label id="reachableLbl" translation="[30, 0]" width="314" height="38" vertAlign="center" color="0x34D399FF" text="">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                        </Label>
+                    </Poster>
+                    <Poster id="clearTopBg" translation="[1084, 14]" width="114" height="40" uri="pkg:/images/ui/pill_surface.9.png">
+                        <Poster id="clearTopIcon" translation="[14, 11]" width="18" height="18" uri="pkg:/images/icons/backspace.png" blendColor="0xE2E8F0FF" />
+                        <Label id="clearTopLbl" translation="[38, 0]" width="68" height="40" vertAlign="center" color="0xE2E8F0FF" text="Clear">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="14" />
+                        </Label>
+                    </Poster>
+                </Poster>
+
+                <!-- 3. Candidate / Quick-Insert Strip -->
+                <Group id="stripGroup" translation="[32, 174]">
+                    <Label id="stripTitleLbl" translation="[0, 0]" width="760" height="22" vertAlign="center" color="0x94A3B8FF" text="PINYIN IME CANDIDATES">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                    </Label>
+                    <Label id="stripHintLbl" translation="[760, 0]" width="456" height="22" horizAlign="right" vertAlign="center" color="0x94A3B8FF" text="Up to Select · Left/Right Page">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                    </Label>
+                    <Group id="stripRow" translation="[0, 28]" />
+                    <Poster id="pagerBg" translation="[1092, 28]" width="124" height="40" uri="pkg:/images/ui/pill_surface.9.png" visible="false">
+                        <Label id="pagerLbl" width="124" height="40" horizAlign="center" vertAlign="center" color="0xCBD5E1FF" text="◀ 1 / 1 ▶">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="14" />
+                        </Label>
+                    </Poster>
+                </Group>
+
+                <!-- 4. Key Matrix (4 rows, dynamically configured per mode) -->
+                <Group id="keyGridGroup" translation="[32, 266]" />
+
+                <!-- 5. Divider & Footer -->
+                <Rectangle translation="[32, 684]" width="1216" height="1" color="0x1F273AFF" />
+                <Group id="footerGroup" translation="[32, 712]">
+                    <Poster translation="[0, 12]" width="36" height="24" uri="pkg:/images/ui/keycap_ok.9.png">
+                        <Label width="36" height="24" horizAlign="center" vertAlign="center" color="0x090B10FF" text="OK">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                        </Label>
+                    </Poster>
+                    <Label id="hintOkLbl" translation="[44, 12]" width="110" height="24" vertAlign="center" color="0x94A3B8FF" text="Select">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="14" />
+                    </Label>
+                    <Poster translation="[162, 11]" width="86" height="26" uri="pkg:/images/ui/keycap_return.9.png">
+                        <Label width="86" height="26" horizAlign="center" vertAlign="center" color="0xE2E8F0FF" text="◀ ▶ ▲ ▼">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                        </Label>
+                    </Poster>
+                    <Label id="hintNavLbl" translation="[256, 12]" width="110" height="24" vertAlign="center" color="0x94A3B8FF" text="Navigate">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="14" />
+                    </Label>
+                    <Poster translation="[374, 11]" width="56" height="26" uri="pkg:/images/ui/keycap_return.9.png">
+                        <Label width="56" height="26" horizAlign="center" vertAlign="center" color="0xE2E8F0FF" text="Back">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                        </Label>
+                    </Poster>
+                    <Label id="hintBackLbl" translation="[438, 12]" width="110" height="24" vertAlign="center" color="0x94A3B8FF" text="Close">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="14" />
+                    </Label>
+
+                    <Poster id="btnCancelBg" translation="[672, 2]" width="160" height="48" scaleRotateCenter="[80, 24]" uri="pkg:/images/ui/pill_surface.9.png">
+                        <Label id="btnCancelLbl" width="160" height="48" horizAlign="center" vertAlign="center" color="0xCBD5E1FF" text="Cancel">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="16" />
+                        </Label>
+                    </Poster>
+                    <Poster id="btnClearBg" translation="[848, 2]" width="156" height="48" scaleRotateCenter="[78, 24]" uri="pkg:/images/ui/pill_surface.9.png">
+                        <Label id="btnClearLbl" width="156" height="48" horizAlign="center" vertAlign="center" color="0xCBD5E1FF" text="Clear">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="16" />
+                        </Label>
+                    </Poster>
+                    <Poster id="btnConfirmBg" translation="[1020, 2]" width="196" height="48" scaleRotateCenter="[98, 24]" uri="pkg:/images/ui/pill_accent.9.png">
+                        <Poster id="btnConfirmIcon" translation="[26, 14]" width="20" height="20" uri="pkg:/images/icons/search.png" blendColor="0x090B10FF" />
+                        <Label id="btnConfirmLbl" translation="[52, 0]" width="132" height="48" horizAlign="center" vertAlign="center" color="0x090B10FF" text="OK">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="16" />
+                        </Label>
+                    </Poster>
+                </Group>
+            </Group>
+        </Group>
+    </children>
+    <script type="text/brightscript" uri="pkg:/source/FontUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/PinyinIme.brs" />
+    <script type="text/brightscript" uri="pkg:/components/widgets/CjkKeyboardDialog.brs" />
+</component>

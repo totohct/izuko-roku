@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="BootSplashView" extends="Group">
+    <interface>
+        <field id="lang" type="string" value="en" onChange="onPropsChanged" />
+        <field id="cjkFontReady" type="boolean" value="true" onChange="onPropsChanged" />
+        <field id="pcStatus" type="string" value="probing" onChange="onPropsChanged" />
+        <field id="pcHostName" type="string" value="" onChange="onPropsChanged" />
+        <field id="pcGpuText" type="string" value="" onChange="onPropsChanged" />
+        <field id="pcLatencyMs" type="integer" value="-1" onChange="onPropsChanged" />
+        <field id="phoneStatus" type="string" value="probing" onChange="onPropsChanged" />
+        <field id="phoneHostName" type="string" value="" onChange="onPropsChanged" />
+        <field id="catalogProgress" type="integer" value="0" onChange="onPropsChanged" />
+        <field id="catalogDetail" type="string" value="" onChange="onPropsChanged" />
+        <field id="progress" type="integer" value="25" onChange="onPropsChanged" />
+        <field id="statusHeadline" type="string" value="" onChange="onPropsChanged" />
+        <field id="dismissed" type="boolean" value="false" alwaysNotify="true" />
+        <field id="pairingRequested" type="boolean" value="false" alwaysNotify="true" />
+        <function name="FocusContent" />
+    </interface>
+    <children>
+        <!-- Full-bleed 1920x1080 Cinema OS Canvas -->
+        <Rectangle width="1920" height="1080" color="0x090B10FF" />
+        <Poster width="1920" height="240" uri="pkg:/images/ui/osd_top.png" loadDisplayMode="scaleToFill" opacity="0.7" />
+        <Poster translation="[0, 800]" width="1920" height="280" uri="pkg:/images/ui/osd_bottom.png" loadDisplayMode="scaleToFill" opacity="0.85" />
+        <Rectangle translation="[0, 76]" width="1920" height="1" color="0x1B2232AA" />
+
+        <!-- 1. Top Hardware Telemetry Strip (y=24) -->
+        <Poster translation="[48, 24]" width="480" height="36" uri="pkg:/images/ui/pill_glass.9.png">
+            <Poster translation="[16, 13]" width="10" height="10" uri="pkg:/images/icons/dot_16.png" blendColor="0x34D399FF" />
+            <Label id="hwPillLbl" translation="[34, 0]" width="430" height="36" vertAlign="center" color="0xCBD5E1FF" text="Sharp Roku TX-LJ222K · 1080p Cinema Engine">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+            </Label>
+        </Poster>
+
+        <Poster translation="[1412, 24]" width="460" height="36" uri="pkg:/images/ui/pill_glass.9.png">
+            <Poster translation="[16, 10]" width="16" height="16" uri="pkg:/images/icons/wifi_tethering.png" blendColor="0x6C8CFFFF" />
+            <Label id="buildPillLbl" translation="[40, 0]" width="404" height="36" vertAlign="center" color="0xCBD5E1FF" text="HCT TV · 10GbE LAN Auto-Discovery">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+            </Label>
+        </Poster>
+
+        <!-- 2. Centered Brand Hero Stack (y=136..370) -->
+        <Poster translation="[922, 136]" width="76" height="76" uri="pkg:/images/ui/pill_rose.9.png">
+            <Poster translation="[17, 17]" width="42" height="42" uri="pkg:/images/icons/tv_gen.png" blendColor="0xFFFFFFFF" />
+        </Poster>
+        <Label id="brandTitleLbl" translation="[660, 228]" width="600" height="46" horizAlign="center" vertAlign="center" color="0xFFFFFFFF" text="HCT TV">
+            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="40" />
+        </Label>
+        <Label id="brandSubLbl" translation="[660, 278]" width="600" height="26" horizAlign="center" vertAlign="center" color="0x6C8CFFFF" text="CINEMA OS · 影院系統啟動中">
+            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="15" />
+        </Label>
+
+        <Poster translation="[610, 322]" width="700" height="38" uri="pkg:/images/ui/pill_surface.9.png">
+            <Poster translation="[20, 14]" width="10" height="10" uri="pkg:/images/icons/dot_16.png" blendColor="0x6C8CFFFF" />
+            <Label id="headlineLbl" translation="[38, 0]" width="644" height="38" horizAlign="center" vertAlign="center" color="0xE2E8F0FF" text="Initializing 10-Foot Cinema Theater &amp; Companion LAN...">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="14" />
+            </Label>
+        </Poster>
+
+        <!-- 3. 4-Column Boot Telemetry Cards (x=180..1740, w=1560, 4x372 gap 24) -->
+        <!-- Card 0: CJK Font Engine -->
+        <Group id="card0" translation="[180, 450]" scaleRotateCenter="[186, 95]">
+            <Poster id="card0Glow" translation="[-14, -14]" width="400" height="218" uri="pkg:/images/ui/card_glow.9.png" visible="false" />
+            <Poster id="card0Bg" width="372" height="190" uri="pkg:/images/ui/panel_dark.9.png" />
+            <Poster id="card0Ring" width="372" height="190" uri="pkg:/images/ui/card_ring.9.png" visible="false" />
+            <Poster id="card0FocusTag" translation="[20, -18]" width="136" height="36" uri="pkg:/images/ui/pill_accent.9.png" visible="false">
+                <Label width="136" height="36" horizAlign="center" vertAlign="center" color="0x090B10FF" text="ACTIVE FOCUS">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="11" />
+                </Label>
+            </Poster>
+            <Poster translation="[22, 22]" width="42" height="42" uri="pkg:/images/ui/section_bg.9.png">
+                <Poster id="card0Icon" translation="[10, 10]" width="22" height="22" uri="pkg:/images/icons/translate.png" blendColor="0x34D399FF" />
+            </Poster>
+            <Poster id="card0Pill" translation="[196, 26]" width="154" height="32" uri="pkg:/images/ui/pill_emerald.9.png">
+                <Poster id="card0PillIcon" translation="[12, 9]" width="14" height="14" uri="pkg:/images/icons/check_circle.png" blendColor="0x34D399FF" />
+                <Label id="card0PillLbl" translation="[30, 0]" width="114" height="32" horizAlign="center" vertAlign="center" color="0x34D399FF" text="VERIFIED">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="11" />
+                </Label>
+            </Poster>
+            <Label id="card0Title" translation="[22, 104]" width="328" height="28" vertAlign="center" color="0xFFFFFFFF" text="CJK Font Engine">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="18" />
+            </Label>
+            <Label id="card0Detail" translation="[22, 136]" width="328" height="22" vertAlign="center" color="0x94A3B8FF" text="pkg:/fonts/cjk.ttf · 21,738 Glyphs">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+            </Label>
+        </Group>
+
+        <!-- Card 1: PC Companion LAN -->
+        <Group id="card1" translation="[576, 450]" scaleRotateCenter="[186, 95]">
+            <Poster id="card1Glow" translation="[-14, -14]" width="400" height="218" uri="pkg:/images/ui/card_glow.9.png" visible="false" />
+            <Poster id="card1Bg" width="372" height="190" uri="pkg:/images/ui/panel_dark.9.png" />
+            <Poster id="card1Ring" width="372" height="190" uri="pkg:/images/ui/card_ring.9.png" visible="false" />
+            <Poster id="card1FocusTag" translation="[20, -18]" width="136" height="36" uri="pkg:/images/ui/pill_accent.9.png" visible="false">
+                <Label width="136" height="36" horizAlign="center" vertAlign="center" color="0x090B10FF" text="ACTIVE FOCUS">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="11" />
+                </Label>
+            </Poster>
+            <Poster translation="[22, 22]" width="42" height="42" uri="pkg:/images/ui/section_bg.9.png">
+                <Poster id="card1Icon" translation="[10, 10]" width="22" height="22" uri="pkg:/images/icons/desktop_windows.png" blendColor="0x6C8CFFFF" />
+            </Poster>
+            <Poster id="card1Pill" translation="[186, 26]" width="164" height="32" uri="pkg:/images/ui/pill_glass.9.png">
+                <Poster id="card1PillIcon" translation="[12, 11]" width="10" height="10" uri="pkg:/images/icons/dot_16.png" blendColor="0x6C8CFFFF" />
+                <Label id="card1PillLbl" translation="[26, 0]" width="128" height="32" horizAlign="center" vertAlign="center" color="0x6C8CFFFF" text="PROBING...">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="11" />
+                </Label>
+            </Poster>
+            <Label id="card1Title" translation="[22, 104]" width="328" height="28" vertAlign="center" color="0xFFFFFFFF" text="PC Companion LAN">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="18" />
+            </Label>
+            <Label id="card1Detail" translation="[22, 136]" width="328" height="22" vertAlign="center" color="0x94A3B8FF" text="HCT TV PC · LAN Cluster">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+            </Label>
+        </Group>
+
+        <!-- Card 2: Phone Companion -->
+        <Group id="card2" translation="[972, 450]" scaleRotateCenter="[186, 95]">
+            <Poster id="card2Glow" translation="[-14, -14]" width="400" height="218" uri="pkg:/images/ui/card_glow.9.png" visible="false" />
+            <Poster id="card2Bg" width="372" height="190" uri="pkg:/images/ui/panel_dark.9.png" />
+            <Poster id="card2Ring" width="372" height="190" uri="pkg:/images/ui/card_ring.9.png" visible="false" />
+            <Poster id="card2FocusTag" translation="[20, -18]" width="136" height="36" uri="pkg:/images/ui/pill_accent.9.png" visible="false">
+                <Label width="136" height="36" horizAlign="center" vertAlign="center" color="0x090B10FF" text="ACTIVE FOCUS">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="11" />
+                </Label>
+            </Poster>
+            <Poster translation="[22, 22]" width="42" height="42" uri="pkg:/images/ui/section_bg.9.png">
+                <Poster id="card2Icon" translation="[10, 10]" width="22" height="22" uri="pkg:/images/icons/smartphone.png" blendColor="0x6C8CFFFF" />
+            </Poster>
+            <Poster id="card2Pill" translation="[196, 26]" width="154" height="32" uri="pkg:/images/ui/pill_glass.9.png">
+                <Poster id="card2PillIcon" translation="[12, 11]" width="10" height="10" uri="pkg:/images/icons/dot_16.png" blendColor="0x6C8CFFFF" />
+                <Label id="card2PillLbl" translation="[26, 0]" width="118" height="32" horizAlign="center" vertAlign="center" color="0x6C8CFFFF" text="PROBING...">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="11" />
+                </Label>
+            </Poster>
+            <Label id="card2Title" translation="[22, 104]" width="328" height="28" vertAlign="center" color="0xFFFFFFFF" text="Phone Companion">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="18" />
+            </Label>
+            <Label id="card2Detail" translation="[22, 136]" width="328" height="22" vertAlign="center" color="0x94A3B8FF" text="mDNS / LAN Mobile Cast">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+            </Label>
+        </Group>
+
+        <!-- Card 3: Catalog & Kazumi Rules -->
+        <Group id="card3" translation="[1368, 450]" scaleRotateCenter="[186, 95]">
+            <Poster id="card3Glow" translation="[-14, -14]" width="400" height="218" uri="pkg:/images/ui/card_glow.9.png" visible="false" />
+            <Poster id="card3Bg" width="372" height="190" uri="pkg:/images/ui/panel_dark.9.png" />
+            <Poster id="card3Ring" width="372" height="190" uri="pkg:/images/ui/card_ring.9.png" visible="false" />
+            <Poster id="card3FocusTag" translation="[20, -18]" width="136" height="36" uri="pkg:/images/ui/pill_accent.9.png" visible="false">
+                <Label width="136" height="36" horizAlign="center" vertAlign="center" color="0x090B10FF" text="ACTIVE FOCUS">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="11" />
+                </Label>
+            </Poster>
+            <Poster translation="[22, 22]" width="42" height="42" uri="pkg:/images/ui/section_bg.9.png">
+                <Poster id="card3Icon" translation="[10, 10]" width="22" height="22" uri="pkg:/images/icons/sync.png" blendColor="0xFFD166FF" />
+            </Poster>
+            <Poster id="card3Pill" translation="[190, 26]" width="160" height="32" uri="pkg:/images/ui/pill_amber.9.png">
+                <Label id="card3PillLbl" width="160" height="32" horizAlign="center" vertAlign="center" color="0xFFD166FF" text="SYNCING 0%">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="11" />
+                </Label>
+            </Poster>
+            <Label id="card3Title" translation="[22, 104]" width="328" height="28" vertAlign="center" color="0xFFFFFFFF" text="Catalog &amp; Kazumi Rules">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="18" />
+            </Label>
+            <Label id="card3Detail" translation="[22, 136]" width="328" height="22" vertAlign="center" color="0x94A3B8FF" text="Bangumi Trending + 5 Standalone">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+            </Label>
+        </Group>
+
+        <!-- 4. Bottom Progress Bar & Tip (x=410, y=750, w=1100) -->
+        <Rectangle translation="[410, 750]" width="1020" height="10" color="0x232B3EFF" />
+        <Rectangle translation="[412, 752]" width="1016" height="6" color="0x151B28FF" />
+        <Rectangle id="progressFill" translation="[412, 752]" width="254" height="6" color="0x6C8CFFFF" />
+        <Label id="progressPctLbl" translation="[1444, 742]" width="66" height="26" horizAlign="right" vertAlign="center" color="0xFFFFFFFF" text="25%">
+            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="15" />
+        </Label>
+
+        <Label id="tipLbl" translation="[260, 784]" width="1400" height="28" horizAlign="center" vertAlign="center" color="0x94A3B8FF" text="Tip: Keep HCT TV PC or Android Companion open on Wi-Fi for 4K Disk Direct &amp; Anime4K GPU Super-Resolution. Press OK to continue.">
+            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="14" />
+        </Label>
+
+        <Timer id="bootTimer" duration="3.0" repeat="false" />
+    </children>
+    <script type="text/brightscript" uri="pkg:/source/FontUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/UrlUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/views/BootSplashView.brs" />
+</component>

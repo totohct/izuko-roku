@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "outline": "#8e909f", "surface-container-low": "#1a1b21", "on-primary-container": "#002376", "on-tertiary": "#472a00", "tertiary-fixed-dim": "#ffb962", "primary-container": "#6c8cff", "on-secondary-fixed-variant": "#3a456f", "surface": "#111318", "tertiary": "#ffb962", "tertiary-fixed": "#ffddb9", "outline-variant": "#444653", "on-primary-fixed": "#001550", "surface-container-highest": "#33353a", "on-error-container": "#ffdad6", "on-secondary-container": "#abb6e8", "error-container": "#93000a", "primary-fixed-dim": "#b6c4ff", "primary-fixed": "#dce1ff", "on-tertiary-fixed-variant": "#663e00", "surface-container-lowest": "#0c0e13", "tertiary-container": "#ce8200", "primary": "#b6c4ff", "secondary-container": "#3c4771", "background": "#111318", "surface-bright": "#37393f", "surface-container": "#1e1f25", "on-error": "#690005", "secondary-fixed-dim": "#b9c4f7", "error": "#ffb4ab", "on-background": "#e2e2e9", "inverse-on-surface": "#2e3036", "on-primary": "#002780", "on-surface-variant": "#c4c5d5", "on-primary-fixed-variant": "#0d3bad", "on-surface": "#e2e2e9", "on-secondary": "#232e57", "secondary": "#b9c4f7", "surface-variant": "#33353a", "on-secondary-fixed": "#0c1841", "secondary-fixed": "#dce1ff", "on-tertiary-fixed": "#2b1700", "on-tertiary-container": "#412600", "inverse-primary": "#3255c6", "surface-container-high": "#282a2f", "inverse-surface": "#e2e2e9", "surface-dim": "#111318", "surface-tint": "#b6c4ff" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: {}, fontFamily: { "headline": ["Public Sans"], "display": ["Public Sans"], "body": ["Public Sans"], "label": ["Public Sans"] }, fontSize: {} } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body text-on-surface min-h-screen flex flex-col selection:bg-primary-container selection:text-on-primary-container"><header class="fixed top-0 inset-x-0 z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-4 flex items-center justify-between gap-3"><div class="flex items-center gap-3 min-w-0"><div class="w-11 h-11 rounded-xl bg-surface-container flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[22px]">tv_gen</span></div><div class="flex flex-col min-w-0"><span class="text-sm font-headline font-bold tracking-tight text-on-surface truncate">Schedule</span><div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span><span class="text-[11px] font-label font-medium text-on-surface-variant truncate">HCT-TV 4K · 192.168.4.24</span></div></div></div><div class="flex items-center gap-2"><button aria-label="Cast status" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[20px]">cast_connected</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-24 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<!-- Search & CJK Input Header -->
+<div class="px-4 pt-3 pb-2 flex flex-col gap-3">
+<!-- Search Bar with CJK switch & Voice button -->
+<div class="relative flex items-center w-full">
+<div class="absolute left-3.5 flex items-center pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="w-full h-12 pl-10 pr-24 rounded-2xl bg-surface-container-high text-on-surface placeholder:text-outline text-sm font-body tracking-tight focus:outline-none focus:bg-surface-container-highest transition-colors shadow-inner" placeholder="搜尋動畫 / Search CJK or English..." type="text"/>
+<div class="absolute right-2 flex items-center gap-1.5">
+<!-- CJK helper badge -->
+<button class="h-7 px-2 rounded-lg bg-surface-container text-[11px] font-label font-bold text-secondary flex items-center gap-0.5 active:scale-95 transition-transform" id="imeToggleBtn" onclick="toggleIME()" title="Toggle CJK IME mode">
+<span class="text-tertiary">文</span><span class="text-outline">/</span><span>A</span>
+</button>
+<!-- Voice Search -->
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[19px]">mic</span>
+</button>
+</div>
+</div>
+<!-- Quick Genre / State Filters (Scrollable Chips) -->
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5 -mx-4 px-4">
+<button class="flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-primary-container text-on-primary-container text-xs font-label font-semibold shadow-sm shrink-0 active:scale-95 transition-transform">
+<span>✦ Today 本日</span>
+</button>
+<button class="flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-surface-container text-on-surface-variant text-xs font-label font-medium shrink-0 hover:text-on-surface active:scale-95 transition-transform">
+<span>Fantasy 奇幻</span>
+</button>
+<button class="flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-surface-container text-on-surface-variant text-xs font-label font-medium shrink-0 hover:text-on-surface active:scale-95 transition-transform">
+<span>Comedy 喜劇</span>
+</button>
+<button class="flex items-center gap-1 h-8 px-3 rounded-full bg-surface-container text-tertiary text-xs font-label font-medium shrink-0 active:scale-95 transition-transform">
+<span class="text-xs">⚡</span>
+<span>4K Cached</span>
+</button>
+<button class="flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-surface-container text-on-surface-variant text-xs font-label font-medium shrink-0 hover:text-on-surface active:scale-95 transition-transform">
+<span>Action 動作</span>
+</button>
+<button class="flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-surface-container text-on-surface-variant text-xs font-label font-medium shrink-0 hover:text-on-surface active:scale-95 transition-transform">
+<span>Romance 戀愛</span>
+</button>
+</div>
+</div>
+<!-- 7-Day Airing Schedule Strip -->
+<div class="mt-2 pt-2 px-4 flex flex-col gap-2.5">
+<!-- Strip Heading -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">calendar_view_week</span>
+<h2 class="text-xs font-headline font-semibold uppercase tracking-wider text-on-surface">Weekly Airing 放送時間表</h2>
+</div>
+<span class="px-2 py-0.5 rounded-md bg-secondary-container text-on-secondary-container text-[11px] font-label font-semibold">
+        8 Releases 本日更新
+      </span>
+</div>
+<!-- Horizontal Day Picker Strip -->
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 py-1">
+<!-- Mon -->
+<div class="flex flex-col items-center justify-center min-w-[62px] h-[70px] rounded-xl bg-surface-container-low text-on-surface-variant shrink-0 cursor-pointer hover:bg-surface-container transition-colors">
+<span class="text-[11px] font-label font-medium text-outline">MON 月</span>
+<span class="text-sm font-headline font-bold text-on-surface mt-0.5">10/21</span>
+<span class="w-1.5 h-1.5 rounded-full bg-surface-container-highest mt-1.5"></span>
+</div>
+<!-- Tue -->
+<div class="flex flex-col items-center justify-center min-w-[62px] h-[70px] rounded-xl bg-surface-container-low text-on-surface-variant shrink-0 cursor-pointer hover:bg-surface-container transition-colors">
+<span class="text-[11px] font-label font-medium text-outline">TUE 火</span>
+<span class="text-sm font-headline font-bold text-on-surface mt-0.5">10/22</span>
+<span class="w-1.5 h-1.5 rounded-full bg-surface-container-highest mt-1.5"></span>
+</div>
+<!-- Wed (Today Highlight) -->
+<div class="flex flex-col items-center justify-center min-w-[68px] h-[72px] rounded-xl bg-primary-container text-on-primary-container shrink-0 shadow-md relative ring-0 cursor-pointer">
+<div class="absolute -top-1.5 bg-tertiary text-on-tertiary text-[9px] font-bold px-1.5 py-0.2 rounded-full uppercase tracking-tighter shadow-sm">
+          Today
+        </div>
+<span class="text-[11px] font-label font-bold text-on-primary-container/90">WED 水</span>
+<span class="text-base font-headline font-extrabold text-on-primary-container mt-0.5">10/23</span>
+<div class="flex items-center gap-1 mt-1">
+<span class="w-1.5 h-1.5 rounded-full bg-on-primary-container"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-on-primary-container"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-on-primary-container"></span>
+</div>
+</div>
+<!-- Thu -->
+<div class="flex flex-col items-center justify-center min-w-[62px] h-[70px] rounded-xl bg-surface-container-low text-on-surface-variant shrink-0 cursor-pointer hover:bg-surface-container transition-colors">
+<span class="text-[11px] font-label font-medium text-outline">THU 木</span>
+<span class="text-sm font-headline font-bold text-on-surface mt-0.5">10/24</span>
+<span class="w-1.5 h-1.5 rounded-full bg-surface-container-highest mt-1.5"></span>
+</div>
+<!-- Fri -->
+<div class="flex flex-col items-center justify-center min-w-[62px] h-[70px] rounded-xl bg-surface-container-low text-on-surface-variant shrink-0 cursor-pointer hover:bg-surface-container transition-colors">
+<span class="text-[11px] font-label font-medium text-outline">FRI 金</span>
+<span class="text-sm font-headline font-bold text-on-surface mt-0.5">10/25</span>
+<div class="flex items-center gap-1 mt-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+</div>
+</div>
+<!-- Sat -->
+<div class="flex flex-col items-center justify-center min-w-[62px] h-[70px] rounded-xl bg-surface-container-low text-on-surface-variant shrink-0 cursor-pointer hover:bg-surface-container transition-colors">
+<span class="text-[11px] font-label font-medium text-outline">SAT 土</span>
+<span class="text-sm font-headline font-bold text-on-surface mt-0.5">10/26</span>
+<span class="w-1.5 h-1.5 rounded-full bg-surface-container-highest mt-1.5"></span>
+</div>
+<!-- Sun -->
+<div class="flex flex-col items-center justify-center min-w-[62px] h-[70px] rounded-xl bg-surface-container-low text-on-surface-variant shrink-0 cursor-pointer hover:bg-surface-container transition-colors">
+<span class="text-[11px] font-label font-medium text-outline">SUN 日</span>
+<span class="text-sm font-headline font-bold text-on-surface mt-0.5">10/27</span>
+<span class="w-1.5 h-1.5 rounded-full bg-surface-container-highest mt-1.5"></span>
+</div>
+</div>
+<!-- Simulcast Sync Status Micro-Banner -->
+<div class="w-full px-3 py-2 rounded-xl bg-surface-container-low flex items-center justify-between text-xs">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
+<span class="text-on-surface text-[11px] font-medium tracking-tight">JST Tokyo Simulcast Sync Active</span>
+</div>
+<div class="flex items-center gap-1 text-[11px] font-label font-semibold text-tertiary">
+<span class="material-symbols-outlined text-[13px]">timer</span>
+<span>Next in 42m</span>
+</div>
+</div>
+</div>
+<!-- Anime Simulcast Schedule Cards Feed -->
+<div class="px-4 mt-3 flex flex-col gap-3">
+<!-- CARD 1: The Apothecary Diaries (Airs in 1h 24m) -->
+<div class="w-full p-3 rounded-2xl bg-surface-container-low flex gap-3 shadow-md relative overflow-hidden">
+<!-- Poster (2:3 Aspect ratio) -->
+<div class="relative w-24 h-36 shrink-0 rounded-xl overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Anime artwork poster for The Apothecary Diaries featuring Maomao examining medicinal herbs with vivid emerald and jade tones in imperial ancient Asian palace setting, dramatic cinematic lighting, deep navy background and 4k resolution anime aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJ7TBz7Kl1l6cm-DrysDT0u1ayo2uXMVvanFKEecyf74lkaYoG1uuRo6KrmhtCKMoxI0FKmAJGSsllc2YPtYq1ymde1p2dgj0nKa0HJ59lnkJy0DuXz4U6szXDYH4E2LJ40lB6Pa1sPvZgY_iprBNMuErjM7AbShvdmL4B_8f_sUOBbbbOebt0Ujkuydoe_QtiruOHkD3BUWvgEiTFV94Y3Ft8EHXrhd6QWPHKavytJqfWRlug_qWQLpC8MTryl84"/>
+<!-- Micro Badges on Poster -->
+<div class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded-md bg-surface-container-lowest/80 backdrop-blur-md text-[10px] font-label font-bold text-tertiary flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[10px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span>8.8</span>
+</div>
+<div class="absolute bottom-1.5 left-1.5 px-1 py-0.5 rounded bg-surface-container-lowest/85 backdrop-blur-md text-[9px] font-label font-semibold text-primary">
+          4K HDR
+        </div>
+</div>
+<!-- Details & Actions -->
+<div class="flex flex-col justify-between min-w-0 flex-1 py-0.5">
+<div>
+<!-- Countdown Tag -->
+<div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-tertiary-container/30 text-tertiary-fixed text-[11px] font-label font-semibold">
+<span class="material-symbols-outlined text-[12px]">schedule</span>
+<span>⚡ Airs in 1h 24m · Ep 24</span>
+</div>
+<!-- Titles -->
+<h3 class="text-base font-headline font-bold text-on-surface truncate mt-1">藥師少女的獨語</h3>
+<p class="text-xs font-body text-on-surface-variant truncate">The Apothecary Diaries · 薬屋のひとりごと</p>
+<!-- Broadcast Meta -->
+<div class="flex items-center gap-1.5 text-[11px] font-label text-outline mt-1.5 flex-wrap">
+<span class="text-on-surface-variant">TOKYO MX</span>
+<span>·</span>
+<span>24:00 JST</span>
+<span>·</span>
+<span class="text-secondary">繁中 / 簡中 / EN</span>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center gap-2 mt-2">
+<button class="flex items-center justify-center gap-1.5 h-8 px-3 rounded-xl bg-primary text-on-primary text-xs font-label font-semibold shadow-sm flex-1 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[16px]">cast</span>
+<span>Cast 投屏</span>
+</button>
+<button class="flex items-center justify-center gap-1 h-8 px-3 rounded-xl bg-surface-container-high text-on-surface text-xs font-label font-medium active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[16px]">download</span>
+<span>快取</span>
+</button>
+</div>
+</div>
+</div>
+<!-- CARD 2: Frieren (LIVE NOW / Finale) -->
+<div class="w-full p-3 rounded-2xl bg-surface-container-low flex gap-3 shadow-md relative overflow-hidden">
+<!-- Glow Accent highlight -->
+<div class="absolute -top-10 -right-10 w-28 h-28 bg-primary/10 rounded-full blur-2xl pointer-events-none"></div>
+<!-- Poster -->
+<div class="relative w-24 h-36 shrink-0 rounded-xl overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Anime artwork poster for Frieren Beyond Journey's End showing the silver-haired elf mage Frieren casting luminous blue starlight magic over a grassy floral hill at twilight, masterfully drawn anime background, highly emotional atmospheric fantasy aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgdp-j-cC408lOF5YiEEZhLMuhboRCYfcv--0jp_o3Bb-JvqHqFIk-uH-fJBMbtLngj2B6cIklDBTMh9dALanPK3ZG0gEK7J3ZeNKpiKDuLGRAqPvFmExRV3Sh3W5JLhQXkXOHcf4zHselj6llGaDDwPKM_0KKkHgC-MAlT4lmRBPN4BGO6B_Pj4o6StehOflN75ik09g67A5e0zEMdiND9ZOu6QYI7jcoPJ0O-NKedK4MgITKEyqVyHxfkGTCZ7w"/>
+<div class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded-md bg-surface-container-lowest/80 backdrop-blur-md text-[10px] font-label font-bold text-tertiary flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[10px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span>9.3</span>
+</div>
+<div class="absolute bottom-1.5 left-1.5 px-1 py-0.5 rounded bg-surface-container-lowest/85 backdrop-blur-md text-[9px] font-label font-semibold text-secondary">
+          FLAC 5.1
+        </div>
+</div>
+<!-- Details & Actions -->
+<div class="flex flex-col justify-between min-w-0 flex-1 py-0.5">
+<div>
+<!-- Countdown Tag -->
+<div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-[11px] font-label font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-ping"></span>
+<span>LIVE NOW 即將開播 · Ep 28 Finale</span>
+</div>
+<!-- Titles -->
+<h3 class="text-base font-headline font-bold text-on-surface truncate mt-1">葬送的芙莉蓮</h3>
+<p class="text-xs font-body text-on-surface-variant truncate">Frieren: Beyond Journey's End · 葬送のフリーレン</p>
+<!-- Broadcast Meta -->
+<div class="flex items-center gap-1.5 text-[11px] font-label text-outline mt-1.5 flex-wrap">
+<span class="text-primary font-medium">4K 2160p</span>
+<span>·</span>
+<span class="text-on-surface-variant">NTV Friday</span>
+<span>·</span>
+<span>23:00 JST</span>
+<span>·</span>
+<span>ASS Sub</span>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center gap-2 mt-2">
+<button class="flex items-center justify-center gap-1.5 h-8 px-3 rounded-xl bg-primary-container text-on-primary-container text-xs font-label font-semibold shadow-sm flex-1 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[16px]">cast_connected</span>
+<span>Cast 投屏</span>
+</button>
+<button class="flex items-center justify-center gap-1 h-8 px-3 rounded-xl bg-surface-container-high text-on-surface text-xs font-label font-medium active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[16px]">file_download</span>
+<span>快取</span>
+</button>
+</div>
+</div>
+</div>
+<!-- CARD 3: Oshi no Ko S2 (Airs at 24:30 JST) -->
+<div class="w-full p-3 rounded-2xl bg-surface-container-low flex gap-3 shadow-md relative overflow-hidden">
+<!-- Poster -->
+<div class="relative w-24 h-36 shrink-0 rounded-xl overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Anime artwork poster for Oshi no Ko Season Two showing twin protagonists Aqua and Ruby under theatrical stage spotlights, neon magenta and violet accents, dramatic theater stage backdrop, intense gaze, modern anime visual style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEer-QNksPrjFF-bP-MLW1rx4s9WRqbX9cVpaP3HpmiyVH2JoFmLWMT1E4-23nE_jbByyAB0LO4Y4H_4ldR1W2UhFI1p6E1B1SWBXqD04xV4e3N1IF1wQv2jyi-xtGkW9DuhrwOIf3ZF_Xl_9s_rPItGHdOhNpW_sqAYMx8uXvp0dxhZUinJFu_FAicnz_CFa0twu7hXhnVj55USPrDYU63X2MbVyfj1snvv-J5lTbELJ4ysTE_tkDcwpIWMC15LM"/>
+<div class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded-md bg-surface-container-lowest/80 backdrop-blur-md text-[10px] font-label font-bold text-tertiary flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[10px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span>8.6</span>
+</div>
+<div class="absolute bottom-1.5 left-1.5 px-1 py-0.5 rounded bg-surface-container-lowest/85 backdrop-blur-md text-[9px] font-label font-semibold text-on-surface-variant">
+          1080p
+        </div>
+</div>
+<!-- Details & Actions -->
+<div class="flex flex-col justify-between min-w-0 flex-1 py-0.5">
+<div>
+<!-- Countdown Tag -->
+<div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container text-primary text-[11px] font-label font-semibold">
+<span class="material-symbols-outlined text-[12px]">schedule</span>
+<span>🕒 Airs at 24:30 JST · Ep 11</span>
+</div>
+<!-- Titles -->
+<h3 class="text-base font-headline font-bold text-on-surface truncate mt-1">我推的孩子 第二季</h3>
+<p class="text-xs font-body text-on-surface-variant truncate">Oshi no Ko Season 2 · 【推しの子】</p>
+<!-- Broadcast Meta -->
+<div class="flex items-center gap-1.5 text-[11px] font-label text-outline mt-1.5 flex-wrap">
+<span class="text-on-surface-variant">Doga Kobo</span>
+<span>·</span>
+<span>24:30 JST</span>
+<span>·</span>
+<span>Idol / Drama / Mystery</span>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center gap-2 mt-2">
+<button class="flex items-center justify-center gap-1.5 h-8 px-3 rounded-xl bg-surface-container-high text-on-surface text-xs font-label font-semibold flex-1 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[16px]">cast</span>
+<span>Cast 投屏</span>
+</button>
+<button class="flex items-center justify-center gap-1 h-8 px-3 rounded-xl bg-secondary-container text-on-secondary-container text-xs font-label font-medium active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[16px]">notifications_active</span>
+<span>Remind 提醒</span>
+</button>
+</div>
+</div>
+</div>
+<!-- CARD 4: Jujutsu Kaisen (AIRED 02:00) -->
+<div class="w-full p-3 rounded-2xl bg-surface-container-low flex gap-3 shadow-md relative overflow-hidden">
+<!-- Poster -->
+<div class="relative w-24 h-36 shrink-0 rounded-xl overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Anime artwork poster for Jujutsu Kaisen Shibuya Incident showing dark modern city Tokyo streets at night under heavy rain, cursed energy electric blue glow illuminating ruined subways, dark action grit anime aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYtl1wN2kwoL5tp1F4_rOw-W2UAr5ZdZqxiOeeWhDly8Hr4DW8t4dSlnn2RjuNgbdtB2mxPZgD_MEbo6EptiBpZIVM8Ra3iqLI_1w9IPAOwoYBDxIm_IINUa2jKKLQ4UBSXfeC71KSXU_bMyM0hPXzGlqMTJYudzORadHACbns0T7EJLQcwYcyGxFUdp-_OhHPcYEZOaP27VmPmkvOZKL582CvvnHGeM0NL8nacxNqLXUlL5fQgBr59XCjx2AcJQk"/>
+<div class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded-md bg-surface-container-lowest/80 backdrop-blur-md text-[10px] font-label font-bold text-tertiary flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[10px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span>8.9</span>
+</div>
+<div class="absolute bottom-1.5 left-1.5 px-1 py-0.5 rounded bg-surface-container-lowest/85 backdrop-blur-md text-[9px] font-label font-semibold text-primary">
+          4K UHD
+        </div>
+</div>
+<!-- Details & Actions -->
+<div class="flex flex-col justify-between min-w-0 flex-1 py-0.5">
+<div>
+<!-- Status Tag -->
+<div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant text-[11px] font-label font-medium">
+<span class="material-symbols-outlined text-[12px] text-primary">check_circle</span>
+<span>AIRED 02:00 · Ep 23</span>
+</div>
+<!-- Titles -->
+<h3 class="text-base font-headline font-bold text-on-surface truncate mt-1">咒術迴戰 澀谷事變</h3>
+<p class="text-xs font-body text-on-surface-variant truncate">Jujutsu Kaisen: Shibuya Incident · 呪術廻戦</p>
+<!-- Broadcast Meta -->
+<div class="flex items-center gap-1.5 text-[11px] font-label text-outline mt-1.5 flex-wrap">
+<span class="text-on-surface-variant">MBS/TBS</span>
+<span>·</span>
+<span class="text-primary font-medium">LAN Ready (12ms)</span>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center gap-2 mt-2">
+<button class="flex items-center justify-center gap-1.5 h-8 px-3 rounded-xl bg-primary text-on-primary text-xs font-label font-bold shadow-sm flex-1 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+<span>Play 播放</span>
+</button>
+<button class="flex items-center justify-center gap-1 h-8 px-3 rounded-xl bg-surface-container-high text-on-surface text-xs font-label font-medium active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[16px]">cast</span>
+<span>投屏</span>
+</button>
+</div>
+</div>
+</div>
+<!-- CARD 5: Delicious in Dungeon (Tomorrow) -->
+<div class="w-full p-3 rounded-2xl bg-surface-container-low flex gap-3 shadow-md relative overflow-hidden">
+<!-- Poster -->
+<div class="relative w-24 h-36 shrink-0 rounded-xl overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Anime artwork poster for Delicious in Dungeon showing adventurers Marcille and Laios cooking a giant bubbling fantasy monster stew in a stone dungeon, warm camp firelight, humorous and vibrant fantasy culinary scene." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVUo-ABNrI8F3S6BudMGiFFumtUSDZStGKxl48SaKVru7QCTlyN7z8cmV6K_slIzzkbWt_DC-2gLVDlHD023UzaKKfD5eSOhWF7ZEKwskLA_cIV2UAVDKZS-ZI6jdqzXGKnCo8Vs0NGti3-lifetLQDpr9X-Jw5nEFEYedDmXIfHoqDVQgRRQWseoZEb4JdlZF8n5jrqZIzYsjLTFrRNial3srR3dC3T29706AZHLAINDlSTyUbzAIyIjyqRCE9Pc"/>
+<div class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded-md bg-surface-container-lowest/80 backdrop-blur-md text-[10px] font-label font-bold text-tertiary flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[10px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span>8.5</span>
+</div>
+<div class="absolute bottom-1.5 left-1.5 px-1 py-0.5 rounded bg-surface-container-lowest/85 backdrop-blur-md text-[9px] font-label font-semibold text-outline">
+          1080p
+        </div>
+</div>
+<!-- Details & Actions -->
+<div class="flex flex-col justify-between min-w-0 flex-1 py-0.5">
+<div>
+<!-- Countdown Tag -->
+<div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-container/50 text-secondary text-[11px] font-label font-semibold">
+<span class="material-symbols-outlined text-[12px]">update</span>
+<span>⏱ Tomorrow 00:30 · Ep 18</span>
+</div>
+<!-- Titles -->
+<h3 class="text-base font-headline font-bold text-on-surface truncate mt-1">迷宮飯</h3>
+<p class="text-xs font-body text-on-surface-variant truncate">Delicious in Dungeon · ダンジョン飯</p>
+<!-- Broadcast Meta -->
+<div class="flex items-center gap-1.5 text-[11px] font-label text-outline mt-1.5 flex-wrap">
+<span class="text-on-surface-variant">Studio Trigger</span>
+<span>·</span>
+<span>Cooking / Fantasy</span>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center gap-2 mt-2">
+<button class="flex items-center justify-center gap-1 h-8 px-3 rounded-xl bg-surface-container-high text-on-surface text-xs font-label font-medium flex-1 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[16px]">bookmark_add</span>
+<span>預約快取</span>
+</button>
+<button class="flex items-center justify-center gap-1 h-8 px-3 rounded-xl bg-surface-container text-on-surface-variant text-xs font-label font-medium active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[16px]">notifications</span>
+<span>提醒</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Peer Sync & Logs Footer -->
+<div class="px-4 py-4 mt-2 mb-2 flex items-center justify-between text-xs text-outline">
+<div class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="font-label">HCT Cache Peer: 12ms · Tokyo NRT</span>
+</div>
+<a class="font-label font-semibold text-secondary hover:text-primary transition-colors flex items-center gap-0.5" href="#">
+<span>EPG Sync Logs</span>
+<span class="material-symbols-outlined text-[13px]">chevron_right</span>
+</a>
+</div>
+</div>
+<script>
+  function toggleIME() {
+    const btn = document.getElementById('imeToggleBtn');
+    if (!btn) return;
+    const isCJK = btn.dataset.mode === 'en';
+    if (isCJK) {
+      btn.dataset.mode = 'cjk';
+      btn.innerHTML = '<span class="text-tertiary">文</span><span class="text-outline">/</span><span>A</span>';
+    } else {
+      btn.dataset.mode = 'en';
+      btn.innerHTML = '<span>文</span><span class="text-outline">/</span><span class="text-primary font-bold">A</span>';
+    }
+  }
+
+  // Ensure schedule navigation tab is highlighted in app shell
+  (function setActiveScheduleTab() {
+    const navLinks = document.querySelectorAll('nav a[data-path]');
+    navLinks.forEach(link => {
+      if (link.getAttribute('data-path') === 'schedule') {
+        link.classList.remove('text-on-surface-variant');
+        link.classList.add('text-primary');
+        const icon = link.querySelector('.material-symbols-outlined');
+        if (icon) {
+          icon.style.fontVariationSettings = "'FILL' 1";
+        }
+      }
+    });
+  })();
+</script></main><nav class="fixed bottom-0 inset-x-0 z-50 pb-safe bg-surface/85 backdrop-blur-xl shadow-[0_-1px_12px_rgba(0,0,0,0.2)]" data-active-classes="text-primary-container font-semibold"><div class="flex justify-around items-center h-16 px-2"><a class="flex flex-col items-center justify-center gap-1 min-w-[56px] h-12 text-on-surface-variant hover:text-on-surface transition-colors" data-path="explore" href="#"><span class="material-symbols-outlined text-[22px]">explore</span><span class="text-[11px] font-label font-medium tracking-tight">Explore</span></a><a class="flex flex-col items-center justify-center gap-1 min-w-[56px] h-12 text-on-surface-variant hover:text-on-surface transition-colors" data-path="schedule" href="#"><span class="material-symbols-outlined text-[22px]">calendar_today</span><span class="text-[11px] font-label font-medium tracking-tight">Schedule</span></a><a class="flex flex-col items-center justify-center gap-1 min-w-[56px] h-12 text-on-surface-variant hover:text-on-surface transition-colors" data-path="library" href="#"><span class="material-symbols-outlined text-[22px]">video_library</span><span class="text-[11px] font-label font-medium tracking-tight">Library</span></a><a class="flex flex-col items-center justify-center gap-1 min-w-[56px] h-12 text-on-surface-variant hover:text-on-surface transition-colors" data-path="remote" href="#"><span class="material-symbols-outlined text-[22px]">settings_remote</span><span class="text-[11px] font-label font-medium tracking-tight">Remote</span></a><a class="flex flex-col items-center justify-center gap-1 min-w-[56px] h-12 text-on-surface-variant hover:text-on-surface transition-colors" data-path="more" href="#"><span class="material-symbols-outlined text-[22px]">more_horiz</span><span class="text-[11px] font-label font-medium tracking-tight">More</span></a></div></nav></body></html>

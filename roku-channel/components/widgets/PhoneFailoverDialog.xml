@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="PhoneFailoverDialog" extends="Group">
+    <interface>
+        <field id="title" type="string" value="Episode Downloaded on Phone" onChange="onPropsChanged" />
+        <field id="subtitle" type="string" value="HCT TV CINEMA OS · LAN REPOSITORY RESOLUTION" onChange="onPropsChanged" />
+        <field id="message" type="string" value="This episode is cached on your Phone, but the Phone Companion app is currently closed on LAN. Open the Phone app on Wi-Fi to stream locally or upscale via PC Anime4K, or switch to an online stream immediately." onChange="onPropsChanged" />
+        <field id="buttons" type="array" value='["Retry Phone", "Stream Online", "Cancel"]' onChange="onButtonsChanged" />
+        <field id="animeTitle" type="string" value="" onChange="onPropsChanged" />
+        <field id="episodeLabel" type="string" value="" onChange="onPropsChanged" />
+        <field id="episodeTitle" type="string" value="" onChange="onPropsChanged" />
+        <field id="metaText" type="string" value="" onChange="onPropsChanged" />
+        <field id="thumbnailUrl" type="string" value="" onChange="onPropsChanged" />
+        <field id="durationText" type="string" value="" onChange="onPropsChanged" />
+        <field id="cacheStatusText" type="string" value="" onChange="onPropsChanged" />
+        <field id="offlineStatusText" type="string" value="Phone App Offline" onChange="onPropsChanged" />
+        <field id="selectedIndex" type="integer" value="-1" alwaysNotify="true" />
+        <field id="dismissed" type="boolean" value="false" alwaysNotify="true" />
+        <function name="FocusContent" />
+    </interface>
+    <children>
+        <Rectangle width="1920" height="1080" color="0x05070CD9" />
+        <Group id="cardGroup" translation="[470, 290]">
+            <Poster width="980" height="500" uri="pkg:/images/ui/panel_dark.9.png" />
+            <Rectangle translation="[48, 0]" width="884" height="2" color="0x6C8CFF80" />
+
+            <!-- Header -->
+            <Poster translation="[32, 26]" width="48" height="48" uri="pkg:/images/ui/section_bg.9.png">
+                <Poster translation="[10, 10]" width="28" height="28" uri="pkg:/images/icons/phonelink_off.png" blendColor="0x6C8CFFFF" />
+            </Poster>
+            <Label id="titleLbl" translation="[94, 24]" width="620" height="30" vertAlign="center" color="0xFFFFFFFF" text="Episode Downloaded on Phone">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="22" />
+            </Label>
+            <Label id="subtitleLbl" translation="[94, 54]" width="620" height="20" vertAlign="center" color="0x94A3B8FF" text="HCT TV CINEMA OS · LAN REPOSITORY RESOLUTION">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+            </Label>
+            <Poster translation="[744, 33]" width="204" height="34" uri="pkg:/images/ui/pill_glass.9.png">
+                <Label width="204" height="34" horizAlign="center" vertAlign="center" color="0x6C8CFFFF" text="3-DEVICE FAILOVER">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                </Label>
+            </Poster>
+            <Rectangle translation="[32, 90]" width="916" height="1" color="0x1B2232FF" />
+
+            <!-- Episode & Source Summary Sub-Card -->
+            <Group translation="[32, 108]">
+                <Poster width="916" height="124" uri="pkg:/images/ui/section_bg.9.png" />
+                <Poster id="thumbBg" translation="[18, 18]" width="156" height="88" uri="pkg:/images/ui/card_idle.9.png" />
+                <Poster id="thumbImg" translation="[18, 18]" width="156" height="88" loadWidth="156" loadHeight="88" loadDisplayMode="scaleToZoom" uri="pkg:/images/poster_placeholder.png" failedBitmapUri="pkg:/images/poster_placeholder.png" loadingBitmapUri="pkg:/images/poster_placeholder.png" />
+                <Rectangle id="durBg" translation="[118, 82]" width="50" height="20" color="0x090B10CC" visible="false">
+                    <Label id="durLbl" width="50" height="20" horizAlign="center" vertAlign="center" color="0xE2E8F0FF" text="">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="11" />
+                    </Label>
+                </Rectangle>
+
+                <Poster id="epBadgeBg" translation="[190, 20]" width="118" height="24" uri="pkg:/images/ui/keycap_ok.9.png">
+                    <Label id="epBadgeLbl" width="118" height="24" horizAlign="center" vertAlign="center" color="0x090B10FF" text="EPISODE">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                    </Label>
+                </Poster>
+                <Label id="metaLbl" translation="[318, 20]" width="310" height="24" vertAlign="center" color="0x94A3B8FF" text="">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                </Label>
+                <Label id="animeTitleLbl" translation="[190, 50]" width="440" height="28" vertAlign="center" color="0xFFFFFFFF" text="">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="18" />
+                </Label>
+                <Label id="epTitleLbl" translation="[190, 80]" width="440" height="22" vertAlign="center" color="0xCBD5E1FF" text="">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                </Label>
+
+                <Poster id="cachePillBg" translation="[642, 22]" width="256" height="32" uri="pkg:/images/ui/pill_glass.9.png">
+                    <Poster translation="[12, 8]" width="16" height="16" uri="pkg:/images/icons/download_done.png" blendColor="0x34D399FF" />
+                    <Label id="cacheLbl" translation="[34, 0]" width="210" height="32" vertAlign="center" color="0xE2E8F0FF" text="Cached on Phone">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                    </Label>
+                </Poster>
+                <Poster id="offlinePillBg" translation="[642, 66]" width="256" height="32" uri="pkg:/images/ui/pill_glass.9.png">
+                    <Poster translation="[14, 11]" width="10" height="10" uri="pkg:/images/icons/dot_16.png" blendColor="0xFB7185FF" />
+                    <Label id="offlineLbl" translation="[34, 0]" width="210" height="32" vertAlign="center" color="0xFDA4AFFF" text="Phone App Offline">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                    </Label>
+                </Poster>
+            </Group>
+
+            <!-- Explanation Body -->
+            <Label id="msgLbl" translation="[32, 254]" width="916" height="76" wrap="true" maxLines="3" color="0xE2E8F0FF" text="">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="16" />
+            </Label>
+
+            <!-- Action Pill Row (h=56 >= 36px) -->
+            <Group id="btnRow" translation="[32, 368]">
+                <Group id="btn0" visible="false">
+                    <Poster id="btn0Bg" width="292" height="56" uri="pkg:/images/ui/pill_accent_focus.9.png" />
+                    <Poster id="btn0Icon" translation="[24, 17]" width="22" height="22" uri="pkg:/images/icons/refresh.png" blendColor="0x090B10FF" />
+                    <Label id="btn0Lbl" translation="[54, 0]" width="222" height="56" horizAlign="center" vertAlign="center" color="0x090B10FF" text="Retry Phone">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="16" />
+                    </Label>
+                </Group>
+                <Group id="btn1" visible="false">
+                    <Poster id="btn1Bg" width="292" height="56" uri="pkg:/images/ui/pill_surface.9.png" />
+                    <Poster id="btn1Icon" translation="[24, 17]" width="22" height="22" uri="pkg:/images/icons/cloud_queue.png" blendColor="0x6C8CFFFF" />
+                    <Label id="btn1Lbl" translation="[54, 0]" width="222" height="56" horizAlign="center" vertAlign="center" color="0xF1F5F9FF" text="Stream Online">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="16" />
+                    </Label>
+                </Group>
+                <Group id="btn2" visible="false">
+                    <Poster id="btn2Bg" width="292" height="56" uri="pkg:/images/ui/pill_surface.9.png" />
+                    <Poster id="btn2Icon" translation="[24, 17]" width="22" height="22" uri="pkg:/images/icons/close.png" blendColor="0x94A3B8FF" />
+                    <Label id="btn2Lbl" translation="[54, 0]" width="222" height="56" horizAlign="center" vertAlign="center" color="0xCBD5E1FF" text="Cancel">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="16" />
+                    </Label>
+                </Group>
+            </Group>
+        </Group>
+    </children>
+    <script type="text/brightscript" uri="pkg:/components/widgets/PhoneFailoverDialog.brs" />
+</component>

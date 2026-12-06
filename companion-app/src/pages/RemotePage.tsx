@@ -73,7 +73,7 @@ export function RemotePage({ dict, lanInfo, onToast }: Props) {
         </button>
       </div>
 
-      <div className="space-y-6 p-4 pb-24 md:p-6">
+      <div className="space-y-6 p-4 pb-8 md:p-6">
 
       {devices.length > 0 && (
         <div className="grid gap-3 md:grid-cols-2">

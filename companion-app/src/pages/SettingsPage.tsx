@@ -47,7 +47,7 @@ export function SettingsPage({
         <h1 className="text-2xl font-bold tracking-tight text-[var(--m3-text)]">{dict.navSettings}</h1>
       </div>
 
-      <div className="max-w-3xl space-y-6 p-4 pb-24 md:p-6">
+      <div className="max-w-3xl space-y-6 p-4 pb-8 md:p-6">
 
       {/* Kazumi Appearance Card */}
       <div className="space-y-4 rounded-3xl border border-[var(--m3-border)] bg-[var(--m3-card)] p-5 text-sm">
@@ -186,14 +186,85 @@ export function SettingsPage({
             <option value="sharpen">{dict.srSharpenDesc}</option>
           </select>
 
+          <label className="block space-y-1.5">
+            <span className="text-xs font-medium text-[var(--m3-muted)]">
+              Super-Resolution Target Resolution (Roku auto-caps at 1080p)
+            </span>
+            <select
+              value={cfg.srTargetHeight || 1080}
+              onChange={(e) =>
+                setCfg({
+                  ...cfg,
+                  srTargetHeight: Number(e.target.value) as AppConfig["srTargetHeight"],
+                })
+              }
+              className="h-10 w-full rounded-2xl border border-[var(--m3-border)] bg-[var(--m3-surface)] px-3 text-[var(--m3-text)]"
+            >
+              <option value={720}>720p HD (Fastest)</option>
+              <option value={1080}>1080p FHD (Recommended / Roku Max)</option>
+              <option value={1440}>1440p 2K QHD (PC / Phone)</option>
+              <option value={2160}>2160p 4K UHD (High-End PC / Phone)</option>
+            </select>
+          </label>
+
           {lanInfo && (
-            <div className="space-y-1 rounded-2xl bg-[var(--m3-surface)] p-3.5 text-xs text-[var(--m3-muted)]">
+            <div className="space-y-1.5 rounded-2xl bg-[var(--m3-surface)] p-3.5 text-xs text-[var(--m3-muted)]">
               <div>LAN Server: <span className="font-semibold text-[var(--m3-text)]">{lanInfo.lanBaseUrl}</span></div>
               <div>
                 FFmpeg: <span className="font-semibold text-emerald-400">{lanInfo.srCapabilities.ffmpegAvailable ? "Ready" : "Missing"}</span> ·{" "}
                 libplacebo Vulkan: <span className="font-semibold text-[var(--m3-text)]">{lanInfo.srCapabilities.libplaceboAvailable ? "Yes" : "Fallback"}</span> ·{" "}
                 Encoder: <span className="font-semibold text-[var(--m3-accent)]">{lanInfo.srCapabilities.gpuEncoder}</span>
               </div>
+              <div>
+                Compute Runtime:{" "}
+                <span className="font-semibold text-[var(--m3-text)]">
+                  HIP/ROCm {lanInfo.srCapabilities.hipAvailable ?? lanInfo.srCapabilities.rocmAvailable ? "Ready" : "Off"}
+                </span>{" "}
+                ({lanInfo.srCapabilities.amfSrAvailable ? "sr_amf Ready" : "libplacebo/AMF"}) ·{" "}
+                <span className="font-semibold text-[var(--m3-text)]">
+                  CUDA {lanInfo.srCapabilities.cudaAvailable ? "Ready" : "Off"}
+                </span>{" "}
+                ({lanInfo.srCapabilities.cudaFiltersAvailable ? "scale_cuda Ready" : "NVENC/Vulkan"})
+              </div>
+              {lanInfo.srCapabilities.selectedGpu && (
+                <div>
+                  Auto-selected GPU (Max VRAM):{" "}
+                  <span className="font-semibold text-[var(--m3-text)]">
+                    {lanInfo.srCapabilities.selectedGpu.name}
+                  </span>{" "}
+                  (
+                  {lanInfo.srCapabilities.selectedGpu.vramMb > 0
+                    ? `${(lanInfo.srCapabilities.selectedGpu.vramMb / 1024).toFixed(1)} GB · `
+                    : ""}
+                  {lanInfo.srCapabilities.selectedGpu.arch
+                    ? `${lanInfo.srCapabilities.selectedGpu.arch} · `
+                    : ""}
+                  {lanInfo.srCapabilities.selectedGpu.runtimeVersion
+                    ? `${lanInfo.srCapabilities.selectedGpu.computeApi?.toUpperCase() || "Runtime"} ${lanInfo.srCapabilities.selectedGpu.runtimeVersion} · `
+                    : ""}
+                  <span className="font-semibold text-[var(--m3-accent)]">
+                    {lanInfo.srCapabilities.selectedGpu.backend.toUpperCase()}
+                  </span>
+                  {lanInfo.srCapabilities.selectedGpu.computeSupported === false ? " · Fallback Only" : ""}
+                  {lanInfo.srCapabilities.selectedGpu.hsaOverrideGfxVersion
+                    ? ` · HSA_OVERRIDE=${lanInfo.srCapabilities.selectedGpu.hsaOverrideGfxVersion}`
+                    : ""}
+                  )
+                </div>
+              )}
+              {(lanInfo.srCapabilities.detectedGpus?.length ?? 0) > 1 && (
+                <div className="text-[11px] opacity-80">
+                  Detected GPUs:{" "}
+                  {lanInfo.srCapabilities.detectedGpus!
+                    .map((g) => {
+                      const mem = g.vramMb > 0 ? `${(g.vramMb / 1024).toFixed(1)} GB` : "?";
+                      const archTag = g.arch ? `, ${g.arch}` : "";
+                      const rtTag = g.runtimeVersion ? ` v${g.runtimeVersion}` : "";
+                      return `${g.name} (${mem}${archTag}, ${g.backend.toUpperCase()}${rtTag})`;
+                    })
+                    .join(" · ")}
+                </div>
+              )}
             </div>
           )}
         </div>

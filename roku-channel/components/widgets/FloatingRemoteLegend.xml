@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="FloatingRemoteLegend" extends="Group">
+    <interface>
+        <field id="fullBleed" type="boolean" value="false" onChange="onPropsChanged" />
+        <field id="backText" type="string" value="Return" onChange="onPropsChanged" />
+        <field id="okText" type="string" value="Select" onChange="onPropsChanged" />
+        <field id="lrText" type="string" value="Browse" onChange="onPropsChanged" />
+        <field id="udText" type="string" value="Rows" onChange="onPropsChanged" />
+        <field id="showUd" type="boolean" value="true" onChange="onPropsChanged" />
+    </interface>
+    <children>
+        <Poster id="pillBg" translation="[680, 1024]" width="620" height="42" uri="pkg:/images/ui/pill_glass.9.png">
+            <LayoutGroup id="innerRow" translation="[28, 21]" layoutDirection="horiz" vertAlignment="center" itemSpacings="[14]">
+                <LayoutGroup id="retGroup" layoutDirection="horiz" vertAlignment="center" itemSpacings="[8]">
+                    <Poster width="38" height="26" uri="pkg:/images/ui/keycap_return.9.png">
+                        <Poster translation="[11, 5]" width="16" height="16" uri="pkg:/images/icons/arrow_back.png" blendColor="0xE2E8F0FF" />
+                    </Poster>
+                    <Label id="backLbl" height="26" vertAlign="center" color="0xE2E8F0FF" text="Return">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="15" />
+                    </Label>
+                </LayoutGroup>
+
+                <Label id="div1" height="26" vertAlign="center" color="0x475569FF" text="|">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="14" />
+                </Label>
+
+                <LayoutGroup id="okGroup" layoutDirection="horiz" vertAlignment="center" itemSpacings="[8]">
+                    <Poster width="36" height="24" uri="pkg:/images/ui/keycap_ok.9.png">
+                        <Label width="36" height="24" horizAlign="center" vertAlign="center" color="0x090B10FF" text="OK">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                        </Label>
+                    </Poster>
+                    <Label id="okLbl" height="26" vertAlign="center" color="0xF1F5F9FF" text="Select">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="15" />
+                    </Label>
+                </LayoutGroup>
+
+                <Label id="div2" height="26" vertAlign="center" color="0x475569FF" text="|">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="14" />
+                </Label>
+
+                <LayoutGroup id="lrGroup" layoutDirection="horiz" vertAlignment="center" itemSpacings="[8]">
+                    <Label height="26" vertAlign="center" color="0xE2E8F0FF" text="◀ ▶">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="14" />
+                    </Label>
+                    <Label id="lrLbl" height="26" vertAlign="center" color="0xE2E8F0FF" text="Browse">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="15" />
+                    </Label>
+                </LayoutGroup>
+
+                <Label id="udDiv" height="26" vertAlign="center" color="0x475569FF" text="|">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="14" />
+                </Label>
+
+                <LayoutGroup id="udGroup" layoutDirection="horiz" vertAlignment="center" itemSpacings="[8]">
+                    <Label height="26" vertAlign="center" color="0xE2E8F0FF" text="▲ / ▼">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="14" />
+                    </Label>
+                    <Label id="udLbl" height="26" vertAlign="center" color="0xE2E8F0FF" text="Rows">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="15" />
+                    </Label>
+                </LayoutGroup>
+            </LayoutGroup>
+        </Poster>
+    </children>
+    <script type="text/brightscript" uri="pkg:/components/widgets/FloatingRemoteLegend.brs" />
+</component>

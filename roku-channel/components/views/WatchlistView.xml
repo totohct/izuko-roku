@@ -1,18 +1,108 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <component name="WatchlistView" extends="Group">
     <interface>
+        <!-- Preserved MainScene.brs contract -->
         <field id="lang" type="string" value="en" onChange="onDataChanged" />
         <field id="localList" type="array" onChange="onDataChanged" />
         <field id="bgmList" type="array" onChange="onDataChanged" />
         <field id="historyList" type="array" onChange="onDataChanged" />
         <field id="selectedItem" type="assocarray" alwaysNotify="true" />
+        <function name="FocusContent" />
+
+        <!-- Additive M3B / M4 fields & signals -->
+        <field id="planList" type="array" onChange="onDataChanged" />
+        <field id="completedList" type="array" onChange="onDataChanged" />
+        <field id="directResume" type="boolean" value="false" />
+        <field id="railOffset" type="integer" value="252" onChange="onLayoutPropsChanged" />
+        <field id="showLegend" type="boolean" value="true" onChange="onLayoutPropsChanged" />
+        <field id="resumeItem" type="assocarray" alwaysNotify="true" />
+        <field id="clearHistoryRequested" type="boolean" value="false" alwaysNotify="true" />
+        <field id="tabChanged" type="integer" value="0" alwaysNotify="true" />
     </interface>
     <children>
-        <Label id="headerLbl" translation="[40, 34]" width="800" height="48" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" text="Watchlist" />
-        <RowList id="tabs" translation="[40, 100]" width="1200" height="58" numRows="1" itemSize="[1200, 56]" rowItemSize="[[280, 48]]" rowItemSpacing="[[20, 0]]" />
-        <MarkupGrid id="grid" translation="[40, 178]" itemComponentName="PosterCard" numColumns="6" numRows="2" itemSize="[230, 360]" itemSpacing="[24, 28]" />
+        <!-- 1. Header & 4 Segmented Filter Tabs (x=40..1600, y=20..74) -->
+        <Poster translation="[40, 32]" width="12" height="28" uri="pkg:/images/icons/bar_pill_12x28.png" blendColor="0x6C8CFFFF" />
+        <Label id="headerLbl" translation="[64, 24]" width="410" height="44" vertAlign="center" color="0xFFFFFFFF" text="My Watchlist &amp; History · 收藏與紀錄">
+            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="24" />
+        </Label>
+        <Poster translation="[484, 30]" width="260" height="32" uri="pkg:/images/ui/pill_glass.9.png">
+            <Poster translation="[14, 11]" width="10" height="10" uri="pkg:/images/icons/dot_16.png" blendColor="0x34D399FF" />
+            <Label id="countLbl" translation="[30, 0]" width="218" height="32" vertAlign="center" color="0xCBD5E1FF" text="0 TITLES · SYNCED">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+            </Label>
+        </Poster>
+
+        <RowList id="tabs" translation="[764, 24]" itemComponentName="TabPill" numRows="1" itemSize="[836, 46]" rowItemSize="[[200, 42]]" rowItemSpacing="[[12, 0]]" drawFocusFeedback="false" />
+
+        <!-- 2. Row 1: Continue Watching (y=94..376) -->
+        <Poster translation="[40, 98]" width="12" height="24" uri="pkg:/images/icons/bar_pill_12x28.png" blendColor="0x6C8CFFFF" />
+        <Label id="row1Lbl" translation="[62, 94]" width="336" height="34" vertAlign="center" color="0xFFFFFFFF" text="Continue Watching · 繼續觀看">
+            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="22" />
+        </Label>
+        <Poster translation="[410, 95]" width="116" height="32" uri="pkg:/images/ui/pill_glass.9.png">
+            <Label width="116" height="32" horizAlign="center" vertAlign="center" color="0xCBD5E1FF" text="ROW 1 OF 2">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+            </Label>
+        </Poster>
+        <Group id="clearBtn" translation="[1404, 93]" scaleRotateCenter="[98, 18]">
+            <Poster id="clearBtnBg" width="196" height="36" uri="pkg:/images/ui/pill_surface.9.png" />
+            <Label id="clearBtnLbl" width="196" height="36" horizAlign="center" vertAlign="center" color="0xCBD5E1FF" text="Clear History →">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="14" />
+            </Label>
+        </Group>
+
+        <RowList id="resumeRow" translation="[26, 134]" itemComponentName="ResumeCard" numRows="1" itemSize="[1588, 248]" rowItemSize="[[375, 220]]" rowItemSpacing="[[20, 0]]" focusXOffset="[14]" drawFocusFeedback="false" />
+
+        <Group id="resumeEmptyCard" translation="[40, 140]" visible="false">
+            <Poster width="1560" height="216" uri="pkg:/images/ui/section_bg.9.png" />
+            <Poster translation="[752, 46]" width="56" height="56" uri="pkg:/images/icons/circle_56.png" blendColor="0x1E2536FF" />
+            <Poster translation="[766, 60]" width="28" height="28" uri="pkg:/images/icons/history.png" blendColor="0x6C8CFFFF" />
+            <Label id="resumeEmptyLbl" translation="[180, 122]" width="1200" height="36" horizAlign="center" vertAlign="center" color="0x94A3B8FF" text="No recent watch history · Start watching from Explore">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="19" />
+            </Label>
+        </Group>
+
+        <!-- 3. Row 2: Pinned Series Grid (y=396..996) -->
+        <Poster translation="[40, 400]" width="12" height="24" uri="pkg:/images/icons/bar_pill_12x28.png" blendColor="0x34D399FF" />
+        <Label id="row2Lbl" translation="[62, 396]" width="336" height="34" vertAlign="center" color="0xFFFFFFFF" text="Pinned Series · 我的追番清單">
+            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="22" />
+        </Label>
+        <Poster translation="[410, 397]" width="116" height="32" uri="pkg:/images/ui/pill_glass.9.png">
+            <Label width="116" height="32" horizAlign="center" vertAlign="center" color="0xCBD5E1FF" text="ROW 2 OF 2">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+            </Label>
+        </Poster>
+        <Group id="seasonBtn" translation="[1360, 395]" scaleRotateCenter="[120, 18]">
+            <Poster id="seasonBtnBg" width="240" height="36" uri="pkg:/images/ui/pill_surface.9.png" />
+            <Poster id="seasonBtnIcon" translation="[16, 9]" width="18" height="18" uri="pkg:/images/icons/swap_vert.png" blendColor="0x6C8CFFFF" />
+            <Label id="seasonBtnLbl" translation="[36, 0]" width="192" height="36" horizAlign="center" vertAlign="center" color="0xCBD5E1FF" text="Filter: All Seasons">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+            </Label>
+        </Group>
+
+        <MarkupGrid id="grid" translation="[40, 444]" itemComponentName="PosterCard" numColumns="5" numRows="1" itemSize="[296, 508]" itemSpacing="[20, 20]" drawFocusFeedback="false" vertFocusAnimationStyle="floatingFocus" clippingRect="[-18, -18, 1596, 588]" />
+
+        <Group id="pinnedEmptyCard" translation="[40, 452]" visible="false">
+            <Poster width="1560" height="440" uri="pkg:/images/ui/panel_dark.9.png" />
+            <Poster translation="[752, 134]" width="56" height="56" uri="pkg:/images/icons/circle_56.png" blendColor="0x151B28FF" />
+            <Poster translation="[766, 148]" width="28" height="28" uri="pkg:/images/icons/bookmark.png" blendColor="0x34D399FF" />
+            <Label id="pinnedEmptyLbl" translation="[180, 212]" width="1200" height="38" horizAlign="center" vertAlign="center" color="0x94A3B8FF" text="No anime in this bucket yet">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="21" />
+            </Label>
+        </Group>
+
+        <Group id="legendWrap" translation="[-252, 0]">
+            <FloatingRemoteLegend id="legend" fullBleed="false" backText="Return" okText="Select Anime" lrText="Browse" udText="Rows / Tabs" showUd="true" />
+        </Group>
+
+        <!-- ActionDialog host compensated for railOffset -->
+        <Group id="dlgHost" translation="[-252, 0]">
+            <ActionDialog id="clearDlg" visible="false" />
+        </Group>
     </children>
+    <script type="text/brightscript" uri="pkg:/source/FontUtils.brs" />
     <script type="text/brightscript" uri="pkg:/source/I18n.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Registry.brs" />
     <script type="text/brightscript" uri="pkg:/source/UrlUtils.brs" />
     <script type="text/brightscript" uri="pkg:/components/views/WatchlistView.brs" />
 </component>

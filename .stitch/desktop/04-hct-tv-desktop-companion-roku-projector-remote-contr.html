@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "primary": "#b6c4ff", "surface-bright": "#37393f", "surface-container-low": "#1a1b21", "tertiary-container": "#ce8200", "on-secondary-fixed-variant": "#3a456f", "tertiary-fixed": "#ffddb9", "on-surface-variant": "#c4c5d5", "inverse-surface": "#e2e2e9", "on-background": "#e2e2e9", "secondary-fixed": "#dce1ff", "on-tertiary-fixed": "#2b1700", "on-tertiary-container": "#412600", "on-primary-fixed": "#001550", "tertiary": "#ffb962", "on-primary-fixed-variant": "#0d3bad", "surface-container": "#1e1f25", "primary-container": "#6c8cff", "on-surface": "#e2e2e9", "background": "#111318", "on-tertiary-fixed-variant": "#663e00", "surface-container-highest": "#33353a", "surface-dim": "#111318", "outline-variant": "#444653", "error-container": "#93000a", "on-primary": "#002780", "on-primary-container": "#002376", "on-error-container": "#ffdad6", "secondary": "#b9c4f7", "secondary-fixed-dim": "#b9c4f7", "on-secondary": "#232e57", "inverse-primary": "#3255c6", "secondary-container": "#3c4771", "error": "#ffb4ab", "inverse-on-surface": "#2e3036", "outline": "#8e909f", "surface-container-lowest": "#0c0e13", "on-tertiary": "#472a00", "surface-container-high": "#282a2f", "surface-tint": "#b6c4ff", "on-secondary-container": "#abb6e8", "surface": "#111318", "tertiary-fixed-dim": "#ffb962", "on-error": "#690005", "surface-variant": "#33353a", "primary-fixed-dim": "#b6c4ff", "on-secondary-fixed": "#0c1841", "primary-fixed": "#dce1ff" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": {}, "fontFamily": { "headline": [ "Public Sans" ], "display": [ "Public Sans" ], "body": [ "Public Sans" ], "label": [ "Public Sans" ] }, "fontSize": {} } } }</script></head><body class="bg-surface font-body text-on-surface select-none antialiased"><div class="fixed top-0 left-0 right-0 h-8 bg-surface-container-lowest z-[60] flex items-center justify-between px-3 select-none" style="-webkit-app-region: drag;"><div class="flex items-center gap-2" style="-webkit-app-region: no-drag;"><div class="flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-container text-[11px] font-mono tracking-wider text-primary"><span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span><span>TAURI CORE</span></div><span class="text-xs font-medium text-on-surface-variant">HCT TV Companion · v2.4.0 Engine</span></div><div class="flex items-center gap-1" style="-webkit-app-region: no-drag;"><button aria-label="Minimize" class="w-7 h-5 flex items-center justify-center rounded hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[14px]">remove</span></button><button aria-label="Maximize" class="w-7 h-5 flex items-center justify-center rounded hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[12px]">check_box_outline_blank</span></button><button aria-label="Close" class="w-7 h-5 flex items-center justify-center rounded hover:bg-error-container text-on-surface-variant hover:text-on-error-container transition-colors"><span class="material-symbols-outlined text-[14px]">close</span></button></div></div><aside class="fixed left-0 top-8 bottom-0 w-72 bg-surface-container-low z-50 flex flex-col justify-between py-4 shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col gap-5"><div class="flex items-center justify-between px-5"><div class="flex items-center gap-3"><img alt="HCT TV Emblem" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrC6uJaaykIcVvmktDibr-MO4sw1pLmLoJSW4mF9_xa3yDLbOIeI62RB8mm1k1IEc3AZrt4Lnpx01iTyV26RlGUwBzG9z-ytf0LhDKtdZdiqoOUEyL-yrEovQF00KSv7SR-U9r1TFf8rMu9-JKf5v1ihK4DgxRA_t5no455BOz5yCQh2yaTfrfTz2pxgXvjjwRNhucDybkTaEBan91i0Tz9OOcTN3nUJpXMvWwo0YERS"/><div class="flex flex-col"><span class="text-sm font-headline font-bold tracking-tight text-on-surface leading-tight">HCT TV</span><span class="text-[10px] tracking-widest font-semibold text-primary uppercase">Desktop Companion</span></div></div><button aria-label="Collapse Navigation" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[18px]">menu_open</span></button></div><nav class="flex flex-col gap-1 px-3" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-xl shadow-sm"><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="popular" href="#"><span class="material-symbols-outlined text-[20px]">local_fire_department</span><span>Popular</span></a><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="schedule" href="#"><span class="material-symbols-outlined text-[20px]">calendar_month</span><span>Schedule</span></a><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="search" href="#"><span class="material-symbols-outlined text-[20px]">travel_explore</span><span>Search</span></a><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="watchlist" href="#"><span class="material-symbols-outlined text-[20px]">bookmark_border</span><span>Watchlist</span></a><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="history" href="#"><span class="material-symbols-outlined text-[20px]">history</span><span>History</span></a><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="downloads" href="#"><span class="material-symbols-outlined text-[20px]">download_for_offline</span><span>Downloads</span></a><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="tv-remote" href="#"><span class="material-symbols-outlined text-[20px]">settings_remote</span><span>TV Remote</span></a><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="sources" href="#"><span class="material-symbols-outlined text-[20px]">dns</span><span>Sources</span></a><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="settings" href="#"><span class="material-symbols-outlined text-[20px]">tune</span><span>Settings</span></a></nav></div><div class="px-3 flex flex-col gap-2"><div class="p-3 rounded-xl bg-surface-container flex flex-col gap-1.5 shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex items-center justify-between text-xs"><span class="font-medium text-on-surface flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>GPU SR Engine</span><span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-surface-container-high text-primary">READY</span></div><p class="text-[11px] text-on-surface-variant leading-tight">RX 9070 XT HIP + RTX 4060 CUDA Active</p></div><div class="p-3 rounded-xl bg-surface-container flex flex-col gap-1.5 shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex items-center justify-between text-xs"><span class="font-medium text-on-surface flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-tertiary"></span>Projector Link</span><span class="text-[10px] font-mono text-on-surface-variant">60 FPS</span></div><p class="text-[11px] font-mono text-on-surface-variant leading-tight">192.168.4.24 · 4K HEVC</p></div></div></aside><div class="pl-72"><header class="fixed top-8 left-72 right-0 h-16 bg-surface/80 backdrop-blur-xl z-40 px-8 flex items-center justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="relative w-96 flex items-center"><span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-[20px]">search</span><input class="w-full pl-10 pr-4 py-2 bg-surface-container-high rounded-full text-xs text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-container-highest transition-all" placeholder="搜尋動畫 / Search Bangumi &amp; Kazumi..." type="text"/></div><div class="flex items-center gap-4"><div class="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-high text-xs font-medium text-primary"><span class="material-symbols-outlined text-[16px]">auto_awesome</span><span>Anime4K HIP + CUDA Ready</span></div><div class="flex items-center p-1 rounded-full bg-surface-container-high text-xs font-medium"><button class="px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container text-[11px] font-bold">EN</button><button class="px-2.5 py-1 rounded-full text-on-surface-variant hover:text-on-surface text-[11px]">繁中</button></div><button aria-label="Toggle Theme" class="p-2 rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[18px]">dark_mode</span></button><div class="flex items-center gap-2 pl-2"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuADqJgKvvzjPpMusBl-7YmLch6A9mrJd7yzgG48eCNHOugPIijfgHHOwJISNe90C-PKHgakRjAVkXbsgfcGPyNxjwyDgAUGmd0KwqKuLEFRSsYPmz0ZriYnaar14Qkl22IQjGsulWMCeMUCNL5832AxY1A62jNGlzkwyezFhcmSA4E634pJ2knMDWNFgHczrlnRelW7M1vZOBPWso01-k14p4W12seJkL_eNpHSJEQSh8McjNVUizTcSr0M-ONMWA"/><div class="hidden md:flex flex-col text-left"><span class="text-xs font-semibold text-on-surface leading-none">Admin Core</span><span class="text-[10px] text-primary leading-tight font-mono">Tauri Host</span></div></div></div></header><main class="relative pt-24 bg-surface w-full px-8 pb-12"><div class="flex flex-col w-full text-on-surface select-none">
+<!-- Subheader / Status Control Bar -->
+<section class="flex flex-col xl:flex-row xl:items-center justify-between gap-4 p-5 rounded-2xl bg-surface-container-low shadow-sm mb-6">
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center gap-2">
+<span class="text-xs font-semibold text-primary uppercase tracking-wider flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">settings_remote</span>
+          Casting &amp; Hardware Engine
+        </span>
+<span class="text-on-surface-variant text-xs">/</span>
+<h1 class="text-base font-headline font-bold text-on-surface tracking-tight">TV Remote &amp; Cast Hub (投影與遙控中樞)</h1>
+</div>
+<div class="flex flex-wrap items-center gap-2 text-xs">
+<div class="flex items-center gap-2 px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-medium">Sharp Roku Cinema Projector TX-LJ222K</span>
+</div>
+<span class="text-outline text-xs">•</span>
+<span class="font-mono text-on-surface-variant bg-surface-container px-2 py-0.5 rounded text-[11px]">192.168.4.24:8060</span>
+<span class="text-outline text-xs">•</span>
+<span class="text-secondary flex items-center gap-1 font-mono text-[11px]">
+<span class="material-symbols-outlined text-[14px]">wifi</span> WiFi 6 (5GHz) · Latency 4ms
+        </span>
+</div>
+</div>
+<!-- Quick Device Controls -->
+<div class="flex flex-wrap items-center gap-2">
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-xs text-on-surface-variant hover:text-on-surface transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[16px]">sync</span>
+<span>Re-sync ECP</span>
+</button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-xs text-on-surface-variant hover:text-on-surface transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[16px]">settings_input_hdmi</span>
+<span>HDMI 2 / eARC</span>
+</button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-xs text-on-surface-variant hover:text-on-surface transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[16px]">power_input</span>
+<span>Display Off (Eco)</span>
+</button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-highest hover:bg-surface-bright text-xs text-primary transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[16px]">swap_horiz</span>
+<span>Switch Target</span>
+</button>
+</div>
+</section>
+<!-- 2-Column Responsive Bento Layout -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-6 w-full">
+<!-- Left Column: Stream & Cast Queue (~58%) -->
+<div class="xl:col-span-7 flex flex-col gap-6">
+<!-- Active Playback Card -->
+<div class="flex flex-col rounded-2xl bg-surface-container-low p-6 shadow-md relative overflow-hidden">
+<!-- Living gradient ambient backdrop -->
+<div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-primary/10 blur-3xl pointer-events-none"></div>
+<div class="flex items-center justify-between pb-4">
+<div class="flex items-center gap-3">
+<div class="w-2.5 h-2.5 rounded-full bg-primary shadow-[0_0_8px_rgba(182,196,255,0.8)]"></div>
+<div class="flex flex-col">
+<span class="text-xs font-semibold uppercase tracking-wider text-primary">Now Casting (雷射劇院投放中)</span>
+<span class="text-sm font-semibold text-on-surface">Sharp Optoma Roku Cinema 4K · Primary Screen</span>
+</div>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-mono text-[11px] font-semibold">
+<span class="material-symbols-outlined text-[14px]">cast_connected</span>
+<span>LIVE ECP FEED</span>
+</div>
+</div>
+<!-- Media Hero Card -->
+<div class="relative w-full rounded-xl overflow-hidden bg-surface-container-highest shadow-inner group mb-5">
+<div class="w-full h-56 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="An ethereal anime fantasy panorama depicting an elven mage with twin white silver ponytails walking along a dirt trail through an endless vibrant glowing blue flower field at dusk. In the background are ancient stone mossy cathedral ruins and jagged mountains beneath a deep starry night sky with a crescent moon, cinematic lighting in saturated indigo, cyan and gold hues." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAszq8D8pPIcHLbrj5D6L70stUnROuFTs4ppd-hnEa_nXVG7PKkQFGFvFp889GsAVBN9iIxGBwl63rzmJnQq9tnfs75ZMIJ2fRLKBMqOdzNYoSiLt_i5bmmDJhOptXkGh4N39pSVOWRge4e35Sqma8OQuqFGL_9hC5Ho7lHgcoVXgaFK_oIC7g3VnUFuvxQLo3foNJwXZ4c42JFgyry6cVZD7QlaGKsFMDXBJK6nDzXenaX_iwMJcsrWLdYm5i-Uw')">
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/40 to-transparent"></div>
+</div>
+<div class="absolute bottom-0 left-0 right-0 p-5 flex flex-col justify-end">
+<div class="flex items-center gap-2 mb-2">
+<span class="px-2 py-0.5 rounded bg-surface-container-highest/90 text-[10px] font-mono text-primary font-bold uppercase tracking-wider backdrop-blur-md">HEVC 4K HDR10</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-highest/90 text-[10px] font-mono text-tertiary font-bold tracking-wider backdrop-blur-md">38.4 Mbps</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-highest/90 text-[10px] font-mono text-on-surface-variant backdrop-blur-md">eARC FLAC 5.1ch</span>
+</div>
+<h2 class="text-xl font-headline font-bold text-on-surface drop-shadow-md">葬送的芙莉蓮 · S1 E28「旅程的起點與終點」</h2>
+<p class="text-xs text-on-surface-variant mt-0.5">Frieren: Beyond Journey's End · Episode 28 Final · Japanese Audio w/ TC Subs</p>
+</div>
+</div>
+<!-- Playback Scrubbing & Stream Specs -->
+<div class="flex flex-col gap-2">
+<!-- Timeline Bar -->
+<div class="relative w-full py-1 cursor-pointer group" id="timelineScrubber">
+<div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-primary rounded-full transition-all duration-150" style="width: 59.8%;"></div>
+</div>
+<div class="absolute top-0 bottom-0 left-[59.8%] -ml-1.5 flex items-center justify-center pointer-events-none">
+<span class="w-3.5 h-3.5 rounded-full bg-on-surface shadow-md"></span>
+</div>
+</div>
+<div class="flex items-center justify-between text-xs font-mono text-on-surface-variant">
+<div class="flex items-center gap-2">
+<span class="text-on-surface font-semibold text-xs">14:28</span>
+<span>/</span>
+<span>24:10</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-[10px] text-primary">Buffering 100% (NVMe)</span>
+</div>
+<span class="text-[11px] text-outline">-09:42 remaining</span>
+</div>
+</div>
+<!-- Interactive Cast Playback Controls -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-5 mt-4 border-t-0 bg-surface-container/60 p-4 rounded-xl">
+<div class="flex items-center gap-2">
+<button aria-label="Previous Episode" class="p-2 rounded-full hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[20px]">skip_previous</span>
+</button>
+<button aria-label="Rewind 10 Seconds" class="p-2 rounded-full hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">replay_10</span>
+</button>
+<button aria-label="Play/Pause Toggle" class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center hover:scale-105 active:scale-95 transition-all shadow-[0_0_16px_rgba(182,196,255,0.4)]">
+<span class="material-symbols-outlined text-[26px]" style="font-variation-settings: 'FILL' 1;">pause</span>
+</button>
+<button aria-label="Fast Forward 10 Seconds" class="p-2 rounded-full hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">forward_10</span>
+</button>
+<button aria-label="Next Episode" class="p-2 rounded-full hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[20px]">skip_next</span>
+</button>
+</div>
+<!-- Volume Controls -->
+<div class="flex items-center gap-2 w-full sm:w-56 bg-surface-container-low px-3 py-2 rounded-xl">
+<button aria-label="Mute Audio" class="text-on-surface-variant hover:text-on-surface">
+<span class="material-symbols-outlined text-[18px]">volume_up</span>
+</button>
+<input aria-label="Volume Slider" class="w-full accent-primary h-1.5 bg-surface-container-highest rounded-lg cursor-pointer" max="100" min="0" type="range" value="68"/>
+<span class="text-xs font-mono font-semibold text-primary w-8 text-right">68%</span>
+</div>
+<!-- Terminate Cast Session -->
+<button class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-surface-container-high hover:bg-error-container text-on-surface-variant hover:text-on-error-container text-xs font-medium transition-colors">
+<span class="material-symbols-outlined text-[16px]">stop_circle</span>
+<span class="hidden sm:inline">Stop Cast</span>
+</button>
+</div>
+</div>
+<!-- Up Next Cast Queue -->
+<div class="flex flex-col rounded-2xl bg-surface-container-low p-6 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">queue_music</span>
+<h3 class="text-sm font-headline font-bold text-on-surface">Up Next Cast Queue (即將播放佇列)</h3>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-primary font-mono text-[11px] font-semibold">3 items</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container hover:bg-surface-container-high text-xs text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[14px]">add</span>
+<span>Add Source</span>
+</button>
+<button class="px-2.5 py-1 rounded bg-surface-container hover:bg-surface-container-high text-xs text-on-surface-variant hover:text-on-surface transition-colors">
+              Clear All
+            </button>
+</div>
+</div>
+<!-- Queue Cards List -->
+<div class="flex flex-col gap-2.5">
+<!-- Item 1 -->
+<div class="flex items-center justify-between p-3.5 rounded-xl bg-surface-container hover:bg-surface-container-high transition-colors group">
+<div class="flex items-center gap-3 min-w-0">
+<span class="material-symbols-outlined text-outline cursor-grab active:cursor-grabbing text-[18px]">drag_indicator</span>
+<div class="w-12 h-12 rounded-lg bg-surface-container-highest overflow-hidden flex-shrink-0 relative">
+<div class="w-full h-full bg-cover bg-center" data-alt="Close up dramatic illustration of an imperial Chinese apothecary palace anime girl tasting medicinal herbs under warm lanterns, anime art style." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBW5Iue-c6q1o9sIvMqGEhp0nem0rx1Wf7QZltG4z0E668cSQpEg2v1S7A1RJcavHfs2xhI5-fIUWwij29hSh5GLObqAgmxYs3lIiAtyVHNMvX8NMAa4In-hGAIwUPJRkPzsL_WhdUTkZ88uaXimwNMKHNOIyni2Xo7C9bgjHUuO0aoEWgqsXk4w-k0cydKc8_evBeAufYxvy30cabfTNbchm7zLDrgxoaiMik8rr3dPzP4sVLydMA87viIoW83yw')"></div>
+<span class="absolute bottom-0.5 right-0.5 text-[9px] font-mono px-1 rounded bg-surface-container-lowest text-on-surface">4K</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-xs font-semibold text-on-surface truncate">藥師少女的獨語 第16話 · 4K HEVC 10b</span>
+<div class="flex items-center gap-2 text-[11px] text-on-surface-variant">
+<span class="font-mono">23:45</span>
+<span>•</span>
+<span class="text-primary font-mono">Ready to Stream</span>
+<span>•</span>
+<span>Opus 2.0ch</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2 flex-shrink-0">
+<button class="p-1.5 rounded-lg hover:bg-primary/20 text-on-surface-variant hover:text-primary transition-colors" title="Play Next">
+<span class="material-symbols-outlined text-[18px]">play_arrow</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-surface-bright text-on-surface-variant hover:text-error transition-colors" title="Remove">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center justify-between p-3.5 rounded-xl bg-surface-container hover:bg-surface-container-high transition-colors group">
+<div class="flex items-center gap-3 min-w-0">
+<span class="material-symbols-outlined text-outline cursor-grab active:cursor-grabbing text-[18px]">drag_indicator</span>
+<div class="w-12 h-12 rounded-lg bg-surface-container-highest overflow-hidden flex-shrink-0 relative">
+<div class="w-full h-full bg-cover bg-center" data-alt="Futuristic neon city high speed anime supernatural action duel with ghosts and alien aura, vibrant purple and blue contrast lights." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAwjKLqC7SfV_Ti0ezNEY9QYYlxlu8nrs0UcqcpPfFmdJ_3QYOKcELs-sG68NJIiIZp7MWlNq-0wlvWqLg9wBufmaWaHi8TL6RtKc7Hz8rULJ0LlKouz8OENgDklzkqRrauO7NKEzDwP96EzJNUrWC6aOc5d2_hVJy_mV4AFOOJ2B9eh9Iqg6hUi8zzwC1TMDj7KPM4KnIEi8Ufc6oSsQvD5sAhFbE-S5XDBt5NrXLPiRi61wzSoHD_hrRJV_ByZg')"></div>
+<span class="absolute bottom-0.5 right-0.5 text-[9px] font-mono px-1 rounded bg-surface-container-lowest text-tertiary">SR</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-xs font-semibold text-on-surface truncate">膽大黨 DAN DA DAN · Ep. 12 (完結篇) · 4K SR</span>
+<div class="flex items-center gap-2 text-[11px] text-on-surface-variant">
+<span class="font-mono">24:00</span>
+<span>•</span>
+<span class="text-tertiary font-mono">Pre-buffered on NVMe (100%)</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2 flex-shrink-0">
+<button class="p-1.5 rounded-lg hover:bg-primary/20 text-on-surface-variant hover:text-primary transition-colors" title="Play Next">
+<span class="material-symbols-outlined text-[18px]">play_arrow</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-surface-bright text-on-surface-variant hover:text-error transition-colors" title="Remove">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="flex items-center justify-between p-3.5 rounded-xl bg-surface-container hover:bg-surface-container-high transition-colors group">
+<div class="flex items-center gap-3 min-w-0">
+<span class="material-symbols-outlined text-outline cursor-grab active:cursor-grabbing text-[18px]">drag_indicator</span>
+<div class="w-12 h-12 rounded-lg bg-surface-container-highest overflow-hidden flex-shrink-0 relative">
+<div class="w-full h-full bg-cover bg-center" data-alt="Anime fantasy hero with silver hair standing in front of gothic castle courtyard at twilight, cinematic fantasy illustration." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD1sFEompWsD8UuhNBWfy6fgsBHGx06H_vlPaoLe0mlbBAKauc2Mvwvfm8DVHux5f7T8HTp3UXNU0zDq2rfDaB5mCpEcwgcB39CsRAt4UrRgojcu-2T46qqMhA8cBHzlZvvgr_sI0V4Yj5LSUSQxiwiwGZq6BCy8ILVLWyp_2_nfhi2tLO2U2aPZHSRQgtHGpUd2R8qCuHGd3H0__lsG1abtWTpR522i6HbZ6HR_mZBVsjyvL6BL8y83qpNzn-75A')"></div>
+<span class="absolute bottom-0.5 right-0.5 text-[9px] font-mono px-1 rounded bg-surface-container-lowest text-on-surface">1080P</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-xs font-semibold text-on-surface truncate">Re:從零開始的異世界生活 S3 · Ep. 16 · 1080p 60fps</span>
+<div class="flex items-center gap-2 text-[11px] text-on-surface-variant">
+<span class="font-mono">25:12</span>
+<span>•</span>
+<span class="text-secondary font-mono">Local Stored Cache</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2 flex-shrink-0">
+<button class="p-1.5 rounded-lg hover:bg-primary/20 text-on-surface-variant hover:text-primary transition-colors" title="Play Next">
+<span class="material-symbols-outlined text-[18px]">play_arrow</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-surface-bright text-on-surface-variant hover:text-error transition-colors" title="Remove">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Quick Cast Actions Footer -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4 pt-3">
+<button class="flex items-center justify-center gap-2 p-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high text-xs font-medium text-on-surface transition-colors shadow-sm">
+<span class="material-symbols-outlined text-primary text-[18px]">screen_share</span>
+<span>Mirror Local Screen (AirPlay/Miracast)</span>
+</button>
+<button class="flex items-center justify-center gap-2 p-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high text-xs font-medium text-on-surface transition-colors shadow-sm">
+<span class="material-symbols-outlined text-tertiary text-[18px]">link</span>
+<span>Direct Push Torrent / Magnet / M3U8</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Right Column: Tactile Hardware Remote & CJK Push (~42%) -->
+<div class="xl:col-span-5 flex flex-col gap-6">
+<!-- Tactile Hardware Remote Console -->
+<div class="flex flex-col rounded-2xl bg-surface-container-low p-6 shadow-xl relative overflow-hidden">
+<!-- Top Remote Console Bar -->
+<div class="flex items-center justify-between pb-4">
+<div class="flex items-center gap-2.5">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-on-surface font-headline uppercase tracking-wider">Roku ECP Remote Console</span>
+<span class="text-[10px] text-on-surface-variant font-mono">Port 8060 · Keepalive Active</span>
+</div>
+</div>
+<button class="w-8 h-8 rounded-full bg-error-container/60 hover:bg-error-container text-error flex items-center justify-center transition-colors shadow-sm" title="Projector Power Toggle">
+<span class="material-symbols-outlined text-[18px]">power_settings_new</span>
+</button>
+</div>
+<!-- Mode Switch Tabs -->
+<div class="flex items-center p-1 rounded-xl bg-surface-container mb-6 text-xs font-medium">
+<button class="flex-1 py-1.5 rounded-lg bg-surface-container-highest text-primary font-bold shadow-sm flex items-center justify-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">gamepad</span>
+<span>D-Pad</span>
+</button>
+<button class="flex-1 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface flex items-center justify-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[16px]">touchpad_mouse</span>
+<span>Trackpad</span>
+</button>
+<button class="flex-1 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface flex items-center justify-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[16px]">dialpad</span>
+<span>Numpad</span>
+</button>
+</div>
+<!-- Tactile Circular D-Pad Area -->
+<div class="flex justify-center my-2">
+<div class="relative w-64 h-64 rounded-full bg-surface-container-highest shadow-2xl flex items-center justify-center p-2">
+<!-- Outer bezel ring accent -->
+<div class="absolute inset-2 rounded-full bg-surface-container-high shadow-inner"></div>
+<!-- Directional Buttons -->
+<!-- UP -->
+<button class="absolute top-3 left-1/2 -translate-x-1/2 w-16 h-14 rounded-t-full bg-surface-container hover:bg-surface-bright active:bg-primary-container active:text-on-primary-container text-on-surface flex items-center justify-center transition-colors shadow-sm group" title="Roku ECP: KeyUp">
+<span class="material-symbols-outlined text-[24px] group-hover:-translate-y-0.5 transition-transform">keyboard_arrow_up</span>
+</button>
+<!-- DOWN -->
+<button class="absolute bottom-3 left-1/2 -translate-x-1/2 w-16 h-14 rounded-b-full bg-surface-container hover:bg-surface-bright active:bg-primary-container active:text-on-primary-container text-on-surface flex items-center justify-center transition-colors shadow-sm group" title="Roku ECP: KeyDown">
+<span class="material-symbols-outlined text-[24px] group-hover:translate-y-0.5 transition-transform">keyboard_arrow_down</span>
+</button>
+<!-- LEFT -->
+<button class="absolute left-3 top-1/2 -translate-y-1/2 w-14 h-16 rounded-l-full bg-surface-container hover:bg-surface-bright active:bg-primary-container active:text-on-primary-container text-on-surface flex items-center justify-center transition-colors shadow-sm group" title="Roku ECP: KeyLeft">
+<span class="material-symbols-outlined text-[24px] group-hover:-translate-x-0.5 transition-transform">keyboard_arrow_left</span>
+</button>
+<!-- RIGHT -->
+<button class="absolute right-3 top-1/2 -translate-y-1/2 w-14 h-16 rounded-r-full bg-surface-container hover:bg-surface-bright active:bg-primary-container active:text-on-primary-container text-on-surface flex items-center justify-center transition-colors shadow-sm group" title="Roku ECP: KeyRight">
+<span class="material-symbols-outlined text-[24px] group-hover:translate-x-0.5 transition-transform">keyboard_arrow_right</span>
+</button>
+<!-- Center OK Button -->
+<button class="relative z-10 w-24 h-24 rounded-full bg-surface-container-low hover:bg-surface-container active:scale-95 text-primary font-headline font-bold text-sm tracking-wider flex flex-col items-center justify-center shadow-lg transition-transform group">
+<span class="text-sm font-black">OK</span>
+<span class="text-[9px] text-on-surface-variant font-mono">SELECT</span>
+</button>
+</div>
+</div>
+<!-- Hardware Action Key Rows -->
+<div class="grid grid-cols-3 gap-2.5 mt-6">
+<button class="flex flex-col items-center justify-center py-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high active:scale-95 text-on-surface transition-all">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">arrow_back</span>
+<span class="text-[11px] font-medium mt-0.5">Back (返回)</span>
+</button>
+<button class="flex flex-col items-center justify-center py-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high active:scale-95 text-on-surface transition-all">
+<span class="material-symbols-outlined text-[20px] text-primary">home</span>
+<span class="text-[11px] font-medium mt-0.5">Home (主頁)</span>
+</button>
+<button class="flex flex-col items-center justify-center py-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high active:scale-95 text-on-surface transition-all">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">asterisk</span>
+<span class="text-[11px] font-medium mt-0.5">Options (*)</span>
+</button>
+</div>
+<!-- Volume & Mute Row -->
+<div class="grid grid-cols-3 gap-2.5 mt-2.5">
+<button class="flex items-center justify-center gap-1 py-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high active:scale-95 text-on-surface transition-all text-xs font-medium">
+<span class="material-symbols-outlined text-[18px]">volume_off</span>
+<span>Mute</span>
+</button>
+<button class="flex items-center justify-center gap-1 py-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high active:scale-95 text-on-surface transition-all text-xs font-medium">
+<span class="material-symbols-outlined text-[18px]">volume_down</span>
+<span>Vol -</span>
+</button>
+<button class="flex items-center justify-center gap-1 py-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high active:scale-95 text-on-surface transition-all text-xs font-medium">
+<span class="material-symbols-outlined text-[18px]">volume_up</span>
+<span>Vol +</span>
+</button>
+</div>
+<!-- Dedicated Roku App Quick Launch Row -->
+<div class="flex items-center justify-between gap-2 mt-4 pt-4 border-t-0 bg-surface-container/40 p-2.5 rounded-xl">
+<button class="flex-1 py-1.5 rounded-lg bg-surface-container hover:bg-primary/20 hover:text-primary text-[11px] font-bold text-on-surface transition-colors">
+            HCT TV
+          </button>
+<button class="flex-1 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-[11px] font-semibold text-on-surface-variant hover:text-on-surface transition-colors">
+            Emby
+          </button>
+<button class="flex-1 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-[11px] font-semibold text-on-surface-variant hover:text-on-surface transition-colors">
+            YouTube
+          </button>
+<button class="flex-1 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-[11px] font-semibold text-on-surface-variant hover:text-on-surface transition-colors">
+            HDMI 1
+          </button>
+</div>
+</div>
+<!-- CJK Direct Keyboard Push Module -->
+<div class="flex flex-col rounded-2xl bg-surface-container-low p-6 shadow-md">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">keyboard</span>
+<h3 class="text-sm font-headline font-bold text-on-surface">CJK Direct Push (繁簡日中文字遠端輸入)</h3>
+</div>
+<span class="text-[10px] font-mono text-primary bg-surface-container px-2 py-0.5 rounded">ECP Keypress API</span>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed mb-4">
+          Directly type with your physical keyboard to send unicode string sequences straight to the Roku search bar without TV on-screen letter hunting.
+        </p>
+<!-- Input Box -->
+<div class="relative w-full mb-3">
+<input class="w-full bg-surface-container-high rounded-xl px-4 py-3 text-sm text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-container-highest transition-colors pr-10 shadow-inner" id="cjkPushInput" placeholder="輸入繁體中文 / 日本語 / 搜尋關鍵字傳送至投影機..." type="text"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-outline hover:text-on-surface transition-colors" id="clearInputBtn">
+<span class="material-symbols-outlined text-[18px]">backspace</span>
+</button>
+</div>
+<!-- Quick Presets -->
+<div class="flex flex-wrap items-center gap-1.5 mb-4">
+<span class="text-[11px] text-on-surface-variant mr-1">熱門詞條:</span>
+<button class="px-2.5 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-xs text-on-surface-variant hover:text-on-surface transition-colors">
+            葬送的芙莉蓮
+          </button>
+<button class="px-2.5 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-xs text-on-surface-variant hover:text-on-surface transition-colors">
+            咒術迴戰
+          </button>
+<button class="px-2.5 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-xs text-on-surface-variant hover:text-on-surface transition-colors">
+            4K Remaster
+          </button>
+<button class="px-2.5 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-xs text-on-surface-variant hover:text-on-surface transition-colors">
+            宮崎駿
+          </button>
+<button class="px-2.5 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-xs text-on-surface-variant hover:text-on-surface transition-colors">
+            進擊的巨人
+          </button>
+</div>
+<!-- Transmission Buttons -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<button class="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-primary-container text-on-primary-container hover:brightness-110 active:scale-98 transition-all font-semibold text-xs shadow-md">
+<span class="material-symbols-outlined text-[18px]">send</span>
+<span>Send to Projector (即時送出)</span>
+</button>
+<button class="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface active:scale-98 transition-all font-semibold text-xs shadow-sm">
+<span class="material-symbols-outlined text-[18px]">manage_search</span>
+<span>Send + Search (送出並執行搜尋)</span>
+</button>
+</div>
+<div class="flex items-center justify-between text-[11px] text-outline font-mono mt-3 pt-2">
+<span>Active Endpoint: POST /keypress/Lit_%xx</span>
+<span class="text-secondary flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+            200 OK (Latency: 2ms)
+          </span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+  // Micro-interactions for CJK direct push presets
+  const input = document.getElementById('cjkPushInput');
+  const clearBtn = document.getElementById('clearInputBtn');
+  
+  if (clearBtn && input) {
+    clearBtn.addEventListener('click', () => {
+      input.value = '';
+      input.focus();
+    });
+  }
+
+  // Quick preset pills click handler
+  document.querySelectorAll('.rounded-full.bg-surface-container').forEach(pill => {
+    pill.addEventListener('click', () => {
+      if (input) {
+        input.value = pill.textContent.trim();
+        input.focus();
+      }
+    });
+  });
+</script></main></div></body></html>

@@ -1,0 +1,328 @@
+<!DOCTYPE html><html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0">
+  <title>10 - Action Confirmation Modal &amp; Double-Back Exit Toast Preview</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Typography Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;family=Public+Sans:ital,wght@0,300..900;1,300..900&amp;display=swap" rel="stylesheet">
+  <!-- Material Symbols Outlined -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    body {
+      font-family: 'Public Sans', sans-serif;
+      margin: 0;
+      padding: 0;
+      width: 1920px;
+      height: 1080px;
+      max-width: 1920px;
+      max-height: 1080px;
+      overflow: hidden;
+      background-color: #090B10;
+      color: #FFFFFF;
+      position: relative;
+    }
+    .font-mono-tech {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .material-symbols-outlined.fill-1 {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+<style wxt-shadow-root-document-styles="b5zxemrsx7">@property --tw-rotate-x{syntax:"*";inherits:false}@property --tw-rotate-y{syntax:"*";inherits:false}@property --tw-rotate-z{syntax:"*";inherits:false}@property --tw-skew-x{syntax:"*";inherits:false}@property --tw-skew-y{syntax:"*";inherits:false}@property --tw-space-y-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-gradient-position{syntax:"*";inherits:false}@property --tw-gradient-from{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-via{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-to{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-stops{syntax:"*";inherits:false}@property --tw-gradient-via-stops{syntax:"*";inherits:false}@property --tw-gradient-from-position{syntax:"<length-percentage>";inherits:false;initial-value:0%}@property --tw-gradient-via-position{syntax:"<length-percentage>";inherits:false;initial-value:50%}@property --tw-gradient-to-position{syntax:"<length-percentage>";inherits:false;initial-value:100%}@property --tw-leading{syntax:"*";inherits:false}@property --tw-font-weight{syntax:"*";inherits:false}@property --tw-tracking{syntax:"*";inherits:false}@property --tw-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-shadow-color{syntax:"*";inherits:false}@property --tw-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-inset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-shadow-color{syntax:"*";inherits:false}@property --tw-inset-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-ring-color{syntax:"*";inherits:false}@property --tw-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-ring-color{syntax:"*";inherits:false}@property --tw-inset-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-ring-inset{syntax:"*";inherits:false}@property --tw-ring-offset-width{syntax:"<length>";inherits:false;initial-value:0}@property --tw-ring-offset-color{syntax:"*";inherits:false;initial-value:#fff}@property --tw-ring-offset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-outline-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-blur{syntax:"*";inherits:false}@property --tw-brightness{syntax:"*";inherits:false}@property --tw-contrast{syntax:"*";inherits:false}@property --tw-grayscale{syntax:"*";inherits:false}@property --tw-hue-rotate{syntax:"*";inherits:false}@property --tw-invert{syntax:"*";inherits:false}@property --tw-opacity{syntax:"*";inherits:false}@property --tw-saturate{syntax:"*";inherits:false}@property --tw-sepia{syntax:"*";inherits:false}@property --tw-drop-shadow{syntax:"*";inherits:false}@property --tw-drop-shadow-color{syntax:"*";inherits:false}@property --tw-drop-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-drop-shadow-size{syntax:"*";inherits:false}@property --tw-backdrop-blur{syntax:"*";inherits:false}@property --tw-backdrop-brightness{syntax:"*";inherits:false}@property --tw-backdrop-contrast{syntax:"*";inherits:false}@property --tw-backdrop-grayscale{syntax:"*";inherits:false}@property --tw-backdrop-hue-rotate{syntax:"*";inherits:false}@property --tw-backdrop-invert{syntax:"*";inherits:false}@property --tw-backdrop-opacity{syntax:"*";inherits:false}@property --tw-backdrop-saturate{syntax:"*";inherits:false}@property --tw-backdrop-sepia{syntax:"*";inherits:false}@property --tw-duration{syntax:"*";inherits:false}@property --tw-ease{syntax:"*";inherits:false}@property --tw-content{syntax:"*";inherits:false;initial-value:""}</style><style wxt-shadow-root-document-styles="jw17w92c58m">@property --tw-rotate-x{syntax:"*";inherits:false}@property --tw-rotate-y{syntax:"*";inherits:false}@property --tw-rotate-z{syntax:"*";inherits:false}@property --tw-skew-x{syntax:"*";inherits:false}@property --tw-skew-y{syntax:"*";inherits:false}@property --tw-space-y-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-gradient-position{syntax:"*";inherits:false}@property --tw-gradient-from{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-via{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-to{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-stops{syntax:"*";inherits:false}@property --tw-gradient-via-stops{syntax:"*";inherits:false}@property --tw-gradient-from-position{syntax:"<length-percentage>";inherits:false;initial-value:0%}@property --tw-gradient-via-position{syntax:"<length-percentage>";inherits:false;initial-value:50%}@property --tw-gradient-to-position{syntax:"<length-percentage>";inherits:false;initial-value:100%}@property --tw-leading{syntax:"*";inherits:false}@property --tw-font-weight{syntax:"*";inherits:false}@property --tw-tracking{syntax:"*";inherits:false}@property --tw-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-shadow-color{syntax:"*";inherits:false}@property --tw-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-inset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-shadow-color{syntax:"*";inherits:false}@property --tw-inset-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-ring-color{syntax:"*";inherits:false}@property --tw-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-ring-color{syntax:"*";inherits:false}@property --tw-inset-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-ring-inset{syntax:"*";inherits:false}@property --tw-ring-offset-width{syntax:"<length>";inherits:false;initial-value:0}@property --tw-ring-offset-color{syntax:"*";inherits:false;initial-value:#fff}@property --tw-ring-offset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-outline-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-blur{syntax:"*";inherits:false}@property --tw-brightness{syntax:"*";inherits:false}@property --tw-contrast{syntax:"*";inherits:false}@property --tw-grayscale{syntax:"*";inherits:false}@property --tw-hue-rotate{syntax:"*";inherits:false}@property --tw-invert{syntax:"*";inherits:false}@property --tw-opacity{syntax:"*";inherits:false}@property --tw-saturate{syntax:"*";inherits:false}@property --tw-sepia{syntax:"*";inherits:false}@property --tw-drop-shadow{syntax:"*";inherits:false}@property --tw-drop-shadow-color{syntax:"*";inherits:false}@property --tw-drop-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-drop-shadow-size{syntax:"*";inherits:false}@property --tw-backdrop-blur{syntax:"*";inherits:false}@property --tw-backdrop-brightness{syntax:"*";inherits:false}@property --tw-backdrop-contrast{syntax:"*";inherits:false}@property --tw-backdrop-grayscale{syntax:"*";inherits:false}@property --tw-backdrop-hue-rotate{syntax:"*";inherits:false}@property --tw-backdrop-invert{syntax:"*";inherits:false}@property --tw-backdrop-opacity{syntax:"*";inherits:false}@property --tw-backdrop-saturate{syntax:"*";inherits:false}@property --tw-backdrop-sepia{syntax:"*";inherits:false}@property --tw-duration{syntax:"*";inherits:false}@property --tw-ease{syntax:"*";inherits:false}@property --tw-content{syntax:"*";inherits:false;initial-value:""}</style><script src="chrome-extension://ncennffkjdiamlpmcbajkmaiiiddgioo/get-video-src.js"></script><script src="chrome-extension://ncennffkjdiamlpmcbajkmaiiiddgioo/video-src-sniff.js"></script><style wxt-shadow-root-document-styles="vfyjn4d88r">@property --tw-rotate-x{syntax:"*";inherits:false}@property --tw-rotate-y{syntax:"*";inherits:false}@property --tw-rotate-z{syntax:"*";inherits:false}@property --tw-skew-x{syntax:"*";inherits:false}@property --tw-skew-y{syntax:"*";inherits:false}@property --tw-space-y-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-gradient-position{syntax:"*";inherits:false}@property --tw-gradient-from{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-via{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-to{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-stops{syntax:"*";inherits:false}@property --tw-gradient-via-stops{syntax:"*";inherits:false}@property --tw-gradient-from-position{syntax:"<length-percentage>";inherits:false;initial-value:0%}@property --tw-gradient-via-position{syntax:"<length-percentage>";inherits:false;initial-value:50%}@property --tw-gradient-to-position{syntax:"<length-percentage>";inherits:false;initial-value:100%}@property --tw-leading{syntax:"*";inherits:false}@property --tw-font-weight{syntax:"*";inherits:false}@property --tw-tracking{syntax:"*";inherits:false}@property --tw-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-shadow-color{syntax:"*";inherits:false}@property --tw-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-inset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-shadow-color{syntax:"*";inherits:false}@property --tw-inset-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-ring-color{syntax:"*";inherits:false}@property --tw-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-ring-color{syntax:"*";inherits:false}@property --tw-inset-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-ring-inset{syntax:"*";inherits:false}@property --tw-ring-offset-width{syntax:"<length>";inherits:false;initial-value:0}@property --tw-ring-offset-color{syntax:"*";inherits:false;initial-value:#fff}@property --tw-ring-offset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-outline-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-blur{syntax:"*";inherits:false}@property --tw-brightness{syntax:"*";inherits:false}@property --tw-contrast{syntax:"*";inherits:false}@property --tw-grayscale{syntax:"*";inherits:false}@property --tw-hue-rotate{syntax:"*";inherits:false}@property --tw-invert{syntax:"*";inherits:false}@property --tw-opacity{syntax:"*";inherits:false}@property --tw-saturate{syntax:"*";inherits:false}@property --tw-sepia{syntax:"*";inherits:false}@property --tw-drop-shadow{syntax:"*";inherits:false}@property --tw-drop-shadow-color{syntax:"*";inherits:false}@property --tw-drop-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-drop-shadow-size{syntax:"*";inherits:false}@property --tw-backdrop-blur{syntax:"*";inherits:false}@property --tw-backdrop-brightness{syntax:"*";inherits:false}@property --tw-backdrop-contrast{syntax:"*";inherits:false}@property --tw-backdrop-grayscale{syntax:"*";inherits:false}@property --tw-backdrop-hue-rotate{syntax:"*";inherits:false}@property --tw-backdrop-invert{syntax:"*";inherits:false}@property --tw-backdrop-opacity{syntax:"*";inherits:false}@property --tw-backdrop-saturate{syntax:"*";inherits:false}@property --tw-backdrop-sepia{syntax:"*";inherits:false}@property --tw-duration{syntax:"*";inherits:false}@property --tw-ease{syntax:"*";inherits:false}@property --tw-content{syntax:"*";inherits:false;initial-value:""}</style><style wxt-shadow-root-document-styles="t9m5capkxil">@property --tw-rotate-x{syntax:"*";inherits:false}@property --tw-rotate-y{syntax:"*";inherits:false}@property --tw-rotate-z{syntax:"*";inherits:false}@property --tw-skew-x{syntax:"*";inherits:false}@property --tw-skew-y{syntax:"*";inherits:false}@property --tw-space-y-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-gradient-position{syntax:"*";inherits:false}@property --tw-gradient-from{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-via{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-to{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-stops{syntax:"*";inherits:false}@property --tw-gradient-via-stops{syntax:"*";inherits:false}@property --tw-gradient-from-position{syntax:"<length-percentage>";inherits:false;initial-value:0%}@property --tw-gradient-via-position{syntax:"<length-percentage>";inherits:false;initial-value:50%}@property --tw-gradient-to-position{syntax:"<length-percentage>";inherits:false;initial-value:100%}@property --tw-leading{syntax:"*";inherits:false}@property --tw-font-weight{syntax:"*";inherits:false}@property --tw-tracking{syntax:"*";inherits:false}@property --tw-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-shadow-color{syntax:"*";inherits:false}@property --tw-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-inset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-shadow-color{syntax:"*";inherits:false}@property --tw-inset-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-ring-color{syntax:"*";inherits:false}@property --tw-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-ring-color{syntax:"*";inherits:false}@property --tw-inset-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-ring-inset{syntax:"*";inherits:false}@property --tw-ring-offset-width{syntax:"<length>";inherits:false;initial-value:0}@property --tw-ring-offset-color{syntax:"*";inherits:false;initial-value:#fff}@property --tw-ring-offset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-outline-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-blur{syntax:"*";inherits:false}@property --tw-brightness{syntax:"*";inherits:false}@property --tw-contrast{syntax:"*";inherits:false}@property --tw-grayscale{syntax:"*";inherits:false}@property --tw-hue-rotate{syntax:"*";inherits:false}@property --tw-invert{syntax:"*";inherits:false}@property --tw-opacity{syntax:"*";inherits:false}@property --tw-saturate{syntax:"*";inherits:false}@property --tw-sepia{syntax:"*";inherits:false}@property --tw-drop-shadow{syntax:"*";inherits:false}@property --tw-drop-shadow-color{syntax:"*";inherits:false}@property --tw-drop-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-drop-shadow-size{syntax:"*";inherits:false}@property --tw-backdrop-blur{syntax:"*";inherits:false}@property --tw-backdrop-brightness{syntax:"*";inherits:false}@property --tw-backdrop-contrast{syntax:"*";inherits:false}@property --tw-backdrop-grayscale{syntax:"*";inherits:false}@property --tw-backdrop-hue-rotate{syntax:"*";inherits:false}@property --tw-backdrop-invert{syntax:"*";inherits:false}@property --tw-backdrop-opacity{syntax:"*";inherits:false}@property --tw-backdrop-saturate{syntax:"*";inherits:false}@property --tw-backdrop-sepia{syntax:"*";inherits:false}@property --tw-duration{syntax:"*";inherits:false}@property --tw-ease{syntax:"*";inherits:false}@property --tw-content{syntax:"*";inherits:false;initial-value:""}</style><style wxt-shadow-root-document-styles="1x5s8ykdozsj">@property --tw-rotate-x{syntax:"*";inherits:false}@property --tw-rotate-y{syntax:"*";inherits:false}@property --tw-rotate-z{syntax:"*";inherits:false}@property --tw-skew-x{syntax:"*";inherits:false}@property --tw-skew-y{syntax:"*";inherits:false}@property --tw-space-y-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-gradient-position{syntax:"*";inherits:false}@property --tw-gradient-from{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-via{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-to{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-stops{syntax:"*";inherits:false}@property --tw-gradient-via-stops{syntax:"*";inherits:false}@property --tw-gradient-from-position{syntax:"<length-percentage>";inherits:false;initial-value:0%}@property --tw-gradient-via-position{syntax:"<length-percentage>";inherits:false;initial-value:50%}@property --tw-gradient-to-position{syntax:"<length-percentage>";inherits:false;initial-value:100%}@property --tw-leading{syntax:"*";inherits:false}@property --tw-font-weight{syntax:"*";inherits:false}@property --tw-tracking{syntax:"*";inherits:false}@property --tw-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-shadow-color{syntax:"*";inherits:false}@property --tw-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-inset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-shadow-color{syntax:"*";inherits:false}@property --tw-inset-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-ring-color{syntax:"*";inherits:false}@property --tw-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-ring-color{syntax:"*";inherits:false}@property --tw-inset-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-ring-inset{syntax:"*";inherits:false}@property --tw-ring-offset-width{syntax:"<length>";inherits:false;initial-value:0}@property --tw-ring-offset-color{syntax:"*";inherits:false;initial-value:#fff}@property --tw-ring-offset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-outline-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-blur{syntax:"*";inherits:false}@property --tw-brightness{syntax:"*";inherits:false}@property --tw-contrast{syntax:"*";inherits:false}@property --tw-grayscale{syntax:"*";inherits:false}@property --tw-hue-rotate{syntax:"*";inherits:false}@property --tw-invert{syntax:"*";inherits:false}@property --tw-opacity{syntax:"*";inherits:false}@property --tw-saturate{syntax:"*";inherits:false}@property --tw-sepia{syntax:"*";inherits:false}@property --tw-drop-shadow{syntax:"*";inherits:false}@property --tw-drop-shadow-color{syntax:"*";inherits:false}@property --tw-drop-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-drop-shadow-size{syntax:"*";inherits:false}@property --tw-backdrop-blur{syntax:"*";inherits:false}@property --tw-backdrop-brightness{syntax:"*";inherits:false}@property --tw-backdrop-contrast{syntax:"*";inherits:false}@property --tw-backdrop-grayscale{syntax:"*";inherits:false}@property --tw-backdrop-hue-rotate{syntax:"*";inherits:false}@property --tw-backdrop-invert{syntax:"*";inherits:false}@property --tw-backdrop-opacity{syntax:"*";inherits:false}@property --tw-backdrop-saturate{syntax:"*";inherits:false}@property --tw-backdrop-sepia{syntax:"*";inherits:false}@property --tw-duration{syntax:"*";inherits:false}@property --tw-ease{syntax:"*";inherits:false}@property --tw-content{syntax:"*";inherits:false;initial-value:""}</style><style wxt-shadow-root-document-styles="puj83fzwjug">@property --tw-rotate-x{syntax:"*";inherits:false}@property --tw-rotate-y{syntax:"*";inherits:false}@property --tw-rotate-z{syntax:"*";inherits:false}@property --tw-skew-x{syntax:"*";inherits:false}@property --tw-skew-y{syntax:"*";inherits:false}@property --tw-space-y-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-gradient-position{syntax:"*";inherits:false}@property --tw-gradient-from{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-via{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-to{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-stops{syntax:"*";inherits:false}@property --tw-gradient-via-stops{syntax:"*";inherits:false}@property --tw-gradient-from-position{syntax:"<length-percentage>";inherits:false;initial-value:0%}@property --tw-gradient-via-position{syntax:"<length-percentage>";inherits:false;initial-value:50%}@property --tw-gradient-to-position{syntax:"<length-percentage>";inherits:false;initial-value:100%}@property --tw-leading{syntax:"*";inherits:false}@property --tw-font-weight{syntax:"*";inherits:false}@property --tw-tracking{syntax:"*";inherits:false}@property --tw-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-shadow-color{syntax:"*";inherits:false}@property --tw-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-inset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-shadow-color{syntax:"*";inherits:false}@property --tw-inset-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-ring-color{syntax:"*";inherits:false}@property --tw-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-ring-color{syntax:"*";inherits:false}@property --tw-inset-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-ring-inset{syntax:"*";inherits:false}@property --tw-ring-offset-width{syntax:"<length>";inherits:false;initial-value:0}@property --tw-ring-offset-color{syntax:"*";inherits:false;initial-value:#fff}@property --tw-ring-offset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-outline-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-blur{syntax:"*";inherits:false}@property --tw-brightness{syntax:"*";inherits:false}@property --tw-contrast{syntax:"*";inherits:false}@property --tw-grayscale{syntax:"*";inherits:false}@property --tw-hue-rotate{syntax:"*";inherits:false}@property --tw-invert{syntax:"*";inherits:false}@property --tw-opacity{syntax:"*";inherits:false}@property --tw-saturate{syntax:"*";inherits:false}@property --tw-sepia{syntax:"*";inherits:false}@property --tw-drop-shadow{syntax:"*";inherits:false}@property --tw-drop-shadow-color{syntax:"*";inherits:false}@property --tw-drop-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-drop-shadow-size{syntax:"*";inherits:false}@property --tw-backdrop-blur{syntax:"*";inherits:false}@property --tw-backdrop-brightness{syntax:"*";inherits:false}@property --tw-backdrop-contrast{syntax:"*";inherits:false}@property --tw-backdrop-grayscale{syntax:"*";inherits:false}@property --tw-backdrop-hue-rotate{syntax:"*";inherits:false}@property --tw-backdrop-invert{syntax:"*";inherits:false}@property --tw-backdrop-opacity{syntax:"*";inherits:false}@property --tw-backdrop-saturate{syntax:"*";inherits:false}@property --tw-backdrop-sepia{syntax:"*";inherits:false}@property --tw-duration{syntax:"*";inherits:false}@property --tw-ease{syntax:"*";inherits:false}@property --tw-content{syntax:"*";inherits:false;initial-value:""}</style>
+<style id="hct-qa-polish">
+  button, a, kbd, [class*="rounded-full"], [class*="rounded-md"], [class*="rounded-lg"] {
+    word-break: keep-all;
+  }
+  [class*="rounded-full"] > span, button > span {
+    white-space: nowrap;
+  }
+  .hct-nowrap {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+  
+      button, span[class*="rounded"], div[class*="rounded-full"], kbd {
+        white-space: nowrap !important;
+        flex-shrink: 0;
+      }
+      /* Keep bottom-right double-back exit toast strictly single line */
+      div[class*="bottom-6"][class*="right-"], div[class*="bottom-4"][class*="right-"] {
+        white-space: nowrap !important;
+        max-width: none !important;
+      }
+    
+</style>
+</head>
+<body style="width: 1920px; height: 1080px; max-width: 1920px; max-height: 1080px; overflow: hidden; background-color: rgb(9, 11, 16);">
+
+  <!-- 1. FIXED LEFT NAVIGATION RAIL (280px wide, 1080px tall) -->
+  <aside class="fixed left-0 top-0 w-[280px] h-full bg-[#090B10]/95 backdrop-blur-2xl border-r border-[#1B2232] py-8 px-6 flex flex-col justify-between z-40 shadow-[6px_0_30px_rgba(0,0,0,0.8)]">
+    <!-- Top Lockup & Machine Status -->
+    <div class="flex flex-col gap-5">
+      <!-- Brand Logo -->
+      <div class="flex items-center gap-3.5 px-2">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-rose-600 to-rose-500 flex items-center justify-center shadow-[0_0_24px_rgba(225,29,72,0.5)]">
+          <span class="material-symbols-outlined text-white text-[32px]">tv_gen</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-2xl font-black text-white uppercase tracking-wider leading-none">HCT TV</span>
+          <span class="text-xs font-bold text-[#6C8CFF] tracking-widest uppercase mt-1">CINEMA OS</span>
+        </div>
+      </div>
+
+      <!-- Machine Status Card -->
+      <div class="bg-[#151B28] border border-[#232B3E] rounded-2xl px-4 py-3 flex items-center gap-3">
+        <div class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34D399]"></div>
+        <div class="flex flex-col overflow-hidden">
+          <span class="text-sm font-bold text-white tracking-wide truncate">PC Online · DESKTOP-IZUKO</span>
+          <span class="text-xs font-medium font-mono-tech text-[#94A3B8] truncate">RX 9070 XT HIP Ready</span>
+        </div>
+      </div>
+
+      <!-- Telemetry Status Card -->
+      <div class="bg-[#151B28] border border-[#232B3E] rounded-2xl px-4 py-2.5 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-emerald-400 text-[20px]">memory</span>
+          <span class="text-xs font-semibold font-mono-tech text-[#E2E8F0] tracking-wide">HIP 99.4%</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <div class="w-7 h-7 rounded-full bg-rose-600 flex items-center justify-center text-white">
+            <span class="material-symbols-outlined text-[16px]">person</span>
+          </div>
+          <span class="text-xs font-bold text-white">Admin</span>
+        </div>
+      </div>
+
+      <!-- 6 Nav Items (Explore Active) -->
+      <nav class="flex flex-col gap-2.5 mt-2">
+        <!-- Explore (Active) -->
+        <a class="relative flex items-center gap-3.5 px-4 py-3.5 rounded-2xl bg-[#151B28] border border-[#232B3E] shadow-[0_0_24px_rgba(108,140,255,0.22)]" href="#">
+          <div class="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 rounded-r-full bg-[#6C8CFF] shadow-[0_0_12px_#6C8CFF]"></div>
+          <span class="material-symbols-outlined text-[#6C8CFF] text-[26px]">explore</span>
+          <span class="text-[17px] font-bold text-white tracking-wide">Explore</span>
+        </a>
+
+        <!-- Schedule -->
+        <a class="flex items-center gap-3.5 px-4 py-3.5 rounded-2xl text-[#94A3B8] transition-colors" href="#">
+          <span class="material-symbols-outlined text-[26px]">calendar_today</span>
+          <span class="text-[17px] font-medium tracking-wide">Schedule</span>
+        </a>
+
+        <!-- Search -->
+        <a class="flex items-center gap-3.5 px-4 py-3.5 rounded-2xl text-[#94A3B8] transition-colors" href="#">
+          <span class="material-symbols-outlined text-[26px]">search</span>
+          <span class="text-[17px] font-medium tracking-wide">Search</span>
+        </a>
+
+        <!-- Watchlist -->
+        <a class="flex items-center gap-3.5 px-4 py-3.5 rounded-2xl text-[#94A3B8] transition-colors" href="#">
+          <span class="material-symbols-outlined text-[26px]">bookmark</span>
+          <span class="text-[17px] font-medium tracking-wide">Watchlist</span>
+        </a>
+
+        <!-- LAN Downloads -->
+        <a class="flex items-center gap-3.5 px-4 py-3.5 rounded-2xl text-[#94A3B8] transition-colors" href="#">
+          <span class="material-symbols-outlined text-[26px]">download</span>
+          <span class="text-[17px] font-medium tracking-wide">LAN Downloads</span>
+        </a>
+
+        <!-- Settings -->
+        <a class="flex items-center gap-3.5 px-4 py-3.5 rounded-2xl text-[#94A3B8] transition-colors" href="#">
+          <span class="material-symbols-outlined text-[26px]">settings</span>
+          <span class="text-[17px] font-medium tracking-wide">Settings</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Rail Footer Network Card -->
+    <div class="bg-[#151B28] border border-[#232B3E] rounded-2xl px-4 py-3.5 flex items-center gap-3">
+      <span class="material-symbols-outlined text-[#6C8CFF] text-[22px]">wifi</span>
+      <span class="text-xs font-semibold font-mono-tech text-[#CBD5E1] tracking-wider uppercase">10GbE Connected</span>
+    </div>
+  </aside>
+
+  <!-- 2. UNDERLYING BACKGROUND EXPLORE STAGE (Dimmed & Blurred underneath modal scrim) -->
+  <main class="pl-[280px] w-[1920px] h-[1080px] flex flex-col justify-between overflow-hidden relative">
+    <div class="w-[1640px] px-10 pt-5 pb-16 flex flex-col gap-6 overflow-hidden select-none opacity-40">
+      
+      <!-- Hero Panel -->
+      <section class="w-full rounded-3xl bg-[#0E121B] border border-[#1B2232] shadow-2xl py-5 px-9 relative overflow-hidden flex flex-col justify-between min-h-[300px]">
+        <!-- Hero Scrims -->
+        <div class="absolute inset-0 bg-gradient-to-r from-[#090B10] via-[#090B10]/85 via-45% to-transparent pointer-events-none z-10"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#090B10] via-[#090B10]/60 via-30% to-transparent pointer-events-none z-10"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(108,140,255,0.22),transparent_70%)] pointer-events-none z-10"></div>
+        
+        <!-- Hero Content Mock -->
+        <div class="relative z-20 flex flex-col gap-3">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 rounded-full bg-[#151B28]/95 border border-[#232B3E] text-sm font-extrabold text-white flex items-center gap-1.5">
+              <span class="material-symbols-outlined fill-1 text-[#FFD166] text-[18px]">star</span> 8.8 <span class="text-xs font-normal text-[#94A3B8] ml-1">MAL</span>
+            </span>
+            <span class="text-sm font-mono-tech text-[#E2E8F0]">2023 • TV Series • 28 Episodes • <span class="text-[#34D399] font-bold">4K HDR</span> • <span class="text-[#6C8CFF] font-bold">FLAC 24-bit</span></span>
+          </div>
+
+          <h1 class="text-5xl font-black text-white tracking-tight leading-tight">Frieren: Beyond Journey's End</h1>
+          <p class="text-[15px] font-bold tracking-wider text-[#6C8CFF]">そうそうのフリーレン · SEASON 1 COMPLETED · <span class="text-[#34D399] font-normal font-mono-tech">Cached to Local Disk (42.4 GB)</span></p>
+          <p class="text-lg font-medium text-[#E2E8F0] line-clamp-2 max-w-4xl leading-relaxed">The grand adventure has concluded, but life continues for an elven mage just beginning to comprehend what mortal living was truly about.</p>
+
+          <div class="flex items-center gap-3.5 pt-2">
+            <div class="px-7 py-3 rounded-full bg-[#6C8CFF] text-[#090B10] text-lg font-black flex items-center gap-2 shadow-[0_0_24px_rgba(108,140,255,0.7)]">
+              <span class="material-symbols-outlined fill-1 text-[24px]">play_arrow</span>
+              Play S1:E28 [LATEST]
+            </div>
+            <div class="px-6 py-3 rounded-full bg-[#151B28]/95 border border-[#232B3E] text-[#E2E8F0] text-base font-bold flex items-center gap-2">
+              <span class="material-symbols-outlined text-[20px] text-[#94A3B8]">movie_filter</span>
+              Details &amp; Episodes
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Row 1 Mockup Header & Cards -->
+      <div class="flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-3 h-7 rounded-full bg-[#6C8CFF] shadow-[0_0_14px_#6C8CFF]"></div>
+            <h2 class="text-3xl font-black text-white tracking-tight">Trending Anime <span class="font-bold text-2xl ml-2">本季熱門</span></h2>
+            <span class="px-3.5 py-1 rounded-full bg-[#151B28] border border-[#232B3E] text-sm font-bold font-mono-tech text-[#CBD5E1]">ROW 1 OF 5</span>
+          </div>
+          <span class="text-base font-semibold font-mono-tech text-[#E2E8F0]">View All (48) →</span>
+        </div>
+
+        <div class="grid grid-cols-5 gap-5">
+          <div class="w-[296px] h-[340px] rounded-2xl bg-[#0E121B] border border-[#232B3E] overflow-hidden relative">
+            <div class="absolute inset-0 bg-slate-800/40"></div>
+          </div>
+          <div class="w-[296px] h-[340px] rounded-2xl bg-[#0E121B] border border-[#232B3E] overflow-hidden relative">
+            <div class="absolute inset-0 bg-slate-800/40"></div>
+          </div>
+          <div class="w-[296px] h-[340px] rounded-2xl bg-[#0E121B] border border-[#232B3E] overflow-hidden relative">
+            <div class="absolute inset-0 bg-slate-800/40"></div>
+          </div>
+          <div class="w-[296px] h-[340px] rounded-2xl bg-[#0E121B] border border-[#232B3E] overflow-hidden relative">
+            <div class="absolute inset-0 bg-slate-800/40"></div>
+          </div>
+          <div class="w-[296px] h-[340px] rounded-2xl bg-[#0E121B] border border-[#232B3E] overflow-hidden relative">
+            <div class="absolute inset-0 bg-slate-800/40"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- 3. MODAL SCRIM OVERLAY (Full-viewport backdrop dimming) -->
+  <div class="fixed inset-0 bg-[#05070C]/85 backdrop-blur-xl z-50 flex items-center justify-center">
+
+    <!-- CENTERED CINEMA ACTION CONFIRMATION DIALOG (w-[700px] rounded-3xl bg-[#0E121B] border-[#232B3E] shadow-2xl p-8) -->
+    <div class="w-[700px] rounded-3xl bg-[#0E121B] border border-[#232B3E] shadow-[0_20px_60px_rgba(0,0,0,0.9)] p-8 flex flex-col gap-6 relative overflow-hidden">
+      
+      <!-- Top Decorative Ambient Glow -->
+      <div class="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-rose-600/15 blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-[#6C8CFF]/10 blur-3xl pointer-events-none"></div>
+
+      <!-- Warning / Delete Header -->
+      <div class="flex items-center gap-4 relative z-10">
+        <div class="w-14 h-14 rounded-2xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-500 shadow-[0_0_20px_rgba(244,63,94,0.3)]">
+          <span class="material-symbols-outlined text-[30px] text-rose-400">delete</span>
+        </div>
+        <div class="flex flex-col">
+          <div class="flex items-center gap-2">
+            <h2 class="text-2xl font-black text-white tracking-tight">Delete Local Disk Cache?</h2>
+            <span class="text-xs font-bold font-mono-tech px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40 uppercase tracking-wider">ActionDialog</span>
+          </div>
+          <span class="text-base font-bold text-rose-400 mt-0.5">刪除本機快取與暫存檔？</span>
+        </div>
+      </div>
+
+      <!-- Target Item Summary Box -->
+      <div class="rounded-2xl bg-[#151B28] border border-[#232B3E] p-5 flex flex-col gap-3 relative z-10">
+        <div class="flex items-start justify-between">
+          <div class="flex flex-col">
+            <span class="text-xs font-semibold font-mono-tech text-[#94A3B8] uppercase tracking-wider">Target Series · 目標動畫</span>
+            <h3 class="text-xl font-black text-white tracking-tight mt-1">葬送的芙莉蓮 · Frieren: Beyond Journey's End</h3>
+            <span class="text-xs font-medium text-[#6C8CFF] font-mono-tech mt-0.5">そうそうのフリーレン · TV Series Season 1</span>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-[#1E2536] border border-[#2D3748] text-xs font-mono-tech text-white font-bold flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[16px] text-[#34D399]">hard_drive</span> 42.4 GB
+          </span>
+        </div>
+
+        <div class="h-px w-full bg-[#232B3E]"></div>
+
+        <div class="flex flex-col gap-1.5">
+          <div class="flex items-center gap-2 text-sm text-[#E2E8F0]">
+            <span class="material-symbols-outlined text-[18px] text-[#34D399]">check_circle</span>
+            <span class="font-medium"><strong class="text-white">28 Episodes Cached</strong> on DESKTOP-IZUKO Direct Disk</span>
+          </div>
+          <div class="flex items-center gap-2 text-sm text-[#94A3B8]">
+            <span class="material-symbols-outlined text-[18px] text-[#6C8CFF]">cloud_sync</span>
+            <span>Metadata &amp; viewing history are preserved. Re-downloadable anytime over LAN.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Explanation Text -->
+      <p class="text-sm text-[#94A3B8] leading-relaxed relative z-10 px-1">
+        This will immediately reclaim <span class="text-white font-bold font-mono-tech">42.4 GB</span> of storage space on <span class="text-[#E2E8F0] font-semibold">DESKTOP-IZUKO</span>. Your playback watch progress (S1:E28) and favorites remain intact.
+      </p>
+
+      <!-- Action Pill Row (Safe Default Focused) -->
+      <div class="flex items-center justify-end gap-4 pt-2 relative z-10">
+        <!-- Secondary / Destructive Action: Delete Cache -->
+        <button class="px-7 py-3.5 rounded-full bg-[#151B28] border border-rose-500/40 hover:border-rose-500/80 text-rose-400 font-bold text-base flex items-center gap-2 transition-all">
+          <span class="material-symbols-outlined text-[20px]">delete_forever</span>
+          Delete Cache · 確認刪除
+        </button>
+
+        <!-- Focused Safe Default Action: Cancel (OK) -->
+        <button class="px-8 py-3.5 rounded-full bg-[#6C8CFF] text-[#090B10] font-black text-base flex items-center gap-2.5 shadow-[0_0_24px_rgba(108,140,255,0.7)] ring-2 ring-[#85A1FF] scale-[1.03] transition-all">
+          <span class="material-symbols-outlined text-[22px]">close</span>
+          Cancel · 取消 (OK)
+        </button>
+      </div>
+
+    </div>
+
+    <!-- 4. FLOATING EXIT-GUARD TOAST PREVIEW (fixed bottom-20 left-[280px] right-0 flex justify-center) -->
+    <div class="fixed bottom-20 right-0 flex pointer-events-none z-50 left-0 justify-end px-10">
+      <div class="rounded-full bg-[#151B28]/95 backdrop-blur-xl border border-[#6C8CFF]/50 px-6 py-2.5 shadow-[0_10px_30px_rgba(0,0,0,0.8)] flex items-center gap-3 animate-pulse">
+        <div class="w-6 h-6 rounded-full bg-[#6C8CFF]/20 flex items-center justify-center text-[#6C8CFF]">
+          <span class="material-symbols-outlined text-[16px]">info</span>
+        </div>
+        <span class="text-sm font-bold text-white tracking-wide">Press <span class="font-mono-tech px-2 py-0.5 rounded bg-[#1E2536] border border-[#2D3748] text-xs text-[#6C8CFF]">Back</span> again to exit HCT TV</span>
+        <span class="text-xs font-semibold text-[#94A3B8]">• 再按一次返回鍵離開系統</span>
+      </div>
+    </div>
+
+    <!-- 5. FLOATING HARDWARE REMOTE FOOTER PILL (Standard 4 Mappings) -->
+    <div class="fixed bottom-4 right-0 flex justify-center pointer-events-none z-50 left-0"><div class="pointer-events-auto bg-[#0E121B]/95 backdrop-blur-xl border border-[#1F273A] rounded-full px-7 py-2.5 flex items-center gap-5 shadow-2xl"><div class="flex items-center gap-2"><span class="px-3 py-1 rounded-full bg-[#1A202C] border border-[#2D3748] text-slate-200 text-xs font-mono flex items-center"><span class="material-symbols-outlined text-[16px]">arrow_back</span></span><span class="text-xs font-mono font-semibold text-slate-200">Cancel / Dismiss</span></div><span class="text-slate-600 text-xs">|</span><div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded bg-[#6C8CFF] text-[#090B10] text-xs font-mono font-black">OK</span><span class="text-xs font-mono font-bold text-slate-100">Confirm Action</span></div><span class="text-slate-600 text-xs">|</span><div class="flex items-center gap-2"><span class="text-slate-200 text-xs font-mono font-bold">◀ ▶</span><span class="text-xs font-mono font-semibold text-slate-200">Switch Button</span></div></div></div>
+
+  </div>
+
+
+
+
+
+
+
+
+</body></html>

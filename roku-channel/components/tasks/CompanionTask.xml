@@ -10,5 +10,6 @@
     <script type="text/brightscript" uri="pkg:/source/Registry.brs" />
     <script type="text/brightscript" uri="pkg:/source/UrlUtils.brs" />
     <script type="text/brightscript" uri="pkg:/source/HttpUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/source/StandaloneSources.brs" />
     <script type="text/brightscript" uri="pkg:/components/tasks/CompanionTask.brs" />
 </component>

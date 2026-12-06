@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"inverse-on-surface":"#2e3036","surface-container-lowest":"#0c0e13","on-secondary":"#232e57","on-tertiary-fixed":"#2b1700","on-background":"#e2e2e9","error-container":"#93000a","primary-fixed-dim":"#b6c4ff","on-primary":"#002780","on-surface-variant":"#c4c5d5","on-primary-container":"#002376","tertiary-fixed":"#ffddb9","surface-dim":"#111318","primary":"#b6c4ff","secondary":"#b9c4f7","tertiary":"#ffb962","background":"#111318","on-surface":"#e2e2e9","on-secondary-fixed-variant":"#3a456f","on-error-container":"#ffdad6","tertiary-container":"#ce8200","primary-container":"#6c8cff","surface-container":"#1e1f25","on-primary-fixed":"#001550","on-primary-fixed-variant":"#0d3bad","error":"#ffb4ab","on-tertiary-fixed-variant":"#663e00","on-secondary-fixed":"#0c1841","surface-variant":"#33353a","primary-fixed":"#dce1ff","surface-container-high":"#282a2f","secondary-fixed-dim":"#b9c4f7","on-tertiary":"#472a00","surface-container-low":"#1a1b21","inverse-surface":"#e2e2e9","tertiary-fixed-dim":"#ffb962","on-tertiary-container":"#412600","inverse-primary":"#3255c6","secondary-fixed":"#dce1ff","surface":"#111318","outline":"#8e909f","surface-bright":"#37393f","secondary-container":"#3c4771","surface-container-highest":"#33353a","surface-tint":"#b6c4ff","outline-variant":"#444653","on-error":"#690005","on-secondary-container":"#abb6e8"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{},"fontFamily":{"headline":["Public Sans"],"display":["Public Sans"],"body":["Public Sans"],"label":["Public Sans"]},"fontSize":{}}}}</script></head><body class="bg-surface font-body text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-lowest/95 backdrop-blur-2xl z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col flex-1 min-h-0"><div class="h-16 px-5 flex items-center justify-between bg-surface-container-lowest/50"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container shadow-[0_0_12px_rgba(108,140,255,0.35)]"><span class="material-symbols-outlined text-[20px]">tv</span></div><div class="flex flex-col leading-tight"><span class="text-xs font-bold tracking-widest uppercase text-primary font-headline">HCT TV</span><span class="text-[10px] tracking-wider text-on-surface-variant uppercase font-medium">Companion · 桌面助手</span></div></div><button aria-label="Collapse Navigation" class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" type="button"><span class="material-symbols-outlined text-[18px]">menu_open</span></button></div><nav class="flex-1 px-3 py-4 space-y-1 overflow-y-auto" data-active-classes="bg-primary-container text-on-primary-container font-semibold shadow-sm"><a class="flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all group" data-path="popular" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px] transition-colors">local_fire_department</span><span>热门内容 <span class="text-xs opacity-75 font-normal">Popular</span></span></div></a><a class="flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all group" data-path="schedule" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px] transition-colors">calendar_month</span><span>节目排期 <span class="text-xs opacity-75 font-normal">Schedule</span></span></div></a><a class="flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all group" data-path="search" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px] transition-colors">search</span><span>全域检索 <span class="text-xs opacity-75 font-normal">Search</span></span></div></a><a class="flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all group" data-path="watchlist" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px] transition-colors">bookmark</span><span>我的片单 <span class="text-xs opacity-75 font-normal">Watchlist</span></span></div></a><a class="flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all group" data-path="history" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px] transition-colors">history</span><span>播放历史 <span class="text-xs opacity-75 font-normal">History</span></span></div></a><a class="flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all group" data-path="downloads" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px] transition-colors">download_for_offline</span><span>离线缓存 <span class="text-xs opacity-75 font-normal">Downloads</span></span></div></a><a class="flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all group" data-path="tv-remote" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px] transition-colors">settings_remote</span><span>遥控投屏 <span class="text-xs opacity-75 font-normal">TV Remote</span></span></div></a><a class="flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all group" data-path="sources" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px] transition-colors">podcasts</span><span>流媒体源 <span class="text-xs opacity-75 font-normal">Sources</span></span></div></a><a class="flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all group" data-path="settings" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px] transition-colors">settings</span><span>系统配置 <span class="text-xs opacity-75 font-normal">Settings</span></span></div></a></nav></div><div class="p-3.5 space-y-2 bg-surface-container-low/70"><div class="p-2.5 rounded-lg bg-surface-container-lowest/80 flex flex-col gap-1"><div class="flex items-center gap-2 text-[11px] font-semibold text-primary"><span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span><span>GPU SR Ready</span></div><div class="text-[10px] text-on-surface-variant truncate font-mono">RX 9070 XT HIP + RTX 4060 CUDA</div></div><div class="p-2.5 rounded-lg bg-surface-container-lowest/80 flex flex-col gap-1"><div class="flex items-center justify-between text-[11px] font-semibold text-secondary"><div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span><span>Projector Linked</span></div><span class="material-symbols-outlined text-[14px]">cast_connected</span></div><div class="text-[10px] text-on-surface-variant font-mono">192.168.4.24 · 4K60 HDR</div></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/80 backdrop-blur-xl z-40 flex items-center justify-between px-8 shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex items-center gap-4"><div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-low text-xs text-on-surface-variant"><span class="material-symbols-outlined text-[16px] text-primary">monitor</span><span class="font-mono">1920×1080 120Hz</span></div><div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-low text-xs text-on-surface-variant"><span class="material-symbols-outlined text-[16px] text-tertiary">hdr_on</span><span class="font-mono">Dolby Vision / Atmos</span></div></div><div class="flex items-center gap-4"><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-[18px]">search</span><input class="h-9 pl-9 pr-4 rounded-lg bg-surface-container text-xs text-on-surface placeholder:text-outline focus:outline-none focus:ring-1 focus:ring-primary w-64 transition-all" placeholder="Quick search media or channels (Ctrl+K)..." type="text"/></div><button aria-label="Notifications" class="w-8 h-8 rounded-lg flex items-center justify-center bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" type="button"><span class="material-symbols-outlined text-[18px]">notifications</span></button><button aria-label="Device Controls" class="w-8 h-8 rounded-lg flex items-center justify-center bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" type="button"><span class="material-symbols-outlined text-[18px]">tune</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-sm"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-16 bg-surface w-full px-8"><div class="flex flex-col w-full pb-16">
+<!-- Top Diagnostics Header & Quick Controls -->
+<div class="flex flex-col gap-4 mb-8">
+<div class="flex items-center justify-between flex-wrap gap-4">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2 text-xs font-mono tracking-wider text-on-surface-variant uppercase">
+<span>Settings &amp; Diagnostics</span>
+<span class="text-outline">/</span>
+<span class="text-primary font-medium">Companion Settings &amp; Hardware Diagnostics</span>
+<span class="text-outline">/</span>
+<span class="text-tertiary">設定與硬體加速</span>
+</div>
+<div class="flex items-center gap-4 mt-1">
+<h1 class="text-2xl font-bold font-headline tracking-tight text-on-surface flex items-center gap-3">
+<span>Multi-GPU SR Diagnostics &amp; Companion Core</span>
+<span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono tracking-normal bg-primary-container/20 text-primary font-medium">TAURI v2.4.0 CORE</span>
+</h1>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-bright text-xs text-on-surface transition-all shadow-sm" type="button">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">system_update_alt</span>
+<span>Check Driver Updates</span>
+</button>
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-bright text-xs text-on-surface transition-all shadow-sm" type="button">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">terminal</span>
+<span class="font-mono">Export Log (.json)</span>
+</button>
+<div class="h-6 w-[1px] bg-outline-variant/30 mx-1"></div>
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-1.5 text-[11px] text-primary">
+<span class="material-symbols-outlined text-[16px]">cloud_done</span>
+<span>All Changes Synced · 3s ago</span>
+</div>
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary-container text-on-primary-container hover:brightness-110 font-semibold text-xs tracking-wide transition-all shadow-md shadow-primary-container/20" type="button">
+<span class="material-symbols-outlined text-[18px]">save</span>
+<span>Save Configuration (儲存設定)</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Persistent Global Engine Ribbon -->
+<div class="flex items-center justify-between p-3 rounded-xl bg-surface-container-low shadow-sm">
+<div class="flex items-center gap-6 text-xs">
+<div class="flex items-center gap-2.5">
+<div class="relative flex items-center justify-center">
+<span class="w-2.5 h-2.5 rounded-full bg-primary animate-ping opacity-75"></span>
+<span class="w-2 h-2 rounded-full bg-primary absolute"></span>
+</div>
+<span class="font-mono text-on-surface font-semibold">HIP-ROCm 7.2 Active</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-[10px] font-mono text-on-surface-variant">gfx1201 / RDNA 4</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-mono text-xs">NVENC CUDA 13.5 Co-processor</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-[10px] text-outline">STANDBY SLAVE</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[15px] text-tertiary">bolt</span>
+<span>Zero-Copy DirectIO NVMe Pipeline:</span>
+<span class="font-mono text-on-surface font-medium">Samsung 990 Pro 2TB (Gen4x4 @ 7100MB/s)</span>
+</div>
+</div>
+<div class="flex items-center gap-4 text-xs font-mono">
+<div class="flex items-center gap-2 px-2.5 py-1 rounded bg-surface-container text-on-surface-variant">
+<span class="text-outline">Engine Latency</span>
+<span class="text-primary font-bold">1.4ms</span>
+</div>
+<div class="flex items-center gap-2 px-2.5 py-1 rounded bg-surface-container text-on-surface-variant">
+<span class="text-outline">D3D12 Queue</span>
+<span class="text-secondary font-bold">Synchronous</span>
+</div>
+</div>
+</div>
+</div>
+<!-- SECTION 1: Dual GPU Topology Visualizer & Acceleration Hardware -->
+<div class="flex flex-col gap-4 mb-8">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary text-[20px]">memory</span>
+<h2 class="text-sm font-semibold tracking-wide uppercase text-on-surface">GPU Super-Resolution Hardware &amp; Compute Topology</h2>
+</div>
+<span class="text-xs text-on-surface-variant font-mono">DirectX 12 Agility SDK + Vulkan 1.3 Unified Backend</span>
+</div>
+<!-- Side-by-Side Dual GPU Cards -->
+<div class="grid grid-cols-1 xl:grid-cols-2 gap-5">
+<!-- Card A: AMD Radeon RX 9070 XT (Active Primary) -->
+<div class="flex flex-col p-5 rounded-2xl bg-surface-container shadow-md relative overflow-hidden transition-all group">
+<!-- Ambient subtle glow in corner -->
+<div class="absolute -top-16 -right-16 w-48 h-48 bg-primary/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="flex items-start justify-between mb-4 relative z-10">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-error-container/30 flex items-center justify-center text-error font-bold text-sm tracking-tighter">
+              RDNA4
+            </div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-bold text-base text-on-surface">AMD Radeon™ RX 9070 XT</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-mono uppercase bg-error-container text-on-error-container font-semibold">AMD ROCm</span>
+</div>
+<span class="text-xs text-on-surface-variant font-mono">PCIe 5.0 x16 @ 32.0 GT/s · DirectStorage 1.2</span>
+</div>
+</div>
+<div class="flex items-center gap-2 px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container text-[11px] font-semibold tracking-tight shadow-sm">
+<span class="w-2 h-2 rounded-full bg-on-primary-container animate-pulse"></span>
+<span>PRIMARY COMPUTE ACTIVE · ROCm 7.2</span>
+</div>
+</div>
+<!-- Telemetry Gauges Banner -->
+<div class="grid grid-cols-4 gap-2 mb-4 p-2.5 rounded-xl bg-surface-container-low text-xs">
+<div class="flex flex-col">
+<span class="text-[10px] uppercase text-outline font-medium">Core Temp</span>
+<span class="text-sm font-mono font-bold text-primary">44°C</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] uppercase text-outline font-medium">Acoustics / Fan</span>
+<span class="text-sm font-mono font-bold text-secondary">0 RPM <span class="text-[10px] font-normal text-outline">(Zero dB)</span></span>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] uppercase text-outline font-medium">Core Clock</span>
+<span class="text-sm font-mono font-bold text-on-surface">2520 MHz</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] uppercase text-outline font-medium">ASIC Power</span>
+<span class="text-sm font-mono font-bold text-tertiary">38.4 W</span>
+</div>
+</div>
+<!-- Memory Allocation Bar -->
+<div class="flex flex-col gap-1.5 mb-5">
+<div class="flex items-center justify-between text-xs">
+<span class="text-on-surface-variant">Dedicated VRAM Allocation</span>
+<span class="font-mono text-on-surface"><span class="font-bold text-primary">3.82 GB</span> / 16.0 GB GDDR6 (24% Loaded)</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden flex">
+<div class="h-full bg-primary rounded-l-full" style="width: 24%"></div>
+<div class="h-full bg-primary-container/40" style="width: 12%"></div>
+</div>
+<div class="flex items-center justify-between text-[10px] text-outline font-mono">
+<span>DirectIO Buffer: 2048 MB Resv</span>
+<span>Free Pool: 12.18 GB</span>
+</div>
+</div>
+<!-- Hardware Specs Matrix -->
+<div class="grid grid-cols-2 gap-x-4 gap-y-2 text-xs p-3 rounded-xl bg-surface-container-lowest/80 mb-5">
+<div class="flex justify-between items-center py-1">
+<span class="text-on-surface-variant">Compute Architecture:</span>
+<span class="font-mono text-on-surface font-medium">gfx1201 (64 Dual CUs)</span>
+</div>
+<div class="flex justify-between items-center py-1">
+<span class="text-on-surface-variant">HIP / HIPRTC Compiler:</span>
+<span class="font-mono text-primary font-medium">JIT Verified · D3D12 Interop</span>
+</div>
+<div class="flex justify-between items-center py-1">
+<span class="text-on-surface-variant">VCN Super-Sampling:</span>
+<span class="font-mono text-on-surface font-medium">AV1 / HEVC 10-bit 4K120</span>
+</div>
+<div class="flex justify-between items-center py-1">
+<span class="text-on-surface-variant">Memory Bus &amp; Bandwidth:</span>
+<span class="font-mono text-on-surface font-medium">256-bit @ 624.0 GB/s</span>
+</div>
+</div>
+<!-- Card Footer Control -->
+<div class="mt-auto flex items-center justify-between pt-3">
+<div class="flex items-center gap-2">
+<div class="w-4 h-4 rounded-full bg-primary flex items-center justify-center">
+<span class="w-1.5 h-1.5 rounded-full bg-on-primary"></span>
+</div>
+<span class="text-xs font-semibold text-on-surface">Primary Upscaling Accelerator (已啟用主加速)</span>
+</div>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-bright text-xs text-on-surface transition-all" type="button">
+            Kernel Profiler
+          </button>
+</div>
+</div>
+<!-- Card B: NVIDIA GeForce RTX 4060 (Standby Secondary) -->
+<div class="flex flex-col p-5 rounded-2xl bg-surface-container shadow-md relative overflow-hidden transition-all group">
+<div class="flex items-start justify-between mb-4 relative z-10">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-secondary-container/50 flex items-center justify-center text-secondary font-bold text-sm tracking-tighter">
+              ADA
+            </div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-bold text-base text-on-surface">NVIDIA GeForce RTX™ 4060</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-mono uppercase bg-secondary-container text-on-secondary-container font-semibold">CUDA 13.5</span>
+</div>
+<span class="text-xs text-on-surface-variant font-mono">PCIe 4.0 x8 @ 16.0 GT/s · Optical Flow 2.0</span>
+</div>
+</div>
+<div class="flex items-center gap-2 px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant text-[11px] font-medium tracking-tight">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span>STANDBY CO-PROCESSOR · CUDA</span>
+</div>
+</div>
+<!-- Telemetry Gauges Banner -->
+<div class="grid grid-cols-4 gap-2 mb-4 p-2.5 rounded-xl bg-surface-container-low text-xs">
+<div class="flex flex-col">
+<span class="text-[10px] uppercase text-outline font-medium">Core Temp</span>
+<span class="text-sm font-mono font-bold text-on-surface">39°C</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] uppercase text-outline font-medium">Acoustics / Fan</span>
+<span class="text-sm font-mono font-bold text-secondary">0 RPM <span class="text-[10px] font-normal text-outline">(Idle)</span></span>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] uppercase text-outline font-medium">Core Clock</span>
+<span class="text-sm font-mono font-bold text-on-surface">1830 MHz</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] uppercase text-outline font-medium">ASIC Power</span>
+<span class="text-sm font-mono font-bold text-secondary">18.2 W</span>
+</div>
+</div>
+<!-- Memory Allocation Bar -->
+<div class="flex flex-col gap-1.5 mb-5">
+<div class="flex items-center justify-between text-xs">
+<span class="text-on-surface-variant">Dedicated VRAM Allocation</span>
+<span class="font-mono text-on-surface"><span class="font-bold text-secondary">2.14 GB</span> / 8.0 GB GDDR6 (26% Loaded)</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden flex">
+<div class="h-full bg-secondary rounded-l-full" style="width: 26%"></div>
+</div>
+<div class="flex items-center justify-between text-[10px] text-outline font-mono">
+<span>NVENC Shadow Buffer: 512 MB</span>
+<span>Free Pool: 5.86 GB</span>
+</div>
+</div>
+<!-- Hardware Specs Matrix -->
+<div class="grid grid-cols-2 gap-x-4 gap-y-2 text-xs p-3 rounded-xl bg-surface-container-lowest/80 mb-5">
+<div class="flex justify-between items-center py-1">
+<span class="text-on-surface-variant">Compute Architecture:</span>
+<span class="font-mono text-on-surface font-medium">sm_89 (96 Tensor Cores)</span>
+</div>
+<div class="flex justify-between items-center py-1">
+<span class="text-on-surface-variant">NVENC / NVDEC:</span>
+<span class="font-mono text-secondary font-medium">Gen 8 Dual AV1 / HEVC OK</span>
+</div>
+<div class="flex justify-between items-center py-1">
+<span class="text-on-surface-variant">Optical Flow Vector:</span>
+<span class="font-mono text-on-surface font-medium">Motion Vector Extractor (RIFE)</span>
+</div>
+<div class="flex justify-between items-center py-1">
+<span class="text-on-surface-variant">Memory Bus &amp; Bandwidth:</span>
+<span class="font-mono text-on-surface font-medium">128-bit @ 272.0 GB/s</span>
+</div>
+</div>
+<!-- Card Footer Control -->
+<div class="mt-auto flex items-center justify-between pt-3">
+<span class="text-xs text-on-surface-variant">Auxiliary: Frame Generation &amp; Remote Transcode</span>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-secondary-container hover:text-on-secondary-container text-xs text-on-surface font-medium transition-all shadow-sm" type="button">
+<span class="material-symbols-outlined text-[16px]">swap_horiz</span>
+<span>Switch to Primary Backend (切換至主後端)</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Inline Super-Resolution & Upscaling Engine Defaults -->
+<div class="p-6 rounded-2xl bg-surface-container shadow-md flex flex-col gap-6">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">auto_fix_high</span>
+<h3 class="text-sm font-semibold uppercase tracking-wider text-on-surface">Neural Upscaling &amp; Post-Processing Engine Defaults</h3>
+</div>
+<div class="flex items-center gap-2 text-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[15px] text-tertiary">speed</span>
+<span class="font-mono">Real-Time Compute Cost: ~3.2ms / frame @ 4K60</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Shader Pipeline Selection -->
+<div class="flex flex-col gap-2">
+<label class="text-xs font-medium text-on-surface flex items-center justify-between">
+<span>Shader Pipeline Preset</span>
+<span class="text-[10px] text-primary font-mono">Anime4K v4.0.1</span>
+</label>
+<div class="relative">
+<select class="w-full h-10 px-3 pr-8 rounded-lg bg-surface-container-high text-xs text-on-surface font-medium appearance-none focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer">
+<option selected="">Anime4K Mode A+A (Ultra Pure / 輪廓強化)</option>
+<option>Anime4K Mode B (Line Art &amp; Pencil Soft)</option>
+<option>Anime4K Mode C (Film Grain &amp; Organic)</option>
+<option>AMD FSR 3.1 AI Super-Sampling</option>
+<option>Real-CUGAN Pro (2x Photo/Texture)</option>
+</select>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute right-2.5 top-2.5 pointer-events-none">expand_more</span>
+</div>
+<span class="text-[11px] text-outline">Optimized for high-contrast anime line art &amp; vector remastering.</span>
+</div>
+<!-- Target Scaling Resolution -->
+<div class="flex flex-col gap-2">
+<label class="text-xs font-medium text-on-surface">Target Render Canvas (目標解析度)</label>
+<div class="grid grid-cols-3 p-1 rounded-lg bg-surface-container-high gap-1 text-xs text-center font-medium">
+<button class="py-1.5 rounded-md text-on-surface-variant hover:text-on-surface transition-all" type="button">1080p</button>
+<button class="py-1.5 rounded-md text-on-surface-variant hover:text-on-surface transition-all" type="button">1440p 2K</button>
+<button class="py-1.5 rounded-md bg-primary-container text-on-primary-container font-semibold shadow-sm" type="button">4K UHD</button>
+</div>
+<span class="text-[11px] text-outline font-mono">3840×2160 Output @ Projector Canvas</span>
+</div>
+<!-- Sharpness / Denoise Slider -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between text-xs font-medium">
+<span class="text-on-surface">Edge Sharpness &amp; De-ringing</span>
+<span class="font-mono text-primary font-semibold">68%</span>
+</div>
+<div class="flex items-center gap-3 pt-2">
+<span class="text-[11px] text-outline">Soft</span>
+<div class="relative w-full flex items-center">
+<div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 68%"></div>
+</div>
+<div class="absolute w-3.5 h-3.5 bg-on-surface rounded-full shadow-md" style="left: calc(68% - 7px)"></div>
+</div>
+<span class="text-[11px] text-outline">Crisp</span>
+</div>
+<span class="text-[11px] text-outline">Bilateral filtering passes before tone-mapping.</span>
+</div>
+<!-- Zero Copy DMA Switch -->
+<div class="flex flex-col justify-between p-3 rounded-xl bg-surface-container-low">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5 text-xs font-medium text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-tertiary">flash_on</span>
+<span>NVMe DirectIO Zero-Copy</span>
+</div>
+<!-- Interactive Switch -->
+<button class="w-10 h-5 rounded-full bg-primary-container p-0.5 transition-colors relative flex items-center justify-end" type="button">
+<span class="w-4 h-4 rounded-full bg-on-primary shadow-sm"></span>
+</button>
+</div>
+<p class="text-[10px] text-on-surface-variant leading-relaxed mt-2">
+            Directly DMA-transfer frames from Samsung 990 Pro into GPU VRAM for stutter-free 4K HDR playback.
+          </p>
+</div>
+</div>
+</div>
+</div>
+<!-- SECTION 2: LAN Companion, Projector & Sync Engine (Two Balanced Grid Cards) -->
+<div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+<!-- Card 1: Projector & LAN Discovery -->
+<div class="flex flex-col p-6 rounded-2xl bg-surface-container shadow-md">
+<div class="flex items-center justify-between pb-4 mb-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">cast_connected</span>
+</div>
+<div>
+<h3 class="text-sm font-semibold text-on-surface">Projector &amp; LAN Discovery (投影機連線與區域網路)</h3>
+<span class="text-xs text-on-surface-variant">SSDP Broadcast · Roku ECP Keypress RPC</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-bright text-xs text-on-surface font-medium transition-all shadow-sm" type="button">
+<span class="material-symbols-outlined text-[16px]">refresh</span>
+<span>Rescan LAN (重新搜尋)</span>
+</button>
+</div>
+</div>
+<!-- Paired Device Info Banner -->
+<div class="p-4 rounded-xl bg-surface-container-lowest/90 flex flex-col gap-3 mb-5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-[28px]">videocam</span>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-on-surface">Sharp Optoma Roku Cinema 4K</span>
+<span class="text-xs text-on-surface-variant">客廳雷射劇院 · Living Room Laser Hub</span>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-primary/20 text-primary text-xs font-mono font-medium flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+<span>WebSocket Live (4ms)</span>
+</span>
+</div>
+<div class="grid grid-cols-3 gap-2 pt-2 text-xs font-mono">
+<div class="flex flex-col p-2 rounded bg-surface-container-low">
+<span class="text-[10px] text-outline">Network Address</span>
+<span class="text-on-surface font-medium">192.168.4.24:8060</span>
+</div>
+<div class="flex flex-col p-2 rounded bg-surface-container-low">
+<span class="text-[10px] text-outline">RPC Protocol</span>
+<span class="text-secondary font-medium">ECP Keypress :8765</span>
+</div>
+<div class="flex flex-col p-2 rounded bg-surface-container-low">
+<span class="text-[10px] text-outline">Display Sync</span>
+<span class="text-tertiary font-medium">3840×2160 @ 60Hz HDR</span>
+</div>
+</div>
+</div>
+<!-- Quick Toggles & Automation -->
+<div class="space-y-4 mb-6">
+<!-- Automation 1 -->
+<div class="flex items-center justify-between p-3 rounded-xl bg-surface-container-low">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-[20px]">power_settings_new</span>
+<div class="flex flex-col">
+<span class="text-xs font-medium text-on-surface">Auto Wake-on-LAN Projector</span>
+<span class="text-[11px] text-on-surface-variant">Automatically awaken projector power relay via magic packet when video queue begins.</span>
+</div>
+</div>
+<button class="w-9 h-5 rounded-full bg-primary-container p-0.5 transition-colors relative flex items-center justify-end" type="button">
+<span class="w-4 h-4 rounded-full bg-on-primary"></span>
+</button>
+</div>
+<!-- Kazumi Rules Auto-Sync -->
+<div class="flex items-center justify-between p-3 rounded-xl bg-surface-container-low">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-[20px]">sync</span>
+<div class="flex flex-col">
+<span class="text-xs font-medium text-on-surface">Kazumi Rule Sync (解析規則同步)</span>
+<span class="text-[11px] text-on-surface-variant">Update source scrapers and streaming routing tables automatically.</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<select class="h-8 px-2.5 rounded bg-surface-container text-xs text-on-surface font-medium focus:outline-none focus:ring-1 focus:ring-primary">
+<option selected="">Every 6 hours (每6小時)</option>
+<option>Every 1 hour (即時)</option>
+<option>Every 24 hours (每日一次)</option>
+<option>Manual Only (僅手動)</option>
+</select>
+<button class="px-2.5 py-1.5 rounded bg-surface-container-high hover:bg-surface-bright text-xs text-on-surface font-medium transition-all" type="button">
+              Sync Now
+            </button>
+</div>
+</div>
+</div>
+<!-- Card Action Footer -->
+<div class="mt-auto flex items-center justify-between pt-2">
+<button class="text-xs text-error hover:underline flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[16px]">link_off</span>
+<span>Forget &amp; Unpair Projector</span>
+</button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-bright text-xs text-on-surface transition-all" type="button">
+<span class="material-symbols-outlined text-[16px]">speed</span>
+<span>Run Ping &amp; ECP Jitter Test</span>
+</button>
+</div>
+</div>
+<!-- Card 2: Appearance, UI & Localization -->
+<div class="flex flex-col p-6 rounded-2xl bg-surface-container shadow-md">
+<div class="flex items-center justify-between pb-4 mb-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-secondary-container/30 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">palette</span>
+</div>
+<div>
+<h3 class="text-sm font-semibold text-on-surface">Appearance, UI &amp; Localization (外觀與語系配置)</h3>
+<span class="text-xs text-on-surface-variant">Client Preferences · Font Rendering · Rendering Swapchain</span>
+</div>
+</div>
+<span class="text-xs font-mono text-outline">Build 2025.04.1</span>
+</div>
+<div class="space-y-5 mb-6">
+<!-- Theme Mode Selection -->
+<div class="flex flex-col gap-2">
+<label class="text-xs font-medium text-on-surface">Workspace Display Theme (介面色彩主題)</label>
+<div class="grid grid-cols-3 p-1 rounded-xl bg-surface-container-low gap-1.5 text-xs text-center font-medium">
+<button class="py-2 rounded-lg bg-primary-container text-on-primary-container font-semibold shadow-sm flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-[16px]">dark_mode</span>
+<span>Cinema Dark (劇院深色)</span>
+</button>
+<button class="py-2 rounded-lg text-on-surface-variant hover:text-on-surface transition-all flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-[16px]">contrast</span>
+<span>OLED Pure Black</span>
+</button>
+<button class="py-2 rounded-lg text-on-surface-variant hover:text-on-surface transition-all flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-[16px]">light_mode</span>
+<span>Studio Light</span>
+</button>
+</div>
+</div>
+<!-- Brand Accent Color Selection -->
+<div class="flex flex-col gap-2">
+<label class="text-xs font-medium text-on-surface">Accent Color &amp; Glow Hue (動態強調色)</label>
+<div class="flex items-center gap-4 p-2.5 rounded-xl bg-surface-container-low">
+<div class="flex items-center gap-3">
+<!-- Color Chip 1: Selected -->
+<button class="w-7 h-7 rounded-full bg-primary-container flex items-center justify-center shadow-md relative" title="Electric Indigo (#6C8CFF)" type="button">
+<span class="material-symbols-outlined text-[16px] text-on-primary-container">check</span>
+</button>
+<!-- Color Chip 2 -->
+<button class="w-7 h-7 rounded-full bg-secondary hover:scale-105 transition-transform" title="Cyber Cyan (#00E5FF)" type="button"></button>
+<!-- Color Chip 3 -->
+<button class="w-7 h-7 rounded-full bg-tertiary hover:scale-105 transition-transform" title="Amber Cinema (#FFB962)" type="button"></button>
+<!-- Color Chip 4 -->
+<button class="w-7 h-7 rounded-full bg-error hover:scale-105 transition-transform" title="Crimson Red (#FF3B5C)" type="button"></button>
+</div>
+<span class="text-xs font-mono text-outline pl-2">Electric Indigo (Active Palette Token)</span>
+</div>
+</div>
+<!-- Language Selector -->
+<div class="flex flex-col gap-2">
+<label class="text-xs font-medium text-on-surface">Display Language (軟體介面語言)</label>
+<div class="relative">
+<select class="w-full h-10 px-3 pr-8 rounded-lg bg-surface-container-low text-xs text-on-surface font-medium appearance-none focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer">
+<option selected="">繁體中文 (Traditional Chinese - Taiwan)</option>
+<option>English (US - Unified Cinema Profile)</option>
+<option>日本語 (Japanese - Danmaku Compatible)</option>
+<option>简体中文 (Simplified Chinese)</option>
+</select>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute right-2.5 top-2.5 pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- Desktop Shell Behavior Checkboxes -->
+<div class="flex flex-col gap-2.5 pt-2">
+<label class="text-xs font-medium text-on-surface">Desktop Integration &amp; Overlay Engine</label>
+<label class="flex items-center gap-3 p-2.5 rounded-lg bg-surface-container-low cursor-pointer hover:bg-surface-container-high transition-colors">
+<div class="w-4 h-4 rounded bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xs text-on-surface font-medium">Minimize to System Tray on close (關閉視窗縮小至系統匣)</span>
+<span class="text-[10px] text-outline">Keep HTTP scraper server and Roku ECP proxy running in background</span>
+</div>
+</label>
+<label class="flex items-center gap-3 p-2.5 rounded-lg bg-surface-container-low cursor-pointer hover:bg-surface-container-high transition-colors">
+<div class="w-4 h-4 rounded bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xs text-on-surface font-medium">DirectX 12 / Vulkan swapchain hardware UI rendering</span>
+<span class="text-[10px] text-outline">Reduces companion input lag to less than 1.5ms on 120Hz displays</span>
+</div>
+</label>
+<label class="flex items-center gap-3 p-2.5 rounded-lg bg-surface-container-low cursor-pointer hover:bg-surface-container-high transition-colors">
+<div class="w-4 h-4 rounded bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xs text-on-surface font-medium">Enable smooth Danmaku subtitle overlay (平滑彈幕文字圖層渲染)</span>
+<span class="text-[10px] text-outline">Hardware-accelerated font glyph rasterization with zero dropped frames</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Footer Info -->
+<div class="mt-auto flex items-center justify-between pt-3">
+<span class="text-[11px] text-outline font-mono">Profile Config: ~/.config/hct-tv/companion.json</span>
+<button class="text-xs text-primary hover:underline font-medium" type="button">
+          Reset UI to Defaults
+        </button>
+</div>
+</div>
+</div>
+</div></main></div></body></html>

@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+
+<html class="h-full w-full overflow-hidden bg-black select-none" lang="zh-TW"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HCT TV Desktop Companion - 葬送的芙莉蓮</title>
+<!-- Inter & JetBrains Mono Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<!-- Lucide Icons -->
+<script src="https://unpkg.com/lucide@latest"></script>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            cinema: {
+              950: '#06080e',
+              900: '#0c101a',
+              800: '#141a29',
+              accent: '#00e5ff',
+              neon: '#2979ff',
+            }
+          },
+          boxShadow: {
+            'glow-cyan': '0 0 20px -3px rgba(0, 229, 255, 0.45)',
+            'glow-blue': '0 0 24px -2px rgba(41, 121, 255, 0.55)',
+            'glass-popover': '0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.08)',
+          }
+        }
+      }
+    }
+  </script>
+<!-- Custom CSS for Danmaku and Fine Polish -->
+<style data-purpose="danmaku-animations">
+    @keyframes scrollDanmaku {
+      0% {
+        transform: translateX(1920px);
+      }
+      100% {
+        transform: translateX(-100%);
+      }
+    }
+    .danmaku-item {
+      position: absolute;
+      white-space: nowrap;
+      will-change: transform;
+      user-select: none;
+      pointer-events: none;
+      animation: scrollDanmaku 16s linear infinite;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.85));
+    }
+  </style>
+<style data-purpose="custom-sliders-and-hud">
+    /* Glassmorphic panel blur reinforcement */
+    .glass-acrylic {
+      background: rgba(12, 16, 26, 0.78);
+      backdrop-filter: blur(24px) saturate(190%);
+      -webkit-backdrop-filter: blur(24px) saturate(190%);
+    }
+
+    .glass-header {
+      background: linear-gradient(180deg, rgba(8, 11, 18, 0.88) 0%, rgba(8, 11, 18, 0.4) 75%, transparent 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .glass-bottom {
+      background: linear-gradient(0deg, rgba(6, 8, 14, 0.94) 0%, rgba(6, 8, 14, 0.65) 60%, transparent 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    /* Range slider custom thumb */
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 9999px;
+      background: #00e5ff;
+      cursor: pointer;
+      box-shadow: 0 0 8px #00e5ff;
+      border: 2px solid #ffffff;
+    }
+
+    input[type=range]::-moz-range-thumb {
+      width: 12px;
+      height: 12px;
+      border-radius: 9999px;
+      background: #00e5ff;
+      cursor: pointer;
+      box-shadow: 0 0 8px #00e5ff;
+      border: 2px solid #ffffff;
+    }
+  </style>
+</head>
+<body class="h-screen w-screen overflow-hidden flex flex-col justify-between text-slate-100 font-sans relative antialiased bg-black">
+<!-- BEGIN: VideoViewportBackground -->
+<div class="absolute inset-0 w-full h-full overflow-hidden pointer-events-none z-0" data-purpose="video-viewport">
+<!-- Anime Background Still -->
+<img alt="High quality cinematic anime screenshot from Frieren Beyond Journey's End style, beautiful fantasy landscape with a silver-haired elf mage walking through a magical field of blue flowers with ancient stone ruins and starry twilight sky, vibrant colors, anime art style, 4k ultra detailed cinematic frame" class="w-full h-full object-cover object-center scale-[1.008]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQw0sJFANuhEVZXaEmD0hRlePoYv_S1FN9CKk5OcAOokk1LyfKg1rrp5LVwb3j4U7-YJ1HZ92bJrX6iIg0bxEoEcv0BMBHFBylHQmx5lSMklTSQxrnEbsYWsS3X2A3bqCZEq1AOVVoE_YnLg3aOyBTbhY6OHw5_--6PYkuK-nUO--CfG5LcM_6Y6SqrH6a-HVsJHb4FVx-Ahw1tviyuX6TQOO4aHjK32xFS4iWcQZNwk2KZqAkn8lP3foL6HVrxg"/>
+<!-- Cinematic Vignette & Ambient Radial Shading -->
+<div class="absolute inset-0 bg-radial-gradient pointer-events-none mix-blend-multiply opacity-50" style="background: radial-gradient(circle at center, transparent 45%, rgba(0,0,0,0.85) 100%);"></div>
+<!-- Soft Top and Bottom Gradient Occluders for pristine UI contrast -->
+<div class="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-black/85 via-black/40 to-transparent"></div>
+<div class="absolute inset-x-0 bottom-0 h-52 bg-gradient-to-t from-black/95 via-black/55 to-transparent"></div>
+</div>
+<!-- END: VideoViewportBackground -->
+<!-- BEGIN: DanmakuBulletComments -->
+<div class="absolute inset-0 z-10 overflow-hidden pointer-events-none" data-purpose="danmaku-layer">
+<!-- Row 1: Cyan Highlight -->
+<span class="danmaku-item text-cyan-300 text-lg" style="top: 110px; animation-duration: 17s; animation-delay: -2s;">
+      藍月草之花海超美... 這作畫完全是劇場版水準 🌸
+    </span>
+<!-- Row 2: Pure White CJK & English -->
+<span class="danmaku-item text-white text-base tracking-wide" style="top: 155px; animation-duration: 21s; animation-delay: -8s;">
+      芙莉蓮太神啦！！！每週五的心靈救贖 🙏✨
+    </span>
+<span class="danmaku-item text-emerald-300 text-base font-mono" style="top: 155px; animation-duration: 19s; animation-delay: -17s;">
+      THAT MAGIC CIRCLE ANIMATION 🔥
+    </span>
+<!-- Row 3: Soft Amber & Gold -->
+<span class="danmaku-item text-amber-200 text-xl font-bold" style="top: 205px; animation-duration: 18s; animation-delay: -4s;">
+      勇者欣梅爾如果也在的話，一定也會微笑著看著這片風景吧...
+    </span>
+<!-- Row 4: Lavender / Pink Accent -->
+<span class="danmaku-item text-fuchsia-300 text-base" style="top: 255px; animation-duration: 23s; animation-delay: -11s;">
+      OST is giving me chills! Evan Call is an absolute maestro 🎻
+    </span>
+<span class="danmaku-item text-cyan-200 text-base" style="top: 255px; animation-duration: 16s; animation-delay: -1s;">
+      Wait for the spell release at 15:40!
+    </span>
+<!-- Row 5: Electric Blue English Meme -->
+<span class="danmaku-item text-blue-300 text-lg font-semibold" style="top: 310px; animation-duration: 20s; animation-delay: -14s;">
+      Peak fiction right here. Aura would never survive this!
+    </span>
+<!-- Row 6: Subtle High Speed Danmaku -->
+<span class="danmaku-item text-slate-200/90 text-sm" style="top: 360px; animation-duration: 15s; animation-delay: -6s;">
+      千年大魔法使的從容步伐 🤍
+    </span>
+</div>
+<!-- END: DanmakuBulletComments -->
+<!-- BEGIN: TopFloatingHeader -->
+<header class="relative z-30 w-full px-6 pt-5 pb-8 flex items-center justify-between glass-header" data-purpose="frameless-desktop-header">
+<!-- Left: Navigation & Episode Meta -->
+<div class="flex items-center space-x-5">
+<!-- Circular Frosted Glass Back Button -->
+<button class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 border border-white/15 backdrop-blur-md flex items-center justify-center transition-all text-white/90 hover:text-white shadow-lg" title="Back to Library">
+<i class="w-5 h-5" data-lucide="arrow-left"></i>
+</button>
+<!-- Title & Audio/Video Stream Spec -->
+<div class="flex flex-col">
+<div class="flex items-center space-x-3">
+<h1 class="text-lg font-bold text-white tracking-wide">葬送的芙莉蓮 · S1 E28</h1>
+<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-white/15 text-slate-200 border border-white/10">完結篇</span>
+<span class="px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">MASTER 10-BIT</span>
+</div>
+<p class="text-xs text-slate-300/80 font-normal mt-0.5 flex items-center space-x-2">
+<span>「旅程的起點與終點」</span>
+<span class="text-slate-500">•</span>
+<span class="font-mono text-slate-400">1080p 60fps HEVC</span>
+<span class="text-slate-500">•</span>
+<span class="text-cyan-300/90">HCT Cinema Engine v4.2</span>
+</p>
+</div>
+</div>
+<!-- Right Controls: Cast, Danmaku Settings, Anime4K Accelerator Toggle -->
+<div class="flex items-center space-x-3">
+<!-- Cast to Projector Button -->
+<button class="h-9 px-3.5 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 backdrop-blur-md flex items-center space-x-2 text-xs font-medium text-slate-300 hover:text-white transition-all" title="AirPlay / DLNA Projector Cast">
+<i class="w-4 h-4 text-slate-400" data-lucide="cast"></i>
+<span>客廳劇院投影機</span>
+</button>
+<!-- Danmaku Pill with Density Badge -->
+<div class="flex items-center bg-white/5 border border-white/10 rounded-full p-1 pl-3 backdrop-blur-md space-x-2">
+<div class="flex items-center space-x-2">
+<i class="w-3.5 h-3.5 text-cyan-400" data-lucide="message-square"></i>
+<span class="text-xs font-medium text-slate-200">彈幕</span>
+<span class="text-[10px] font-mono px-1.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 font-semibold">240 msg/min</span>
+</div>
+<button class="w-7 h-7 rounded-full hover:bg-white/15 flex items-center justify-center text-slate-400 hover:text-white transition-colors" title="彈幕詳細設定">
+<i class="w-3.5 h-3.5" data-lucide="sliders-horizontal"></i>
+</button>
+</div>
+<!-- Active Super-Resolution Badge (Anchor for open popover) -->
+<div class="relative">
+<button class="h-9 px-4 rounded-full bg-gradient-to-r from-cyan-500/20 via-blue-500/20 to-indigo-500/20 border border-cyan-400/60 shadow-glow-cyan backdrop-blur-md flex items-center space-x-2 text-xs font-semibold text-cyan-200 transition-all">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-cyan-400"></span>
+</span>
+<span class="tracking-wide">Anime4K : ON (HIP)</span>
+<i class="w-3.5 h-3.5 text-cyan-300" data-lucide="chevron-down"></i>
+</button>
+</div>
+<!-- Window Control Emulation for Frameless Desktop Companion -->
+<div class="flex items-center pl-3 space-x-1 border-l border-white/10 ml-2">
+<button class="w-7 h-7 rounded hover:bg-white/10 flex items-center justify-center text-slate-400 hover:text-white" title="縮小">
+<i class="w-3.5 h-3.5" data-lucide="minus"></i>
+</button>
+<button class="w-7 h-7 rounded hover:bg-white/10 flex items-center justify-center text-slate-400 hover:text-white" title="全螢幕">
+<i class="w-3 h-3" data-lucide="square"></i>
+</button>
+<button class="w-7 h-7 rounded hover:bg-rose-600/80 flex items-center justify-center text-slate-400 hover:text-white transition-colors" title="關閉">
+<i class="w-3.5 h-3.5" data-lucide="x"></i>
+</button>
+</div>
+</div>
+</header>
+<!-- END: TopFloatingHeader -->
+<!-- BEGIN: GPUSuperResolutionPopover -->
+<!-- Anchored directly beneath the Anime4K ON badge in the top right -->
+<aside class="absolute top-20 right-28 z-40 w-96 rounded-2xl glass-acrylic border border-white/15 shadow-glass-popover p-5 text-slate-200 space-y-4 animate-in fade-in zoom-in-95 duration-200" data-purpose="gpu-upscale-popover">
+<!-- Popover Header: Current Hardware Runtime Info -->
+<div class="space-y-1.5 pb-3 border-b border-white/10">
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-2">
+<div class="w-6 h-6 rounded-md bg-rose-500/20 border border-rose-500/40 flex items-center justify-center text-rose-400 font-bold text-xs">
+            AMD
+          </div>
+<div>
+<h3 class="text-sm font-semibold text-white tracking-tight">AMD Radeon RX 9070 XT</h3>
+<p class="text-[11px] font-mono text-cyan-400 font-medium">ROCm HIP Acceleration · 24GB VRAM</p>
+</div>
+</div>
+<!-- Active Master Status Indicator -->
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold font-mono bg-cyan-400/15 text-cyan-300 border border-cyan-400/30">
+          ONLINE
+        </span>
+</div>
+<!-- Secondary Switchable Device Chip -->
+<div class="pt-1.5 flex items-center justify-between text-[11px]">
+<span class="text-slate-400">切換運算單元:</span>
+<button class="px-2 py-0.5 rounded-md bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 font-mono text-[10px] flex items-center space-x-1 transition-colors">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+<span>NVIDIA RTX 4060 (CUDA)</span>
+</button>
+</div>
+</div>
+<!-- Master Upscaler Toggle Switch -->
+<div class="flex items-center justify-between py-1 bg-white/[0.03] px-3 rounded-xl border border-white/5">
+<div>
+<label class="text-xs font-semibold text-white block">啟用 GPU 類神經畫質超解析</label>
+<span class="text-[11px] text-slate-400">即時神經濾鏡與邊緣自適應著色器</span>
+</div>
+<!-- Glowing Active Toggle -->
+<button class="w-11 h-6 rounded-full bg-cyan-500 relative flex items-center transition-all p-1 shadow-glow-cyan focus:outline-none">
+<div class="w-4 h-4 rounded-full bg-white shadow-md transform translate-x-5 transition-transform"></div>
+</button>
+</div>
+<!-- Upscaling Shader Mode Selection -->
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<label class="text-xs font-semibold text-slate-300">著色器重構模式 (Mode Selection)</label>
+<span class="text-[10px] text-cyan-400 font-mono">v4.0.1 High</span>
+</div>
+<div class="grid grid-cols-2 gap-1.5">
+<!-- Mode A: Selected -->
+<button class="px-3 py-2 rounded-lg text-left text-xs font-medium bg-gradient-to-r from-cyan-500/25 to-blue-500/20 text-cyan-200 border border-cyan-400/70 shadow-sm relative overflow-hidden">
+<div class="font-bold flex items-center justify-between">
+<span>Mode A (Clean)</span>
+<i class="w-3.5 h-3.5 text-cyan-300" data-lucide="sparkles"></i>
+</div>
+<p class="text-[10px] text-cyan-200/70 mt-0.5">消除壓縮雜訊、純淨輪廓</p>
+</button>
+<!-- Mode B -->
+<button class="px-3 py-2 rounded-lg text-left text-xs font-medium bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition-colors">
+<div class="font-semibold text-slate-200">Mode B (Line Art)</div>
+<p class="text-[10px] text-slate-400 mt-0.5">極限線條銳化加強</p>
+</button>
+<!-- Mode C -->
+<button class="px-3 py-2 rounded-lg text-left text-xs font-medium bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition-colors">
+<div class="font-semibold text-slate-200">Mode C (Film Grain)</div>
+<p class="text-[10px] text-slate-400 mt-0.5">保留電影自然膠卷顆粒</p>
+</button>
+<!-- Fast Mode -->
+<button class="px-3 py-2 rounded-lg text-left text-xs font-medium bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition-colors">
+<div class="font-semibold text-slate-200">Fast (iGPU節能)</div>
+<p class="text-[10px] text-slate-400 mt-0.5">低功耗輕量 Bilateral</p>
+</button>
+</div>
+</div>
+<!-- Target Output Resolution -->
+<div class="space-y-1.5">
+<label class="text-xs font-semibold text-slate-300">目標輸出解析度</label>
+<div class="grid grid-cols-3 gap-2">
+<button class="py-1.5 rounded-lg text-xs font-medium bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300">
+          1080p
+        </button>
+<button class="py-1.5 rounded-lg text-xs font-medium bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300">
+          1440p 2K
+        </button>
+<button class="py-1.5 rounded-lg text-xs font-bold bg-blue-600/30 text-cyan-200 border border-cyan-400 shadow-glow-cyan">
+          4K UHD (2160p)
+        </button>
+</div>
+</div>
+<!-- Fine Tuning Slider -->
+<div class="space-y-1 pt-1">
+<div class="flex justify-between text-xs">
+<span class="text-slate-400">降噪強度 / 銳利度補償</span>
+<span class="font-mono text-cyan-300 font-semibold">68%</span>
+</div>
+<input class="w-full h-1.5 bg-slate-700/80 rounded-lg appearance-none cursor-pointer accent-cyan-400 focus:outline-none" max="100" min="0" type="range" value="68"/>
+<div class="flex justify-between text-[10px] font-mono text-slate-500">
+<span>Soft Denoise</span>
+<span>Razor Sharp</span>
+</div>
+</div>
+<!-- Telemetry Stats Panel (Monospace Readout) -->
+<div class="pt-2 pb-1 border-t border-white/10">
+<div class="p-2.5 rounded-xl bg-black/60 border border-white/10 font-mono text-[11px] text-cyan-300/90 space-y-1">
+<div class="flex justify-between items-center">
+<span class="text-slate-400 flex items-center gap-1.5">
+<i class="w-3.5 h-3.5 text-cyan-400" data-lucide="gauge"></i> Render Time:
+          </span>
+<span class="text-emerald-400 font-bold">4.8 ms / 16.6ms</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-slate-400">Frame Drops / Lag:</span>
+<span class="text-slate-200 font-medium">0 frames (0.00%)</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-slate-400">HIP Shaders Active:</span>
+<span class="text-slate-200 font-medium">4 passes (Bilateral+Restore)</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-slate-400">VRAM Allocation:</span>
+<span class="text-cyan-300 font-semibold">3.2 GB / 24 GB (13%)</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- END: GPUSuperResolutionPopover -->
+<!-- BEGIN: BottomFloatingPlayerHUD -->
+<footer class="relative z-30 w-full px-7 pb-6 pt-12 glass-bottom flex flex-col justify-end" data-purpose="player-bottom-hud">
+<!-- Scrubber Timeline Container with Hovered Thumbnail Tooltip -->
+<div class="relative w-full group mb-4">
+<!-- Hovered Thumbnail Tooltip Preview (Positioned at 60% mark) -->
+<div class="absolute -top-32 left-[59.8%] -translate-x-1/2 flex flex-col items-center pointer-events-none drop-shadow-2xl">
+<div class="p-1 rounded-xl bg-slate-900/90 border border-white/20 backdrop-blur-xl shadow-2xl flex flex-col items-center">
+<!-- Thumbnail Image Preview -->
+<div class="w-44 h-24 rounded-lg overflow-hidden border border-white/10 relative">
+<img alt="Thumbnail preview" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQw0sJFANuhEVZXaEmD0hRlePoYv_S1FN9CKk5OcAOokk1LyfKg1rrp5LVwb3j4U7-YJ1HZ92bJrX6iIg0bxEoEcv0BMBHFBylHQmx5lSMklTSQxrnEbsYWsS3X2A3bqCZEq1AOVVoE_YnLg3aOyBTbhY6OHw5_--6PYkuK-nUO--CfG5LcM_6Y6SqrH6a-HVsJHb4FVx-Ahw1tviyuX6TQOO4aHjK32xFS4iWcQZNwk2KZqAkn8lP3foL6HVrxg"/>
+<div class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-black/80 font-mono text-[10px] text-white">
+              14:28
+            </div>
+</div>
+<!-- Chapter marker info -->
+<span class="text-[11px] font-medium text-slate-200 mt-1 px-1">「欣梅爾的故鄉花飾」</span>
+</div>
+<!-- Arrow Carat -->
+<div class="w-2.5 h-2.5 bg-slate-900 rotate-45 -mt-1.5 border-r border-b border-white/20"></div>
+</div>
+<!-- Interactive Progress Bar Background -->
+<div class="w-full h-2 hover:h-2.5 bg-white/20 rounded-full cursor-pointer relative overflow-visible transition-all flex items-center">
+<!-- Buffered Track -->
+<div class="absolute left-0 top-0 bottom-0 w-[78%] bg-white/30 rounded-full"></div>
+<!-- Played Track with Cyan Glow -->
+<div class="absolute left-0 top-0 bottom-0 w-[59.8%] bg-gradient-to-r from-blue-500 to-cyan-400 rounded-full shadow-glow-cyan"></div>
+<!-- Playhead Handle Scrubber (Positioned at ~60%) -->
+<div class="absolute left-[59.8%] -translate-x-1/2 w-4 h-4 rounded-full bg-white border-2 border-cyan-400 shadow-glow-cyan transition-transform scale-100 group-hover:scale-125"></div>
+</div>
+</div>
+<!-- HUD Action Controls Bar -->
+<div class="flex items-center justify-between">
+<!-- Left Controls: Playback buttons, Time Display, Volume -->
+<div class="flex items-center space-x-5">
+<!-- Previous Episode -->
+<button class="text-slate-300 hover:text-white transition-colors p-1" title="上一集 (P)">
+<i class="w-5 h-5" data-lucide="skip-back"></i>
+</button>
+<!-- Main Big Play/Pause Button -->
+<button class="w-11 h-11 rounded-full bg-cyan-400 hover:bg-cyan-300 text-slate-950 flex items-center justify-center shadow-glow-cyan active:scale-95 transition-all" title="播放 / 暫停 (Space)">
+<i class="w-5 h-5 fill-current" data-lucide="pause"></i>
+</button>
+<!-- Next Episode -->
+<button class="text-slate-300 hover:text-white transition-colors p-1" title="下一集 (N)">
+<i class="w-5 h-5" data-lucide="skip-forward"></i>
+</button>
+<!-- Tabular Time Elapsed & Total Duration -->
+<div class="font-mono text-sm tracking-tight flex items-center space-x-1.5 pl-2">
+<span class="text-white font-medium">14:28</span>
+<span class="text-slate-500">/</span>
+<span class="text-slate-400">24:10</span>
+</div>
+<!-- Volume Speaker & Slider -->
+<div class="flex items-center space-x-2 pl-4 border-l border-white/10 group/vol">
+<button class="text-slate-300 hover:text-white transition-colors" title="靜音 (M)">
+<i class="w-5 h-5" data-lucide="volume-2"></i>
+</button>
+<div class="w-20 flex items-center">
+<input class="w-full h-1 bg-white/20 rounded-lg appearance-none cursor-pointer accent-cyan-400" max="100" min="0" title="音量: 85%" type="range" value="85"/>
+</div>
+<span class="font-mono text-[11px] text-slate-400 w-7">85%</span>
+</div>
+</div>
+<!-- Right Controls: Audio Stream, Subtitles, Speed, Episode Drawer, PiP, Fullscreen -->
+<div class="flex items-center space-x-3.5">
+<!-- Audio Track Selector Button -->
+<button class="h-8 px-3 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 flex items-center space-x-2 text-xs font-medium text-slate-200 transition-colors" title="音訊音軌切換">
+<i class="w-3.5 h-3.5 text-cyan-400" data-lucide="music-2"></i>
+<span>FLAC 5.1ch 日本語</span>
+</button>
+<!-- Subtitles Selector Button -->
+<button class="h-8 px-3 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 flex items-center space-x-2 text-xs font-medium text-slate-200 transition-colors" title="字幕設定">
+<i class="w-3.5 h-3.5 text-cyan-400" data-lucide="subtitles"></i>
+<span>繁體中文 (ASS 特效字幕)</span>
+</button>
+<!-- Playback Speed Pill Button -->
+<button class="h-8 px-2.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 font-mono text-xs font-semibold text-slate-200 transition-colors" title="播放倍速">
+          1.0x
+        </button>
+<!-- Episode Drawer Button -->
+<button class="h-8 px-3 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 flex items-center space-x-1.5 text-xs font-medium text-slate-200 transition-colors" title="選集清單">
+<i class="w-3.5 h-3.5 text-slate-400" data-lucide="list-video"></i>
+<span>EP 1-28</span>
+</button>
+<!-- Picture in Picture (PiP) -->
+<button class="w-8 h-8 rounded-lg hover:bg-white/10 flex items-center justify-center text-slate-300 hover:text-white transition-colors" title="子母畫面 (PiP)">
+<i class="w-4 h-4" data-lucide="picture-in-picture-2"></i>
+</button>
+<!-- Fullscreen Window Expand Button -->
+<button class="w-8 h-8 rounded-lg hover:bg-white/10 flex items-center justify-center text-slate-300 hover:text-white transition-colors" title="全螢幕劇院模式 (F)">
+<i class="w-4 h-4" data-lucide="maximize"></i>
+</button>
+</div>
+</div>
+</footer>
+<!-- END: BottomFloatingPlayerHUD -->
+<!-- BEGIN: InteractiveScripts -->
+<script data-purpose="lucide-icons-init">
+    // Initialize all Lucide Icons in the DOM
+    lucide.createIcons();
+  </script>
+<!-- END: InteractiveScripts -->
+</body></html>

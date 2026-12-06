@@ -1,18 +1,311 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <component name="DownloadsView" extends="Group">
     <interface>
+        <!-- Preserved MainScene.brs contract -->
         <field id="lang" type="string" value="en" onChange="onDataChanged" />
         <field id="items" type="array" onChange="onDataChanged" />
         <field id="pcOnline" type="boolean" value="false" onChange="onDataChanged" />
         <field id="playDownload" type="assocarray" alwaysNotify="true" />
+        <function name="FocusContent" />
+
+        <!-- Additive M3B / M4 fields & signals -->
+        <field id="phoneOnline" type="boolean" value="false" onChange="onDataChanged" />
+        <field id="storageInfo" type="assocarray" onChange="onDataChanged" />
+        <field id="pendingQueue" type="array" onChange="onDataChanged" />
+        <field id="railOffset" type="integer" value="252" onChange="onLayoutPropsChanged" />
+        <field id="showLegend" type="boolean" value="true" onChange="onLayoutPropsChanged" />
+        <field id="pauseRequested" type="assocarray" alwaysNotify="true" />
+        <field id="cancelRequested" type="assocarray" alwaysNotify="true" />
+        <field id="exploreRequested" type="boolean" value="false" alwaysNotify="true" />
+        <field id="rescanRequested" type="boolean" value="false" alwaysNotify="true" />
     </interface>
     <children>
-        <Label id="headerLbl" translation="[40, 34]" width="900" height="48" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" text="LAN Downloads" />
-        <Label id="subLbl" translation="[40, 88]" width="1500" height="32" font="font:SmallSystemFont" color="0x8B949EFF" text="" />
-        <Label id="emptyLbl" translation="[40, 220]" width="1200" height="60" font="font:MediumSystemFont" color="0x8B949EFF" text="" visible="false" />
-        <LabelList id="dlList" translation="[40, 150]" itemSize="[1520, 72]" numRows="10" color="0xE6EDF3FF" focusedColor="0xFFFFFFFF" />
+        <!-- ==================== SCREEN 06: LOADED STATE ==================== -->
+        <Group id="loadedGroup" visible="false">
+            <!-- Top Storage Telemetry Card ([40, 20], 1560x132) -->
+            <Group translation="[40, 20]">
+                <Poster width="1560" height="132" uri="pkg:/images/ui/panel_dark.9.png" />
+                <Poster translation="[20, 16]" width="44" height="44" uri="pkg:/images/ui/section_bg.9.png">
+                    <Poster translation="[10, 10]" width="24" height="24" uri="pkg:/images/icons/hard_drive.png" blendColor="0x6C8CFFFF" />
+                </Poster>
+                <Label id="diskTitleLbl" translation="[76, 12]" width="320" height="28" vertAlign="center" color="0xFFFFFFFF" text="HCT TV PC Disk">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="20" />
+                </Label>
+                <Poster translation="[406, 12]" width="210" height="32" uri="pkg:/images/ui/pill_glass.9.png">
+                    <Label id="diskHealthLbl" width="210" height="32" horizAlign="center" vertAlign="center" color="0x34D399FF" text="Disk Gen4 · Healthy">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                    </Label>
+                </Poster>
+                <Poster translation="[628, 12]" width="176" height="32" uri="pkg:/images/ui/pill_glass.9.png">
+                    <Label width="176" height="32" horizAlign="center" vertAlign="center" color="0xCBD5E1FF" text="10GbE LAN Direct">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                    </Label>
+                </Poster>
+                <Label id="diskSubLbl" translation="[76, 44]" width="900" height="22" vertAlign="center" color="0x94A3B8FF" text="Zero-Buffer 4K HEVC / AV1 Cache · Companion Storage">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                </Label>
+
+                <Poster translation="[1156, 18]" width="176" height="36" uri="pkg:/images/ui/pill_surface.9.png">
+                    <Poster translation="[14, 13]" width="10" height="10" uri="pkg:/images/icons/dot_16.png" blendColor="0x34D399FF" />
+                    <Label id="peakSpeedLbl" translation="[30, 0]" width="136" height="36" vertAlign="center" color="0xFFFFFFFF" text="LAN Cache Ready">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                    </Label>
+                </Poster>
+                <Group id="refreshBtn" translation="[1346, 18]" scaleRotateCenter="[95, 18]">
+                    <Poster id="refreshBtnBg" width="190" height="36" uri="pkg:/images/ui/pill_surface.9.png" />
+                    <Poster id="refreshBtnIcon" translation="[16, 9]" width="18" height="18" uri="pkg:/images/icons/sync.png" blendColor="0x6C8CFFFF" />
+                    <Label id="refreshBtnLbl" translation="[40, 0]" width="136" height="36" horizAlign="center" vertAlign="center" color="0xFFFFFFFF" text="Refresh Cache">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                    </Label>
+                </Group>
+
+                <!-- Segmented Capacity Bar -->
+                <Rectangle translation="[20, 80]" width="1520" height="12" color="0x151B28FF" />
+                <Rectangle id="capCachedFill" translation="[20, 80]" width="420" height="12" color="0x6C8CFFFF" />
+                <Rectangle id="capActiveFill" translation="[442, 80]" width="80" height="12" color="0x34D399FF" />
+
+                <Rectangle translation="[20, 105]" width="10" height="10" color="0x6C8CFFFF" />
+                <Label id="capCachedLbl" translation="[38, 100]" width="280" height="22" vertAlign="center" color="0xCBD5E1FF" text="Cached Series">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                </Label>
+                <Rectangle translation="[340, 105]" width="10" height="10" color="0x34D399FF" />
+                <Label id="capActiveLbl" translation="[358, 100]" width="260" height="22" vertAlign="center" color="0xCBD5E1FF" text="Active Queue">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                </Label>
+                <Rectangle translation="[640, 105]" width="10" height="10" color="0x1E2536FF" />
+                <Label id="capFreeLbl" translation="[658, 100]" width="280" height="22" vertAlign="center" color="0x94A3B8FF" text="Free Space">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                </Label>
+                <Label id="capRightLbl" translation="[1180, 100]" width="360" height="22" horizAlign="right" vertAlign="center" color="0xFFFFFFFF" text="COMPANION STORAGE READY">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                </Label>
+            </Group>
+
+            <!-- Section 1: Active Transfers ([40, 168]) -->
+            <Group id="activeSection" translation="[40, 168]">
+                <Poster translation="[0, 4]" width="12" height="26" uri="pkg:/images/icons/bar_pill_12x28.png" blendColor="0x6C8CFFFF" />
+                <Label id="activeHdrLbl" translation="[24, 0]" width="440" height="34" vertAlign="center" color="0xFFFFFFFF" text="Active Transfers · 下載佇列 (0)">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="22" />
+                </Label>
+                <Poster translation="[474, 1]" width="116" height="32" uri="pkg:/images/ui/pill_glass.9.png">
+                    <Label width="116" height="32" horizAlign="center" vertAlign="center" color="0xCBD5E1FF" text="ROW 1 OF 2">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                    </Label>
+                </Poster>
+                <Label id="activeTelemetryLbl" translation="[1060, 0]" width="500" height="34" horizAlign="right" vertAlign="center" color="0x94A3B8FF" text="Companion Transfer Queue">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                </Label>
+
+                <Poster id="activeEmptyBar" translation="[0, 42]" width="1560" height="54" uri="pkg:/images/ui/section_bg.9.png" visible="false">
+                    <Poster translation="[20, 16]" width="22" height="22" uri="pkg:/images/icons/check_circle.png" blendColor="0x34D399FF" />
+                    <Label id="activeEmptyLbl" translation="[54, 0]" width="1480" height="54" vertAlign="center" color="0xCBD5E1FF" text="0 Active Transfers — All Cached Items Ready for Zero-Latency Playback">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="15" />
+                    </Label>
+                </Poster>
+
+                <!-- 2-Col Active Transfer Card Pool -->
+                <Group id="txCard0" translation="[0, 42]" visible="false">
+                    <Poster id="txCard0Bg" width="770" height="186" uri="pkg:/images/ui/panel_dark.9.png" />
+                    <Poster translation="[20, 20]" width="52" height="72" uri="pkg:/images/ui/section_bg.9.png">
+                        <Poster id="txCard0Icon" translation="[12, 22]" width="28" height="28" uri="pkg:/images/icons/downloading.png" blendColor="0x6C8CFFFF" />
+                    </Poster>
+                    <Poster id="txCard0StatusBg" translation="[88, 18]" width="108" height="32" uri="pkg:/images/ui/pill_emerald.9.png">
+                        <Label id="txCard0StatusLbl" width="108" height="32" horizAlign="center" vertAlign="center" color="0x34D399FF" text="ACTIVE">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="11" />
+                        </Label>
+                    </Poster>
+                    <Poster translation="[206, 18]" width="120" height="32" uri="pkg:/images/ui/pill_glass.9.png">
+                        <Label id="txCard0TagLbl" width="120" height="32" horizAlign="center" vertAlign="center" color="0xCBD5E1FF" text="LAN Direct">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="11" />
+                        </Label>
+                    </Poster>
+                    <Label id="txCard0Title" translation="[88, 56]" width="420" height="26" vertAlign="center" maxLines="1" color="0xFFFFFFFF" text="">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="18" />
+                    </Label>
+                    <Label id="txCard0Sub" translation="[88, 84]" width="420" height="20" vertAlign="center" maxLines="1" color="0x94A3B8FF" text="">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                    </Label>
+                    <Poster translation="[614, 18]" width="136" height="36" uri="pkg:/images/ui/pill_surface.9.png">
+                        <Label id="txCard0SpeedLbl" width="136" height="36" horizAlign="center" vertAlign="center" color="0x34D399FF" text="LAN">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                        </Label>
+                    </Poster>
+                    <Group id="tx0PauseBtn" translation="[530, 62]">
+                        <Poster id="tx0PauseBg" width="104" height="36" uri="pkg:/images/ui/pill_surface.9.png" />
+                        <Poster id="tx0PauseIcon" translation="[12, 10]" width="16" height="16" uri="pkg:/images/icons/pause.png" blendColor="0xCBD5E1FF" />
+                        <Label id="tx0PauseLbl" translation="[32, 0]" width="64" height="36" horizAlign="center" vertAlign="center" color="0xFFFFFFFF" text="Pause">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                        </Label>
+                    </Group>
+                    <Group id="tx0CancelBtn" translation="[646, 62]">
+                        <Poster id="tx0CancelBg" width="104" height="36" uri="pkg:/images/ui/pill_surface.9.png" />
+                        <Poster id="tx0CancelIcon" translation="[12, 10]" width="16" height="16" uri="pkg:/images/icons/close.png" blendColor="0xFB7185FF" />
+                        <Label id="tx0CancelLbl" translation="[32, 0]" width="64" height="36" horizAlign="center" vertAlign="center" color="0xFB7185FF" text="Cancel">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                        </Label>
+                    </Group>
+                    <Label id="txCard0PctLbl" translation="[20, 126]" width="300" height="20" vertAlign="center" color="0xFFFFFFFF" text="0% COMPLETED">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                    </Label>
+                    <Label id="txCard0SizeLbl" translation="[450, 126]" width="300" height="20" horizAlign="right" vertAlign="center" color="0xCBD5E1FF" text="">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                    </Label>
+                    <Rectangle translation="[20, 152]" width="730" height="10" color="0x151B28FF" />
+                    <Rectangle id="txCard0Fill" translation="[20, 152]" width="0" height="10" color="0x6C8CFFFF" />
+                </Group>
+
+                <Group id="txCard1" translation="[790, 42]" visible="false">
+                    <Poster id="txCard1Bg" width="770" height="186" uri="pkg:/images/ui/panel_dark.9.png" />
+                    <Poster translation="[20, 20]" width="52" height="72" uri="pkg:/images/ui/section_bg.9.png">
+                        <Poster id="txCard1Icon" translation="[12, 22]" width="28" height="28" uri="pkg:/images/icons/movie.png" blendColor="0x34D399FF" />
+                    </Poster>
+                    <Poster id="txCard1StatusBg" translation="[88, 18]" width="108" height="32" uri="pkg:/images/ui/pill_emerald.9.png">
+                        <Label id="txCard1StatusLbl" width="108" height="32" horizAlign="center" vertAlign="center" color="0x34D399FF" text="QUEUED">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="11" />
+                        </Label>
+                    </Poster>
+                    <Poster translation="[206, 18]" width="120" height="32" uri="pkg:/images/ui/pill_glass.9.png">
+                        <Label id="txCard1TagLbl" width="120" height="32" horizAlign="center" vertAlign="center" color="0xCBD5E1FF" text="LAN Direct">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="11" />
+                        </Label>
+                    </Poster>
+                    <Label id="txCard1Title" translation="[88, 56]" width="420" height="26" vertAlign="center" maxLines="1" color="0xFFFFFFFF" text="">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="18" />
+                    </Label>
+                    <Label id="txCard1Sub" translation="[88, 84]" width="420" height="20" vertAlign="center" maxLines="1" color="0x94A3B8FF" text="">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                    </Label>
+                    <Poster translation="[614, 18]" width="136" height="36" uri="pkg:/images/ui/pill_surface.9.png">
+                        <Label id="txCard1SpeedLbl" width="136" height="36" horizAlign="center" vertAlign="center" color="0x34D399FF" text="LAN">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                        </Label>
+                    </Poster>
+                    <Group id="tx1PauseBtn" translation="[530, 62]">
+                        <Poster id="tx1PauseBg" width="104" height="36" uri="pkg:/images/ui/pill_surface.9.png" />
+                        <Poster id="tx1PauseIcon" translation="[12, 10]" width="16" height="16" uri="pkg:/images/icons/pause.png" blendColor="0xCBD5E1FF" />
+                        <Label id="tx1PauseLbl" translation="[32, 0]" width="64" height="36" horizAlign="center" vertAlign="center" color="0xFFFFFFFF" text="Pause">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                        </Label>
+                    </Group>
+                    <Group id="tx1CancelBtn" translation="[646, 62]">
+                        <Poster id="tx1CancelBg" width="104" height="36" uri="pkg:/images/ui/pill_surface.9.png" />
+                        <Poster id="tx1CancelIcon" translation="[12, 10]" width="16" height="16" uri="pkg:/images/icons/close.png" blendColor="0xFB7185FF" />
+                        <Label id="tx1CancelLbl" translation="[32, 0]" width="64" height="36" horizAlign="center" vertAlign="center" color="0xFB7185FF" text="Cancel">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                        </Label>
+                    </Group>
+                    <Label id="txCard1PctLbl" translation="[20, 126]" width="300" height="20" vertAlign="center" color="0xFFFFFFFF" text="0% COMPLETED">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                    </Label>
+                    <Label id="txCard1SizeLbl" translation="[450, 126]" width="300" height="20" horizAlign="right" vertAlign="center" color="0xCBD5E1FF" text="">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                    </Label>
+                    <Rectangle translation="[20, 152]" width="730" height="10" color="0x151B28FF" />
+                    <Rectangle id="txCard1Fill" translation="[20, 152]" width="0" height="10" color="0x34D399FF" />
+                </Group>
+            </Group>
+
+            <!-- Section 2: Cached on Disk (y=416 or y=280) -->
+            <Group id="cachedSection" translation="[40, 416]">
+                <Poster translation="[0, 4]" width="12" height="24" uri="pkg:/images/icons/bar_pill_12x28.png" blendColor="0x34D399FF" />
+                <Label id="cachedHdrLbl" translation="[24, 0]" width="440" height="34" vertAlign="center" color="0xFFFFFFFF" text="Cached on Disk · 可離線零緩衝播放">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="22" />
+                </Label>
+                <Poster translation="[474, 1]" width="116" height="32" uri="pkg:/images/ui/pill_glass.9.png">
+                    <Label width="116" height="32" horizAlign="center" vertAlign="center" color="0xCBD5E1FF" text="ROW 2 OF 2">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                    </Label>
+                </Poster>
+                <Group id="manageBtn" translation="[1320, 0]" scaleRotateCenter="[120, 18]">
+                    <Poster id="manageBtnBg" width="240" height="36" uri="pkg:/images/ui/pill_surface.9.png" />
+                    <Label id="manageBtnLbl" width="240" height="36" horizAlign="center" vertAlign="center" color="0xE2E8F0FF" text="Manage Storage (0) →">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                    </Label>
+                </Group>
+
+                <MarkupGrid id="cachedGrid" translation="[0, 48]" itemComponentName="PosterCard" numColumns="5" numRows="1" itemSize="[296, 508]" itemSpacing="[20, 20]" drawFocusFeedback="false" clippingRect="[-18, -18, 1596, 550]" />
+            </Group>
+        </Group>
+
+        <!-- ==================== SCREEN 18: EMPTY STATE ==================== -->
+        <Group id="emptyGroup" visible="true">
+            <Group translation="[40, 24]">
+                <Poster translation="[0, 4]" width="12" height="28" uri="pkg:/images/icons/bar_pill_12x28.png" blendColor="0x6C8CFFFF" />
+                <Label id="emptyHeaderLbl" translation="[24, 0]" width="430" height="38" vertAlign="center" color="0xFFFFFFFF" text="LAN Downloads · 局域網下載">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="26" />
+                </Label>
+                <Poster translation="[468, 1]" width="204" height="36" uri="pkg:/images/ui/pill_surface.9.png">
+                    <Poster translation="[14, 13]" width="10" height="10" uri="pkg:/images/icons/dot_16.png" blendColor="0x64748BFF" />
+                    <Label width="168" height="36" translation="[30, 0]" vertAlign="center" color="0xCBD5E1FF" text="0 CACHED EPISODES">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                    </Label>
+                </Poster>
+                <Poster translation="[1150, 1]" width="410" height="36" uri="pkg:/images/ui/pill_glass.9.png">
+                    <Poster id="emptyDiskIcon" translation="[16, 9]" width="18" height="18" uri="pkg:/images/icons/hard_drive.png" blendColor="0x34D399FF" />
+                    <Label id="emptyDiskLbl" translation="[42, 0]" width="354" height="36" vertAlign="center" color="0xE2E8F0FF" text="HCT TV PC Disk · Ready">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                    </Label>
+                </Poster>
+            </Group>
+
+            <!-- Centered 1140x710 Theater Card -->
+            <Group translation="[250, 140]">
+                <Poster width="1140" height="710" uri="pkg:/images/ui/panel_dark.9.png" />
+                <Poster translation="[522, 54]" width="96" height="96" uri="pkg:/images/icons/circle_56.png" blendColor="0x151B28FF" />
+                <Poster translation="[546, 78]" width="48" height="48" uri="pkg:/images/icons/cloud_download.png" blendColor="0x6C8CFFFF" />
+
+                <Label id="emptyHeadlineLbl" translation="[60, 174]" width="1020" height="42" horizAlign="center" vertAlign="center" color="0xFFFFFFFF" text="No Local LAN Downloads Yet · 目前沒有局域網下載內容">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="26" />
+                </Label>
+                <Label id="emptyBodyLbl" translation="[120, 228]" width="900" height="72" wrap="true" maxLines="2" horizAlign="center" color="0xCBD5E1FF" text="Episodes downloaded on HCT TV PC or your Android Companion appear here for zero-latency 4K Disk Direct playback. Queue any episode from Anime Details or cast from your phone.">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="17" />
+                </Label>
+
+                <!-- Pending Reconnect Queue Strip -->
+                <Poster translation="[90, 336]" width="960" height="72" uri="pkg:/images/ui/section_bg.9.png">
+                    <Poster translation="[18, 16]" width="40" height="40" uri="pkg:/images/ui/section_bg.9.png">
+                        <Poster translation="[10, 10]" width="20" height="20" uri="pkg:/images/icons/schedule.png" blendColor="0x6C8CFFFF" />
+                    </Poster>
+                    <Label id="pendingQueueLbl" translation="[68, 0]" width="636" height="72" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0xE2E8F0FF" text="Pending Reconnect Queue (0 Episodes)">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="14" />
+                    </Label>
+                    <Poster translation="[716, 20]" width="224" height="32" uri="pkg:/images/ui/pill_emerald.9.png">
+                        <Label width="224" height="32" horizAlign="center" vertAlign="center" color="0x34D399FF" text="AUTO-SYNC ON RECONNECT">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="11" />
+                        </Label>
+                    </Poster>
+                </Poster>
+
+                <!-- 2 Horizontal Pill CTAs -->
+                <Group id="emptyCta0" translation="[144, 464]" scaleRotateCenter="[206, 27]">
+                    <Poster id="emptyCta0Bg" width="412" height="54" uri="pkg:/images/ui/pill_accent_focus.9.png" />
+                    <Poster id="emptyCta0Icon" translation="[24, 16]" width="22" height="22" uri="pkg:/images/icons/explore.png" blendColor="0x090B10FF" />
+                    <Label id="emptyCta0Lbl" translation="[54, 0]" width="340" height="54" horizAlign="center" vertAlign="center" color="0x090B10FF" text="Explore Trending Anime · 探索熱門動畫">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="16" />
+                    </Label>
+                </Group>
+
+                <Group id="emptyCta1" translation="[584, 464]" scaleRotateCenter="[206, 27]">
+                    <Poster id="emptyCta1Bg" width="412" height="54" uri="pkg:/images/ui/pill_surface.9.png" />
+                    <Poster id="emptyCta1Icon" translation="[24, 16]" width="22" height="22" uri="pkg:/images/icons/radar.png" blendColor="0x6C8CFFFF" />
+                    <Label id="emptyCta1Lbl" translation="[54, 0]" width="340" height="54" horizAlign="center" vertAlign="center" color="0xE2E8F0FF" text="Scan Companion LAN · 重新掃描裝置">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="16" />
+                    </Label>
+                </Group>
+            </Group>
+        </Group>
+
+        <Group id="legendWrap" translation="[-252, 0]">
+            <FloatingRemoteLegend id="legend" fullBleed="false" backText="Return" okText="Select" lrText="Browse" udText="Rows" showUd="true" />
+        </Group>
+
+        <Group id="dlgHost" translation="[-252, 0]">
+            <ActionDialog id="confirmDlg" visible="false" />
+        </Group>
     </children>
+    <script type="text/brightscript" uri="pkg:/source/FontUtils.brs" />
     <script type="text/brightscript" uri="pkg:/source/I18n.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Registry.brs" />
     <script type="text/brightscript" uri="pkg:/source/UrlUtils.brs" />
     <script type="text/brightscript" uri="pkg:/components/views/DownloadsView.brs" />
 </component>

@@ -5,42 +5,145 @@
         <field id="deepLink" type="assocarray" onChange="onDeepLinkArgs" />
     </interface>
     <children>
-        <Rectangle width="1920" height="1080" color="0x0E1117FF" />
+        <!-- Root Canvas -->
+        <Rectangle width="1920" height="1080" color="0x090B10FF" />
 
-        <!-- Left Izuko-style Navigation Rail -->
-        <Group id="railGroup">
-            <Rectangle width="260" height="1080" color="0x121620FF" />
-            <Rectangle translation="[258, 0]" width="2" height="1080" color="0x232B3DFF" />
-            <Label id="brandLbl" translation="[28, 36]" width="210" height="44" font="font:MediumBoldSystemFont" color="0x5B8CFFFF" text="Izuko Roku" />
-            <Label id="peerStatusLbl" translation="[28, 86]" width="210" height="56" wrap="true" maxLines="2" font="font:SmallestSystemFont" color="0x8B949EFF" text="" />
-            <LabelList id="railList" translation="[18, 170]" itemSize="[224, 62]" numRows="6" color="0xC9D1D9FF" focusedColor="0xFFFFFFFF" />
+        <!-- 1. Left HCT TV Navigation Rail (x=0..280, y=0..1080) -->
+        <Group id="railGroup" visible="false">
+            <Rectangle width="280" height="1080" color="0x090B10F2" />
+            <Rectangle translation="[279, 0]" width="1" height="1080" color="0x1B2232FF" />
+
+            <!-- Brand Lockup (56x56 pill_rose >= 48 + HCT TV / CINEMA OS) -->
+            <Poster translation="[24, 32]" width="56" height="56" uri="pkg:/images/ui/pill_rose.9.png">
+                <Poster translation="[12, 12]" width="32" height="32" uri="pkg:/images/icons/tv_gen.png" blendColor="0xFFFFFFFF" />
+            </Poster>
+            <Label id="brandTitleLbl" translation="[94, 36]" width="162" height="28" vertAlign="center" color="0xFFFFFFFF" text="HCT TV">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="24" />
+            </Label>
+            <Label id="brandSubLbl" translation="[94, 66]" width="162" height="18" vertAlign="center" color="0x6C8CFFFF" text="CINEMA OS">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+            </Label>
+
+            <!-- Machine Status Card (232x68, section_bg.9.png >= 40) -->
+            <Poster translation="[24, 112]" width="232" height="68" uri="pkg:/images/ui/section_bg.9.png">
+                <Poster id="pcDot" translation="[16, 17]" width="10" height="10" uri="pkg:/images/icons/dot_16.png" blendColor="0xFBBF24FF" />
+                <Label id="pcStatusTitleLbl" translation="[34, 10]" width="182" height="24" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0xFFFFFFFF" text="PC Offline · Standalone">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="14" />
+                </Label>
+                <Label id="pcStatusSubLbl" translation="[34, 36]" width="182" height="20" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0x94A3B8FF" text="5 Direct Sources Active">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                </Label>
+            </Poster>
+
+            <!-- Telemetry + Admin Row (232x46, circle_56.png for 28x28 Admin circle) -->
+            <Poster translation="[24, 194]" width="232" height="46" uri="pkg:/images/ui/section_bg.9.png">
+                <Poster id="telemIcon" translation="[14, 13]" width="20" height="20" uri="pkg:/images/icons/router.png" blendColor="0xFBBF24FF" />
+                <Label id="telemLbl" translation="[40, 0]" width="90" height="46" vertAlign="center" maxLines="1" color="0xFBBF24FF" text="Standalone">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                </Label>
+                <Poster translation="[134, 9]" width="28" height="28" uri="pkg:/images/icons/circle_56.png" blendColor="0xE11D48FF">
+                    <Poster translation="[6, 6]" width="16" height="16" uri="pkg:/images/icons/person.png" blendColor="0xFFFFFFFF" />
+                </Poster>
+                <Label translation="[168, 0]" width="52" height="46" vertAlign="center" color="0xFFFFFFFF" text="Admin">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                </Label>
+            </Poster>
+
+            <!-- 6 Navigation Items (y=260..646, step=66, 232x56) -->
+            <Group id="navItem0" translation="[24, 260]" scaleRotateCenter="[116, 28]">
+                <Poster id="navBg0" width="232" height="56" uri="pkg:/images/ui/rail_focus.9.png" visible="true" />
+                <Poster id="navIcon0" translation="[18, 15]" width="26" height="26" uri="pkg:/images/icons/explore.png" blendColor="0x6C8CFFFF" />
+                <Label id="navLbl0" translation="[56, 0]" width="164" height="56" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0xFFFFFFFF" text="Explore">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="17" />
+                </Label>
+            </Group>
+            <Group id="navItem1" translation="[24, 326]" scaleRotateCenter="[116, 28]">
+                <Poster id="navBg1" width="232" height="56" uri="pkg:/images/ui/rail_focus.9.png" visible="false" />
+                <Poster id="navIcon1" translation="[18, 15]" width="26" height="26" uri="pkg:/images/icons/calendar_today.png" blendColor="0x94A3B8FF" />
+                <Label id="navLbl1" translation="[56, 0]" width="164" height="56" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0x94A3B8FF" text="Schedule">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="17" />
+                </Label>
+            </Group>
+            <Group id="navItem2" translation="[24, 392]" scaleRotateCenter="[116, 28]">
+                <Poster id="navBg2" width="232" height="56" uri="pkg:/images/ui/rail_focus.9.png" visible="false" />
+                <Poster id="navIcon2" translation="[18, 15]" width="26" height="26" uri="pkg:/images/icons/search.png" blendColor="0x94A3B8FF" />
+                <Label id="navLbl2" translation="[56, 0]" width="164" height="56" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0x94A3B8FF" text="Search">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="17" />
+                </Label>
+            </Group>
+            <Group id="navItem3" translation="[24, 458]" scaleRotateCenter="[116, 28]">
+                <Poster id="navBg3" width="232" height="56" uri="pkg:/images/ui/rail_focus.9.png" visible="false" />
+                <Poster id="navIcon3" translation="[18, 15]" width="26" height="26" uri="pkg:/images/icons/bookmark.png" blendColor="0x94A3B8FF" />
+                <Label id="navLbl3" translation="[56, 0]" width="164" height="56" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0x94A3B8FF" text="Watchlist">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="17" />
+                </Label>
+            </Group>
+            <Group id="navItem4" translation="[24, 524]" scaleRotateCenter="[116, 28]">
+                <Poster id="navBg4" width="232" height="56" uri="pkg:/images/ui/rail_focus.9.png" visible="false" />
+                <Poster id="navIcon4" translation="[18, 15]" width="26" height="26" uri="pkg:/images/icons/download.png" blendColor="0x94A3B8FF" />
+                <Label id="navLbl4" translation="[56, 0]" width="164" height="56" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0x94A3B8FF" text="LAN Downloads">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="17" />
+                </Label>
+            </Group>
+            <Group id="navItem5" translation="[24, 590]" scaleRotateCenter="[116, 28]">
+                <Poster id="navBg5" width="232" height="56" uri="pkg:/images/ui/rail_focus.9.png" visible="false" />
+                <Poster id="navIcon5" translation="[18, 15]" width="26" height="26" uri="pkg:/images/icons/settings.png" blendColor="0x94A3B8FF" />
+                <Label id="navLbl5" translation="[56, 0]" width="164" height="56" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0x94A3B8FF" text="Settings">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="17" />
+                </Label>
+            </Group>
+
+            <!-- Footer Network Card (232x52) -->
+            <Poster translation="[24, 996]" width="232" height="52" uri="pkg:/images/ui/section_bg.9.png">
+                <Poster id="netIcon" translation="[16, 15]" width="22" height="22" uri="pkg:/images/icons/wifi.png" blendColor="0x6C8CFFFF" />
+                <Label id="netLbl" translation="[48, 0]" width="170" height="52" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0xCBD5E1FF" text="WI-FI LAN">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                </Label>
+            </Poster>
         </Group>
 
-        <!-- Content Area (shifted right of 260px rail) -->
-        <Group id="contentArea" translation="[260, 0]">
-            <ExploreView id="exploreView" visible="true" />
-            <ScheduleView id="scheduleView" visible="false" />
-            <SearchView id="searchView" visible="false" />
-            <WatchlistView id="watchlistView" visible="false" />
-            <DownloadsView id="downloadsView" visible="false" />
-            <SettingsView id="settingsView" visible="false" />
-            <DetailsView id="detailsView" visible="false" />
+        <!-- 2. Rail-Visible Stage (x=280, y=0, w=1640, h=1080) -->
+        <Group id="contentArea" translation="[280, 0]" visible="false">
+            <ExploreView id="exploreView" railOffset="280" directHeroPlay="true" showLegend="true" visible="true" />
+            <CategoryGridView id="categoryGridView" railOffset="280" showLegend="true" visible="false" />
+            <ScheduleView id="scheduleView" railOffset="280" showLegend="true" visible="false" />
+            <SearchView id="searchView" railOffset="280" showLegend="true" visible="false" />
+            <WatchlistView id="watchlistView" railOffset="280" directResume="true" showLegend="true" visible="false" />
+            <DownloadsView id="downloadsView" railOffset="280" showLegend="true" visible="false" />
+            <SettingsView id="settingsView" railOffset="280" externalSubViews="true" showLegend="true" visible="false" />
+            <SourceSyncView id="sourceSyncView" railOffset="280" allowRailLeft="false" showLegend="true" visible="false" />
         </Group>
 
-        <!-- Fullscreen Player -->
+        <!-- 3. Full-Bleed Views (1920x1080, Rail Hidden) -->
+        <DetailsView id="detailsView" visible="false" />
         <PlayerView id="playerView" visible="false" />
+        <BootSplashView id="bootSplashView" visible="true" />
 
-        <!-- Phone-Offline Action Dialog -->
-        <ActionDialog id="phoneOfflineDlg" visible="false" />
+        <!-- 4. Root Modals & Shared Modal Legend (1920x1080) -->
+        <PairingModal id="pairingModal" railOffset="0" visible="false" />
+        <CjkKeyboardDialog id="pairingIpKb" railOffset="0" visible="false" />
+        <PhoneFailoverDialog id="phoneOfflineDlg" visible="false" />
+        <FloatingRemoteLegend id="modalLegend" fullBleed="true" visible="false" />
 
-        <!-- Scene-level Toast -->
-        <Rectangle id="toastBg" translation="[560, 32]" width="800" height="52" color="0x1E293BEE" visible="false">
-            <Label id="toastLbl" width="800" height="52" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" text="" />
-        </Rectangle>
+        <!-- 5. Top-Center Status Toast & Screen 10 Bottom-Right Exit Toast -->
+        <Poster id="toastBg" translation="[520, 28]" width="880" height="54" uri="pkg:/images/ui/pill_glass.9.png" visible="false">
+            <Label id="toastLbl" translation="[20, 0]" width="840" height="54" horizAlign="center" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0xFFFFFFFF" text="">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="20" />
+            </Label>
+        </Poster>
+
+        <Poster id="exitToastBg" translation="[1292, 944]" width="580" height="44" uri="pkg:/images/ui/pill_surface_focus.9.png" visible="false">
+            <Poster translation="[14, 12]" width="20" height="20" uri="pkg:/images/icons/info.png" blendColor="0x6C8CFFFF" />
+            <Label id="exitToastLbl" translation="[42, 0]" width="524" height="44" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0xFFFFFFFF" text="Press Back again to exit HCT TV">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="15" />
+            </Label>
+        </Poster>
 
         <Timer id="toastTimer" repeat="false" duration="4" />
+        <Timer id="exitToastTimer" repeat="false" duration="3" />
         <Timer id="healthTimer" repeat="true" duration="30" />
     </children>
+    <script type="text/brightscript" uri="pkg:/source/FontUtils.brs" />
     <script type="text/brightscript" uri="pkg:/source/I18n.brs" />
     <script type="text/brightscript" uri="pkg:/source/Registry.brs" />
     <script type="text/brightscript" uri="pkg:/source/UrlUtils.brs" />

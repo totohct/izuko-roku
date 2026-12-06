@@ -3,12 +3,34 @@
     <interface>
         <field id="itemContent" type="node" onChange="onItemChanged" />
         <field id="focusPercent" type="float" onChange="onFocusChanged" />
+        <field id="width" type="float" value="218" onChange="onSizeChanged" />
+        <field id="height" type="float" value="78" onChange="onSizeChanged" />
     </interface>
     <children>
-        <Rectangle id="bg" width="160" height="64" color="0x1F2737FF" />
-        <Rectangle id="focusBar" width="160" height="4" translation="[0, 60]" color="0x5B8CFFFF" opacity="0.0" />
-        <Label id="numLabel" width="144" height="28" translation="[8, 6]" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" text="EP 1" />
-        <Label id="titleLabel" width="144" height="24" translation="[8, 34]" font="font:SmallestSystemFont" color="0x9BA7B4FF" text="" />
+        <Group id="cellScale" scaleRotateCenter="[109, 39]">
+            <Poster id="bg" width="218" height="78" uri="pkg:/images/ui/ep_idle.9.png" />
+            <Poster id="focusDot" translation="[12, 18]" width="8" height="8" uri="pkg:/images/icons/dot_16.png" blendColor="0x6C8CFFFF" visible="false" />
+            <Label id="numLabel" translation="[12, 10]" width="130" height="26" vertAlign="center" color="0xFFFFFFFF" text="EP 1">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="19" />
+            </Label>
+
+            <!-- Right status indicators -->
+            <Poster id="finaleBadge" translation="[148, 12]" width="58" height="22" uri="pkg:/images/ui/keycap_ok.9.png" visible="false">
+                <Label id="finaleLbl" width="58" height="22" horizAlign="center" vertAlign="center" color="0x090B10FF" text="FINALE">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="11" />
+                </Label>
+            </Poster>
+            <Rectangle id="diskBadge" translation="[162, 12]" width="44" height="22" color="0x1E2536FF" visible="false">
+                <Label width="44" height="22" horizAlign="center" vertAlign="center" color="0x34D399FF" text="Disk">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="11" />
+                </Label>
+            </Rectangle>
+            <Poster id="watchedIcon" translation="[186, 13]" width="18" height="18" uri="pkg:/images/icons/check_circle.png" blendColor="0x34D399FF" visible="false" />
+
+            <Label id="titleLabel" translation="[12, 44]" width="194" height="24" vertAlign="center" maxLines="1" color="0x94A3B8FF" text="">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="15" />
+            </Label>
+        </Group>
     </children>
     <script type="text/brightscript" uri="pkg:/components/widgets/EpisodeCell.brs" />
 </component>

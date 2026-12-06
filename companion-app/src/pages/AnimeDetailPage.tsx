@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowDownUp, ArrowLeft, Download, Heart, Layers, Loader2, Play, RefreshCw, Search, Sparkles, Star, Tv } from "lucide-react";
+import { ArrowDownUp, ArrowLeft, ChevronDown, ChevronRight, Download, Heart, Layers, Loader2, Play, RefreshCw, Search, Star, Tv } from "lucide-react";
 import { api } from "../api/tauri";
 import { SourcePickerSheet } from "../components/SourcePickerSheet";
+import { SuperResControl } from "../components/SuperResControl";
 import type { I18nDict } from "../i18n/en";
 import type {
   ActivePlayerContext,
   AnimeCharacter,
   AnimeEpisode,
   AnimeSubject,
+  AppConfig,
   DownloadRecord,
   LanInfo,
   SourceMatchedTitle,
@@ -20,6 +22,13 @@ interface Props {
   dict: I18nDict;
   lanInfo: LanInfo | null;
   srDefault: boolean;
+  srPreset: AppConfig["srPreset"];
+  srTargetHeight: AppConfig["srTargetHeight"];
+  onSrConfigChange: (next: {
+    enabled: boolean;
+    preset: AppConfig["srPreset"];
+    targetHeight: AppConfig["srTargetHeight"];
+  }) => void;
   onBack: () => void;
   onOpenPlayer: (ctx: ActivePlayerContext) => void;
   onNeedPhonePrompt: (retryFn: () => void, onlineFn: () => void) => void;
@@ -93,6 +102,9 @@ export function AnimeDetailPage({
   dict,
   lanInfo,
   srDefault,
+  srPreset,
+  srTargetHeight,
+  onSrConfigChange,
   onBack,
   onOpenPlayer,
   onNeedPhonePrompt,
@@ -104,6 +116,8 @@ export function AnimeDetailPage({
   const [characters, setCharacters] = useState<AnimeCharacter[]>([]);
   const [sourceGroups, setSourceGroups] = useState<SourceSearchGroup[]>([]);
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [sourcesExpanded, setSourcesExpanded] = useState(true);
+  const [episodesExpanded, setEpisodesExpanded] = useState(true);
   const [selectedMatch, setSelectedMatch] = useState<{
     sourceName: string;
     animeTitle: string;
@@ -179,6 +193,10 @@ export function AnimeDetailPage({
       onToast(String(err));
     }
   };
+
+  useEffect(() => {
+    setUsePcSr(srDefault);
+  }, [srDefault]);
 
   useEffect(() => {
     setAliasKeyword(subject.title);
@@ -335,6 +353,8 @@ export function AnimeDetailPage({
         onlineStreamUrl: onlineUrl,
         target,
         preferSr: srActive,
+        srPreset,
+        srTargetHeight,
         skipPhonePrompt,
         resumeSec: 0,
       });
@@ -356,6 +376,10 @@ export function AnimeDetailPage({
         return;
       }
 
+      if (srActive && !plan.srSessionId && plan.note) {
+        onToast(plan.note);
+      }
+
       setActionState({
         kind: target,
         step:
@@ -374,6 +398,52 @@ export function AnimeDetailPage({
 
       if (target === "self") {
         setActionState(null);
+        const switchToEpisode = async (
+          nextEp: number,
+          srOverride?: {
+            enabled: boolean;
+            preset: AppConfig["srPreset"];
+            targetHeight: AppConfig["srTargetHeight"];
+          }
+        ): Promise<ActivePlayerContext | null> => {
+          const effEnabled = srOverride ? srOverride.enabled && pcOnline : srActive;
+          const effPreset = srOverride ? srOverride.preset : srPreset;
+          const effHeight = srOverride ? srOverride.targetHeight : srTargetHeight;
+          const nextOnline = await resolveOnlineForEp(nextEp, () => {});
+          const nextPlan = await api.planPlayback({
+            subjectId: detail.id,
+            episodeNumber: nextEp,
+            onlineStreamUrl: nextOnline,
+            target: "self",
+            preferSr: effEnabled,
+            srPreset: effPreset,
+            srTargetHeight: effHeight,
+            skipPhonePrompt: true,
+            resumeSec: 0,
+          });
+          if (!nextPlan.streamUrl) return null;
+          if (effEnabled && !nextPlan.srSessionId && nextPlan.note) {
+            onToast(nextPlan.note);
+          }
+          const nextDmk = await api.fetchDanmaku(detail.id, nextEp).catch(() => []);
+          const nextTitle =
+            episodes.find((e) => e.sort === nextEp)?.title || `Episode ${nextEp}`;
+          setSelectedEp(nextEp);
+          return {
+            subject: detail,
+            episodeNumber: nextEp,
+            episodeTitle: nextTitle,
+            plan: nextPlan,
+            onlineRawUrl: nextOnline,
+            danmaku: nextDmk,
+            resumeSec: 0,
+            episodes: baseEpList,
+            srPreset: effPreset,
+            srTargetHeight: effHeight,
+            onSelectEpisode: switchToEpisode,
+          };
+        };
+
         onOpenPlayer({
           subject: detail,
           episodeNumber: selectedEp,
@@ -382,6 +452,10 @@ export function AnimeDetailPage({
           onlineRawUrl: onlineUrl,
           danmaku,
           resumeSec: 0,
+          episodes: baseEpList,
+          srPreset,
+          srTargetHeight,
+          onSelectEpisode: switchToEpisode,
         });
         return;
       }
@@ -541,9 +615,9 @@ export function AnimeDetailPage({
             <ArrowLeft className="h-3.5 w-3.5" /> Back
           </button>
 
-          <div className="flex flex-col gap-6 md:flex-row">
+          <div className="flex flex-col gap-5 sm:gap-6 md:flex-row">
             {detail.poster && (
-              <div className="relative aspect-[2/3] w-44 shrink-0 overflow-hidden rounded-xl shadow-2xl">
+              <div className="relative mx-auto aspect-[2/3] w-36 shrink-0 overflow-hidden rounded-xl shadow-2xl sm:w-44 md:mx-0">
                 <img src={detail.poster} alt={detail.title} className="h-full w-full object-cover" />
                 {detail.score && detail.score !== "0.0" && (
                   <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-md bg-black/75 px-2 py-0.5 text-xs font-bold tabular-nums text-amber-300">
@@ -554,7 +628,7 @@ export function AnimeDetailPage({
               </div>
             )}
 
-            <div className="flex-1 space-y-3">
+            <div className="min-w-0 flex-1 space-y-3">
               <div>
                 <h1 className="text-2xl font-bold tracking-tight text-[var(--m3-text)] md:text-3xl">
                   {detail.title}
@@ -642,23 +716,16 @@ export function AnimeDetailPage({
                   <Heart className={`h-4 w-4 ${isFav ? "fill-current" : ""}`} />
                   {isFav ? dict.favoriteRemove : dict.favoriteAdd}
                 </button>
-                <label
-                  className={`inline-flex h-10 cursor-pointer items-center gap-2 rounded-full border px-4 text-xs font-semibold transition ${
-                    pcOnline
-                      ? "border-[var(--m3-accent)] bg-[var(--m3-accent-soft)] text-[var(--m3-accent)]"
-                      : "border-[var(--m3-border)] bg-[var(--m3-card-elev)] text-[var(--m3-muted)]"
-                  }`}
-                >
-                  <input
-                    type="checkbox"
-                    checked={usePcSr && pcOnline}
-                    disabled={!pcOnline}
-                    onChange={(e) => setUsePcSr(e.target.checked)}
-                    className="accent-[var(--m3-accent)]"
-                  />
-                  <Sparkles className="h-3.5 w-3.5" />
-                  {dict.usePcSr} {!pcOnline ? `(${dict.pcOffline})` : ""}
-                </label>
+                <SuperResControl
+                  enabled={usePcSr}
+                  preset={srPreset}
+                  targetHeight={srTargetHeight}
+                  pcOnline={pcOnline}
+                  onChange={(next) => {
+                    setUsePcSr(next.enabled);
+                    onSrConfigChange(next);
+                  }}
+                />
               </div>
               {actionState && (
                 <div
@@ -709,19 +776,28 @@ export function AnimeDetailPage({
       </div>
 
       {detailTab === "episodes" && (
-        <div className="space-y-6">
-          {/* All Matched Sources & Playback Lines */}
-          <div className="space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap items-center gap-2">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--m3-muted)]">
+        <div className="space-y-4">
+          {/* Collapsible Matched Sources & Playback Lines */}
+          <div className="rounded-2xl border border-[var(--m3-border)] bg-[var(--m3-card)]/60 p-3 sm:p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2.5">
+              <div className="flex min-w-0 flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setSourcesExpanded((v) => !v)}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[var(--m3-card-elev)] px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-[var(--m3-text)] hover:border hover:border-[var(--m3-accent)]"
+                >
+                  {sourcesExpanded ? (
+                    <ChevronDown className="h-3.5 w-3.5 text-[var(--m3-accent)]" />
+                  ) : (
+                    <ChevronRight className="h-3.5 w-3.5 text-[var(--m3-accent)]" />
+                  )}
                   {dict.sourcesFound}{" "}
                   {searchingSources
-                    ? "(Searching...)"
-                    : `(${matchedGroups.length} sources · ${totalMatchedTitles} titles)`}
-                </h3>
+                    ? "(...)"
+                    : `(${matchedGroups.length} · ${totalMatchedTitles})`}
+                </button>
                 {selectedMatch && (
-                  <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300">
+                  <span className="max-w-full truncate rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300">
                     Active: {selectedMatch.sourceName} · {selectedMatch.animeTitle}
                     {roads[activeRoadIdx]?.roadName ? ` · ${roads[activeRoadIdx].roadName}` : ""}
                   </span>
@@ -730,7 +806,7 @@ export function AnimeDetailPage({
                   onClick={() => setSheetOpen(true)}
                   className="inline-flex h-7 items-center gap-1 rounded-full border border-[var(--m3-border)] bg-[var(--m3-card)] px-3 text-[11px] font-semibold text-[var(--m3-accent)] hover:border-[var(--m3-accent)]"
                 >
-                  播放来源 (All {sourceGroups.length})
+                  播放来源 ({sourceGroups.length})
                 </button>
               </div>
               <form
@@ -738,20 +814,20 @@ export function AnimeDetailPage({
                   e.preventDefault();
                   if (aliasKeyword.trim()) runSourceLookup(aliasKeyword.trim());
                 }}
-                className="flex items-center gap-2"
+                className="flex w-full items-center gap-2 sm:w-auto"
               >
-                <div className="relative">
+                <div className="relative flex-1 sm:flex-initial">
                   <Search className="absolute left-3 top-2.5 h-3.5 w-3.5 text-[var(--m3-muted)]" />
                   <input
                     value={aliasKeyword}
                     onChange={(e) => setAliasKeyword(e.target.value)}
                     placeholder="Source search alias..."
-                    className="h-8 w-56 rounded-full border border-[var(--m3-border)] bg-[var(--m3-card)] pl-8 pr-3 text-xs text-[var(--m3-text)] outline-none focus:border-[var(--m3-accent)]"
+                    className="h-8 w-full rounded-full border border-[var(--m3-border)] bg-[var(--m3-surface)] pl-8 pr-3 text-xs text-[var(--m3-text)] outline-none focus:border-[var(--m3-accent)] sm:w-52"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="inline-flex h-8 items-center gap-1.5 rounded-full bg-[var(--m3-card-elev)] px-3.5 text-xs font-semibold text-[var(--m3-text)] hover:opacity-90"
+                  className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full bg-[var(--m3-card-elev)] px-3.5 text-xs font-semibold text-[var(--m3-text)] hover:opacity-90"
                 >
                   <RefreshCw className={`h-3 w-3 ${searchingSources ? "animate-spin" : ""}`} />
                   Re-search
@@ -759,157 +835,179 @@ export function AnimeDetailPage({
               </form>
             </div>
 
-            {matchedGroups.length === 0 ? (
-              <div className="rounded-2xl border border-[var(--m3-border)] bg-[var(--m3-card)] p-4 text-xs text-[var(--m3-muted)]">
-                {searchingSources
-                  ? "Searching ANi, girigiri, xifan, Kazumi rules, and configured sources..."
-                  : dict.noSourcesMatch}
-              </div>
-            ) : (
-              <div className="space-y-2.5">
-                {matchedGroups.map((g) => (
-                  <div
-                    key={g.sourceId}
-                    className="rounded-2xl border border-[var(--m3-border)] bg-[var(--m3-card)] p-3.5 space-y-2.5"
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex items-center gap-2">
-                        <span className="text-sm font-bold text-[var(--m3-text)]">{g.sourceName}</span>
-                        <span className="rounded-full bg-[var(--m3-card-elev)] px-2 py-0.5 text-[10px] text-[var(--m3-muted)]">
-                          {g.sourceKind}
-                        </span>
-                      </div>
-                      <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300">
-                        {g.items.length} titles
-                      </span>
-                    </div>
-
-                    <div className="space-y-2">
-                      {g.items.map((it) => {
-                        const isMatchedTitle =
-                          selectedMatch?.sourceName === g.sourceName &&
-                          selectedMatch?.animeRef === it.animeRef;
-                        return (
-                          <div
-                            key={`${it.animeTitle}-${it.animeRef}`}
-                            className={`flex flex-wrap items-center justify-between gap-2 rounded-xl border px-3 py-2 ${
-                              isMatchedTitle
-                                ? "border-[var(--m3-accent)] bg-[var(--m3-accent-soft)]"
-                                : "border-[var(--m3-border)] bg-[var(--m3-surface)]"
-                            }`}
-                          >
-                            <span className="text-xs font-semibold text-[var(--m3-text)]">
-                              {it.animeTitle}
-                            </span>
-                            <div className="flex flex-wrap gap-1.5">
-                              {it.roads.map((r, rIdx) => {
-                                const isActivePill = isMatchedTitle && activeRoadIdx === rIdx;
-                                return (
-                                  <button
-                                    key={`${r.sourceId}-${r.roadName}-${rIdx}`}
-                                    onClick={() => {
-                                      setSelectedMatch({
-                                        sourceName: g.sourceName,
-                                        animeTitle: it.animeTitle,
-                                        animeRef: it.animeRef,
-                                      });
-                                      setRoads(it.roads);
-                                      setActiveRoadIdx(rIdx);
-                                    }}
-                                    className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
-                                      isActivePill
-                                        ? "bg-[var(--m3-accent)] text-white shadow-sm"
-                                        : "border border-[var(--m3-border)] bg-[var(--m3-card-elev)] text-[var(--m3-muted)] hover:border-[var(--m3-accent)] hover:text-[var(--m3-text)]"
-                                    }`}
-                                  >
-                                    {r.roadName} ({r.episodes.length})
-                                  </button>
-                                );
-                              })}
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
+            {sourcesExpanded && (
+              <div className="mt-3">
+                {matchedGroups.length === 0 ? (
+                  <div className="rounded-xl border border-[var(--m3-border)] bg-[var(--m3-surface)] p-4 text-xs text-[var(--m3-muted)]">
+                    {searchingSources
+                      ? "Searching ANi, girigiri, xifan, Kazumi rules, and configured sources..."
+                      : dict.noSourcesMatch}
                   </div>
-                ))}
+                ) : (
+                  <div className="space-y-2.5">
+                    {matchedGroups.map((g) => (
+                      <div
+                        key={g.sourceId}
+                        className="space-y-2 rounded-xl border border-[var(--m3-border)] bg-[var(--m3-surface)] p-3"
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex items-center gap-2">
+                            <span className="text-sm font-bold text-[var(--m3-text)]">{g.sourceName}</span>
+                            <span className="rounded-full bg-[var(--m3-card-elev)] px-2 py-0.5 text-[10px] text-[var(--m3-muted)]">
+                              {g.sourceKind}
+                            </span>
+                          </div>
+                          <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300">
+                            {g.items.length} titles
+                          </span>
+                        </div>
+
+                        <div className="space-y-2">
+                          {g.items.map((it) => {
+                            const isMatchedTitle =
+                              selectedMatch?.sourceName === g.sourceName &&
+                              selectedMatch?.animeRef === it.animeRef;
+                            return (
+                              <div
+                                key={`${it.animeTitle}-${it.animeRef}`}
+                                className={`flex flex-wrap items-center justify-between gap-2 rounded-xl border px-3 py-2 ${
+                                  isMatchedTitle
+                                    ? "border-[var(--m3-accent)] bg-[var(--m3-accent-soft)]"
+                                    : "border-[var(--m3-border)] bg-[var(--m3-card)]"
+                                }`}
+                              >
+                                <span className="text-xs font-semibold text-[var(--m3-text)]">
+                                  {it.animeTitle}
+                                </span>
+                                <div className="flex flex-wrap gap-1.5">
+                                  {it.roads.map((r, rIdx) => {
+                                    const isActivePill = isMatchedTitle && activeRoadIdx === rIdx;
+                                    return (
+                                      <button
+                                        key={`${r.sourceId}-${r.roadName}-${rIdx}`}
+                                        onClick={() => {
+                                          setSelectedMatch({
+                                            sourceName: g.sourceName,
+                                            animeTitle: it.animeTitle,
+                                            animeRef: it.animeRef,
+                                          });
+                                          setRoads(it.roads);
+                                          setActiveRoadIdx(rIdx);
+                                        }}
+                                        className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
+                                          isActivePill
+                                            ? "bg-[var(--m3-accent)] text-white shadow-sm"
+                                            : "border border-[var(--m3-border)] bg-[var(--m3-card-elev)] text-[var(--m3-muted)] hover:border-[var(--m3-accent)] hover:text-[var(--m3-text)]"
+                                        }`}
+                                      >
+                                        {r.roadName} ({r.episodes.length})
+                                      </button>
+                                    );
+                                  })}
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
           </div>
 
-          {/* Episodes Grid with Sort Toggle */}
-          <div className="space-y-3">
-            <div className="flex items-center justify-between">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--m3-muted)]">
-                {dict.episodes} ({epList.length})
-              </h3>
+          {/* Collapsible Episodes Grid with Sort Toggle */}
+          <div className="rounded-2xl border border-[var(--m3-border)] bg-[var(--m3-card)]/60 p-3 sm:p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setEpisodesExpanded((v) => !v)}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[var(--m3-card-elev)] px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-[var(--m3-text)]"
+                >
+                  {episodesExpanded ? (
+                    <ChevronDown className="h-3.5 w-3.5 text-[var(--m3-accent)]" />
+                  ) : (
+                    <ChevronRight className="h-3.5 w-3.5 text-[var(--m3-accent)]" />
+                  )}
+                  {dict.episodes} ({epList.length})
+                </button>
+                <span className="rounded-full bg-[var(--m3-accent-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--m3-accent)]">
+                  Selected: EP {selectedEp}
+                </span>
+              </div>
               <button
                 onClick={() => setSortDesc((v) => !v)}
-                className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--m3-border)] bg-[var(--m3-card)] px-3 text-xs font-semibold text-[var(--m3-muted)] hover:text-[var(--m3-text)]"
+                className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--m3-border)] bg-[var(--m3-surface)] px-3 text-xs font-semibold text-[var(--m3-muted)] hover:text-[var(--m3-text)]"
               >
                 <ArrowDownUp className="h-3.5 w-3.5" />
                 {sortDesc ? "N → 1" : "1 → N"}
               </button>
             </div>
 
-            {totalChunks > 1 && (
-              <div data-ui-label="E01: EpisodeRangeStrip" className="flex flex-wrap gap-2">
-                {Array.from({ length: totalChunks }).map((_, idx) => {
-                  const firstEp = epList[idx * CHUNK_SIZE]?.sort ?? idx * CHUNK_SIZE + 1;
-                  const lastIdx = Math.min((idx + 1) * CHUNK_SIZE - 1, epList.length - 1);
-                  const lastEp = epList[lastIdx]?.sort ?? lastIdx + 1;
-                  return (
-                    <button
-                      key={idx}
-                      onClick={() => setEpRangeIdx(idx)}
-                      className={`rounded-full px-3.5 py-1 text-xs font-semibold transition ${
-                        safeRangeIdx === idx
-                          ? "bg-[var(--m3-accent)] text-white"
-                          : "border border-[var(--m3-border)] bg-[var(--m3-card)] text-[var(--m3-muted)] hover:text-[var(--m3-text)]"
-                      }`}
-                    >
-                      {firstEp}–{lastEp}
-                    </button>
-                  );
-                })}
+            {episodesExpanded && (
+              <div className="mt-3 space-y-3">
+                {totalChunks > 1 && (
+                  <div data-ui-label="E01: EpisodeRangeStrip" className="flex flex-wrap gap-2">
+                    {Array.from({ length: totalChunks }).map((_, idx) => {
+                      const firstEp = epList[idx * CHUNK_SIZE]?.sort ?? idx * CHUNK_SIZE + 1;
+                      const lastIdx = Math.min((idx + 1) * CHUNK_SIZE - 1, epList.length - 1);
+                      const lastEp = epList[lastIdx]?.sort ?? lastIdx + 1;
+                      return (
+                        <button
+                          key={idx}
+                          onClick={() => setEpRangeIdx(idx)}
+                          className={`rounded-full px-3.5 py-1 text-xs font-semibold transition ${
+                            safeRangeIdx === idx
+                              ? "bg-[var(--m3-accent)] text-white"
+                              : "border border-[var(--m3-border)] bg-[var(--m3-surface)] text-[var(--m3-muted)] hover:text-[var(--m3-text)]"
+                          }`}
+                        >
+                          {firstEp}–{lastEp}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+
+                <div
+                  data-ui-label="E02: EpisodeGrid"
+                  className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8"
+                >
+                  {pagedEpList.map((ep) => {
+                    const dl = downloads.find(
+                      (d) =>
+                        d.subjectId === detail.id &&
+                        d.episodeNumber === ep.sort &&
+                        d.status === "completed"
+                    );
+                    const selected = selectedEp === ep.sort;
+                    return (
+                      <button
+                        key={ep.sort}
+                        onClick={() => setSelectedEp(ep.sort)}
+                        className={`flex flex-col rounded-xl border p-2.5 text-left transition ${
+                          selected
+                            ? "border-[var(--m3-accent)] bg-[var(--m3-accent-soft)] text-[var(--m3-text)] shadow-sm"
+                            : "border-[var(--m3-border)] bg-[var(--m3-surface)] text-[var(--m3-muted)] hover:border-[var(--m3-accent)] hover:text-[var(--m3-text)]"
+                        }`}
+                      >
+                        <div className="flex items-center justify-between text-xs font-bold">
+                          <span className="tabular-nums">EP {ep.sort}</span>
+                          {dl && (
+                            <span className="rounded-md bg-emerald-500/20 px-1.5 py-0.5 text-[10px] font-bold text-emerald-400">
+                              {dl.deviceRole.toUpperCase()}
+                            </span>
+                          )}
+                        </div>
+                        <div className="mt-1 truncate text-[11px] opacity-80">{ep.title}</div>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             )}
-
-            <div
-              data-ui-label="E02: EpisodeGrid"
-              className="grid grid-cols-2 gap-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8"
-            >
-              {pagedEpList.map((ep) => {
-                const dl = downloads.find(
-                  (d) =>
-                    d.subjectId === detail.id &&
-                    d.episodeNumber === ep.sort &&
-                    d.status === "completed"
-                );
-                const selected = selectedEp === ep.sort;
-                return (
-                  <button
-                    key={ep.sort}
-                    onClick={() => setSelectedEp(ep.sort)}
-                    className={`flex flex-col rounded-xl border p-3 text-left transition ${
-                      selected
-                        ? "border-[var(--m3-accent)] bg-[var(--m3-accent-soft)] text-[var(--m3-text)] shadow-sm"
-                        : "border-[var(--m3-border)] bg-[var(--m3-card)] text-[var(--m3-muted)] hover:border-[var(--m3-accent)] hover:text-[var(--m3-text)]"
-                    }`}
-                  >
-                    <div className="flex items-center justify-between text-xs font-bold">
-                      <span className="tabular-nums">EP {ep.sort}</span>
-                      {dl && (
-                        <span className="rounded-md bg-emerald-500/20 px-1.5 py-0.5 text-[10px] font-bold text-emerald-400">
-                          {dl.deviceRole.toUpperCase()}
-                        </span>
-                      )}
-                    </div>
-                    <div className="mt-1 truncate text-[11px] opacity-80">{ep.title}</div>
-                  </button>
-                );
-              })}
-            </div>
           </div>
         </div>
       )}

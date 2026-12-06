@@ -16,6 +16,7 @@ export interface AppConfig {
   peerPhoneUrl: string;
   srEnabled: boolean;
   srPreset: "fast" | "balanced" | "heavy" | "ultra" | "fsr" | "fsrcnnx" | "soft" | "sharpen";
+  srTargetHeight: 720 | 1080 | 1440 | 2160;
   autoUpdateSources: boolean;
 }
 
@@ -150,12 +151,35 @@ export interface PeerInfo {
   lastSeen: string;
 }
 
+export interface GpuDeviceInfo {
+  name: string;
+  vendor: string;
+  backend: string;
+  vramMb: number;
+  vulkanIndex?: number | null;
+  vendorDeviceIndex?: number | null;
+  encoder: string;
+  rocmAvailable: boolean;
+  arch?: string | null;
+  computeApi?: string | null;
+  runtimeVersion?: string | null;
+  computeSupported?: boolean;
+  hsaOverrideGfxVersion?: string | null;
+}
+
 export interface SrCapabilities {
   supportedOnThisDevice: boolean;
   ffmpegAvailable: boolean;
   libplaceboAvailable: boolean;
   gpuEncoder: string;
   availableEncoders: string[];
+  rocmAvailable?: boolean;
+  cudaAvailable?: boolean;
+  hipAvailable?: boolean;
+  cudaFiltersAvailable?: boolean;
+  amfSrAvailable?: boolean;
+  selectedGpu?: GpuDeviceInfo | null;
+  detectedGpus?: GpuDeviceInfo[];
 }
 
 export interface LanInfo {
@@ -227,4 +251,15 @@ export interface ActivePlayerContext {
   onlineRawUrl: string;
   danmaku: DanmakuItem[];
   resumeSec: number;
+  episodes?: AnimeEpisode[];
+  srPreset?: AppConfig["srPreset"];
+  srTargetHeight?: AppConfig["srTargetHeight"];
+  onSelectEpisode?: (
+    epNumber: number,
+    srOverride?: {
+      enabled: boolean;
+      preset: AppConfig["srPreset"];
+      targetHeight: AppConfig["srTargetHeight"];
+    }
+  ) => Promise<ActivePlayerContext | null>;
 }

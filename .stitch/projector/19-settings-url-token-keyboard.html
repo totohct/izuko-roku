@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300..900;1,300..900&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      "colors": {
+        "inverse-primary": "#3255c6",
+        "on-tertiary": "#472a00",
+        "on-error": "#690005",
+        "surface-tint": "#b6c4ff",
+        "on-primary-fixed": "#001550",
+        "on-tertiary-container": "#412600",
+        "outline": "#8e909f",
+        "background": "#111318",
+        "surface-variant": "#33353a",
+        "on-primary-fixed-variant": "#0d3bad",
+        "on-surface": "#e2e2e9",
+        "on-primary": "#002780",
+        "on-secondary": "#232e57",
+        "surface-container-low": "#1a1b21",
+        "tertiary": "#ffb962",
+        "inverse-surface": "#e2e2e9",
+        "tertiary-fixed": "#ffddb9",
+        "on-tertiary-fixed": "#2b1700",
+        "on-primary-container": "#002376",
+        "secondary": "#b9c4f7",
+        "surface-container": "#1e1f25",
+        "surface-container-highest": "#33353a",
+        "surface-dim": "#111318",
+        "surface-container-high": "#282a2f",
+        "surface": "#111318",
+        "secondary-fixed": "#dce1ff",
+        "on-tertiary-fixed-variant": "#663e00",
+        "outline-variant": "#444653",
+        "surface-container-lowest": "#0c0e13",
+        "inverse-on-surface": "#2e3036",
+        "tertiary-container": "#ce8200",
+        "secondary-container": "#3c4771",
+        "error": "#ffb4ab",
+        "on-secondary-fixed-variant": "#3a456f",
+        "tertiary-fixed-dim": "#ffb962",
+        "on-error-container": "#ffdad6",
+        "on-surface-variant": "#c4c5d5",
+        "on-secondary-container": "#abb6e8",
+        "primary-fixed": "#dce1ff",
+        "on-background": "#e2e2e9",
+        "surface-bright": "#37393f",
+        "primary-container": "#6c8cff",
+        "secondary-fixed-dim": "#b9c4f7",
+        "on-secondary-fixed": "#0c1841",
+        "error-container": "#93000a",
+        "primary": "#b6c4ff",
+        "primary-fixed-dim": "#b6c4ff"
+      },
+      "borderRadius": {
+        "DEFAULT": "0.25rem",
+        "lg": "0.5rem",
+        "xl": "0.75rem",
+        "full": "9999px"
+      },
+      "spacing": {},
+      "fontFamily": {
+        "headline": [
+          "Public Sans"
+        ],
+        "display": [
+          "Public Sans"
+        ],
+        "body": [
+          "Public Sans"
+        ],
+        "label": [
+          "Public Sans"
+        ]
+      },
+      "fontSize": {}
+    },
+  }
+}</script></head><body class="bg-surface font-body text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen" style="width: 1920px; height: 1080px; max-width: 1920px; max-height: 1080px; overflow: hidden; position: relative; margin: 0; padding: 0; background-color: #090B10;"><aside class="fixed left-0 top-0 w-[280px] h-full bg-[#090B10]/95 backdrop-blur-2xl border-r border-[#1B2232] z-50 flex flex-col justify-between py-8 px-6 select-none">
+<div class="flex flex-col gap-6">
+<!-- Header: TV Icon Box & Cinema OS -->
+<div class="flex items-center gap-3.5 px-1">
+<div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-rose-600 to-rose-500 shadow-[0_0_24px_rgba(225,29,72,0.5)] flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-3xl">tv_gen</span>
+</div>
+<div class="flex flex-col">
+<span class="text-2xl font-headline font-black tracking-wider text-white leading-none uppercase">HCT TV</span>
+<span class="text-xs font-mono font-bold tracking-widest text-[#6C8CFF] mt-1.5 uppercase">CINEMA OS</span>
+</div>
+</div>
+<!-- Machine Status & Telemetry Card -->
+<div class="bg-[#111622] border border-[#1B2232] rounded-2xl p-3.5 flex flex-col gap-2.5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-[#34D399] animate-pulse"></span>
+<span class="text-xs font-mono font-medium text-slate-300 truncate max-w-[130px]">PC Online · DESKTOP-IZUKO</span>
+</div>
+<span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-[#1B2232] text-[#6C8CFF]">NVMe</span>
+</div>
+<div class="text-xs text-slate-400 font-mono">RX 9070 XT HIP Ready</div>
+<div class="flex items-center justify-between pt-1 border-t border-[#1B2232] text-[11px] font-mono text-slate-400">
+<span class="flex items-center gap-1 text-[#34D399]">
+<span class="material-symbols-outlined text-[14px]">memory</span>HIP 99.4%
+        </span>
+<div class="flex items-center gap-1.5">
+<span class="w-7 h-7 rounded-full bg-gradient-to-tr from-rose-600 to-rose-400 flex items-center justify-center text-white text-[12px] font-bold">
+<span class="material-symbols-outlined text-[15px]">person</span>
+</span>
+<span class="text-white font-bold">Admin</span>
+</div>
+</div>
+</div>
+<!-- Navigation List -->
+<nav class="flex flex-col gap-1.5">
+<a class="flex items-center gap-3.5 px-4 py-3 rounded-xl text-[15px] font-medium text-slate-400 hover:bg-[#151B28] hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined text-[22px]">movie_filter</span>Explore
+      </a>
+<a class="flex items-center gap-3.5 px-4 py-3 rounded-xl text-[15px] font-medium text-slate-400 hover:bg-[#151B28] hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined text-[22px]">calendar_month</span>Schedule
+      </a>
+<a class="flex items-center gap-3.5 px-4 py-3 rounded-xl text-[15px] font-medium text-slate-400 hover:bg-[#151B28] hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined text-[22px]">search</span>Search
+      </a>
+<a class="flex items-center gap-3.5 px-4 py-3 rounded-xl text-[15px] font-medium text-slate-400 hover:bg-[#151B28] hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined text-[22px]">bookmark</span>Watchlist
+      </a>
+<a class="flex items-center gap-3.5 px-4 py-3 rounded-xl text-[15px] font-medium text-slate-400 hover:bg-[#151B28] hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined text-[22px]">download</span>LAN Downloads
+      </a>
+<a class="flex items-center gap-3.5 px-4 py-3 bg-[#151B28] border border-[#232B3E] text-white font-bold rounded-2xl shadow-[0_0_24px_rgba(108,140,255,0.22)] relative before:content-[''] before:absolute before:left-0 before:top-2.5 before:bottom-2.5 before:w-1 before:bg-[#6C8CFF] before:rounded-full" href="#">
+<span class="material-symbols-outlined text-[22px] text-[#6C8CFF]">settings</span>Settings
+      </a>
+</nav>
+</div>
+<!-- Footer: 10GbE LAN Status -->
+<div class="bg-[#111622] border border-[#1B2232] rounded-2xl p-3.5 flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[#6C8CFF] text-[20px]">lan</span>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-white">10GbE LAN</span>
+<span class="text-[10px] font-mono text-slate-400">FULL DUPLEX</span>
+</div>
+</div>
+<span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#1B2232] text-[#34D399]">ACTIVE</span>
+</div>
+</aside><div class="pl-[280px] w-full h-full flex flex-col items-center justify-center relative overflow-hidden">
+<!-- Header Strip -->
+<header class="fixed top-0 left-[280px] right-0 h-16 bg-[#090B10]/80 backdrop-blur-xl border-b border-[#1B2232] z-30 flex items-center justify-between px-10">
+<div class="flex items-center gap-3">
+<span class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-[#151B28] border border-[#232B3E] text-[#6C8CFF] tracking-widest uppercase">10-Foot Cinema Mode</span>
+<span class="text-xs font-mono text-slate-400">4K 120Hz · HDR10</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2 text-xs font-mono text-slate-400">
+<span class="w-2 h-2 rounded-full bg-[#34D399]"></span>
+<span>NVMe Cache 1.8 TB Free</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-[#6C8CFF] flex items-center justify-center text-[#090B10]">
+<span class="material-symbols-outlined text-[18px]">person</span>
+</div>
+</div>
+</header>
+<!-- DIMMED BACKGROUND STAGE (2x2 Grid Preview) -->
+<div class="absolute inset-0 pt-16 px-10 pb-20 flex flex-col justify-center opacity-25 filter blur-[3px] pointer-events-none select-none">
+<div class="w-full grid grid-cols-2 gap-5">
+<div class="bg-[#111622] border border-[#1B2232] rounded-2xl p-6 flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-[#1B2232] flex items-center justify-center">
+<span class="material-symbols-outlined text-[#6C8CFF] text-xl">desktop_windows</span>
+</div>
+<div>
+<h3 class="text-base font-bold text-white">Companion PC Link</h3>
+<p class="text-xs font-mono text-slate-400">Active Target: DESKTOP-IZUKO</p>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-[#1B2232] text-[#6C8CFF] font-mono text-xs font-bold">10GbE PAIRED</span>
+</div>
+</div>
+<div class="bg-[#111622] border border-[#1B2232] rounded-2xl p-6 flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-[#1B2232] flex items-center justify-center">
+<span class="material-symbols-outlined text-[#b9c4f7] text-xl">high_quality</span>
+</div>
+<div>
+<h3 class="text-base font-bold text-white">GPU Super-Resolution &amp; Audio</h3>
+<p class="text-xs font-mono text-slate-400">RTX 4090 · TensorRT Anime4K v4</p>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-[#1B2232] text-[#b9c4f7] font-mono text-xs font-bold">4K 120Hz</span>
+</div>
+</div>
+<div class="bg-[#111622] border border-[#1B2232] rounded-2xl p-6 flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-[#1B2232] flex items-center justify-center">
+<span class="material-symbols-outlined text-[#ffb962] text-xl">cloud_sync</span>
+</div>
+<div>
+<h3 class="text-base font-bold text-white">Anime Sources &amp; Rule Sync</h3>
+<p class="text-xs font-mono text-slate-400">Bangumi API + AutoBangumi Daemon</p>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-[#1B2232] text-[#ffb962] font-mono text-xs font-bold">IN SYNC</span>
+</div>
+</div>
+<div class="bg-[#111622] border border-[#1B2232] rounded-2xl p-6 flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-[#1B2232] flex items-center justify-center">
+<span class="material-symbols-outlined text-[#6C8CFF] text-xl">font_download</span>
+</div>
+<div>
+<h3 class="text-base font-bold text-white">Interface &amp; Font Fallback</h3>
+<p class="text-xs font-mono text-slate-400">pkg:/fonts/cjk.ttf · No Tofu Mode</p>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-[#1B2232] text-white font-mono text-xs font-bold">v3.8-PROJ</span>
+</div>
+</div>
+</div>
+</div>
+<!-- DARK TRANSLUCENT SCRIM -->
+<div class="absolute inset-0 bg-[#05070C]/85 backdrop-blur-xl z-10 pointer-events-none"></div>
+<!-- CENTERED 1280px MODAL -->
+<div class="relative z-20 w-[1280px] max-w-[1280px] bg-[#0E121B]/95 backdrop-blur-2xl border border-[#232B3E] rounded-3xl p-8 flex flex-col gap-5 shadow-2xl overflow-hidden pointer-events-auto select-none mt-2">
+<!-- Top Modal Header -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3.5">
+<div class="w-9 h-9 rounded-xl bg-[#151B28] border border-[#232B3E] flex items-center justify-center">
+<span class="material-symbols-outlined text-[#6C8CFF] text-xl">link</span>
+</div>
+<div class="flex flex-col">
+<h2 class="text-xl font-headline font-black text-white tracking-tight leading-snug">Edit PC Companion LAN URL · 設定電腦端 LAN 位址</h2>
+<span class="text-xs font-mono text-slate-400">Field 1 of 3 · PC Companion LAN URL (DESKTOP-IZUKO)</span>
+</div>
+</div>
+<div class="bg-[#151B28] border border-[#232B3E] rounded-full px-4 py-1.5 flex items-center gap-2 text-xs text-slate-300 font-mono">
+<span class="material-symbols-outlined text-[#6C8CFF] text-[16px]">info</span>
+<span>Tip: Tap "Sync Config" on Phone/PC for 1-Tap Setup</span>
+</div>
+</div>
+<!-- Input Display Bar -->
+<div class="h-[68px] rounded-2xl bg-[#151B28] border border-[#232B3E] px-6 flex items-center justify-between shadow-inner">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-[#6C8CFF] text-2xl">dns</span>
+<div class="flex items-center font-mono font-bold text-2xl text-white tracking-wider">
+<span id="input-buffer">http://192.168.4.12:19800</span>
+<span class="w-0.5 h-7 bg-[#6C8CFF] animate-pulse ml-1 inline-block"></span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="px-3 py-1 bg-[#34D399]/20 border border-[#34D399]/40 text-[#34D399] font-mono text-xs font-bold rounded-full flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-[#34D399] animate-ping"></span>
+<span>REACHABLE · 0.4ms</span>
+</div>
+<button class="px-3.5 py-1.5 bg-[#1E2536] border border-[#232B3E] text-slate-300 hover:text-white font-mono text-xs font-semibold rounded-xl flex items-center gap-1.5 transition-all" id="btn-clear" type="button">
+<span class="material-symbols-outlined text-sm">backspace</span>
+          Clear
+        </button>
+</div>
+</div>
+<!-- Quick Insert Chips Row -->
+<div class="flex items-center gap-2.5 overflow-x-hidden whitespace-nowrap pt-0.5">
+<div class="text-xs font-mono font-bold text-[#6C8CFF] uppercase tracking-wider flex items-center gap-1.5 mr-1">
+<span class="material-symbols-outlined text-base">bolt</span>
+        QUICK INSERT:
+      </div>
+<button class="quick-chip px-3.5 py-1.5 rounded-full bg-[#151B28] border border-[#232B3E] text-slate-200 text-xs font-mono font-semibold hover:border-[#6C8CFF] transition-colors" data-val="http://192.168." type="button">
+        http://192.168.
+      </button>
+<button class="quick-chip px-3.5 py-1.5 rounded-full bg-[#151B28] border border-[#232B3E] text-slate-200 text-xs font-mono font-semibold hover:border-[#6C8CFF] transition-colors" data-val=".4." type="button">
+        .4.
+      </button>
+<button class="quick-chip px-3.5 py-1.5 rounded-full bg-[#151B28] border border-[#232B3E] text-[#6C8CFF] text-xs font-mono font-bold hover:border-[#6C8CFF] transition-colors" data-val=":19800" type="button">
+        :19800
+      </button>
+<button class="quick-chip px-3.5 py-1.5 rounded-full bg-[#151B28] border border-[#232B3E] text-slate-200 text-xs font-mono font-semibold hover:border-[#6C8CFF] transition-colors" data-val=":8765" type="button">
+        :8765
+      </button>
+<button class="quick-chip px-3.5 py-1.5 rounded-full bg-[#151B28] border border-[#232B3E] text-slate-300 text-xs font-medium flex items-center gap-1.5 hover:border-[#6C8CFF] transition-colors" data-val="http://192.168.4.88:8765" type="button">
+<span class="material-symbols-outlined text-sm text-[#6C8CFF]">smartphone</span>
+        Edit Phone URL
+      </button>
+<button class="quick-chip px-3.5 py-1.5 rounded-full bg-[#151B28] border border-[#232B3E] text-slate-300 text-xs font-medium flex items-center gap-1.5 hover:border-[#6C8CFF] transition-colors" data-val="bgm_oauth_live_" type="button">
+<span class="material-symbols-outlined text-sm text-[#ffb962]">key</span>
+        Bangumi Token
+      </button>
+</div>
+<!-- On-Screen Keyboard Key Grid (Fits cleanly inside 1280px) -->
+<div class="flex flex-col gap-2.5">
+<!-- Row 1: Numbers & Symbols (12 Keys) -->
+<div class="grid grid-cols-12 gap-2.5">
+<button class="h-13 py-3 rounded-xl bg-[#151B28] border border-[#232B3E] text-white text-base font-mono font-bold flex items-center justify-center hover:bg-[#1E2536] transition-all" type="button">1</button>
+<button class="h-13 py-3 rounded-xl bg-[#151B28] border border-[#232B3E] text-white text-base font-mono font-bold flex items-center justify-center hover:bg-[#1E2536] transition-all" type="button">2</button>
+<button class="h-13 py-3 rounded-xl bg-[#151B28] border border-[#232B3E] text-white text-base font-mono font-bold flex items-center justify-center hover:bg-[#1E2536] transition-all" type="button">3</button>
+<button class="h-13 py-3 rounded-xl bg-[#151B28] border border-[#232B3E] text-white text-base font-mono font-bold flex items-center justify-center hover:bg-[#1E2536] transition-all" type="button">4</button>
+<button class="h-13 py-3 rounded-xl bg-[#151B28] border border-[#232B3E] text-white text-base font-mono font-bold flex items-center justify-center hover:bg-[#1E2536] transition-all" type="button">5</button>
+<button class="h-13 py-3 rounded-xl bg-[#151B28] border border-[#232B3E] text-white text-base font-mono font-bold flex items-center justify-center hover:bg-[#1E2536] transition-all" type="button">6</button>
+<button class="h-13 py-3 rounded-xl bg-[#151B28] border border-[#232B3E] text-white text-base font-mono font-bold flex items-center justify-center hover:bg-[#1E2536] transition-all" type="button">7</button>
+<!-- FOCUSED KEY 8 -->
+<button class="h-13 py-3 rounded-xl bg-[#6C8CFF] text-[#090B10] text-xl font-mono font-black flex items-center justify-center shadow-[0_0_20px_rgba(108,140,255,0.7)] scale-105 z-10 transition-transform" type="button">8</button>
+<button class="h-13 py-3 rounded-xl bg-[#151B28] border border-[#232B3E] text-white text-base font-mono font-bold flex items-center justify-center hover:bg-[#1E2536] transition-all" type="button">9</button>
+<button class="h-13 py-3 rounded-xl bg-[#151B28] border border-[#232B3E] text-white text-base font-mono font-bold flex items-center justify-center hover:bg-[#1E2536] transition-all" type="button">0</button>
+<button class="h-13 py-3 rounded-xl bg-[#151B28] border border-[#232B3E] text-white text-base font-mono font-bold flex items-center justify-center hover:bg-[#1E2536] transition-all" type="button">:</button>
+<button class="h-13 py-3 rounded-xl bg-[#151B28] border border-[#232B3E] text-white text-base font-mono font-bold flex items-center justify-center hover:bg-[#1E2536] transition-all" type="button">/</button>
+</div>
+<!-- Row 2: QWERTY (12 Keys) -->
+<div class="grid grid-cols-12 gap-2.5">
+<button class="h-13 py-3 rounded-xl bg-[#151B28] border border-[#232B3E] text-white text-base font-mono font-bold flex items-center justify-center hover:bg-[#1E2536] transition-all" type="button">Q</button>
+<button class="h-13 py-3 rounded-xl bg-[#151B28] border border-[#232B3E] text-white text-base font-mono font-bold flex items-center justify-center hover:bg-[#1E2536] transition-all" type="button">W</button>
+<button class="h-13 py-3 rounded-xl bg-[#151B28] border border-[#232B3E] text-white text-base font-mono font-bold flex items-center justify-center hover:bg-[#1E2536] transition-all" type="button">E</button>
+<button class="h-13 py-3 rounded-xl bg-[#151B28] border border-[#232B3E] text-white text-base font-mono font-bold flex items-center justify-center hover:bg-[#1E2536] transition-all" type="button">R</button>
+<button class="h-13 py-3 rounded-xl bg-[#151B28] border border-[#232B3E] text-white text-base font-mono font-bold flex items-center justify-center hover:bg-[#1E2536] transition-all" type="button">T</button>
+<button class="h-13 py-3 rounded-xl bg-[#151B28] border border-[#232B3E] text-white text-base font-mono font-bold flex items-center justify-center hover:bg-[#1E2536] transition-all" type="button">Y</button>
+<button class="h-13 py-3 rounded-xl bg-[#151B28] border border-[#232B3E] text-white text-base font-mono font-bold flex items-center justify-center hover:bg-[#1E2536] transition-all" type="button">U</button>
+<button class="h-13 py-3 rounded-xl bg-[#151B28] border border-[#232B3E] text-white text-base font-mono font-bold flex items-center justify-center hover:bg-[#1E2536] transition-all" type="button">I</button>
+<button class="h-13 py-3 rounded-xl bg-[#151B28] border border-[#232B3E] text-white text-base font-mono font-bold flex items-center justify-center hover:bg-[#1E2536] transition-all" type="button">O</button>
+<button class="h-13 py-3 rounded-xl bg-[#151B28] border border-[#232B3E] text-white text-base font-mono font-bold flex items-center justify-center hover:bg-[#1E2536] transition-all" type="button">P</button>
+<button class="h-13 py-3 rounded-xl bg-[#151B28] border border-[#232B3E] text-white text-base font-mono font-bold flex items-center justify-center hover:bg-[#1E2536] transition-all" type="button">.</button>
+<button class="h-13 py-3 rounded-xl bg-[#151B28] border border-[#232B3E] text-white text-base font-mono font-bold flex items-center justify-center hover:bg-[#1E2536] transition-all" type="button">-</button>
+</div>
+<!-- Row 3: ASDF + Backspace (11 Keys + Col-span-2) -->
+<div class="grid grid-cols-12 gap-2.5">
+<button class="h-13 py-3 rounded-xl bg-[#151B28] border border-[#232B3E] text-white text-base font-mono font-bold flex items-center justify-center hover:bg-[#1E2536] transition-all" type="button">A</button>
+<button class="h-13 py-3 rounded-xl bg-[#151B28] border border-[#232B3E] text-white text-base font-mono font-bold flex items-center justify-center hover:bg-[#1E2536] transition-all" type="button">S</button>
+<button class="h-13 py-3 rounded-xl bg-[#151B28] border border-[#232B3E] text-white text-base font-mono font-bold flex items-center justify-center hover:bg-[#1E2536] transition-all" type="button">D</button>
+<button class="h-13 py-3 rounded-xl bg-[#151B28] border border-[#232B3E] text-white text-base font-mono font-bold flex items-center justify-center hover:bg-[#1E2536] transition-all" type="button">F</button>
+<button class="h-13 py-3 rounded-xl bg-[#151B28] border border-[#232B3E] text-white text-base font-mono font-bold flex items-center justify-center hover:bg-[#1E2536] transition-all" type="button">G</button>
+<button class="h-13 py-3 rounded-xl bg-[#151B28] border border-[#232B3E] text-white text-base font-mono font-bold flex items-center justify-center hover:bg-[#1E2536] transition-all" type="button">H</button>
+<button class="h-13 py-3 rounded-xl bg-[#151B28] border border-[#232B3E] text-white text-base font-mono font-bold flex items-center justify-center hover:bg-[#1E2536] transition-all" type="button">J</button>
+<button class="h-13 py-3 rounded-xl bg-[#151B28] border border-[#232B3E] text-white text-base font-mono font-bold flex items-center justify-center hover:bg-[#1E2536] transition-all" type="button">K</button>
+<button class="h-13 py-3 rounded-xl bg-[#151B28] border border-[#232B3E] text-white text-base font-mono font-bold flex items-center justify-center hover:bg-[#1E2536] transition-all" type="button">L</button>
+<button class="h-13 py-3 rounded-xl bg-[#151B28] border border-[#232B3E] text-white text-base font-mono font-bold flex items-center justify-center hover:bg-[#1E2536] transition-all" type="button">_</button>
+<button class="col-span-2 h-13 py-3 rounded-xl bg-[#1E2536] border border-[#2D3748] text-slate-200 flex items-center justify-center gap-1.5 hover:bg-[#252F44] transition-all font-mono font-bold text-xs" id="btn-backspace" type="button">
+<span class="material-symbols-outlined text-[18px]">backspace</span>
+          Delete
+        </button>
+</div>
+<!-- Row 4: Wide Utility Row -->
+<div class="flex items-center gap-2.5">
+<button class="w-[130px] h-13 py-3 rounded-xl bg-[#151B28] border border-[#232B3E] text-slate-300 text-xs font-mono font-bold flex items-center justify-center gap-1.5 hover:bg-[#1E2536] transition-all" type="button">
+<span class="material-symbols-outlined text-base">keyboard_capslock</span>
+          Shift (a/A)
+        </button>
+<button class="flex-1 h-13 py-3 rounded-xl bg-[#151B28] border border-[#232B3E] text-white text-base font-mono font-bold flex items-center justify-center hover:bg-[#1E2536] transition-all" type="button">Z</button>
+<button class="flex-1 h-13 py-3 rounded-xl bg-[#151B28] border border-[#232B3E] text-white text-base font-mono font-bold flex items-center justify-center hover:bg-[#1E2536] transition-all" type="button">X</button>
+<button class="flex-1 h-13 py-3 rounded-xl bg-[#151B28] border border-[#232B3E] text-white text-base font-mono font-bold flex items-center justify-center hover:bg-[#1E2536] transition-all" type="button">C</button>
+<button class="flex-1 h-13 py-3 rounded-xl bg-[#151B28] border border-[#232B3E] text-white text-base font-mono font-bold flex items-center justify-center hover:bg-[#1E2536] transition-all" type="button">V</button>
+<button class="flex-1 h-13 py-3 rounded-xl bg-[#151B28] border border-[#232B3E] text-white text-base font-mono font-bold flex items-center justify-center hover:bg-[#1E2536] transition-all" type="button">B</button>
+<button class="flex-1 h-13 py-3 rounded-xl bg-[#151B28] border border-[#232B3E] text-white text-base font-mono font-bold flex items-center justify-center hover:bg-[#1E2536] transition-all" type="button">N</button>
+<button class="flex-1 h-13 py-3 rounded-xl bg-[#151B28] border border-[#232B3E] text-white text-base font-mono font-bold flex items-center justify-center hover:bg-[#1E2536] transition-all" type="button">M</button>
+<button class="w-[120px] h-13 py-3 rounded-xl bg-[#151B28] border border-[#232B3E] text-[#6C8CFF] text-xs font-mono font-bold flex items-center justify-center hover:bg-[#1E2536] transition-all quick-chip" data-val="http://" type="button">
+          http://
+        </button>
+<button class="w-[210px] h-13 py-3 rounded-xl bg-[#151B28] border border-[#232B3E] text-white text-xs font-mono font-bold flex items-center justify-center gap-2 hover:bg-[#1E2536] transition-all" type="button">
+<span class="material-symbols-outlined text-base">space_bar</span>
+          Space
+        </button>
+</div>
+</div>
+<!-- Modal Footer Actions (Secondary Cancel & Primary Save) -->
+<div class="flex items-center justify-end gap-4 pt-1">
+<button class="px-6 py-3 rounded-full bg-[#151B28] border border-[#232B3E] text-slate-200 hover:text-white hover:bg-[#1E2536] font-bold text-sm flex items-center gap-2 transition-all" type="button">
+<span class="material-symbols-outlined text-base">close</span>
+        Cancel · 取消
+      </button>
+<button class="px-8 py-3 rounded-full bg-[#6C8CFF] text-[#090B10] font-black text-sm flex items-center gap-2 shadow-[0_0_20px_rgba(108,140,255,0.5)] transition-all hover:scale-105" type="button">
+<span class="material-symbols-outlined text-base">check</span>
+        Save Settings · 儲存設定
+      </button>
+</div>
+</div>
+<!-- SINGLE OFFICIAL FLOATING HARDWARE REMOTE LEGEND BAR -->
+<div class="fixed bottom-4 left-[280px] right-0 flex justify-center z-50 pointer-events-none">
+<div class="pointer-events-auto bg-[#0E121B]/95 backdrop-blur-xl border border-[#1F273A] rounded-full px-7 py-2.5 flex items-center gap-5 shadow-2xl text-xs font-mono text-slate-300">
+<div class="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#1A202C]">
+<span class="material-symbols-outlined text-sm text-white">arrow_back</span>
+<span class="text-white font-semibold">Cancel</span>
+</div>
+<span class="text-slate-600">|</span>
+<div class="flex items-center gap-1.5">
+<span class="px-1.5 py-0.5 rounded bg-[#6C8CFF] text-[#090B10] font-mono font-black text-[11px]">OK</span>
+<span class="text-white font-bold">Type / Save</span>
+</div>
+<span class="text-slate-600">|</span>
+<div class="flex items-center gap-1.5">
+<span class="px-1.5 py-0.5 rounded bg-[#1A202C] text-slate-300 font-mono font-bold text-[10px]">◀ ▶</span>
+<span class="text-slate-300">Move Key</span>
+</div>
+<span class="text-slate-600">|</span>
+<div class="flex items-center gap-1.5">
+<span class="px-1.5 py-0.5 rounded bg-[#1A202C] text-slate-300 font-mono font-bold text-[10px]">▲ / ▼</span>
+<span class="text-slate-300">Rows / Chips</span>
+</div>
+</div>
+</div>
+</div></body></html>

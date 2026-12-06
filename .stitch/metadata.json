@@ -1,0 +1,373 @@
+{
+  "projects": {
+    "mobile": {
+      "projectId": "12588591957771603812",
+      "title": "HCT TV Mobile Companion",
+      "designSystem": "assets/311603611319454174",
+      "deviceType": "MOBILE",
+      "screens": [
+        {
+          "screenId": "52b3dc5f26444f43ba518405776668f4",
+          "title": "Anime Details & Episode Selector",
+          "width": "780",
+          "height": "2896",
+          "deviceType": "MOBILE",
+          "localHtml": ".stitch/mobile/01-anime-details-episode-selector.html",
+          "localScreenshot": ".stitch/mobile/01-anime-details-episode-selector.png"
+        },
+        {
+          "screenId": "f0a59ba140b443eda91e191fb79c8ef0",
+          "title": "Roku Remote & CJK Cast",
+          "width": "780",
+          "height": "2108",
+          "deviceType": "MOBILE",
+          "localHtml": ".stitch/mobile/02-roku-remote-cjk-cast.html",
+          "localScreenshot": ".stitch/mobile/02-roku-remote-cjk-cast.png"
+        },
+        {
+          "screenId": "07aacedf57f8460fb07a6a918eca77a2",
+          "title": "Library & Sync · 管理中心",
+          "width": "780",
+          "height": "3164",
+          "deviceType": "MOBILE",
+          "localHtml": ".stitch/mobile/03-library-sync-管理中心.html",
+          "localScreenshot": ".stitch/mobile/03-library-sync-管理中心.png"
+        },
+        {
+          "screenId": "46bd6c8af0a04b468add6cc8d2248194",
+          "title": "Broadcast Schedule & CJK Search Browse",
+          "width": "780",
+          "height": "2870",
+          "deviceType": "MOBILE",
+          "localHtml": ".stitch/mobile/04-broadcast-schedule-cjk-search-browse.html",
+          "localScreenshot": ".stitch/mobile/04-broadcast-schedule-cjk-search-browse.png"
+        },
+        {
+          "screenId": "ec4f9d37d67f4a2e90f91a554c2547ef",
+          "title": "Explore Anime Home",
+          "width": "780",
+          "height": "2432",
+          "deviceType": "MOBILE",
+          "localHtml": ".stitch/mobile/05-explore-anime-home.html",
+          "localScreenshot": ".stitch/mobile/05-explore-anime-home.png"
+        },
+        {
+          "screenId": "a3ba3423e54249a6b932a2f3c1c21bb7",
+          "title": "HCT TV Mobile Companion - Cinema Player",
+          "width": "2560",
+          "height": "2048",
+          "deviceType": "DESKTOP",
+          "localHtml": ".stitch/mobile/06-hct-tv-mobile-companion-cinema-player.html",
+          "localScreenshot": ".stitch/mobile/06-hct-tv-mobile-companion-cinema-player.png"
+        }
+      ]
+    },
+    "desktop": {
+      "projectId": "1562684752029180327",
+      "title": "HCT TV Desktop Companion",
+      "designSystem": "assets/2316982838059870734",
+      "deviceType": "DESKTOP",
+      "screens": [
+        {
+          "screenId": "ddbd136c725f43feb186701bcf81286e",
+          "title": "HCT TV Desktop Companion - Cinema Player",
+          "width": "2560",
+          "height": "2048",
+          "deviceType": "DESKTOP",
+          "localHtml": ".stitch/desktop/01-hct-tv-desktop-companion-cinema-player.html",
+          "localScreenshot": ".stitch/desktop/01-hct-tv-desktop-companion-cinema-player.png"
+        },
+        {
+          "screenId": "21e789f51b504522a8ff62a67d98cd4a",
+          "title": "HCT TV Desktop Companion — Explore & Popular Anime",
+          "width": "2560",
+          "height": "3144",
+          "deviceType": "DESKTOP",
+          "localHtml": ".stitch/desktop/02-hct-tv-desktop-companion-explore-popular-anime.html",
+          "localScreenshot": ".stitch/desktop/02-hct-tv-desktop-companion-explore-popular-anime.png"
+        },
+        {
+          "screenId": "fe0585a9820949f3bed2469fbfe0f309",
+          "title": "Frieren: Beyond Journey's End - Anime Details & Kazumi Stream Workspace",
+          "width": "2560",
+          "height": "3584",
+          "deviceType": "DESKTOP",
+          "localHtml": ".stitch/desktop/03-frieren-beyond-journey-s-end-anime-details-kazumi-st.html",
+          "localScreenshot": ".stitch/desktop/03-frieren-beyond-journey-s-end-anime-details-kazumi-st.png"
+        },
+        {
+          "screenId": "25cce22e358f4307b735e1bca417cfee",
+          "title": "HCT TV Desktop Companion — Roku Projector Remote Control & Cast Hub",
+          "width": "2560",
+          "height": "2762",
+          "deviceType": "DESKTOP",
+          "localHtml": ".stitch/desktop/04-hct-tv-desktop-companion-roku-projector-remote-contr.html",
+          "localScreenshot": ".stitch/desktop/04-hct-tv-desktop-companion-roku-projector-remote-contr.png"
+        },
+        {
+          "screenId": "ec4d6c6db8ce412782387b2a1f9b9fd2",
+          "title": "HCT TV Desktop Companion — LAN Downloads & Kazumi Source Rules Manager",
+          "width": "2560",
+          "height": "5422",
+          "deviceType": "DESKTOP",
+          "localHtml": ".stitch/desktop/05-hct-tv-desktop-companion-lan-downloads-kazumi-source.html",
+          "localScreenshot": ".stitch/desktop/05-hct-tv-desktop-companion-lan-downloads-kazumi-source.png"
+        },
+        {
+          "screenId": "c20d5b3f35624057921675b6b68f0709",
+          "title": "HCT TV Desktop Companion — Weekly Broadcast Schedule & Library",
+          "width": "2560",
+          "height": "2808",
+          "deviceType": "DESKTOP",
+          "localHtml": ".stitch/desktop/06-hct-tv-desktop-companion-weekly-broadcast-schedule-l.html",
+          "localScreenshot": ".stitch/desktop/06-hct-tv-desktop-companion-weekly-broadcast-schedule-l.png"
+        },
+        {
+          "screenId": "4468825f3a654d30bd7d8ed6fb28dfb4",
+          "title": "HCT TV Desktop Companion — Companion Settings & Hardware Diagnostics",
+          "width": "2560",
+          "height": "3780",
+          "deviceType": "DESKTOP",
+          "localHtml": ".stitch/desktop/07-hct-tv-desktop-companion-companion-settings-hardware.html",
+          "localScreenshot": ".stitch/desktop/07-hct-tv-desktop-companion-companion-settings-hardware.png"
+        },
+        {
+          "screenId": "37945b83e9e94dc7b9b495fcf64fd63b",
+          "title": "HCT TV Desktop Companion — Watchlist & Watch History Library",
+          "width": "2560",
+          "height": "2846",
+          "deviceType": "DESKTOP",
+          "localHtml": ".stitch/desktop/08-hct-tv-desktop-companion-watchlist-watch-history-lib.html",
+          "localScreenshot": ".stitch/desktop/08-hct-tv-desktop-companion-watchlist-watch-history-lib.png"
+        },
+        {
+          "screenId": "c414cb8c86a14e44aa57b41c004da1b3",
+          "title": "HCT TV Desktop Companion — Bilingual Anime Search Results Workspace",
+          "width": "2560",
+          "height": "2862",
+          "deviceType": "DESKTOP",
+          "localHtml": ".stitch/desktop/09-hct-tv-desktop-companion-bilingual-anime-search-resu.html",
+          "localScreenshot": ".stitch/desktop/09-hct-tv-desktop-companion-bilingual-anime-search-resu.png"
+        },
+        {
+          "screenId": "36bf1447d8234473b8b64ddaf329b3c2",
+          "title": "HCT TV Desktop Companion — LAN Downloads & NVMe Media Cache Queue",
+          "width": "2560",
+          "height": "3168",
+          "deviceType": "DESKTOP",
+          "localHtml": ".stitch/desktop/10-hct-tv-desktop-companion-lan-downloads-nvme-media-ca.html",
+          "localScreenshot": ".stitch/desktop/10-hct-tv-desktop-companion-lan-downloads-nvme-media-ca.png"
+        }
+      ]
+    },
+    "projector": {
+      "projectId": "7211260691117344062",
+      "title": "HCT TV CINEMA OS — Projector",
+      "designSystem": "assets/4682412505045881484",
+      "deviceType": "DESKTOP",
+      "specFile": "PROJECTOR_UI_SPEC.md",
+      "designMdFile": "DESIGN.md",
+      "canonicalExploreHtml": ".stitch/projector/canonical/01-explore.html",
+      "screens": [
+        {
+          "screenId": "575a84922e2e4a6e98aa7be1f5f1299a",
+          "title": "01 - Explore (Home Cinema Screen)",
+          "width": "3840",
+          "height": "2160",
+          "deviceType": "DESKTOP",
+          "localHtml": ".stitch/projector/01-explore.html",
+          "localScreenshot": ".stitch/projector/01-explore.png"
+        },
+        {
+          "screenId": "961b1837a43e43c9940c748b67f0571e",
+          "title": "03 - Weekly Broadcast Schedule (10-Foot Projector)",
+          "width": "3840",
+          "height": "2160",
+          "deviceType": "DESKTOP",
+          "localHtml": ".stitch/projector/03-schedule.html",
+          "localScreenshot": ".stitch/projector/03-schedule.png"
+        },
+        {
+          "screenId": "7220597b104a4413bb25031455a1b776",
+          "title": "04 - CJK Search & Custom On-Screen Keyboard Modal",
+          "width": "3840",
+          "height": "2160",
+          "deviceType": "DESKTOP",
+          "localHtml": ".stitch/projector/04-search-cjk-keyboard.html",
+          "localScreenshot": ".stitch/projector/04-search-cjk-keyboard.png"
+        },
+        {
+          "screenId": "cbbdfbbeca4a4646a373ebaa63435435",
+          "title": "04 - Search & Custom On-Screen Keyboard Modal (English)",
+          "width": "3840",
+          "height": "2160",
+          "deviceType": "DESKTOP",
+          "localHtml": ".stitch/projector/04a-search-english-keyboard.html",
+          "localScreenshot": ".stitch/projector/04a-search-english-keyboard.png"
+        },
+        {
+          "screenId": "f7f1baea8dfe4c588c2c6b31651ca51c",
+          "title": "04B - Search Results & Filter Grid (Keyboard Closed)",
+          "width": "3840",
+          "height": "2160",
+          "deviceType": "DESKTOP",
+          "localHtml": ".stitch/projector/04b-search-results.html",
+          "localScreenshot": ".stitch/projector/04b-search-results.png"
+        },
+        {
+          "screenId": "7222a3de3f6b448b9d630c756f6566ec",
+          "title": "05 - Watchlist & Viewing History (10-Foot Projector)",
+          "width": "3840",
+          "height": "2160",
+          "deviceType": "DESKTOP",
+          "localHtml": ".stitch/projector/05-watchlist.html",
+          "localScreenshot": ".stitch/projector/05-watchlist.png"
+        },
+        {
+          "screenId": "2e4cda31ef9b448db3c08631a61270e2",
+          "title": "06 - LAN Downloads & NVMe Cache Manager (10-Foot Projector)",
+          "width": "3840",
+          "height": "2160",
+          "deviceType": "DESKTOP",
+          "localHtml": ".stitch/projector/06-downloads.html",
+          "localScreenshot": ".stitch/projector/06-downloads.jpg"
+        },
+        {
+          "screenId": "5298731a7d984bc1a4224c34ddbdf853",
+          "title": "07 - System Settings & Companion Configuration",
+          "width": "2560",
+          "height": "2160",
+          "deviceType": "DESKTOP",
+          "localHtml": ".stitch/projector/07-settings.html",
+          "localScreenshot": ".stitch/projector/07-settings.png"
+        },
+        {
+          "screenId": "3349294889202616157",
+          "title": "08 - Cinema Video Player OSD & Source Picker Overlay",
+          "width": "3840",
+          "height": "2160",
+          "deviceType": null,
+          "localHtml": ".stitch/projector/08-player.html",
+          "localScreenshot": ".stitch/projector/08-player.jpg"
+        },
+        {
+          "screenId": "3349294889202616924",
+          "title": "09 - Player Anime4K GPU SR & Danmaku Settings Overlay",
+          "width": "3840",
+          "height": "2160",
+          "deviceType": null,
+          "localHtml": ".stitch/projector/09-player-anime4k-settings.html",
+          "localScreenshot": ".stitch/projector/09-player-anime4k-settings.png"
+        },
+        {
+          "screenId": "afe9e5b4c8fd442e92d6b84780b53afd",
+          "title": "10 - Action Confirmation Modal (ActionDialog) & Double-Back Exit Toast Preview",
+          "width": "3840",
+          "height": "2160",
+          "deviceType": "DESKTOP",
+          "localHtml": ".stitch/projector/10-action-dialog-exit-toast.html",
+          "localScreenshot": ".stitch/projector/10-action-dialog-exit-toast.png"
+        },
+        {
+          "screenId": "57b8126fc1b249c68ca6205af2508cdb",
+          "title": "11 - Standalone Mode (PC Offline) & Companion Pairing Modal",
+          "width": "2560",
+          "height": "2160",
+          "deviceType": "DESKTOP",
+          "localHtml": ".stitch/projector/11-standalone-pairing-modal.html",
+          "localScreenshot": ".stitch/projector/11-standalone-pairing-modal.png"
+        },
+        {
+          "screenId": "9b959c389f1f4fee83426d52e08f9ba9",
+          "title": "12 - Up Next Episode Auto-Play Cinema Overlay",
+          "width": "3840",
+          "height": "2160",
+          "deviceType": "DESKTOP",
+          "localHtml": ".stitch/projector/12-up-next-autoplay.html",
+          "localScreenshot": ".stitch/projector/12-up-next-autoplay.png"
+        },
+        {
+          "screenId": "f5bb1eae1ae14627bd7ece1ab9753424",
+          "title": "13 - Anime Sources & Kazumi Rules Sync Screen",
+          "width": "3840",
+          "height": "2160",
+          "deviceType": "DESKTOP",
+          "localHtml": ".stitch/projector/13-source-sync-rules.html",
+          "localScreenshot": ".stitch/projector/13-source-sync-rules.png"
+        },
+        {
+          "screenId": "24e8253d012e4ca9876f6f79508d379c",
+          "title": "14 - Category \"View All\" Full Poster Grid Browser",
+          "width": "3840",
+          "height": "2160",
+          "deviceType": "DESKTOP",
+          "localHtml": ".stitch/projector/14-category-view-all.html",
+          "localScreenshot": ".stitch/projector/14-category-view-all.png"
+        },
+        {
+          "screenId": "bf27c61a3e5e446884bc007bc02304fb",
+          "title": "15 - Boot Splash & Companion LAN Discovery Screen",
+          "width": "3840",
+          "height": "2160",
+          "deviceType": "DESKTOP",
+          "localHtml": ".stitch/projector/15-boot-splash-discovery.html",
+          "localScreenshot": ".stitch/projector/15-boot-splash-discovery.jpg"
+        },
+        {
+          "screenId": "4885e1c3b6774a9f906fc382baf9ce79",
+          "title": "16 - Phone Offline Download Prompt & Stream Failover Modal",
+          "width": "3840",
+          "height": "2160",
+          "deviceType": "DESKTOP",
+          "localHtml": ".stitch/projector/16-phone-offline-failover-modal.html",
+          "localScreenshot": ".stitch/projector/16-phone-offline-failover-modal.png"
+        },
+        {
+          "screenId": "277eb7ef503e4b6f99a95f7085289ffc",
+          "title": "17 - Cinema Player Clean Playback, Timeline Scrub & Failover Toast",
+          "width": "3840",
+          "height": "2160",
+          "deviceType": "DESKTOP",
+          "localHtml": ".stitch/projector/17-player-timeline-scrub-toast.html",
+          "localScreenshot": ".stitch/projector/17-player-timeline-scrub-toast.jpg"
+        },
+        {
+          "screenId": "ff23174b200d46278bbc284b90dd9ca5",
+          "title": "18 - Empty States & Offline LAN Cache Zero-Results Screen",
+          "width": "3840",
+          "height": "2160",
+          "deviceType": "DESKTOP",
+          "localHtml": ".stitch/projector/18-empty-state-lan-offline.html",
+          "localScreenshot": ".stitch/projector/18-empty-state-lan-offline.png"
+        },
+        {
+          "screenId": "5b855732110345a9bda9495b9b8692d2",
+          "title": "19 - Settings URL & Bangumi Token Input Modal (CjkKeyboardDialog)",
+          "width": "3840",
+          "height": "2160",
+          "deviceType": "DESKTOP",
+          "localHtml": ".stitch/projector/19-settings-url-token-keyboard.html",
+          "localScreenshot": ".stitch/projector/19-settings-url-token-keyboard.png"
+        },
+        {
+          "screenId": "14798890675630026357",
+          "title": "20B - Details: Sources Expanded & Episodes Collapsed",
+          "width": "3840",
+          "height": "2160",
+          "deviceType": "DESKTOP",
+          "localHtml": ".stitch/projector/20-anime-details-collapsed-sources-full-epi.html",
+          "localScreenshot": ".stitch/projector/20-anime-details-collapsed-sources-full-epi.jpg"
+        },
+        {
+          "screenId": "6d49d8a14d1649e8bd33af14c458397d",
+          "title": "20A - Details: Sources Collapsed & Full Episodes",
+          "width": "3840",
+          "height": "2160",
+          "deviceType": "DESKTOP",
+          "localHtml": ".stitch/projector/20-details-collapsed-episodes-toast.html",
+          "localScreenshot": ".stitch/projector/20-details-collapsed-episodes-toast.jpg"
+        }
+      ]
+    }
+  }
+}

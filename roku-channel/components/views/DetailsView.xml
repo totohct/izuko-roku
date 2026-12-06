@@ -1,41 +1,532 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <component name="DetailsView" extends="Group">
     <interface>
+        <!-- Preserved MainScene.brs contract -->
         <field id="lang" type="string" value="en" onChange="onDataChanged" />
         <field id="subject" type="assocarray" onChange="onDataChanged" />
         <field id="episodes" type="array" onChange="onDataChanged" />
+        <field id="sources" type="array" onChange="onSourcesUpdated" />
+        <field id="sourcesSearching" type="boolean" value="false" onChange="onSourcesUpdated" />
         <field id="inWatchlist" type="boolean" value="false" onChange="onDataChanged" />
         <field id="pcOnline" type="boolean" value="false" onChange="onDataChanged" />
         <field id="playRequested" type="assocarray" alwaysNotify="true" />
         <field id="downloadRequested" type="assocarray" alwaysNotify="true" />
         <field id="watchlistToggled" type="assocarray" alwaysNotify="true" />
+        <function name="FocusContent" />
+
+        <!-- Additive M3B / M4 fields & signals -->
+        <field id="pcName" type="string" value="HCT TV PC" onChange="onDataChanged" />
+        <field id="pcSuperRes" type="boolean" value="false" onChange="onDataChanged" />
+        <field id="srEnabled" type="boolean" value="true" onChange="onDataChanged" />
+        <field id="lanDownloads" type="array" onChange="onDataChanged" />
+        <field id="watchedEpisodeIds" type="array" onChange="onDataChanged" />
+        <field id="downloadStatusText" type="string" value="" onChange="onDownloadToastChanged" />
+        <field id="backRequested" type="boolean" value="false" alwaysNotify="true" />
     </interface>
     <children>
-        <Poster id="backdropImg" width="1660" height="1080" loadDisplayMode="scaleToZoom" failedBitmapUri="pkg:/images/splash_fhd.png" />
-        <Rectangle width="1660" height="1080" color="0x0E1117D8" />
+        <!-- 1. Full-Bleed 1920x1080 Base & Atmospheric Scrims -->
+        <Rectangle width="1920" height="1080" color="0x090B10FF" />
+        <Poster id="backdropImg" translation="[0, 0]" width="1920" height="720" loadWidth="960" loadHeight="540" loadDisplayMode="scaleToZoom" opacity="0.22" failedBitmapUri="pkg:/images/splash_fhd.png" loadingBitmapUri="pkg:/images/splash_fhd.png" />
+        <Poster translation="[0, 0]" width="1920" height="720" uri="pkg:/images/ui/hero_scrim.png" loadDisplayMode="scaleToFill" />
+        <Poster translation="[0, 420]" width="1920" height="660" uri="pkg:/images/ui/osd_bottom.png" loadDisplayMode="scaleToFill" />
 
-        <Poster id="posterImg" translation="[48, 48]" width="280" height="392" loadDisplayMode="scaleToFill" failedBitmapUri="pkg:/images/poster_placeholder.png" />
-        <Label id="titleLbl" translation="[360, 48]" width="1220" height="62" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
-        <Label id="metaLbl" translation="[360, 114]" width="1220" height="34" font="font:SmallBoldSystemFont" color="0xFFD166FF" />
-        <Label id="summaryLbl" translation="[360, 158]" width="1220" height="156" wrap="true" maxLines="5" font="font:SmallSystemFont" color="0xC9D1D9FF" />
+        <!-- 2. Top Navigation, Download Toast & Telemetry Bar (x=48..1872, y=20..62) -->
+        <Group id="topBackBtn" translation="[48, 22]" scaleRotateCenter="[146, 20]">
+            <Poster id="topBackBg" width="292" height="40" uri="pkg:/images/ui/pill_surface.9.png" />
+            <Poster id="topBackIcon" translation="[18, 11]" width="18" height="18" uri="pkg:/images/icons/arrow_back.png" blendColor="0x6C8CFFFF" />
+            <Label id="topBackLbl" translation="[44, 0]" width="234" height="40" vertAlign="center" color="0xF8FAFCFF" text="Back to Explore · 返回首頁">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="14" />
+            </Label>
+        </Group>
 
-        <!-- Action Buttons Row -->
-        <Rectangle id="btnPlayBg" translation="[360, 344]" width="230" height="56" color="0x5B8CFFFF">
-            <Label id="btnPlayLbl" width="230" height="56" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" text="Play" />
-        </Rectangle>
-        <Rectangle id="btnSrBg" translation="[608, 344]" width="310" height="56" color="0x242E42FF">
-            <Label id="btnSrLbl" width="310" height="56" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" text="Play (PC Anime4K)" />
-        </Rectangle>
-        <Rectangle id="btnDlBg" translation="[936, 344]" width="290" height="56" color="0x242E42FF">
-            <Label id="btnDlLbl" width="290" height="56" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" text="Download" />
-        </Rectangle>
-        <Rectangle id="btnWlBg" translation="[1244, 344]" width="260" height="56" color="0x242E42FF">
-            <Label id="btnWlLbl" width="260" height="56" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" text="Watchlist" />
-        </Rectangle>
+        <Poster id="dlToastBg" translation="[360, 22]" width="940" height="40" uri="pkg:/images/ui/pill_emerald.9.png" visible="false">
+            <Poster translation="[16, 11]" width="18" height="18" uri="pkg:/images/icons/check_circle.png" blendColor="0x34D399FF" />
+            <Label id="dlToastLbl" translation="[42, 0]" width="796" height="40" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0xECFDF5FF" text="">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="14" />
+            </Label>
+            <Poster translation="[844, 4]" width="86" height="32" uri="pkg:/images/ui/pill_glass.9.png">
+                <Label width="86" height="32" horizAlign="center" vertAlign="center" color="0x34D399FF" text="QUEUED">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="11" />
+                </Label>
+            </Poster>
+        </Poster>
 
-        <Label id="epsHeader" translation="[48, 466]" width="800" height="36" font="font:MediumBoldSystemFont" color="0xE6EDF3FF" text="Episodes" />
-        <MarkupGrid id="epGrid" translation="[48, 514]" itemComponentName="EpisodeCell" numColumns="8" numRows="5" itemSize="[168, 72]" itemSpacing="[16, 16]" />
+        <Poster id="pcPillBg" translation="[1320, 22]" width="328" height="40" uri="pkg:/images/ui/pill_surface.9.png">
+            <Poster id="pcPillDot" translation="[16, 15]" width="10" height="10" uri="pkg:/images/icons/dot_16.png" blendColor="0xFBBF24FF" />
+            <Label id="pcPillLbl" translation="[34, 0]" width="280" height="40" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0xE2E8F0FF" text="Standalone Mode">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+            </Label>
+        </Poster>
+
+        <Poster id="netPillBg" translation="[1660, 22]" width="212" height="40" uri="pkg:/images/ui/pill_surface.9.png">
+            <Poster id="netPillIcon" translation="[16, 11]" width="18" height="18" uri="pkg:/images/icons/wifi.png" blendColor="0x6C8CFFFF" />
+            <Label id="netPillLbl" translation="[42, 0]" width="156" height="40" vertAlign="center" maxLines="1" color="0xCBD5E1FF" text="Wi-Fi LAN">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+            </Label>
+        </Poster>
+
+        <!-- 3. Compact Cinema Hero Panel (x=48, y=78, 1824x235) -->
+        <Group id="heroGroup" translation="[48, 78]">
+            <Poster width="1824" height="235" uri="pkg:/images/ui/panel_dark.9.png" />
+
+            <!-- 2:3 Poster + Score Badge -->
+            <Poster translation="[14, 14]" width="142" height="207" uri="pkg:/images/ui/shadow_poster.9.png" />
+            <Poster id="posterImg" translation="[20, 20]" width="130" height="195" loadWidth="130" loadHeight="195" loadDisplayMode="scaleToFill" failedBitmapUri="pkg:/images/poster_placeholder.png" loadingBitmapUri="pkg:/images/poster_placeholder.png" />
+            <Poster id="scorePillBg" translation="[72, 26]" width="72" height="32" uri="pkg:/images/ui/pill_glass.9.png" visible="false">
+                <Poster translation="[10, 9]" width="14" height="14" uri="pkg:/images/icons/star.png" blendColor="0xFFD166FF" />
+                <Label id="scoreLbl" translation="[28, 0]" width="38" height="32" vertAlign="center" color="0xFFFFFFFF" text="">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                </Label>
+            </Poster>
+
+            <!-- Metadata Pills Row (y=18, h=32) -->
+            <Poster id="metaDatePill" translation="[174, 18]" width="148" height="32" uri="pkg:/images/ui/pill_glass.9.png">
+                <Label id="metaDateLbl" translation="[12, 0]" width="124" height="32" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0xCBD5E1FF" text="Anime Series">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                </Label>
+            </Poster>
+            <Poster id="metaQualityPill" translation="[332, 18]" width="124" height="32" uri="pkg:/images/ui/pill_emerald.9.png">
+                <Label id="metaQualityLbl" width="124" height="32" horizAlign="center" vertAlign="center" color="0x34D399FF" text="1080p">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                </Label>
+            </Poster>
+            <Poster id="metaAudioPill" translation="[466, 18]" width="148" height="32" uri="pkg:/images/ui/pill_glass.9.png">
+                <Label id="metaAudioLbl" width="148" height="32" horizAlign="center" vertAlign="center" color="0xE2E8F0FF" text="AAC / Stereo">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                </Label>
+            </Poster>
+            <Poster id="metaCachePill" translation="[624, 18]" width="212" height="32" uri="pkg:/images/ui/pill_glass.9.png">
+                <Label id="metaCacheLbl" width="212" height="32" horizAlign="center" vertAlign="center" color="0x6C8CFFFF" text="Online + 5 Standalone">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                </Label>
+            </Poster>
+            <Label id="metaTagsLbl" translation="[850, 18]" width="940" height="32" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0x94A3B8FF" text="">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="14" />
+            </Label>
+
+            <!-- Title & Synopsis -->
+            <Label id="titleLbl" translation="[174, 56]" width="1616" height="42" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0xFFFFFFFF" text="">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="30" />
+            </Label>
+            <Label id="summaryLbl" translation="[174, 102]" width="1600" height="52" wrap="true" maxLines="2" ellipsizeOnBoundary="true" color="0xCBD5E1FF" text="">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="16" />
+            </Label>
+
+            <!-- 4 Horizontal CTA Pills (y=172, h=42) -->
+            <Group id="btn0" translation="[174, 172]" scaleRotateCenter="[115, 21]">
+                <Poster id="btn0Bg" width="230" height="42" uri="pkg:/images/ui/pill_accent_focus.9.png" />
+                <Poster id="btn0Icon" translation="[18, 12]" width="18" height="18" uri="pkg:/images/icons/play_arrow.png" blendColor="0x090B10FF" />
+                <Label id="btn0Lbl" translation="[44, 0]" width="174" height="42" horizAlign="center" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0x090B10FF" text="Play EP 1">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="16" />
+                </Label>
+            </Group>
+            <Group id="btn1" translation="[418, 172]" scaleRotateCenter="[125, 21]">
+                <Poster id="btn1Bg" width="250" height="42" uri="pkg:/images/ui/pill_surface.9.png" />
+                <Poster id="btn1Icon" translation="[18, 12]" width="18" height="18" uri="pkg:/images/icons/auto_awesome.png" blendColor="0x6C8CFFFF" />
+                <Label id="btn1Lbl" translation="[44, 0]" width="194" height="42" horizAlign="center" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0xFFFFFFFF" text="Anime4K: ON">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="15" />
+                </Label>
+            </Group>
+            <Group id="btn2" translation="[682, 172]" scaleRotateCenter="[165, 21]">
+                <Poster id="btn2Bg" width="330" height="42" uri="pkg:/images/ui/pill_surface.9.png" />
+                <Poster id="btn2Icon" translation="[18, 12]" width="18" height="18" uri="pkg:/images/icons/download.png" blendColor="0xCBD5E1FF" />
+                <Label id="btn2Lbl" translation="[44, 0]" width="210" height="42" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0xFFFFFFFF" text="Download · 下載至裝置">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="15" />
+                </Label>
+                <Poster id="btn2QueuedBadge" translation="[256, 5]" width="64" height="32" uri="pkg:/images/ui/pill_emerald.9.png" visible="false">
+                    <Label width="64" height="32" horizAlign="center" vertAlign="center" color="0x34D399FF" text="QUEUED">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="10" />
+                    </Label>
+                </Poster>
+            </Group>
+            <Group id="btn3" translation="[1026, 172]" scaleRotateCenter="[125, 21]">
+                <Poster id="btn3Bg" width="250" height="42" uri="pkg:/images/ui/pill_surface.9.png" />
+                <Poster id="btn3Icon" translation="[18, 12]" width="18" height="18" uri="pkg:/images/icons/bookmark_add.png" blendColor="0xCBD5E1FF" />
+                <Label id="btn3Lbl" translation="[44, 0]" width="194" height="42" horizAlign="center" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0xFFFFFFFF" text="Add to Watchlist">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="15" />
+                </Label>
+            </Group>
+        </Group>
+
+        <!-- 4A. Mutually Exclusive Accordion — Sources Collapsed Bar (Screen 20A, y=329, h=48) -->
+        <Group id="sourcesCollapsedGroup" translation="[48, 329]" visible="true">
+            <Poster id="sourcesHeaderBg" width="1824" height="48" uri="pkg:/images/ui/section_bg.9.png" />
+            <Poster translation="[18, 14]" width="20" height="20" uri="pkg:/images/icons/dns.png" blendColor="0x6C8CFFFF" />
+            <Label id="sourcesCollapsedLbl" translation="[46, 0]" width="356" height="48" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0xF8FAFCFF" text="Matched Sources (0) · 已配對片源">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="16" />
+            </Label>
+
+            <!-- Up to 4 inline source summary pills (h=32) -->
+            <Poster id="srcSumPill0" translation="[414, 8]" width="270" height="32" uri="pkg:/images/ui/pill_glass.9.png" visible="false">
+                <Poster id="srcSumDot0" translation="[12, 11]" width="10" height="10" uri="pkg:/images/icons/dot_16.png" blendColor="0x34D399FF" />
+                <Label id="srcSumLbl0" translation="[28, 0]" width="230" height="32" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0xE2E8F0FF" text="">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                </Label>
+            </Poster>
+            <Poster id="srcSumPill1" translation="[694, 8]" width="270" height="32" uri="pkg:/images/ui/pill_glass.9.png" visible="false">
+                <Poster id="srcSumDot1" translation="[12, 11]" width="10" height="10" uri="pkg:/images/icons/dot_16.png" blendColor="0x6C8CFFFF" />
+                <Label id="srcSumLbl1" translation="[28, 0]" width="230" height="32" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0xE2E8F0FF" text="">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                </Label>
+            </Poster>
+            <Poster id="srcSumPill2" translation="[974, 8]" width="270" height="32" uri="pkg:/images/ui/pill_glass.9.png" visible="false">
+                <Poster id="srcSumDot2" translation="[12, 11]" width="10" height="10" uri="pkg:/images/icons/dot_16.png" blendColor="0x6C8CFFFF" />
+                <Label id="srcSumLbl2" translation="[28, 0]" width="230" height="32" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0xE2E8F0FF" text="">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                </Label>
+            </Poster>
+            <Poster id="srcSumPill3" translation="[1254, 8]" width="270" height="32" uri="pkg:/images/ui/pill_glass.9.png" visible="false">
+                <Poster id="srcSumDot3" translation="[12, 11]" width="10" height="10" uri="pkg:/images/icons/dot_16.png" blendColor="0x6C8CFFFF" />
+                <Label id="srcSumLbl3" translation="[28, 0]" width="230" height="32" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0xE2E8F0FF" text="">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                </Label>
+            </Poster>
+
+            <Poster id="sourcesExpandChip" translation="[1572, 6]" width="232" height="36" uri="pkg:/images/ui/pill_glass.9.png">
+                <Poster id="sourcesExpandIcon" translation="[16, 10]" width="16" height="16" uri="pkg:/images/icons/expand_more.png" blendColor="0x6C8CFFFF" />
+                <Label id="sourcesExpandChipLbl" translation="[38, 0]" width="182" height="36" vertAlign="center" color="0xCBD5E1FF" text="OK / Expand Sources">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                </Label>
+            </Poster>
+        </Group>
+
+        <!-- 4B. Mutually Exclusive Accordion — Sources Expanded Panel (Screen 20B, y=329, h=550) -->
+        <Group id="sourcesExpandedGroup" translation="[48, 329]" visible="false">
+            <Poster width="1824" height="550" uri="pkg:/images/ui/panel_dark.9.png" />
+            <Group translation="[0, 14]">
+                <Poster translation="[20, 10]" width="20" height="20" uri="pkg:/images/icons/dns.png" blendColor="0x6C8CFFFF" />
+                <Label id="sourcesExpandedLbl" translation="[48, 0]" width="460" height="40" vertAlign="center" color="0xFFFFFFFF" text="Matched Sources · 已配對片源">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="18" />
+                </Label>
+                <Poster id="primarySrcPill" translation="[520, 4]" width="440" height="32" uri="pkg:/images/ui/pill_emerald.9.png">
+                    <Label id="primarySrcLbl" translation="[14, 0]" width="412" height="32" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0x34D399FF" text="Active: Auto">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                    </Label>
+                </Poster>
+                <Label id="sourcesPageHintLbl" translation="[980, 4]" width="560" height="32" horizAlign="right" vertAlign="center" color="0x94A3B8FF" text="">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                </Label>
+                <Poster id="sourcesCollapseBtn" translation="[1572, 2]" width="232" height="36" uri="pkg:/images/ui/pill_surface.9.png">
+                    <Poster id="sourcesCollapseIcon" translation="[16, 10]" width="16" height="16" uri="pkg:/images/icons/expand_less.png" blendColor="0x6C8CFFFF" />
+                    <Label id="sourcesCollapseLbl" translation="[38, 0]" width="182" height="36" vertAlign="center" color="0xE2E8F0FF" text="OK / Collapse Sources">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                    </Label>
+                </Poster>
+            </Group>
+
+            <!-- 4-Column Source Card Pool (x = 21 + col * 450, y = 72, w = 432) -->
+            <Label id="sourcesEmptyLbl" translation="[24, 160]" width="1776" height="48" horizAlign="center" vertAlign="center" color="0x94A3B8FF" text="Searching sources..." visible="false">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="18" />
+            </Label>
+
+            <!-- Card 0 -->
+            <Group id="srcCard0" translation="[21, 72]" visible="false">
+                <Poster id="srcCard0Bg" width="432" height="148" uri="pkg:/images/ui/section_bg.9.png" />
+                <Poster id="srcCard0Dot" translation="[18, 22]" width="10" height="10" uri="pkg:/images/icons/dot_16.png" blendColor="0x34D399FF" />
+                <Label id="srcCard0Title" translation="[36, 12]" width="246" height="28" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0xFFFFFFFF" text="">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="16" />
+                </Label>
+                <Poster id="srcCard0Badge" translation="[292, 10]" width="122" height="32" uri="pkg:/images/ui/pill_glass.9.png">
+                    <Label id="srcCard0BadgeLbl" width="122" height="32" horizAlign="center" vertAlign="center" color="0xCBD5E1FF" text="">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="11" />
+                    </Label>
+                </Poster>
+                <Label id="srcCard0Meta" translation="[18, 48]" width="396" height="24" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0x94A3B8FF" text="">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                </Label>
+                <Label id="srcCard0Road" translation="[18, 76]" width="396" height="24" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0xCBD5E1FF" text="">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                </Label>
+                <Label id="srcCard0Hint" translation="[18, 106]" width="396" height="24" vertAlign="center" maxLines="1" color="0x6C8CFFFF" text="">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                </Label>
+                <Group id="srcCard0Sub" translation="[0, 140]" visible="false">
+                    <Group id="srcCard0SubRow0" translation="[14, 0]">
+                        <Poster id="srcCard0SubRow0Bg" width="404" height="46" uri="pkg:/images/ui/section_bg.9.png" />
+                        <Poster translation="[12, 14]" width="16" height="16" uri="pkg:/images/icons/play_arrow.png" blendColor="0x6C8CFFFF" />
+                        <Label id="srcCard0SubRow0Lbl" translation="[34, 0]" width="356" height="46" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0xE2E8F0FF" text="">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                        </Label>
+                    </Group>
+                    <Group id="srcCard0SubRow1" translation="[14, 52]">
+                        <Poster id="srcCard0SubRow1Bg" width="404" height="46" uri="pkg:/images/ui/section_bg.9.png" />
+                        <Poster translation="[12, 14]" width="16" height="16" uri="pkg:/images/icons/play_arrow.png" blendColor="0x6C8CFFFF" />
+                        <Label id="srcCard0SubRow1Lbl" translation="[34, 0]" width="356" height="46" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0xE2E8F0FF" text="">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                        </Label>
+                    </Group>
+                    <Group id="srcCard0SubRow2" translation="[14, 104]">
+                        <Poster id="srcCard0SubRow2Bg" width="404" height="46" uri="pkg:/images/ui/section_bg.9.png" />
+                        <Poster translation="[12, 14]" width="16" height="16" uri="pkg:/images/icons/play_arrow.png" blendColor="0x6C8CFFFF" />
+                        <Label id="srcCard0SubRow2Lbl" translation="[34, 0]" width="356" height="46" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0xE2E8F0FF" text="">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                        </Label>
+                    </Group>
+                    <Group id="srcCard0SubRow3" translation="[14, 156]">
+                        <Poster id="srcCard0SubRow3Bg" width="404" height="46" uri="pkg:/images/ui/section_bg.9.png" />
+                        <Poster translation="[12, 14]" width="16" height="16" uri="pkg:/images/icons/play_arrow.png" blendColor="0x6C8CFFFF" />
+                        <Label id="srcCard0SubRow3Lbl" translation="[34, 0]" width="356" height="46" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0xE2E8F0FF" text="">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                        </Label>
+                    </Group>
+                    <Poster id="srcCard0SubCollapseBg" translation="[14, 212]" width="404" height="36" uri="pkg:/images/ui/pill_surface.9.png">
+                        <Label id="srcCard0SubCollapseLbl" width="404" height="36" horizAlign="center" vertAlign="center" color="0xCBD5E1FF" text="▲ 收起全部條目 · OK 切換至此源">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                        </Label>
+                    </Poster>
+                </Group>
+            </Group>
+
+            <!-- Card 1 -->
+            <Group id="srcCard1" translation="[471, 72]" visible="false">
+                <Poster id="srcCard1Bg" width="432" height="148" uri="pkg:/images/ui/section_bg.9.png" />
+                <Poster id="srcCard1Dot" translation="[18, 22]" width="10" height="10" uri="pkg:/images/icons/dot_16.png" blendColor="0x6C8CFFFF" />
+                <Label id="srcCard1Title" translation="[36, 12]" width="246" height="28" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0xFFFFFFFF" text="">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="16" />
+                </Label>
+                <Poster id="srcCard1Badge" translation="[292, 10]" width="122" height="32" uri="pkg:/images/ui/pill_glass.9.png">
+                    <Label id="srcCard1BadgeLbl" width="122" height="32" horizAlign="center" vertAlign="center" color="0xCBD5E1FF" text="">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="11" />
+                    </Label>
+                </Poster>
+                <Label id="srcCard1Meta" translation="[18, 48]" width="396" height="24" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0x94A3B8FF" text="">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                </Label>
+                <Label id="srcCard1Road" translation="[18, 76]" width="396" height="24" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0xCBD5E1FF" text="">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                </Label>
+                <Label id="srcCard1Hint" translation="[18, 106]" width="396" height="24" vertAlign="center" maxLines="1" color="0x6C8CFFFF" text="">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                </Label>
+                <Group id="srcCard1Sub" translation="[0, 140]" visible="false">
+                    <Group id="srcCard1SubRow0" translation="[14, 0]">
+                        <Poster id="srcCard1SubRow0Bg" width="404" height="46" uri="pkg:/images/ui/section_bg.9.png" />
+                        <Poster translation="[12, 14]" width="16" height="16" uri="pkg:/images/icons/play_arrow.png" blendColor="0x6C8CFFFF" />
+                        <Label id="srcCard1SubRow0Lbl" translation="[34, 0]" width="356" height="46" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0xE2E8F0FF" text="">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                        </Label>
+                    </Group>
+                    <Group id="srcCard1SubRow1" translation="[14, 52]">
+                        <Poster id="srcCard1SubRow1Bg" width="404" height="46" uri="pkg:/images/ui/section_bg.9.png" />
+                        <Poster translation="[12, 14]" width="16" height="16" uri="pkg:/images/icons/play_arrow.png" blendColor="0x6C8CFFFF" />
+                        <Label id="srcCard1SubRow1Lbl" translation="[34, 0]" width="356" height="46" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0xE2E8F0FF" text="">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                        </Label>
+                    </Group>
+                    <Group id="srcCard1SubRow2" translation="[14, 104]">
+                        <Poster id="srcCard1SubRow2Bg" width="404" height="46" uri="pkg:/images/ui/section_bg.9.png" />
+                        <Poster translation="[12, 14]" width="16" height="16" uri="pkg:/images/icons/play_arrow.png" blendColor="0x6C8CFFFF" />
+                        <Label id="srcCard1SubRow2Lbl" translation="[34, 0]" width="356" height="46" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0xE2E8F0FF" text="">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                        </Label>
+                    </Group>
+                    <Group id="srcCard1SubRow3" translation="[14, 156]">
+                        <Poster id="srcCard1SubRow3Bg" width="404" height="46" uri="pkg:/images/ui/section_bg.9.png" />
+                        <Poster translation="[12, 14]" width="16" height="16" uri="pkg:/images/icons/play_arrow.png" blendColor="0x6C8CFFFF" />
+                        <Label id="srcCard1SubRow3Lbl" translation="[34, 0]" width="356" height="46" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0xE2E8F0FF" text="">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                        </Label>
+                    </Group>
+                    <Poster id="srcCard1SubCollapseBg" translation="[14, 212]" width="404" height="36" uri="pkg:/images/ui/pill_surface.9.png">
+                        <Label id="srcCard1SubCollapseLbl" width="404" height="36" horizAlign="center" vertAlign="center" color="0xCBD5E1FF" text="▲ 收起全部條目 · OK 切換至此源">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                        </Label>
+                    </Poster>
+                </Group>
+            </Group>
+
+            <!-- Card 2 -->
+            <Group id="srcCard2" translation="[921, 72]" visible="false">
+                <Poster id="srcCard2Bg" width="432" height="148" uri="pkg:/images/ui/section_bg.9.png" />
+                <Poster id="srcCard2Dot" translation="[18, 22]" width="10" height="10" uri="pkg:/images/icons/dot_16.png" blendColor="0x6C8CFFFF" />
+                <Label id="srcCard2Title" translation="[36, 12]" width="246" height="28" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0xFFFFFFFF" text="">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="16" />
+                </Label>
+                <Poster id="srcCard2Badge" translation="[292, 10]" width="122" height="32" uri="pkg:/images/ui/pill_glass.9.png">
+                    <Label id="srcCard2BadgeLbl" width="122" height="32" horizAlign="center" vertAlign="center" color="0xCBD5E1FF" text="">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="11" />
+                    </Label>
+                </Poster>
+                <Label id="srcCard2Meta" translation="[18, 48]" width="396" height="24" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0x94A3B8FF" text="">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                </Label>
+                <Label id="srcCard2Road" translation="[18, 76]" width="396" height="24" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0xCBD5E1FF" text="">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                </Label>
+                <Label id="srcCard2Hint" translation="[18, 106]" width="396" height="24" vertAlign="center" maxLines="1" color="0x6C8CFFFF" text="">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                </Label>
+                <Group id="srcCard2Sub" translation="[0, 140]" visible="false">
+                    <Group id="srcCard2SubRow0" translation="[14, 0]">
+                        <Poster id="srcCard2SubRow0Bg" width="404" height="46" uri="pkg:/images/ui/section_bg.9.png" />
+                        <Poster translation="[12, 14]" width="16" height="16" uri="pkg:/images/icons/play_arrow.png" blendColor="0x6C8CFFFF" />
+                        <Label id="srcCard2SubRow0Lbl" translation="[34, 0]" width="356" height="46" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0xE2E8F0FF" text="">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                        </Label>
+                    </Group>
+                    <Group id="srcCard2SubRow1" translation="[14, 52]">
+                        <Poster id="srcCard2SubRow1Bg" width="404" height="46" uri="pkg:/images/ui/section_bg.9.png" />
+                        <Poster translation="[12, 14]" width="16" height="16" uri="pkg:/images/icons/play_arrow.png" blendColor="0x6C8CFFFF" />
+                        <Label id="srcCard2SubRow1Lbl" translation="[34, 0]" width="356" height="46" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0xE2E8F0FF" text="">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                        </Label>
+                    </Group>
+                    <Group id="srcCard2SubRow2" translation="[14, 104]">
+                        <Poster id="srcCard2SubRow2Bg" width="404" height="46" uri="pkg:/images/ui/section_bg.9.png" />
+                        <Poster translation="[12, 14]" width="16" height="16" uri="pkg:/images/icons/play_arrow.png" blendColor="0x6C8CFFFF" />
+                        <Label id="srcCard2SubRow2Lbl" translation="[34, 0]" width="356" height="46" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0xE2E8F0FF" text="">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                        </Label>
+                    </Group>
+                    <Group id="srcCard2SubRow3" translation="[14, 156]">
+                        <Poster id="srcCard2SubRow3Bg" width="404" height="46" uri="pkg:/images/ui/section_bg.9.png" />
+                        <Poster translation="[12, 14]" width="16" height="16" uri="pkg:/images/icons/play_arrow.png" blendColor="0x6C8CFFFF" />
+                        <Label id="srcCard2SubRow3Lbl" translation="[34, 0]" width="356" height="46" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0xE2E8F0FF" text="">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                        </Label>
+                    </Group>
+                    <Poster id="srcCard2SubCollapseBg" translation="[14, 212]" width="404" height="36" uri="pkg:/images/ui/pill_surface.9.png">
+                        <Label id="srcCard2SubCollapseLbl" width="404" height="36" horizAlign="center" vertAlign="center" color="0xCBD5E1FF" text="▲ 收起全部條目 · OK 切換至此源">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                        </Label>
+                    </Poster>
+                </Group>
+            </Group>
+
+            <!-- Card 3 -->
+            <Group id="srcCard3" translation="[1371, 72]" visible="false">
+                <Poster id="srcCard3Bg" width="432" height="148" uri="pkg:/images/ui/section_bg.9.png" />
+                <Poster id="srcCard3Dot" translation="[18, 22]" width="10" height="10" uri="pkg:/images/icons/dot_16.png" blendColor="0x6C8CFFFF" />
+                <Label id="srcCard3Title" translation="[36, 12]" width="246" height="28" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0xFFFFFFFF" text="">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="16" />
+                </Label>
+                <Poster id="srcCard3Badge" translation="[292, 10]" width="122" height="32" uri="pkg:/images/ui/pill_glass.9.png">
+                    <Label id="srcCard3BadgeLbl" width="122" height="32" horizAlign="center" vertAlign="center" color="0xCBD5E1FF" text="">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="11" />
+                    </Label>
+                </Poster>
+                <Label id="srcCard3Meta" translation="[18, 48]" width="396" height="24" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0x94A3B8FF" text="">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                </Label>
+                <Label id="srcCard3Road" translation="[18, 76]" width="396" height="24" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0xCBD5E1FF" text="">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                </Label>
+                <Label id="srcCard3Hint" translation="[18, 106]" width="396" height="24" vertAlign="center" maxLines="1" color="0x6C8CFFFF" text="">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                </Label>
+                <Group id="srcCard3Sub" translation="[0, 140]" visible="false">
+                    <Group id="srcCard3SubRow0" translation="[14, 0]">
+                        <Poster id="srcCard3SubRow0Bg" width="404" height="46" uri="pkg:/images/ui/section_bg.9.png" />
+                        <Poster translation="[12, 14]" width="16" height="16" uri="pkg:/images/icons/play_arrow.png" blendColor="0x6C8CFFFF" />
+                        <Label id="srcCard3SubRow0Lbl" translation="[34, 0]" width="356" height="46" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0xE2E8F0FF" text="">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                        </Label>
+                    </Group>
+                    <Group id="srcCard3SubRow1" translation="[14, 52]">
+                        <Poster id="srcCard3SubRow1Bg" width="404" height="46" uri="pkg:/images/ui/section_bg.9.png" />
+                        <Poster translation="[12, 14]" width="16" height="16" uri="pkg:/images/icons/play_arrow.png" blendColor="0x6C8CFFFF" />
+                        <Label id="srcCard3SubRow1Lbl" translation="[34, 0]" width="356" height="46" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0xE2E8F0FF" text="">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                        </Label>
+                    </Group>
+                    <Group id="srcCard3SubRow2" translation="[14, 104]">
+                        <Poster id="srcCard3SubRow2Bg" width="404" height="46" uri="pkg:/images/ui/section_bg.9.png" />
+                        <Poster translation="[12, 14]" width="16" height="16" uri="pkg:/images/icons/play_arrow.png" blendColor="0x6C8CFFFF" />
+                        <Label id="srcCard3SubRow2Lbl" translation="[34, 0]" width="356" height="46" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0xE2E8F0FF" text="">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                        </Label>
+                    </Group>
+                    <Group id="srcCard3SubRow3" translation="[14, 156]">
+                        <Poster id="srcCard3SubRow3Bg" width="404" height="46" uri="pkg:/images/ui/section_bg.9.png" />
+                        <Poster translation="[12, 14]" width="16" height="16" uri="pkg:/images/icons/play_arrow.png" blendColor="0x6C8CFFFF" />
+                        <Label id="srcCard3SubRow3Lbl" translation="[34, 0]" width="356" height="46" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0xE2E8F0FF" text="">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                        </Label>
+                    </Group>
+                    <Poster id="srcCard3SubCollapseBg" translation="[14, 212]" width="404" height="36" uri="pkg:/images/ui/pill_surface.9.png">
+                        <Label id="srcCard3SubCollapseLbl" width="404" height="36" horizAlign="center" vertAlign="center" color="0xCBD5E1FF" text="▲ 收起全部條目 · OK 切換至此源">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                        </Label>
+                    </Poster>
+                </Group>
+            </Group>
+        </Group>
+
+        <!-- 5. Mutually Exclusive Accordion — Episodes Section (y=393 in 20A, y=895 in 20B) -->
+        <Group id="episodesGroup" translation="[48, 393]">
+            <!-- 5A. Expanded Header (20A) -->
+            <Group id="epsExpandedHeader" visible="true">
+                <Poster translation="[0, 6]" width="12" height="28" uri="pkg:/images/icons/bar_pill_12x28.png" blendColor="0x6C8CFFFF" />
+                <Label id="epsTitleLbl" translation="[24, 0]" width="300" height="40" vertAlign="center" color="0xFFFFFFFF" text="Episodes · 分集選單">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="22" />
+                </Label>
+                <Poster id="epsCountPill" translation="[332, 4]" width="236" height="32" uri="pkg:/images/ui/pill_glass.9.png">
+                    <Label id="epsCountLbl" width="236" height="32" horizAlign="center" vertAlign="center" color="0xCBD5E1FF" text="12 EPISODES · S1">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                    </Label>
+                </Poster>
+
+                <Poster id="filterAllBtn" translation="[1210, 2]" width="180" height="36" uri="pkg:/images/ui/pill_accent.9.png">
+                    <Label id="filterAllLbl" width="180" height="36" horizAlign="center" vertAlign="center" color="0xFFFFFFFF" text="All Episodes">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="14" />
+                    </Label>
+                </Poster>
+                <Poster id="filterExtrasBtn" translation="[1402, 2]" width="140" height="36" uri="pkg:/images/ui/pill_surface.9.png">
+                    <Label id="filterExtrasLbl" width="140" height="36" horizAlign="center" vertAlign="center" color="0xCBD5E1FF" text="Extras / SP">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="14" />
+                    </Label>
+                </Poster>
+                <Poster id="epsCollapseBtn" translation="[1554, 2]" width="270" height="36" uri="pkg:/images/ui/pill_surface.9.png">
+                    <Poster translation="[16, 10]" width="16" height="16" uri="pkg:/images/icons/expand_less.png" blendColor="0x6C8CFFFF" />
+                    <Label id="epsCollapseLbl" translation="[38, 0]" width="218" height="36" vertAlign="center" color="0xE2E8F0FF" text="OK / Collapse Episodes">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                    </Label>
+                </Poster>
+            </Group>
+
+            <!-- 5B. Collapsed Summary Bar (20B, h=56) -->
+            <Group id="epsCollapsedBar" visible="false">
+                <Poster id="epsCollapsedBg" width="1824" height="56" uri="pkg:/images/ui/section_bg.9.png" />
+                <Poster translation="[18, 14]" width="12" height="28" uri="pkg:/images/icons/bar_pill_12x28.png" blendColor="0x6C8CFFFF" />
+                <Label id="epsCollapsedTitleLbl" translation="[42, 0]" width="280" height="56" vertAlign="center" color="0xFFFFFFFF" text="Episodes · 分集選單">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="18" />
+                </Label>
+                <Poster id="epsCollapsedCountPill" translation="[332, 12]" width="190" height="32" uri="pkg:/images/ui/pill_glass.9.png">
+                    <Label id="epsCollapsedCountLbl" width="190" height="32" horizAlign="center" vertAlign="center" color="0xCBD5E1FF" text="12 EPISODES">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                    </Label>
+                </Poster>
+                <Poster id="epsCollapsedCurPill" translation="[536, 12]" width="216" height="32" uri="pkg:/images/ui/pill_glass.9.png">
+                    <Label id="epsCollapsedCurLbl" width="216" height="32" horizAlign="center" vertAlign="center" color="0x6C8CFFFF" text="Currently on EP 1">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                    </Label>
+                </Poster>
+                <Poster id="epsCollapsedSyncPill" translation="[766, 12]" width="240" height="32" uri="pkg:/images/ui/pill_emerald.9.png">
+                    <Label id="epsCollapsedSyncLbl" width="240" height="32" horizAlign="center" vertAlign="center" color="0x34D399FF" text="Ready to Play">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                    </Label>
+                </Poster>
+                <Poster id="epsExpandChip" translation="[1572, 10]" width="232" height="36" uri="pkg:/images/ui/pill_surface.9.png">
+                    <Poster translation="[16, 10]" width="16" height="16" uri="pkg:/images/icons/expand_more.png" blendColor="0x6C8CFFFF" />
+                    <Label id="epsExpandChipLbl" translation="[38, 0]" width="182" height="36" vertAlign="center" color="0xE2E8F0FF" text="OK / Expand Episodes">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                    </Label>
+                </Poster>
+            </Group>
+
+            <!-- 5C. 8-Column EpisodeCell Grid (20A) -->
+            <MarkupGrid id="epGrid" translation="[0, 52]" itemComponentName="EpisodeCell" numColumns="8" numRows="5" itemSize="[218, 78]" itemSpacing="[11, 10]" drawFocusFeedback="false" vertFocusAnimationStyle="floatingFocus" clippingRect="[-14, -14, 1852, 460]" />
+            <Label id="epEmptyLbl" translation="[0, 120]" width="1824" height="44" horizAlign="center" vertAlign="center" color="0x94A3B8FF" text="No extra / special episodes found" visible="false">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="18" />
+            </Label>
+        </Group>
+
+        <!-- 6. Full-Bleed Floating Remote Legend -->
+        <FloatingRemoteLegend id="legend" fullBleed="true" backText="Return to Actions" okText="Play Episode" lrText="Browse Episodes" udText="Rows" showUd="true" />
+
+        <Timer id="dlToastTimer" repeat="false" duration="5" />
     </children>
+    <script type="text/brightscript" uri="pkg:/source/FontUtils.brs" />
     <script type="text/brightscript" uri="pkg:/source/I18n.brs" />
     <script type="text/brightscript" uri="pkg:/source/UrlUtils.brs" />
     <script type="text/brightscript" uri="pkg:/components/views/DetailsView.brs" />

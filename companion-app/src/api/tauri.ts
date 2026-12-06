@@ -64,6 +64,8 @@ export const api = {
     headers?: Record<string, string>;
     target: "self" | "roku";
     preferSr: boolean;
+    srPreset?: AppConfig["srPreset"];
+    srTargetHeight?: AppConfig["srTargetHeight"];
     skipPhonePrompt?: boolean;
     resumeSec?: number;
   }) => invoke<PlaybackPlan>("plan_playback", { request }),

@@ -62,15 +62,30 @@ sub SaveConfig(cfg as Object)
     if cfg.DoesExist("sourcesSyncUrl") then RegWrite("sourcesSyncUrl", cfg.sourcesSyncUrl)
 end sub
 
+function RegSafeIdStr(val as Dynamic) as String
+    if val = invalid then return "0"
+    valType = Type(val)
+    if valType = "roString" or valType = "String" then return val
+    if valType = "roInt" or valType = "Integer" or valType = "roInteger" or valType = "LongInteger" then return val.ToStr()
+    if valType = "roFloat" or valType = "Float" or valType = "Double" then return Int(val).ToStr()
+    return "0"
+end function
+
 sub AddWatchlistItem(item as Object)
+    if item = invalid then return
     list = RegReadJson("watchlistJson", [])
     if Type(list) <> "roArray" then list = []
     out = []
-    itemIdStr = item.id.ToStr()
+    itemIdStr = RegSafeIdStr(item.id)
+    if itemIdStr = "0" then itemIdStr = RegSafeIdStr(item.subjectId)
     out.Push(item)
     for each existing in list
-        if existing <> invalid and existing.id <> invalid and existing.id.ToStr() <> itemIdStr then
-            out.Push(existing)
+        if existing <> invalid then
+            exId = RegSafeIdStr(existing.id)
+            if exId = "0" then exId = RegSafeIdStr(existing.subjectId)
+            if exId <> itemIdStr then
+                out.Push(existing)
+            end if
         end if
     end for
     RegWriteJson("watchlistJson", out)
@@ -79,11 +94,15 @@ end sub
 sub RemoveWatchlistItem(subjectId as Dynamic)
     list = RegReadJson("watchlistJson", [])
     if Type(list) <> "roArray" then return
-    idStr = subjectId.ToStr()
+    idStr = RegSafeIdStr(subjectId)
     out = []
     for each existing in list
-        if existing <> invalid and existing.id <> invalid and existing.id.ToStr() <> idStr then
-            out.Push(existing)
+        if existing <> invalid then
+            exId = RegSafeIdStr(existing.id)
+            if exId = "0" then exId = RegSafeIdStr(existing.subjectId)
+            if exId <> idStr then
+                out.Push(existing)
+            end if
         end if
     end for
     RegWriteJson("watchlistJson", out)
@@ -92,23 +111,33 @@ end sub
 function IsInWatchlist(subjectId as Dynamic) as Boolean
     list = RegReadJson("watchlistJson", [])
     if Type(list) <> "roArray" then return false
-    idStr = subjectId.ToStr()
+    idStr = RegSafeIdStr(subjectId)
     for each existing in list
-        if existing <> invalid and existing.id <> invalid and existing.id.ToStr() = idStr then
-            return true
+        if existing <> invalid then
+            exId = RegSafeIdStr(existing.id)
+            if exId = "0" then exId = RegSafeIdStr(existing.subjectId)
+            if exId = idStr then
+                return true
+            end if
         end if
     end for
     return false
 end function
 
 sub SaveHistoryItem(entry as Object)
+    if entry = invalid then return
     list = RegReadJson("historyJson", [])
     if Type(list) <> "roArray" then list = []
-    idStr = entry.subjectId.ToStr()
+    idStr = RegSafeIdStr(entry.subjectId)
+    if idStr = "0" then idStr = RegSafeIdStr(entry.id)
     out = [entry]
     for each existing in list
-        if existing <> invalid and existing.subjectId <> invalid and existing.subjectId.ToStr() <> idStr then
-            out.Push(existing)
+        if existing <> invalid then
+            exId = RegSafeIdStr(existing.subjectId)
+            if exId = "0" then exId = RegSafeIdStr(existing.id)
+            if exId <> idStr then
+                out.Push(existing)
+            end if
         end if
         if out.Count() >= 40 then exit for
     end for

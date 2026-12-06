@@ -3,17 +3,60 @@
     <interface>
         <field id="itemContent" type="node" onChange="onItemContentChanged" />
         <field id="focusPercent" type="float" onChange="onFocusChanged" />
-        <field id="width" type="float" value="230" />
-        <field id="height" type="float" value="360" />
+        <field id="width" type="float" value="296" onChange="onSizeChanged" />
+        <field id="height" type="float" value="508" onChange="onSizeChanged" />
     </interface>
     <children>
-        <Rectangle id="focusRing" width="236" height="326" translation="[-3, -3]" color="0x5B8CFFFF" opacity="0.0" />
-        <Rectangle id="cardBg" width="230" height="320" color="0x161B26FF" />
-        <Poster id="posterImg" width="230" height="320" loadDisplayMode="scaleToFill" failedBitmapUri="pkg:/images/poster_placeholder.png" loadingBitmapUri="pkg:/images/poster_placeholder.png" />
-        <Rectangle id="scoreBadge" width="66" height="28" translation="[156, 8]" color="0x0E1117CC">
-            <Label id="scoreLabel" width="66" height="28" horizAlign="center" vertAlign="center" font="font:SmallestBoldSystemFont" color="0xFFD166FF" text="" />
-        </Rectangle>
-        <Label id="titleLabel" width="230" height="36" translation="[0, 326]" horizAlign="left" vertAlign="top" maxLines="2" wrap="true" font="font:SmallestSystemFont" color="0xE6EDF3FF" text="" />
+        <Group id="cardScale" scaleRotateCenter="[148, 222]">
+            <Poster id="focusGlow" translation="[-14, -14]" width="324" height="472" uri="pkg:/images/ui/card_glow.9.png" opacity="0.0" />
+            <Poster id="cardShadow" translation="[-4, 2]" width="304" height="452" uri="pkg:/images/ui/shadow_poster.9.png" opacity="0.55" />
+            <Poster id="cardIdleBg" width="296" height="444" uri="pkg:/images/ui/card_idle.9.png" />
+            <Poster id="posterImg" width="296" height="444" loadWidth="296" loadHeight="444" loadDisplayMode="scaleToZoom" opacity="0.88" failedBitmapUri="pkg:/images/poster_placeholder.png" loadingBitmapUri="pkg:/images/poster_placeholder.png" />
+            <Poster id="cardSheen" width="296" height="444" uri="pkg:/images/ui/card_sheen.png" loadDisplayMode="scaleToFill" opacity="0.0" />
+            <Poster id="bottomScrim" translation="[0, 200]" width="296" height="244" uri="pkg:/images/ui/card_scrim.png" loadDisplayMode="scaleToFill" />
+            <Poster id="focusRing" width="296" height="444" uri="pkg:/images/ui/card_ring.9.png" opacity="0.0" />
+
+            <!-- Top-left FOCUSED / status badge -->
+            <Poster id="topLeftBadge" translation="[10, 10]" width="108" height="36" uri="pkg:/images/ui/pill_accent.9.png" visible="false">
+                <Label id="topLeftLabel" width="108" height="36" horizAlign="center" vertAlign="center" color="0x090B10FF" text="FOCUSED">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                </Label>
+            </Poster>
+
+            <!-- Top-right Score badge (h=32 >= 32px) -->
+            <Poster id="scoreBadge" translation="[206, 10]" width="80" height="32" uri="pkg:/images/ui/pill_glass.9.png" visible="false">
+                <Poster translation="[12, 8]" width="16" height="16" uri="pkg:/images/icons/star.png" blendColor="0xFFD166FF" />
+                <Label id="scoreLabel" translation="[32, 0]" width="40" height="32" horizAlign="center" vertAlign="center" color="0xFFFFFFFF" text="">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="14" />
+                </Label>
+            </Poster>
+
+            <!-- Centered Play circle (56x56 circle_56.png + blendColor) -->
+            <Group id="playCircle" translation="[120, 194]" opacity="0.0">
+                <Poster width="56" height="56" uri="pkg:/images/icons/circle_56.png" blendColor="0x6C8CFFFF" />
+                <Poster translation="[12, 12]" width="32" height="32" uri="pkg:/images/icons/play_arrow.png" blendColor="0x090B10FF" />
+            </Group>
+
+            <!-- Optional bottom tags (keycap_ok.9.png h=24 >= 20px) -->
+            <Poster id="bottomLeftTag" translation="[10, 410]" width="110" height="24" uri="pkg:/images/ui/keycap_ok.9.png" visible="false">
+                <Label id="bottomLeftLbl" width="110" height="24" horizAlign="center" vertAlign="center" color="0x090B10FF" text="">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                </Label>
+            </Poster>
+            <Poster id="bottomRightTag" translation="[186, 410]" width="100" height="24" uri="pkg:/images/ui/keycap_ok.9.png" visible="false">
+                <Label id="bottomRightLbl" width="100" height="24" horizAlign="center" vertAlign="center" color="0x090B10FF" text="">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                </Label>
+            </Poster>
+        </Group>
+
+        <!-- Caption area below poster -->
+        <Label id="titleLabel" width="296" height="56" translation="[0, 452]" horizAlign="left" vertAlign="top" maxLines="2" wrap="true" color="0xCBD5E1FF" text="">
+            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="18" />
+        </Label>
+        <Label id="subtitleLabel" width="296" height="22" translation="[0, 480]" horizAlign="left" vertAlign="center" maxLines="1" wrap="false" color="0x94A3B8FF" text="" visible="false">
+            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="14" />
+        </Label>
     </children>
     <script type="text/brightscript" uri="pkg:/components/widgets/PosterCard.brs" />
 </component>

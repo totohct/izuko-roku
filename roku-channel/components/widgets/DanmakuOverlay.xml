@@ -5,9 +5,13 @@
         <field id="position" type="float" value="0" onChange="onPositionChanged" />
         <field id="enabled" type="boolean" value="true" onChange="onEnabledChanged" />
         <field id="paused" type="boolean" value="false" onChange="onPausedChanged" />
+        <field id="opacity" type="float" value="0.85" onChange="onStyleChanged" />
+        <field id="speedScale" type="float" value="1.0" onChange="onStyleChanged" />
+        <field id="fontScale" type="float" value="1.0" onChange="onStyleChanged" />
     </interface>
     <children>
         <Timer id="animTimer" repeat="true" duration="0.033" />
     </children>
+    <script type="text/brightscript" uri="pkg:/source/FontUtils.brs" />
     <script type="text/brightscript" uri="pkg:/components/widgets/DanmakuOverlay.brs" />
 </component>

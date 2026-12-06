@@ -201,5 +201,141 @@ sub execute()
         return
     end if
 
+    if act = "discoverPc" then
+        sock = CreateObject("roDatagramSocket")
+        port = CreateObject("roMessagePort")
+        if sock = invalid then
+            m.top.result = { action: act, ok: false, pcUrl: "" }
+            return
+        end if
+        sock.SetMessagePort(port)
+        sock.SetBroadcast(true)
+        bindAddr = CreateObject("roSocketAddress")
+        bindAddr.SetAddress("0.0.0.0:0")
+        sock.SetAddress(bindAddr)
+        sendAddr = CreateObject("roSocketAddress")
+        sendAddr.SetAddress("255.255.255.255:19801")
+        sock.SetSendToAddress(sendAddr)
+        sock.NotifyReadable(true)
+        sock.SendStr("IZUKO_DISCOVER_V1")
+
+        foundPc = ""
+        foundSr = false
+        foundPhone = ""
+        deadline = 2500
+        while deadline > 0
+            msg = wait(400, port)
+            if Type(msg) = "roSocketEvent" then
+                if sock.IsReadable() then
+                    raw = sock.ReceiveStr(2048)
+                    fromAddr = sock.GetReceivedFromAddress()
+                    parsed = ParseJson(raw)
+                    if parsed <> invalid and SafeStr(parsed.magic, "") = "IZUKO_PEER_V1" and fromAddr <> invalid then
+                        senderIp = fromAddr.GetHostName()
+                        if senderIp = "" then senderIp = fromAddr.GetAddress()
+                        colonIdx = Instr(1, senderIp, ":")
+                        if colonIdx > 0 then senderIp = Left(senderIp, colonIdx - 1)
+                        httpPort = SafeInt(parsed.httpPort, 19800)
+                        if senderIp <> "" then
+                            peerBase = "http://" + senderIp + ":" + httpPort.ToStr()
+                            if SafeStr(parsed.role, "") = "pc" then
+                                foundPc = peerBase
+                                foundSr = (parsed.superRes = true)
+                                exit while
+                            else if SafeStr(parsed.role, "") = "phone" then
+                                foundPhone = peerBase
+                            end if
+                        end if
+                    end if
+                end if
+            else
+                deadline = deadline - 400
+            end if
+        end while
+        sock.Close()
+        m.top.result = {
+            action: act
+            ok: (foundPc <> "" or foundPhone <> "")
+            pcUrl: foundPc
+            pcSuperRes: foundSr
+            phoneUrl: foundPhone
+        }
+        return
+    end if
+
+    if act = "searchSources" then
+        host = pcUrl
+        if host = "" then host = phoneUrl
+        kw = SafeStr(p.keyword, "")
+        orig = SafeStr(p.originalTitle, "")
+        matches = []
+        if host <> "" and kw <> "" then
+            ping = DoHttpRequest(host + "/api/health", "GET", "", invalid, 1200)
+            if ping.ok then
+                body = FormatJson({ keyword: kw })
+                r = DoHttpRequest(host + "/api/sources/search-grouped", "POST", body, { "Content-Type": "application/json" }, 12000)
+                if not r.ok and orig <> "" and orig <> kw then
+                    r = DoHttpRequest(host + "/api/sources/search-grouped", "POST", FormatJson({ keyword: orig }), { "Content-Type": "application/json" }, 12000)
+                end if
+                if r.ok then
+                    groups = ParseJson(r.text)
+                    if Type(groups) = "roArray" and groups.Count() = 0 and orig <> "" and orig <> kw then
+                        r2 = DoHttpRequest(host + "/api/sources/search-grouped", "POST", FormatJson({ keyword: orig }), { "Content-Type": "application/json" }, 12000)
+                        if r2.ok then groups = ParseJson(r2.text)
+                    end if
+                    if Type(groups) = "roArray" then
+                        for each g in groups
+                            if g <> invalid and Type(g.items) = "roArray" then
+                                for each it in g.items
+                                    if it <> invalid and Type(it.roads) = "roArray" then
+                                        for each rd in it.roads
+                                            if rd <> invalid then
+                                                epCount = 0
+                                                epRefs = []
+                                                if Type(rd.episodes) = "roArray" then
+                                                    epCount = rd.episodes.Count()
+                                                    for each ep in rd.episodes
+                                                        if ep <> invalid then
+                                                            epRefs.Push({
+                                                                episodeNumber: SafeInt(ep.episodeNumber, 1)
+                                                                rawRef: SafeStr(ep.rawRef, "")
+                                                            })
+                                                        end if
+                                                    end for
+                                                end if
+                                                aTitle = SafeStr(it.animeTitle, kw)
+                                                matches.Push({
+                                                    sourceId: SafeStr(g.sourceId, "")
+                                                    sourceName: SafeStr(g.sourceName, "Source")
+                                                    sourceKind: SafeStr(g.sourceKind, "")
+                                                    title: aTitle
+                                                    animeTitle: aTitle
+                                                    roadName: SafeStr(rd.roadName, "Line")
+                                                    epCount: epCount
+                                                    episodes: epRefs
+                                                })
+                                            end if
+                                        end for
+                                    end if
+                                end for
+                            end if
+                        end for
+                    end if
+                end if
+            end if
+        end if
+
+        ' Always append standalone Roku anime sources so Matched Sources populate with no PC
+        if kw <> "" or orig <> "" then
+            standaloneMatches = StandaloneSearchSources(kw, orig)
+            for each sm in standaloneMatches
+                matches.Push(sm)
+            end for
+        end if
+
+        m.top.result = { action: act, ok: true, matches: matches }
+        return
+    end if
+
     m.top.result = { action: act, ok: false, error: "Unknown action" }
 end sub

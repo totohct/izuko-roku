@@ -1,0 +1,319 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <title>17 - Cinema Player Clean Playback, Timeline Scrub &amp; Failover Toast</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Public Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&amp;family=Public+Sans:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <!-- Material Symbols Outlined -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+  
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      width: 1920px;
+      height: 1080px;
+      max-width: 1920px;
+      max-height: 1080px;
+      overflow: hidden;
+      font-family: 'Public Sans', sans-serif;
+      background-color: #090B10;
+      color: #FFFFFF;
+      user-select: none;
+    }
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .material-symbols-outlined.fill-1 {
+      font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 24;
+    }
+    /* Pulse glow keyframes */
+    @keyframes emeraldPulse {
+      0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 10px #34D399; }
+      50% { opacity: 0.5; transform: scale(0.9); box-shadow: 0 0 4px #34D399; }
+    }
+    .pulse-emerald {
+      animation: emeraldPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    /* Tooltip triangle indicator */
+    .seek-arrow {
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 8px solid transparent;
+      border-right: 8px solid transparent;
+      border-top: 8px solid #FFD166;
+    }
+  </style>
+<style wxt-shadow-root-document-styles="7xhtrspfxbx">@property --tw-rotate-x{syntax:"*";inherits:false}@property --tw-rotate-y{syntax:"*";inherits:false}@property --tw-rotate-z{syntax:"*";inherits:false}@property --tw-skew-x{syntax:"*";inherits:false}@property --tw-skew-y{syntax:"*";inherits:false}@property --tw-space-y-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-gradient-position{syntax:"*";inherits:false}@property --tw-gradient-from{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-via{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-to{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-stops{syntax:"*";inherits:false}@property --tw-gradient-via-stops{syntax:"*";inherits:false}@property --tw-gradient-from-position{syntax:"<length-percentage>";inherits:false;initial-value:0%}@property --tw-gradient-via-position{syntax:"<length-percentage>";inherits:false;initial-value:50%}@property --tw-gradient-to-position{syntax:"<length-percentage>";inherits:false;initial-value:100%}@property --tw-leading{syntax:"*";inherits:false}@property --tw-font-weight{syntax:"*";inherits:false}@property --tw-tracking{syntax:"*";inherits:false}@property --tw-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-shadow-color{syntax:"*";inherits:false}@property --tw-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-inset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-shadow-color{syntax:"*";inherits:false}@property --tw-inset-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-ring-color{syntax:"*";inherits:false}@property --tw-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-ring-color{syntax:"*";inherits:false}@property --tw-inset-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-ring-inset{syntax:"*";inherits:false}@property --tw-ring-offset-width{syntax:"<length>";inherits:false;initial-value:0}@property --tw-ring-offset-color{syntax:"*";inherits:false;initial-value:#fff}@property --tw-ring-offset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-outline-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-blur{syntax:"*";inherits:false}@property --tw-brightness{syntax:"*";inherits:false}@property --tw-contrast{syntax:"*";inherits:false}@property --tw-grayscale{syntax:"*";inherits:false}@property --tw-hue-rotate{syntax:"*";inherits:false}@property --tw-invert{syntax:"*";inherits:false}@property --tw-opacity{syntax:"*";inherits:false}@property --tw-saturate{syntax:"*";inherits:false}@property --tw-sepia{syntax:"*";inherits:false}@property --tw-drop-shadow{syntax:"*";inherits:false}@property --tw-drop-shadow-color{syntax:"*";inherits:false}@property --tw-drop-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-drop-shadow-size{syntax:"*";inherits:false}@property --tw-backdrop-blur{syntax:"*";inherits:false}@property --tw-backdrop-brightness{syntax:"*";inherits:false}@property --tw-backdrop-contrast{syntax:"*";inherits:false}@property --tw-backdrop-grayscale{syntax:"*";inherits:false}@property --tw-backdrop-hue-rotate{syntax:"*";inherits:false}@property --tw-backdrop-invert{syntax:"*";inherits:false}@property --tw-backdrop-opacity{syntax:"*";inherits:false}@property --tw-backdrop-saturate{syntax:"*";inherits:false}@property --tw-backdrop-sepia{syntax:"*";inherits:false}@property --tw-duration{syntax:"*";inherits:false}@property --tw-ease{syntax:"*";inherits:false}@property --tw-content{syntax:"*";inherits:false;initial-value:""}</style><style wxt-shadow-root-document-styles="38pudfmprk6">@property --tw-rotate-x{syntax:"*";inherits:false}@property --tw-rotate-y{syntax:"*";inherits:false}@property --tw-rotate-z{syntax:"*";inherits:false}@property --tw-skew-x{syntax:"*";inherits:false}@property --tw-skew-y{syntax:"*";inherits:false}@property --tw-space-y-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-gradient-position{syntax:"*";inherits:false}@property --tw-gradient-from{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-via{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-to{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-stops{syntax:"*";inherits:false}@property --tw-gradient-via-stops{syntax:"*";inherits:false}@property --tw-gradient-from-position{syntax:"<length-percentage>";inherits:false;initial-value:0%}@property --tw-gradient-via-position{syntax:"<length-percentage>";inherits:false;initial-value:50%}@property --tw-gradient-to-position{syntax:"<length-percentage>";inherits:false;initial-value:100%}@property --tw-leading{syntax:"*";inherits:false}@property --tw-font-weight{syntax:"*";inherits:false}@property --tw-tracking{syntax:"*";inherits:false}@property --tw-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-shadow-color{syntax:"*";inherits:false}@property --tw-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-inset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-shadow-color{syntax:"*";inherits:false}@property --tw-inset-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-ring-color{syntax:"*";inherits:false}@property --tw-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-ring-color{syntax:"*";inherits:false}@property --tw-inset-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-ring-inset{syntax:"*";inherits:false}@property --tw-ring-offset-width{syntax:"<length>";inherits:false;initial-value:0}@property --tw-ring-offset-color{syntax:"*";inherits:false;initial-value:#fff}@property --tw-ring-offset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-outline-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-blur{syntax:"*";inherits:false}@property --tw-brightness{syntax:"*";inherits:false}@property --tw-contrast{syntax:"*";inherits:false}@property --tw-grayscale{syntax:"*";inherits:false}@property --tw-hue-rotate{syntax:"*";inherits:false}@property --tw-invert{syntax:"*";inherits:false}@property --tw-opacity{syntax:"*";inherits:false}@property --tw-saturate{syntax:"*";inherits:false}@property --tw-sepia{syntax:"*";inherits:false}@property --tw-drop-shadow{syntax:"*";inherits:false}@property --tw-drop-shadow-color{syntax:"*";inherits:false}@property --tw-drop-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-drop-shadow-size{syntax:"*";inherits:false}@property --tw-backdrop-blur{syntax:"*";inherits:false}@property --tw-backdrop-brightness{syntax:"*";inherits:false}@property --tw-backdrop-contrast{syntax:"*";inherits:false}@property --tw-backdrop-grayscale{syntax:"*";inherits:false}@property --tw-backdrop-hue-rotate{syntax:"*";inherits:false}@property --tw-backdrop-invert{syntax:"*";inherits:false}@property --tw-backdrop-opacity{syntax:"*";inherits:false}@property --tw-backdrop-saturate{syntax:"*";inherits:false}@property --tw-backdrop-sepia{syntax:"*";inherits:false}@property --tw-duration{syntax:"*";inherits:false}@property --tw-ease{syntax:"*";inherits:false}@property --tw-content{syntax:"*";inherits:false;initial-value:""}</style></head>
+
+<body class="relative w-[1920px] h-[1080px] bg-[#090B10] text-white overflow-hidden select-none">
+
+  <!-- 1. Full-Bleed 16:9 Cinema Artwork & Background Layer -->
+  <div class="absolute inset-0 z-0">
+    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2QXJU602XBNTNg8zeToStOlJTk_Vn4ebTCsoJKTmOwQaym3y2VZ0rPnwozzg4KMOJthHwJVowYPguTi3y_2-dVYuoHMQ0RF20kPQIbVZtjhD5vcTLY-WzxaZy9Xi8rNPYRBDWThQHbWkBqvn-_OJC27aU-iy1MfUCuZTngqyWcBXY3yaQF-JLI876KAKF37p7m_BtnlX7YguCbkA3CFrfUzKuK8LqG3rwnjpslUyPAUqN5Z57dUhxH_f_ABwhfw" alt="Frieren starry night flower meadow key art" class="w-full h-full object-cover object-center scale-[1.34] brightness-[0.80] contrast-[1.12]">
+    <!-- 3-Layer Scrim System to eliminate halation and maximize 10-foot legibility -->
+    <div class="absolute inset-0 bg-gradient-to-t from-[#090B10] via-[#090B10]/55 via-35% to-transparent pointer-events-none"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-[#090B10]/85 via-transparent to-transparent h-44 pointer-events-none"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_50%,rgba(9,11,16,0.65)_100%)] pointer-events-none"></div>
+  </div>
+
+  <!-- 2. Drifting 4-Lane Translucent Danmaku Overlay (top-16 left-0 right-0, unconstrained full width) -->
+  <div class="absolute top-[148px] left-0 right-0 h-[340px] pointer-events-none z-10 overflow-hidden">
+    <!-- Lane 1 (top-4) -->
+    <div class="absolute top-4 left-[90px] flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0E121B]/75 backdrop-blur-md border border-white/10 shadow-lg text-sm font-semibold tracking-wide text-white">
+      <span class="w-2 h-2 rounded-full bg-[#34D399] shadow-[0_0_8px_#34D399]"></span>
+      <span>芙莉蓮這段作畫神級，光影太細膩了！</span>
+    </div>
+    <div class="absolute top-3 left-[780px] flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0E121B]/75 backdrop-blur-md border border-white/10 shadow-lg text-sm font-semibold tracking-wide text-white">
+      <span>這花田的夜景配色真的絕了...</span>
+    </div>
+
+    <!-- Lane 2 (top-20) -->
+    <div class="absolute top-20 left-[180px] flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0E121B]/75 backdrop-blur-md border border-white/10 shadow-lg text-sm font-semibold tracking-wide text-white">
+      <span>這畫質太絕了，草地與星空的細節直接拉滿！</span>
+    </div>
+    <div class="absolute top-20 left-[720px] flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0E121B]/90 backdrop-blur-md border border-[#FFD166]/60 shadow-[0_0_16px_rgba(255,209,102,0.35)] text-sm font-bold tracking-wide text-[#FFD166]">
+      <span>Evan Call OST hits so hard 🎻✨</span>
+    </div>
+    <div class="absolute top-20 right-[180px] flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#6C8CFF] text-[#090B10] shadow-[0_0_16px_rgba(108,140,255,0.6)] text-xs font-mono font-bold tracking-wider">
+      <span class="material-symbols-outlined text-[16px]">graphic_eq</span>
+      <span>FLAC 24-bit 96kHz zero compression</span>
+    </div>
+
+    <!-- Lane 3 (top-36) -->
+    <div class="absolute top-36 left-[160px] flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0E121B]/80 backdrop-blur-md border border-[#6C8CFF]/50 shadow-md text-xs font-mono text-[#6C8CFF]">
+      <span class="material-symbols-outlined text-[15px]">auto_awesome</span>
+      <span>Anime4K Mode A+A crisp 4K ROCm HIP</span>
+    </div>
+    <div class="absolute top-36 left-[880px] flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0E121B]/75 backdrop-blur-md border border-white/10 shadow-lg text-sm font-semibold tracking-wide text-slate-200">
+      <span>法杖紅寶石的高光渲染有 HDR10 的味道了</span>
+    </div>
+
+    <!-- Lane 4 (top-52) -->
+    <div class="absolute top-52 left-[80px] flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0E121B]/80 backdrop-blur-md border border-[#34D399]/40 shadow-md text-xs font-mono text-[#34D399]">
+      <span class="w-1.5 h-1.5 rounded-full bg-[#34D399]"></span>
+      <span>4K Direct 0ms 串流無延遲 Disk Cached</span>
+    </div>
+    <div class="absolute top-52 left-[620px] flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0E121B]/75 backdrop-blur-md border border-white/10 shadow-lg text-sm font-semibold tracking-wide text-white">
+      <span>第 28 季終回打卡！感謝 Madhouse 神仙製作</span>
+    </div>
+    <div class="absolute top-52 right-[200px] flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0E121B]/75 backdrop-blur-md border border-white/10 shadow-lg text-sm font-semibold tracking-wide text-slate-300">
+      <span>勇者欣梅爾如果也在就好了...</span>
+    </div>
+  </div>
+
+  <!-- 3. Top Floating Cinema HUD Bar (top-6 left-12 right-12, transparent background) -->
+  <header class="fixed top-6 left-12 right-12 flex justify-between items-center z-30 bg-transparent pointer-events-none">
+    <!-- Left: Return Action + Series / Episode Lockup -->
+    <div class="flex items-center gap-4 pointer-events-auto">
+      <button class="w-8 h-8 rounded-full bg-[#1E2536]/80 backdrop-blur-md border border-[#232B3E] flex items-center justify-center text-[#6C8CFF] hover:bg-[#6C8CFF] hover:text-[#090B10] transition-colors shadow-lg">
+        <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+      </button>
+      <div class="flex items-center gap-3">
+        <h1 class="font-black text-lg text-[#F8FAFC] tracking-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
+          葬送的芙莉蓮 · S1:E28
+        </h1>
+        <span class="text-slate-400 font-medium text-sm drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
+          It Would Be Embarrassing When We Met Again
+        </span>
+        <span class="px-2.5 py-0.5 rounded-md bg-[#151B28]/90 border border-[#232B3E] text-[11px] font-mono font-bold text-[#6C8CFF] tracking-wider uppercase shadow-sm">
+          EPISODE FINALE
+        </span>
+      </div>
+    </div>
+
+    <!-- Right: Telemetry Badges (PC Anime4K + FLAC 24-bit 96kHz) -->
+    <div class="flex items-center gap-3 pointer-events-auto">
+      <div class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0E121B]/85 backdrop-blur-xl border border-[#232B3E] font-mono text-xs text-white shadow-xl whitespace-nowrap">
+        <span class="w-2 h-2 rounded-full bg-[#34D399] shadow-[0_0_8px_#34D399] pulse-emerald"></span>
+        <span class="text-slate-200">PC Anime4K 1080p</span>
+        <span class="text-slate-500">•</span>
+        <span class="text-[#34D399] font-semibold">RX 9070 XT</span>
+      </div>
+      <div class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0E121B]/85 backdrop-blur-xl border border-[#232B3E] font-mono text-xs text-white shadow-xl whitespace-nowrap">
+        <span class="material-symbols-outlined text-[16px] text-[#6C8CFF]">graphic_eq</span>
+        <span class="text-slate-200 font-semibold">FLAC 24-bit 96kHz</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 4. Upper-Center Non-Blocking PC Reconnect Toast Banner (top-20 centered) -->
+  <div class="fixed top-20 left-0 right-0 flex justify-center z-30 pointer-events-none">
+    <div class="pointer-events-auto flex items-center gap-2.5 px-5 py-2 rounded-full bg-[#0E121B]/92 backdrop-blur-2xl border border-[#34D399]/40 shadow-[0_8px_32px_rgba(0,0,0,0.7),0_0_16px_rgba(52,211,153,0.2)] whitespace-nowrap">
+      <span class="w-2 h-2 rounded-full bg-[#34D399] shadow-[0_0_8px_#34D399] pulse-emerald"></span>
+      <span class="material-symbols-outlined text-[18px] text-[#34D399]">desktop_windows</span>
+      <span class="text-xs font-mono text-slate-100">
+        PC is back online — press <kbd class="px-1.5 py-0.5 rounded bg-[#1A202C] border border-[#34D399]/60 text-[10px] font-bold text-[#34D399]">▲ UP</kbd> to re-enable Anime4K · 電腦已重新連線
+      </span>
+    </div>
+  </div>
+
+  <!-- 5. Floating 16:9 Seek Preview Tooltip (Anchored above 60% scrub playhead) -->
+  <!-- 60% of (1920 - 96) = 1094.4px from left + left-12(48px) = 1142.4px center -->
+  <div class="fixed bottom-[136px] left-[1142px] -translate-x-1/2 z-40 pointer-events-none">
+    <div class="relative w-[224px] h-[126px] rounded-2xl overflow-hidden border-2 border-[#FFD166] shadow-[0_0_28px_rgba(255,209,102,0.45)] bg-[#0E121B]">
+      <!-- Crisp Meadow Key Art Background (NO broken image) -->
+      <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2QXJU602XBNTNg8zeToStOlJTk_Vn4ebTCsoJKTmOwQaym3y2VZ0rPnwozzg4KMOJthHwJVowYPguTi3y_2-dVYuoHMQ0RF20kPQIbVZtjhD5vcTLY-WzxaZy9Xi8rNPYRBDWThQHbWkBqvn-_OJC27aU-iy1MfUCuZTngqyWcBXY3yaQF-JLI876KAKF37p7m_BtnlX7YguCbkA3CFrfUzKuK8LqG3rwnjpslUyPAUqN5Z57dUhxH_f_ABwhfw" alt="Seek preview frame" class="w-full h-full object-cover object-center scale-[1.34] brightness-[0.9] contrast-[1.1]">
+      <!-- Bottom Preview Scrim & Timecode Caption -->
+      <div class="absolute inset-x-0 bottom-0 pt-6 pb-2 px-3 bg-gradient-to-t from-[#090B10]/95 via-[#090B10]/60 to-transparent flex items-center justify-between">
+        <div class="flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[15px] text-[#FFD166] fill-1">play_circle</span>
+          <span class="font-mono font-bold text-xs text-[#FFD166] tracking-tight">14:28</span>
+        </div>
+        <span class="px-1.5 py-0.5 rounded bg-[#FFD166]/20 border border-[#FFD166]/40 text-[9px] font-mono font-black text-[#FFD166] tracking-wider uppercase">
+          SCRUB ±10s
+        </span>
+      </div>
+      <!-- Triangle Indicator pointing down to scrubber playhead -->
+      <div class="seek-arrow"></div>
+    </div>
+  </div>
+
+  <!-- 6. Expanded Full-Width Bottom Floating Playback & Scrubber Bar (bottom-6 left-12 right-12) -->
+  <div class="fixed bottom-6 left-12 right-12 z-30 bg-[#0E121B]/95 backdrop-blur-2xl rounded-2xl px-7 py-4 flex flex-col gap-3 shadow-[0_20px_50px_rgba(0,0,0,0.85)] border border-[#232B3E]">
+    
+    <!-- Top Row: Actively Focused Timeline Scrubber Row -->
+    <div class="flex items-center gap-4 w-full">
+      <div class="flex items-center gap-2 whitespace-nowrap">
+        <span class="font-mono font-bold text-sm text-[#FFD166] tabular-nums">14:28</span>
+        <span class="px-2 py-0.5 rounded bg-[#FFD166]/15 border border-[#FFD166]/40 text-[10px] font-mono font-bold text-[#FFD166] tracking-wider uppercase">
+          TIMELINE ACTIVE FOCUS
+        </span>
+      </div>
+
+      <!-- Scrubber Track -->
+      <div class="relative flex-1 h-3 bg-[#1E2536] rounded-full overflow-visible cursor-pointer">
+        <!-- 85% Buffered Bar (NVMe local cache) -->
+        <div class="absolute left-0 top-0 bottom-0 w-[85%] bg-[#273147]/70 rounded-full"></div>
+        <!-- 60% Active Played Progress Bar with Amber Glow -->
+        <div class="absolute left-0 top-0 bottom-0 w-[60%] bg-gradient-to-r from-[#6C8CFF] via-[#FFD166] to-[#FFD166] rounded-full shadow-[0_0_16px_rgba(255,209,102,0.45)]"></div>
+        <!-- Glowing Thumb at 60% mark -->
+        <div class="absolute top-1/2 left-[60%] -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-[#FFD166] ring-4 ring-[#FFD166]/35 shadow-[0_0_16px_#FFD166]"></div>
+      </div>
+
+      <span class="font-mono text-sm text-[#94A3B8] tabular-nums whitespace-nowrap">24:10</span>
+    </div>
+
+    <!-- Bottom Row: Controls, Integrated Remote Navigation Legend, and Local High-Speed Source Diagnostics -->
+    <div class="flex items-center justify-between w-full pt-0.5">
+      
+      <!-- Left: Full Media Transport & Resting Drawer Toggle Pills -->
+      <div class="flex items-center gap-2 whitespace-nowrap">
+        <!-- Prev Button -->
+        <button class="w-9 h-9 rounded-full bg-[#151B28] border border-[#232B3E] flex items-center justify-center text-slate-200 hover:text-white hover:bg-[#1E2536] transition-colors">
+          <span class="material-symbols-outlined text-[20px]">skip_previous</span>
+        </button>
+        <!-- Primary Pause Button (Focused Accent) -->
+        <button class="w-11 h-11 rounded-full bg-[#6C8CFF] text-[#090B10] flex items-center justify-center shadow-[0_0_18px_rgba(108,140,255,0.6)] hover:bg-[#85A1FF] transition-colors">
+          <span class="material-symbols-outlined text-[24px] fill-1">pause</span>
+        </button>
+        <!-- Next Button -->
+        <button class="w-9 h-9 rounded-full bg-[#151B28] border border-[#232B3E] flex items-center justify-center text-slate-200 hover:text-white hover:bg-[#1E2536] transition-colors">
+          <span class="material-symbols-outlined text-[20px]">skip_next</span>
+        </button>
+
+        <!-- Vertical Divider -->
+        <span class="w-[1px] h-5 bg-[#232B3E] mx-1"></span>
+
+        <!-- Volume Pill -->
+        <div class="h-9 px-3 rounded-full bg-[#151B28] border border-[#232B3E] flex items-center gap-1.5 text-xs font-mono text-slate-200">
+          <span class="material-symbols-outlined text-[16px] text-slate-400">volume_up</span>
+          <span>100%</span>
+        </div>
+
+        <!-- Subtitles Pill -->
+        <div class="h-9 px-3 rounded-full bg-[#151B28] border border-[#232B3E] flex items-center gap-1.5 text-xs font-mono text-[#6C8CFF]">
+          <span class="material-symbols-outlined text-[16px]">subtitles</span>
+          <span>繁體 ASS</span>
+        </div>
+
+        <!-- Danmaku Toggle Pill -->
+        <div class="h-9 px-3 rounded-full bg-[#151B28] border border-[#232B3E] flex items-center gap-1.5 text-xs font-mono text-[#34D399]">
+          <span class="material-symbols-outlined text-[16px]">comment</span>
+          <span>彈幕 ON</span>
+        </div>
+
+        <!-- ROCm SR Pill -->
+        <div class="h-9 px-3 rounded-full bg-[#151B28] border border-[#232B3E] flex items-center gap-1.5 text-xs font-mono text-[#6C8CFF]">
+          <span class="material-symbols-outlined text-[16px]">auto_fix_high</span>
+          <span>ROCm SR A+A</span>
+        </div>
+
+        <!-- Sources Drawer Button -->
+        <button class="h-9 px-3.5 rounded-full bg-[#151B28] border border-[#232B3E] flex items-center gap-1.5 text-xs font-mono text-slate-200 hover:text-white hover:bg-[#1E2536] transition-colors">
+          <span class="material-symbols-outlined text-[16px]">video_settings</span>
+          <span>Sources</span>
+        </button>
+      </div>
+
+      <!-- Center: Screen 08/09 Integrated Hardware Remote Navigation Legend -->
+      <div class="px-5 py-1.5 bg-[#151B28]/85 border border-[#232B3E] rounded-full flex items-center gap-4 text-xs font-mono shadow-inner whitespace-nowrap">
+        <!-- Return / Exit -->
+        
+
+        <!-- Pipe Divider -->
+        
+
+        <!-- Pause (OK) -->
+        
+
+        <!-- Pipe Divider -->
+        
+
+        <!-- Seek D-Pad -->
+        <div class="flex items-center gap-1.5">
+          <span class="font-bold text-slate-200">◀ ▶</span>
+          <span class="font-semibold text-slate-200">Seek ±10s</span>
+        </div>
+
+        <!-- Pipe Divider -->
+        <span class="text-slate-600">|</span>
+
+        <!-- Timeline / Drawer D-Pad -->
+        <div class="flex items-center gap-1.5">
+          <span class="font-bold text-slate-200">▲ / ▼</span>
+          <span class="font-semibold text-slate-200">Timeline</span>
+        </div>
+      </div>
+
+      <!-- Right: Local High-Speed Source Diagnostics -->
+      <div class="flex items-center gap-3 text-xs font-mono whitespace-nowrap">
+        <div class="flex items-center gap-1.5 text-slate-200">
+          <span class="material-symbols-outlined text-[16px] text-[#6C8CFF]">hard_drive</span>
+          <span class="font-semibold">DESKTOP-IZUKO Disk</span>
+        </div>
+        <span class="px-2 py-0.5 rounded bg-[#34D399]/20 border border-[#34D399]/40 text-[10px] font-bold text-[#34D399]">
+          0ms DIRECT
+        </span>
+        <div class="flex items-center gap-1 text-slate-300">
+          <span class="text-slate-500">Buffer:</span>
+          <span class="text-[#34D399] font-bold">100% (2.4 GB)</span>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+
+
+</body></html>

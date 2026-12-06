@@ -40,7 +40,51 @@ async fn save_config(state: State<'_, Arc<AppState>>, config: AppConfig) -> Resu
 #[tauri::command]
 async fn get_lan_info(state: State<'_, Arc<AppState>>) -> Result<serde_json::Value, String> {
     let cfg = state.store.read().await.config.clone();
-    let peers: Vec<PeerInfo> = state.peers.read().await.values().cloned().collect();
+    let mut peers: Vec<PeerInfo> = state.peers.read().await.values().cloned().collect();
+
+    // Probe manually configured PC URL directly when UDP broadcast isn't active (e.g. Android Wi-Fi isolation)
+    let has_online_pc = peers.iter().any(|p| p.online && p.role == "pc");
+    if !has_online_pc && !cfg.peer_pc_url.trim().is_empty() && cfg.role != state::DeviceRole::Pc {
+        let base = cfg.peer_pc_url.trim().trim_end_matches('/').to_string();
+        let health_url = format!("{base}/api/health");
+        if let Ok(resp) = state
+            .http_client
+            .get(&health_url)
+            .timeout(std::time::Duration::from_millis(900))
+            .send()
+            .await
+        {
+            if resp.status().is_success() {
+                if let Ok(val) = resp.json::<serde_json::Value>().await {
+                    let sr = val
+                        .pointer("/capabilities/superRes")
+                        .and_then(|v| v.as_bool())
+                        .unwrap_or(false);
+                    let dev_id = val
+                        .get("deviceId")
+                        .and_then(|v| v.as_str())
+                        .unwrap_or("configured-pc")
+                        .to_string();
+                    let dev_name = val
+                        .get("deviceName")
+                        .and_then(|v| v.as_str())
+                        .unwrap_or("PC Companion")
+                        .to_string();
+                    peers.retain(|p| p.base_url.trim_end_matches('/') != base);
+                    peers.push(PeerInfo {
+                        device_id: dev_id,
+                        device_name: dev_name,
+                        role: "pc".to_string(),
+                        base_url: base,
+                        super_res: sr,
+                        online: true,
+                        last_seen: chrono::Utc::now(),
+                    });
+                }
+            }
+        }
+    }
+
     let sr_caps = sr::probe_capabilities().await;
     Ok(serde_json::json!({
         "lanBaseUrl": AppState::local_lan_base_url(cfg.lan_port),
@@ -614,7 +658,6 @@ async fn roku_sync_config(state: State<'_, Arc<AppState>>, ip: String) -> Result
         state::DeviceRole::Pc => (my_base, store.config.peer_phone_url.clone()),
         state::DeviceRole::Phone => (store.config.peer_pc_url.clone(), my_base),
     };
-    let sources_json = serde_json::to_string(&store.sources).unwrap_or_else(|_| "[]".to_string());
     let params = [
         ("pcUrl", pc_url),
         ("phoneUrl", phone_url),
@@ -622,7 +665,6 @@ async fn roku_sync_config(state: State<'_, Arc<AppState>>, ip: String) -> Result
         ("dandanAppId", store.config.dandan_app_id),
         ("dandanAppSecret", store.config.dandan_app_secret),
         ("lang", store.config.lang),
-        ("sourcesJson", sources_json),
     ];
     roku::sync_config_to_roku(&state.http_client, &ip, &params).await
 }
@@ -671,7 +713,7 @@ async fn roku_deploy_channel(
 pub fn run() {
     let _ = tracing_subscriber::fmt::try_init();
 
-    tauri::Builder::default()
+    let app = tauri::Builder::default()
         .setup(|app| {
             let data_dir = app
                 .path()
@@ -742,6 +784,19 @@ pub fn run() {
             app.manage(state);
             Ok(())
         })
+        .on_window_event(|window, event| {
+            #[cfg(not(target_os = "android"))]
+            if matches!(
+                event,
+                tauri::WindowEvent::CloseRequested { .. } | tauri::WindowEvent::Destroyed
+            ) {
+                if let Some(st) = window.try_state::<Arc<AppState>>() {
+                    st.sr_manager.stop_all_sessions_blocking();
+                }
+            }
+            #[cfg(target_os = "android")]
+            let _ = (window, event);
+        })
         .invoke_handler(tauri::generate_handler![
             get_config,
             save_config,
@@ -782,6 +837,20 @@ pub fn run() {
             roku_sync_config,
             roku_deploy_channel,
         ])
-        .run(tauri::generate_context!())
-        .expect("error while running Izuko Companion");
+        .build(tauri::generate_context!())
+        .expect("error while building Izuko Companion");
+
+    app.run(|app_handle, event| {
+        #[cfg(not(target_os = "android"))]
+        if matches!(
+            event,
+            tauri::RunEvent::Exit | tauri::RunEvent::ExitRequested { .. }
+        ) {
+            if let Some(st) = app_handle.try_state::<Arc<AppState>>() {
+                st.sr_manager.stop_all_sessions_blocking();
+            }
+        }
+        #[cfg(target_os = "android")]
+        let _ = (app_handle, event);
+    });
 }

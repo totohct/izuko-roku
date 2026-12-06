@@ -1,72 +1,540 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <component name="PlayerView" extends="Group">
     <interface>
-        <field id="lang" type="string" value="en" />
+        <!-- Preserved MainScene.brs contract -->
+        <field id="lang" type="string" value="en" onChange="onLangChanged" />
         <field id="playSession" type="assocarray" onChange="onPlaySessionSet" />
-        <field id="pcOnline" type="boolean" value="false" />
+        <field id="pcOnline" type="boolean" value="false" onChange="onPcOnlineChanged" />
         <field id="exitRequested" type="boolean" value="false" alwaysNotify="true" />
         <field id="switchEpisode" type="integer" value="0" alwaysNotify="true" />
         <field id="toggleSrRequested" type="boolean" value="false" alwaysNotify="true" />
         <field id="progressReport" type="assocarray" alwaysNotify="true" />
+        <function name="FocusContent" />
+
+        <!-- Additive M3B / M4 fields & signals -->
+        <field id="currentPosition" type="integer" value="0" />
+        <field id="srActive" type="boolean" value="false" />
+        <field id="activeStreamState" type="assocarray" />
+        <field id="pcName" type="string" value="HCT TV PC" />
+        <field id="pcEncoder" type="string" value="" />
+        <field id="pcSuperRes" type="boolean" value="false" />
+        <field id="srSettingsChanged" type="assocarray" alwaysNotify="true" />
     </interface>
     <children>
+        <!-- 1. Full-Bleed Cinema Video & Danmaku Layer -->
         <Video id="video" width="1920" height="1080" />
-        <DanmakuOverlay id="danmaku" width="1920" height="1080" />
+        <DanmakuOverlay id="danmaku" />
 
-        <!-- Top & Bottom Izuko OSD -->
+        <!-- 2. HCT TV Cinema OSD (Screens 08, 09, 17) -->
         <Group id="osdGroup" visible="true">
-            <Rectangle translation="[0, 0]" width="1920" height="130" color="0x080A0FCC" />
-            <Label id="titleLbl" translation="[60, 26]" width="1300" height="44" font="font:MediumBoldSystemFont" color="0xFFFFFFFF" />
-            <Rectangle id="originBadgeBg" translation="[1420, 28]" width="440" height="44" color="0x2B374FFF">
-                <Label id="originBadgeLbl" width="440" height="44" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFD166FF" />
-            </Rectangle>
+            <!-- Top Bar -->
+            <Poster translation="[0, 0]" width="1920" height="160" uri="pkg:/images/ui/osd_top.png" loadDisplayMode="scaleToFill" />
+            <Group id="osdTopGroup">
+                <Poster translation="[48, 24]" width="36" height="36" uri="pkg:/images/icons/circle_56.png" blendColor="0x1E2536CC">
+                    <Poster translation="[9, 9]" width="18" height="18" uri="pkg:/images/icons/arrow_back.png" blendColor="0x6C8CFFFF" />
+                </Poster>
+                <Label id="titleLbl" translation="[96, 20]" width="960" height="44" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0xFFFFFFFF" text="">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="24" />
+                </Label>
+                <Poster id="epBadgeBg" translation="[1072, 26]" width="136" height="32" uri="pkg:/images/ui/pill_glass.9.png">
+                    <Label id="epBadgeLbl" width="136" height="32" horizAlign="center" vertAlign="center" color="0x6C8CFFFF" text="EPISODE 1">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="12" />
+                    </Label>
+                </Poster>
 
-            <Rectangle translation="[0, 860]" width="1920" height="220" color="0x080A0FD8" />
-            <Label id="timeLbl" translation="[60, 886]" width="300" height="34" font="font:SmallBoldSystemFont" color="0xE6EDF3FF" text="00:00 / 00:00" />
-            <Rectangle translation="[60, 932]" width="1800" height="10" color="0x2D3748FF" />
-            <Rectangle id="progressFill" translation="[60, 932]" width="10" height="10" color="0x5B8CFFFF" />
+                <Group id="osdTopRightGroup">
+                    <Poster id="originBadgeBg" translation="[1320, 24]" width="310" height="36" uri="pkg:/images/ui/pill_glass.9.png">
+                        <Poster id="originBadgeDot" translation="[14, 13]" width="10" height="10" uri="pkg:/images/icons/dot_16.png" blendColor="0x34D399FF" />
+                        <Label id="originBadgeLbl" translation="[32, 0]" width="264" height="36" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0xFFD166FF" text="Direct Stream">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                        </Label>
+                    </Poster>
+                    <Poster id="streamSpecBg" translation="[1642, 24]" width="230" height="36" uri="pkg:/images/ui/pill_glass.9.png">
+                        <Poster translation="[14, 9]" width="18" height="18" uri="pkg:/images/icons/graphic_eq.png" blendColor="0x6C8CFFFF" />
+                        <Label id="streamSpecLbl" translation="[40, 0]" width="176" height="36" vertAlign="center" maxLines="1" color="0xE2E8F0FF" text="HLS · 1080p">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                        </Label>
+                    </Poster>
+                </Group>
+            </Group>
 
-            <!-- Control Pills -->
-            <Rectangle id="btnPlayBg" translation="[60, 964]" width="180" height="54" color="0x5B8CFFFF">
-                <Label id="btnPlayLbl" width="180" height="54" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" text="Pause" />
-            </Rectangle>
-            <Rectangle id="btnPrevBg" translation="[260, 964]" width="180" height="54" color="0x1F2737FF">
-                <Label id="btnPrevLbl" width="180" height="54" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" text="Prev Ep" />
-            </Rectangle>
-            <Rectangle id="btnNextBg" translation="[460, 964]" width="180" height="54" color="0x1F2737FF">
-                <Label id="btnNextLbl" width="180" height="54" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" text="Next Ep" />
-            </Rectangle>
-            <Rectangle id="btnDmkBg" translation="[660, 964]" width="230" height="54" color="0x1F2737FF">
-                <Label id="btnDmkLbl" width="230" height="54" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" text="Danmaku: ON" />
-            </Rectangle>
-            <Rectangle id="btnSrBg" translation="[910, 964]" width="250" height="54" color="0x1F2737FF">
-                <Label id="btnSrLbl" width="250" height="54" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" text="Super-Res" />
-            </Rectangle>
-            <Rectangle id="btnSrcBg" translation="[1180, 964]" width="240" height="54" color="0x1F2737FF">
-                <Label id="btnSrcLbl" width="240" height="54" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" text="Switch Source" />
-            </Rectangle>
+            <!-- Screen 17: Floating 16:9 Scrub Preview Card -->
+            <Group id="scrubPreviewCard" translation="[48, 750]" visible="false">
+                <Rectangle width="228" height="130" color="0xFFD166FF" />
+                <Rectangle translation="[2, 2]" width="224" height="126" color="0x0E121BFF" />
+                <Poster id="scrubPreviewImg" translation="[2, 2]" width="224" height="126" loadWidth="224" loadHeight="126" loadDisplayMode="scaleToZoom" uri="pkg:/images/poster_placeholder.png" failedBitmapUri="pkg:/images/poster_placeholder.png" loadingBitmapUri="pkg:/images/poster_placeholder.png" />
+                <Poster translation="[2, 48]" width="224" height="80" uri="pkg:/images/ui/card_scrim.png" loadDisplayMode="scaleToFill" />
+                <Poster translation="[12, 98]" width="16" height="16" uri="pkg:/images/icons/play_circle.png" blendColor="0xFFD166FF" />
+                <Label id="scrubTimeLbl" translation="[34, 94]" width="82" height="24" vertAlign="center" color="0xFFD166FF" text="00:00">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="14" />
+                </Label>
+                <Rectangle translation="[124, 96]" width="92" height="20" color="0xFFD16633">
+                    <Label width="92" height="20" horizAlign="center" vertAlign="center" color="0xFFD166FF" text="SCRUB ±10s">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="10" />
+                    </Label>
+                </Rectangle>
+                <Rectangle translation="[110, 130]" width="8" height="8" color="0xFFD166FF" />
+            </Group>
+
+            <!-- Bottom Floating Scrubber & Transport OSD -->
+            <Group id="osdBottomGroup" translation="[48, 896]">
+                <Poster translation="[-48, -76]" width="1920" height="260" uri="pkg:/images/ui/osd_bottom.png" loadDisplayMode="scaleToFill" />
+                <Poster id="osdPanelBg" width="1824" height="160" uri="pkg:/images/ui/panel_dark.9.png" />
+
+                <!-- Timeline Row (y=14) -->
+                <Label id="timeLbl" translation="[28, 14]" width="132" height="32" vertAlign="center" color="0xFFFFFFFF" text="00:00">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="16" />
+                </Label>
+                <Poster id="timelineActivePill" translation="[168, 14]" width="172" height="32" uri="pkg:/images/ui/pill_amber.9.png" visible="false">
+                    <Label width="172" height="32" horizAlign="center" vertAlign="center" color="0xFFD166FF" text="TIMELINE ACTIVE">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="11" />
+                    </Label>
+                </Poster>
+                <Rectangle id="progressTrack" translation="[170, 25]" width="1520" height="10" color="0x1E2536FF" />
+                <Rectangle id="bufferedFill" translation="[170, 25]" width="0" height="10" color="0x273147FF" />
+                <Rectangle id="progressFill" translation="[170, 25]" width="8" height="10" color="0x6C8CFFFF" />
+                <Poster id="scrubThumb" translation="[168, 20]" width="20" height="20" uri="pkg:/images/icons/circle_56.png" blendColor="0xFFFFFFFF" />
+                <Label id="durLbl" translation="[1706, 14]" width="90" height="32" horizAlign="right" vertAlign="center" color="0x94A3B8FF" text="00:00">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="16" />
+                </Label>
+
+                <!-- Transport Controls Row (y=70, btnIdx 0..5) -->
+                <Group id="btn0" translation="[28, 72]" scaleRotateCenter="[21, 21]">
+                    <Poster id="btn0Bg" width="42" height="42" uri="pkg:/images/icons/circle_56.png" blendColor="0x1E2536FF" />
+                    <Poster id="btn0Icon" translation="[10, 10]" width="22" height="22" uri="pkg:/images/icons/skip_previous.png" blendColor="0xCBD5E1FF" />
+                </Group>
+                <Group id="btn1" translation="[82, 68]" scaleRotateCenter="[25, 25]">
+                    <Poster id="btn1Bg" width="50" height="50" uri="pkg:/images/icons/circle_56.png" blendColor="0x6C8CFFFF" />
+                    <Poster id="btn1Icon" translation="[13, 13]" width="24" height="24" uri="pkg:/images/icons/pause.png" blendColor="0x090B10FF" />
+                </Group>
+                <Group id="btn2" translation="[144, 72]" scaleRotateCenter="[21, 21]">
+                    <Poster id="btn2Bg" width="42" height="42" uri="pkg:/images/icons/circle_56.png" blendColor="0x1E2536FF" />
+                    <Poster id="btn2Icon" translation="[10, 10]" width="22" height="22" uri="pkg:/images/icons/skip_next.png" blendColor="0xCBD5E1FF" />
+                </Group>
+
+                <Group id="btn3" translation="[206, 73]" scaleRotateCenter="[86, 20]">
+                    <Poster id="btn3Bg" width="172" height="40" uri="pkg:/images/ui/pill_surface.9.png" />
+                    <Poster id="btn3Icon" translation="[14, 11]" width="18" height="18" uri="pkg:/images/icons/comment.png" blendColor="0x34D399FF" />
+                    <Label id="btn3Lbl" translation="[38, 0]" width="124" height="40" horizAlign="center" vertAlign="center" maxLines="1" color="0xFFFFFFFF" text="彈幕 ON">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="14" />
+                    </Label>
+                </Group>
+
+                <Group id="btn4" translation="[390, 73]" scaleRotateCenter="[108, 20]">
+                    <Poster id="btn4Bg" width="216" height="40" uri="pkg:/images/ui/pill_surface.9.png" />
+                    <Poster id="btn4Icon" translation="[14, 11]" width="18" height="18" uri="pkg:/images/icons/auto_fix_high.png" blendColor="0x6C8CFFFF" />
+                    <Label id="btn4Lbl" translation="[38, 0]" width="168" height="40" horizAlign="center" vertAlign="center" maxLines="1" color="0xFFFFFFFF" text="ROCm SR / 彈幕">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="14" />
+                    </Label>
+                </Group>
+
+                <Group id="btn5" translation="[618, 73]" scaleRotateCenter="[80, 20]">
+                    <Poster id="btn5Bg" width="160" height="40" uri="pkg:/images/ui/pill_surface.9.png" />
+                    <Poster id="btn5Icon" translation="[14, 11]" width="18" height="18" uri="pkg:/images/icons/video_settings.png" blendColor="0xCBD5E1FF" />
+                    <Label id="btn5Lbl" translation="[38, 0]" width="112" height="40" horizAlign="center" vertAlign="center" maxLines="1" color="0xFFFFFFFF" text="Sources">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="14" />
+                    </Label>
+                </Group>
+
+                <Poster id="osdInlineHintBg" translation="[810, 75]" width="430" height="36" uri="pkg:/images/ui/pill_surface.9.png">
+                    <Label id="osdInlineHintLbl" width="430" height="36" horizAlign="center" vertAlign="center" color="0xCBD5E1FF" text="◀ ▶ Seek ±10s  |  ▲ / ▼ Timeline">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                    </Label>
+                </Poster>
+
+                <Group id="osdDiagGroup" translation="[1434, 73]">
+                    <Poster translation="[0, 11]" width="18" height="18" uri="pkg:/images/icons/hard_drive.png" blendColor="0x34D399FF" />
+                    <Label id="osdDiagSourceLbl" translation="[26, 0]" width="210" height="40" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0xE2E8F0FF" text="Direct Stream">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                    </Label>
+                    <Poster id="osdDiagBadgeBg" translation="[244, 4]" width="118" height="32" uri="pkg:/images/ui/pill_emerald.9.png">
+                        <Label id="osdDiagBadgeLbl" width="118" height="32" horizAlign="center" vertAlign="center" color="0x34D399FF" text="ONLINE">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="11" />
+                        </Label>
+                    </Poster>
+                </Group>
+            </Group>
         </Group>
 
-        <!-- Non-blocking Toast Banner -->
-        <Rectangle id="toastBg" translation="[460, 146]" width="1000" height="56" color="0x161B26EE" visible="false">
-            <Label id="toastLbl" width="1000" height="56" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFD166FF" />
-        </Rectangle>
+        <!-- 3. Top-Center Status / PC Reconnect Toast (Screen 17) -->
+        <Poster id="toastBg" translation="[440, 82]" width="1040" height="42" uri="pkg:/images/ui/pill_emerald.9.png" visible="false">
+            <Poster id="toastIcon" translation="[18, 12]" width="18" height="18" uri="pkg:/images/icons/desktop_windows.png" blendColor="0x34D399FF" />
+            <Label id="toastLbl" translation="[44, 0]" width="978" height="42" horizAlign="center" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0xECFDF5FF" text="">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="14" />
+            </Label>
+        </Poster>
 
-        <!-- Source Picker Overlay -->
-        <Group id="sourcePicker" visible="false">
-            <Rectangle width="1920" height="1080" color="0x05070BCC" />
-            <Rectangle translation="[480, 200]" width="960" height="680" color="0x161B26FF" />
-            <Label id="srcPickerTitle" translation="[520, 224]" width="880" height="44" font="font:MediumBoldSystemFont" color="0xFFFFFFFF" text="Switch Source" />
-            <LabelList id="srcList" translation="[520, 286]" itemSize="[880, 62]" numRows="9" color="0xE6EDF3FF" focusedColor="0xFFFFFFFF" />
+        <!-- 4. Right Slide-Over Drawer (x=1430, y=24, w=450, h=1032) for Screen 08 & 09 -->
+        <Group id="rightDrawerGroup" translation="[1430, 24]" visible="false">
+            <Poster width="450" height="1032" uri="pkg:/images/ui/panel_dark.9.png" />
+
+            <!-- Sub-Panel A: Screen 08 Source Picker Drawer -->
+            <Group id="sourcePickerGroup" visible="false">
+                <Poster translation="[24, 26]" width="24" height="24" uri="pkg:/images/icons/video_settings.png" blendColor="0x6C8CFFFF" />
+                <Label id="srcDrawerTitle" translation="[56, 20]" width="250" height="34" vertAlign="center" color="0xFFFFFFFF" text="切換播放片源">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="22" />
+                </Label>
+                <Poster translation="[314, 21]" width="112" height="32" uri="pkg:/images/ui/pill_glass.9.png">
+                    <Label id="srcCountLbl" width="112" height="32" horizAlign="center" vertAlign="center" color="0x6C8CFFFF" text="0 FOUND">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="11" />
+                    </Label>
+                </Poster>
+                <Label id="srcDrawerSub" translation="[24, 58]" width="402" height="24" vertAlign="center" color="0x94A3B8FF" text="Stream Sources · OK to Switch Line">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                </Label>
+                <Rectangle translation="[24, 92]" width="402" height="1" color="0x1F273AFF" />
+
+                <!-- 6 Source Card Slots (y = 110 + i*108, h=96) -->
+                <Group id="srcSlot0" translation="[24, 110]" visible="false">
+                    <Poster id="srcSlot0Bg" width="402" height="96" uri="pkg:/images/ui/section_bg.9.png" />
+                    <Poster id="srcSlot0Dot" translation="[16, 22]" width="10" height="10" uri="pkg:/images/icons/dot_16.png" blendColor="0x34D399FF" />
+                    <Label id="srcSlot0Title" translation="[34, 12]" width="240" height="28" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0xFFFFFFFF" text="">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="16" />
+                    </Label>
+                    <Poster id="srcSlot0Badge" translation="[280, 12]" width="106" height="32" uri="pkg:/images/ui/pill_glass.9.png">
+                        <Label id="srcSlot0BadgeLbl" width="106" height="32" horizAlign="center" vertAlign="center" color="0xCBD5E1FF" text="ONLINE">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="10" />
+                        </Label>
+                    </Poster>
+                    <Label id="srcSlot0Meta" translation="[16, 50]" width="370" height="28" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0x94A3B8FF" text="">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                    </Label>
+                </Group>
+                <Group id="srcSlot1" translation="[24, 218]" visible="false">
+                    <Poster id="srcSlot1Bg" width="402" height="96" uri="pkg:/images/ui/section_bg.9.png" />
+                    <Poster id="srcSlot1Dot" translation="[16, 22]" width="10" height="10" uri="pkg:/images/icons/dot_16.png" blendColor="0x6C8CFFFF" />
+                    <Label id="srcSlot1Title" translation="[34, 12]" width="240" height="28" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0xFFFFFFFF" text="">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="16" />
+                    </Label>
+                    <Poster id="srcSlot1Badge" translation="[280, 12]" width="106" height="32" uri="pkg:/images/ui/pill_glass.9.png">
+                        <Label id="srcSlot1BadgeLbl" width="106" height="32" horizAlign="center" vertAlign="center" color="0xCBD5E1FF" text="ONLINE">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="10" />
+                        </Label>
+                    </Poster>
+                    <Label id="srcSlot1Meta" translation="[16, 50]" width="370" height="28" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0x94A3B8FF" text="">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                    </Label>
+                </Group>
+                <Group id="srcSlot2" translation="[24, 326]" visible="false">
+                    <Poster id="srcSlot2Bg" width="402" height="96" uri="pkg:/images/ui/section_bg.9.png" />
+                    <Poster id="srcSlot2Dot" translation="[16, 22]" width="10" height="10" uri="pkg:/images/icons/dot_16.png" blendColor="0x6C8CFFFF" />
+                    <Label id="srcSlot2Title" translation="[34, 12]" width="240" height="28" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0xFFFFFFFF" text="">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="16" />
+                    </Label>
+                    <Poster id="srcSlot2Badge" translation="[280, 12]" width="106" height="32" uri="pkg:/images/ui/pill_glass.9.png">
+                        <Label id="srcSlot2BadgeLbl" width="106" height="32" horizAlign="center" vertAlign="center" color="0xCBD5E1FF" text="ONLINE">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="10" />
+                        </Label>
+                    </Poster>
+                    <Label id="srcSlot2Meta" translation="[16, 50]" width="370" height="28" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0x94A3B8FF" text="">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                    </Label>
+                </Group>
+                <Group id="srcSlot3" translation="[24, 434]" visible="false">
+                    <Poster id="srcSlot3Bg" width="402" height="96" uri="pkg:/images/ui/section_bg.9.png" />
+                    <Poster id="srcSlot3Dot" translation="[16, 22]" width="10" height="10" uri="pkg:/images/icons/dot_16.png" blendColor="0x6C8CFFFF" />
+                    <Label id="srcSlot3Title" translation="[34, 12]" width="240" height="28" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0xFFFFFFFF" text="">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="16" />
+                    </Label>
+                    <Poster id="srcSlot3Badge" translation="[280, 12]" width="106" height="32" uri="pkg:/images/ui/pill_glass.9.png">
+                        <Label id="srcSlot3BadgeLbl" width="106" height="32" horizAlign="center" vertAlign="center" color="0xCBD5E1FF" text="ONLINE">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="10" />
+                        </Label>
+                    </Poster>
+                    <Label id="srcSlot3Meta" translation="[16, 50]" width="370" height="28" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0x94A3B8FF" text="">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                    </Label>
+                </Group>
+                <Group id="srcSlot4" translation="[24, 542]" visible="false">
+                    <Poster id="srcSlot4Bg" width="402" height="96" uri="pkg:/images/ui/section_bg.9.png" />
+                    <Poster id="srcSlot4Dot" translation="[16, 22]" width="10" height="10" uri="pkg:/images/icons/dot_16.png" blendColor="0x6C8CFFFF" />
+                    <Label id="srcSlot4Title" translation="[34, 12]" width="240" height="28" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0xFFFFFFFF" text="">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="16" />
+                    </Label>
+                    <Poster id="srcSlot4Badge" translation="[280, 12]" width="106" height="32" uri="pkg:/images/ui/pill_glass.9.png">
+                        <Label id="srcSlot4BadgeLbl" width="106" height="32" horizAlign="center" vertAlign="center" color="0xCBD5E1FF" text="ONLINE">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="10" />
+                        </Label>
+                    </Poster>
+                    <Label id="srcSlot4Meta" translation="[16, 50]" width="370" height="28" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0x94A3B8FF" text="">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                    </Label>
+                </Group>
+                <Group id="srcSlot5" translation="[24, 650]" visible="false">
+                    <Poster id="srcSlot5Bg" width="402" height="96" uri="pkg:/images/ui/section_bg.9.png" />
+                    <Poster id="srcSlot5Dot" translation="[16, 22]" width="10" height="10" uri="pkg:/images/icons/dot_16.png" blendColor="0x6C8CFFFF" />
+                    <Label id="srcSlot5Title" translation="[34, 12]" width="240" height="28" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0xFFFFFFFF" text="">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="16" />
+                    </Label>
+                    <Poster id="srcSlot5Badge" translation="[280, 12]" width="106" height="32" uri="pkg:/images/ui/pill_glass.9.png">
+                        <Label id="srcSlot5BadgeLbl" width="106" height="32" horizAlign="center" vertAlign="center" color="0xCBD5E1FF" text="ONLINE">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="10" />
+                        </Label>
+                    </Poster>
+                    <Label id="srcSlot5Meta" translation="[16, 50]" width="370" height="28" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0x94A3B8FF" text="">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                    </Label>
+                </Group>
+
+                <!-- Quick Engine Overrides (y=774, h=44) -->
+                <Poster id="srcQuickDmkBg" translation="[24, 774]" width="195" height="44" uri="pkg:/images/ui/pill_surface.9.png">
+                    <Poster translation="[16, 13]" width="18" height="18" uri="pkg:/images/icons/comment.png" blendColor="0x34D399FF" />
+                    <Label id="srcQuickDmkLbl" translation="[40, 0]" width="142" height="44" horizAlign="center" vertAlign="center" color="0xFFFFFFFF" text="即時彈幕 ON">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="14" />
+                    </Label>
+                </Poster>
+                <Poster id="srcQuickSrBg" translation="[231, 774]" width="195" height="44" uri="pkg:/images/ui/pill_surface.9.png">
+                    <Poster translation="[16, 13]" width="18" height="18" uri="pkg:/images/icons/auto_fix_high.png" blendColor="0x6C8CFFFF" />
+                    <Label id="srcQuickSrLbl" translation="[40, 0]" width="142" height="44" horizAlign="center" vertAlign="center" color="0xFFFFFFFF" text="ROCm SR 設定">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="14" />
+                    </Label>
+                </Poster>
+
+                <!-- Footer Telemetry (y=838, h=168) -->
+                <Poster translation="[24, 838]" width="402" height="168" uri="pkg:/images/ui/section_bg.9.png">
+                    <Poster id="srcFooterDot" translation="[18, 22]" width="10" height="10" uri="pkg:/images/icons/dot_16.png" blendColor="0x34D399FF" />
+                    <Label id="srcFooterTitle" translation="[36, 14]" width="346" height="26" vertAlign="center" color="0xFFFFFFFF" text="LAN Stream Diagnostics">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="15" />
+                    </Label>
+                    <Label id="srcFooterDetail" translation="[18, 50]" width="366" height="56" wrap="true" maxLines="2" color="0x94A3B8FF" text="Direct failover ready across resolved lines.">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                    </Label>
+                    <Label id="srcFooterHint" translation="[18, 120]" width="366" height="28" vertAlign="center" color="0x6C8CFFFF" text="[OK] Switch Line  ·  [Back] Close Drawer">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                    </Label>
+                </Poster>
+            </Group>
+
+            <!-- Sub-Panel B: Screen 09 Anime4K & Danmaku Settings Drawer -->
+            <Group id="settingsDrawerGroup" visible="false">
+                <Poster translation="[24, 24]" width="24" height="24" uri="pkg:/images/icons/tune.png" blendColor="0x6C8CFFFF" />
+                <Label id="setDrawerTitle" translation="[56, 18]" width="370" height="34" vertAlign="center" color="0xFFFFFFFF" text="Playback &amp; GPU SR">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="22" />
+                </Label>
+                <Label id="setDrawerSub" translation="[24, 54]" width="402" height="24" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0x94A3B8FF" text="AMD ROCm HIP Hardware Upscaler">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                </Label>
+                <Rectangle translation="[24, 88]" width="402" height="1" color="0x1F273AFF" />
+
+                <!-- Section 1: Anime4K SR Mode & Target Raster (y=104, h=222) -->
+                <Group id="setSec1" translation="[24, 104]">
+                    <Poster width="402" height="222" uri="pkg:/images/ui/section_bg.9.png" />
+                    <Label translation="[14, 12]" width="280" height="26" vertAlign="center" color="0xFFFFFFFF" text="Anime4K Super-Resolution">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="15" />
+                    </Label>
+                    <Poster id="srStateBadge" translation="[306, 10]" width="82" height="32" uri="pkg:/images/ui/pill_glass.9.png">
+                        <Label id="srStateLbl" width="82" height="32" horizAlign="center" vertAlign="center" color="0x34D399FF" text="OFF">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="11" />
+                        </Label>
+                    </Poster>
+
+                    <!-- Row 0: 4 SR Modes -->
+                    <Poster id="srMode0" translation="[14, 52]" width="90" height="38" uri="pkg:/images/ui/pill_surface.9.png">
+                        <Label id="srMode0Lbl" width="90" height="38" horizAlign="center" vertAlign="center" color="0xE2E8F0FF" text="Off">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                        </Label>
+                    </Poster>
+                    <Poster id="srMode1" translation="[109, 52]" width="90" height="38" uri="pkg:/images/ui/pill_surface.9.png">
+                        <Label id="srMode1Lbl" width="90" height="38" horizAlign="center" vertAlign="center" color="0xE2E8F0FF" text="Fast">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                        </Label>
+                    </Poster>
+                    <Poster id="srMode2" translation="[204, 52]" width="90" height="38" uri="pkg:/images/ui/pill_surface.9.png">
+                        <Label id="srMode2Lbl" width="90" height="38" horizAlign="center" vertAlign="center" color="0xE2E8F0FF" text="Mode A">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                        </Label>
+                    </Poster>
+                    <Poster id="srMode3" translation="[299, 52]" width="90" height="38" uri="pkg:/images/ui/pill_surface.9.png">
+                        <Label id="srMode3Lbl" width="90" height="38" horizAlign="center" vertAlign="center" color="0xE2E8F0FF" text="A+A">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                        </Label>
+                    </Poster>
+
+                    <Label translation="[14, 114]" width="374" height="24" vertAlign="center" color="0x94A3B8FF" text="Target Output Raster Canvas">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                    </Label>
+                    <!-- Row 1: 2 Target Resolutions -->
+                    <Poster id="srTarget0" translation="[14, 148]" width="182" height="38" uri="pkg:/images/ui/pill_surface.9.png">
+                        <Label id="srTarget0Lbl" width="182" height="38" horizAlign="center" vertAlign="center" color="0xE2E8F0FF" text="1080p Native">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                        </Label>
+                    </Poster>
+                    <Poster id="srTarget1" translation="[206, 148]" width="182" height="38" uri="pkg:/images/ui/pill_surface.9.png">
+                        <Label id="srTarget1Lbl" width="182" height="38" horizAlign="center" vertAlign="center" color="0xE2E8F0FF" text="4K (2160p)">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                        </Label>
+                    </Poster>
+                </Group>
+
+                <!-- Section 2: Subtitles & Playback Velocity (y=342, h=176) -->
+                <Group translation="[24, 342]">
+                    <Poster width="402" height="176" uri="pkg:/images/ui/section_bg.9.png" />
+                    <Poster translation="[14, 16]" width="18" height="18" uri="pkg:/images/icons/translate.png" blendColor="0x6C8CFFFF" />
+                    <Label translation="[40, 12]" width="346" height="26" vertAlign="center" color="0xFFFFFFFF" text="Subtitles &amp; Audio">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="15" />
+                    </Label>
+                    <Label id="setSubAudioInfo" translation="[14, 44]" width="374" height="24" vertAlign="center" color="0x94A3B8FF" text="Embedded ASS/SRT · Stereo / FLAC">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                    </Label>
+
+                    <Label translation="[14, 84]" width="374" height="24" vertAlign="center" color="0x94A3B8FF" text="Playback Velocity · 播放倍速">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                    </Label>
+                    <!-- Row 2: 4 Playback Speeds -->
+                    <Poster id="vel0" translation="[14, 118]" width="90" height="38" uri="pkg:/images/ui/pill_surface.9.png">
+                        <Label id="vel0Lbl" width="90" height="38" horizAlign="center" vertAlign="center" color="0xE2E8F0FF" text="0.75x">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                        </Label>
+                    </Poster>
+                    <Poster id="vel1" translation="[109, 118]" width="90" height="38" uri="pkg:/images/ui/pill_surface.9.png">
+                        <Label id="vel1Lbl" width="90" height="38" horizAlign="center" vertAlign="center" color="0xE2E8F0FF" text="1.0x">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                        </Label>
+                    </Poster>
+                    <Poster id="vel2" translation="[204, 118]" width="90" height="38" uri="pkg:/images/ui/pill_surface.9.png">
+                        <Label id="vel2Lbl" width="90" height="38" horizAlign="center" vertAlign="center" color="0xE2E8F0FF" text="1.25x">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                        </Label>
+                    </Poster>
+                    <Poster id="vel3" translation="[299, 118]" width="90" height="38" uri="pkg:/images/ui/pill_surface.9.png">
+                        <Label id="vel3Lbl" width="90" height="38" horizAlign="center" vertAlign="center" color="0xE2E8F0FF" text="1.5x">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                        </Label>
+                    </Poster>
+                </Group>
+
+                <!-- Section 3: Danmaku Overlay Tuning (y=534, h=340) -->
+                <Group translation="[24, 534]">
+                    <Poster width="402" height="340" uri="pkg:/images/ui/section_bg.9.png" />
+                    <Label translation="[14, 16]" width="240" height="28" vertAlign="center" color="0xFFFFFFFF" text="即時彈幕 · Danmaku">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="15" />
+                    </Label>
+                    <!-- Row 3: Danmaku ON/OFF Toggle -->
+                    <Poster id="dmkToggleBtn" translation="[268, 12]" width="120" height="36" uri="pkg:/images/ui/pill_surface.9.png">
+                        <Label id="dmkToggleLbl" width="120" height="36" horizAlign="center" vertAlign="center" color="0x34D399FF" text="ON">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                        </Label>
+                    </Poster>
+
+                    <!-- Row 4: Opacity Slider (◀ ▶ adjust) -->
+                    <Group id="dmkOpacityGroup" translation="[14, 62]">
+                        <Poster id="dmkOpacityBg" width="374" height="58" uri="pkg:/images/ui/section_bg.9.png" />
+                        <Label id="dmkOpacityLbl" translation="[14, 6]" width="346" height="22" vertAlign="center" color="0xCBD5E1FF" text="Opacity · 透明度: 85%   (◀ ▶)">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                        </Label>
+                        <Rectangle translation="[14, 38]" width="346" height="8" color="0x1E2536FF" />
+                        <Rectangle id="dmkOpacityFill" translation="[14, 38]" width="290" height="8" color="0x6C8CFFFF" />
+                    </Group>
+
+                    <Label translation="[14, 134]" width="374" height="24" vertAlign="center" color="0x94A3B8FF" text="Scroll Speed · 滾動速度">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                    </Label>
+                    <!-- Row 5: 3 Danmaku Speeds -->
+                    <Poster id="dmkSpd0" translation="[14, 164]" width="118" height="38" uri="pkg:/images/ui/pill_surface.9.png">
+                        <Label id="dmkSpd0Lbl" width="118" height="38" horizAlign="center" vertAlign="center" color="0xE2E8F0FF" text="Slow">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                        </Label>
+                    </Poster>
+                    <Poster id="dmkSpd1" translation="[142, 164]" width="118" height="38" uri="pkg:/images/ui/pill_surface.9.png">
+                        <Label id="dmkSpd1Lbl" width="118" height="38" horizAlign="center" vertAlign="center" color="0xE2E8F0FF" text="Normal">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                        </Label>
+                    </Poster>
+                    <Poster id="dmkSpd2" translation="[270, 164]" width="118" height="38" uri="pkg:/images/ui/pill_surface.9.png">
+                        <Label id="dmkSpd2Lbl" width="118" height="38" horizAlign="center" vertAlign="center" color="0xE2E8F0FF" text="Fast">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                        </Label>
+                    </Poster>
+
+                    <Label translation="[14, 218]" width="374" height="24" vertAlign="center" color="0x94A3B8FF" text="Font Scale · 字體大小">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                    </Label>
+                    <!-- Row 6: 4 Danmaku Font Scales -->
+                    <Poster id="dmkScl0" translation="[14, 248]" width="90" height="38" uri="pkg:/images/ui/pill_surface.9.png">
+                        <Label id="dmkScl0Lbl" width="90" height="38" horizAlign="center" vertAlign="center" color="0xE2E8F0FF" text="0.8x">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                        </Label>
+                    </Poster>
+                    <Poster id="dmkScl1" translation="[109, 248]" width="90" height="38" uri="pkg:/images/ui/pill_surface.9.png">
+                        <Label id="dmkScl1Lbl" width="90" height="38" horizAlign="center" vertAlign="center" color="0xE2E8F0FF" text="1.0x">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                        </Label>
+                    </Poster>
+                    <Poster id="dmkScl2" translation="[204, 248]" width="90" height="38" uri="pkg:/images/ui/pill_surface.9.png">
+                        <Label id="dmkScl2Lbl" width="90" height="38" horizAlign="center" vertAlign="center" color="0xE2E8F0FF" text="1.25x">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                        </Label>
+                    </Poster>
+                    <Poster id="dmkScl3" translation="[299, 248]" width="90" height="38" uri="pkg:/images/ui/pill_surface.9.png">
+                        <Label id="dmkScl3Lbl" width="90" height="38" horizAlign="center" vertAlign="center" color="0xE2E8F0FF" text="1.5x">
+                            <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                        </Label>
+                    </Poster>
+                </Group>
+
+                <!-- Footer Telemetry (y=892, h=114) -->
+                <Poster translation="[24, 892]" width="402" height="114" uri="pkg:/images/ui/section_bg.9.png">
+                    <Poster id="setFooterDot" translation="[16, 20]" width="10" height="10" uri="pkg:/images/icons/dot_16.png" blendColor="0x34D399FF" />
+                    <Label id="setFooterStatusLbl" translation="[34, 12]" width="352" height="26" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0xE2E8F0FF" text="SR: Standby · 0 Drops">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                    </Label>
+                    <Label id="setFooterHintLbl" translation="[16, 56]" width="370" height="34" vertAlign="center" color="0x6C8CFFFF" text="[OK] Apply Setting  ·  [Back] Close Drawer">
+                        <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                    </Label>
+                </Poster>
+            </Group>
         </Group>
 
-        <ActionDialog id="failoverDlg" visible="false" />
+        <!-- 5. Screen 12: Bottom-Right Up Next Auto-Play Card (x=1332, y=668, 540x320) -->
+        <Group id="upNextGroup" translation="[1332, 668]" visible="false">
+            <Poster width="540" height="320" uri="pkg:/images/ui/panel_dark.9.png" />
+            <Poster translation="[24, 24]" width="10" height="10" uri="pkg:/images/icons/dot_16.png" blendColor="0x34D399FF" />
+            <Label translation="[42, 14]" width="396" height="30" vertAlign="center" color="0x34D399FF" text="NEXT EPISODE · 下一集即將播放">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="14" />
+            </Label>
+            <Poster translation="[454, 14]" width="62" height="32" uri="pkg:/images/ui/pill_glass.9.png">
+                <Label id="upNextTimerLbl" width="62" height="32" horizAlign="center" vertAlign="center" color="0xFFFFFFFF" text="08s">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+                </Label>
+            </Poster>
+
+            <Poster id="upNextThumb" translation="[24, 66]" width="192" height="108" loadWidth="192" loadHeight="108" loadDisplayMode="scaleToZoom" uri="pkg:/images/poster_placeholder.png" failedBitmapUri="pkg:/images/poster_placeholder.png" loadingBitmapUri="pkg:/images/poster_placeholder.png" />
+            <Poster translation="[232, 68]" width="76" height="22" uri="pkg:/images/ui/keycap_ok.9.png">
+                <Label id="upNextEpLbl" width="76" height="22" horizAlign="center" vertAlign="center" color="0x090B10FF" text="EP 2">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="11" />
+                </Label>
+            </Poster>
+            <Label id="upNextTitleLbl" translation="[232, 98]" width="284" height="32" vertAlign="center" maxLines="1" ellipsizeOnBoundary="true" color="0xFFFFFFFF" text="Next Episode">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="18" />
+            </Label>
+            <Label id="upNextSubLbl" translation="[232, 134]" width="284" height="44" wrap="true" maxLines="2" ellipsizeOnBoundary="true" color="0x94A3B8FF" text="">
+                <Font role="font" uri="pkg:/fonts/cjk.ttf" size="13" />
+            </Label>
+
+            <Poster id="btnUpNextPlayBg" translation="[24, 246]" width="286" height="48" uri="pkg:/images/ui/pill_accent_focus.9.png">
+                <Label id="btnUpNextPlayLbl" width="286" height="48" horizAlign="center" vertAlign="center" color="0x090B10FF" text="Play Now (08s)">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="15" />
+                </Label>
+            </Poster>
+            <Poster id="btnUpNextCreditsBg" translation="[324, 246]" width="192" height="48" uri="pkg:/images/ui/pill_surface.9.png">
+                <Label id="btnUpNextCreditsLbl" width="192" height="48" horizAlign="center" vertAlign="center" color="0xE2E8F0FF" text="Watch Credits">
+                    <Font role="font" uri="pkg:/fonts/cjk.ttf" size="15" />
+                </Label>
+            </Poster>
+        </Group>
+
+        <FloatingRemoteLegend id="upNextLegend" fullBleed="true" backText="Stay in Credits" okText="Play Next Episode" lrText="Switch Action" udText="Dismiss" showUd="true" visible="false" />
+
+        <!-- 6. Screen 16: Phone Offline Failover Modal -->
+        <PhoneFailoverDialog id="failoverDlg" visible="false" />
 
         <Timer id="osdTimer" repeat="false" duration="5" />
         <Timer id="heartbeatTimer" repeat="true" duration="12" />
         <Timer id="probeTimer" repeat="true" duration="30" />
         <Timer id="toastTimer" repeat="false" duration="5" />
+        <Timer id="upNextTimer" repeat="true" duration="1" />
     </children>
+    <script type="text/brightscript" uri="pkg:/source/FontUtils.brs" />
     <script type="text/brightscript" uri="pkg:/source/I18n.brs" />
     <script type="text/brightscript" uri="pkg:/source/Registry.brs" />
     <script type="text/brightscript" uri="pkg:/source/UrlUtils.brs" />

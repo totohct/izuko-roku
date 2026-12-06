@@ -85,7 +85,7 @@ export function PopularPage({ dict, onSelectAnime, onQuickSearch }: Props) {
         </div>
       </div>
 
-      <div className="space-y-5 p-4 pb-24 md:p-6">
+      <div className="space-y-5 p-4 pb-8 md:p-6">
         {error && (
           <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs text-amber-300">
             Bangumi unreachable ({error}). Offline downloads remain playable in Downloads.

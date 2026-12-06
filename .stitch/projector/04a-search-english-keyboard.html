@@ -1,0 +1,514 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=1920, height=1080, initial-scale=1.0" name="viewport">
+<title>01 - Explore (Home Cinema Screen)</title>
+<!-- Public Sans & Inter Typography -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;family=Public+Sans:ital,wght@0,300..900;1,300..900&amp;display=swap" rel="stylesheet">
+<!-- Google Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Public Sans"', 'Inter', 'sans-serif'],
+            mono: ['"Public Sans"', 'monospace'],
+          },
+          colors: {
+            cinema: {
+              bg: '#090B10',
+              surface: '#0E121B',
+              container: '#151B28',
+              high: '#1E2536',
+              borderShell: '#1B2232',
+              borderCard: '#232B3E',
+              borderFooter: '#1F273A',
+              borderKeycap: '#2D3748',
+              keycapBg: '#1A202C',
+              primary: '#6C8CFF',
+              primaryFocus: '#85A1FF',
+              online: '#34D399',
+              amberRating: '#FFD166',
+            }
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    * {
+      box-sizing: border-box;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      max-width: 1920px;
+      max-height: 1080px;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #090B10;
+      color: #FFFFFF;
+      font-family: 'Public Sans', sans-serif;
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .material-symbols-outlined.fill-1 {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.9); }
+    }
+    .animate-pulse-dot {
+      animation: pulseDot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  </style>
+<meta content="web_dashboard" name="shell-type">
+<style id="hct-qa-polish">
+  button, a, kbd, [class*="rounded-full"], [class*="rounded-md"], [class*="rounded-lg"] {
+    word-break: keep-all;
+  }
+  [class*="rounded-full"] > span, button > span {
+    white-space: nowrap;
+  }
+  .hct-nowrap {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+  
+      button, span[class*="rounded"], div[class*="rounded-full"], div[class*="rounded-xl"] {
+        white-space: nowrap !important;
+      }
+    
+</style>
+</head>
+<body class="bg-[#090B10] text-white relative w-[1920px] h-[1080px] overflow-hidden">
+<!-- ========================================== -->
+<!-- FIXED LEFT NAVIGATION RAIL (280px x 1080px) -->
+<!-- ========================================== -->
+<aside class="fixed left-0 top-0 w-[280px] h-[1080px] z-50 bg-[#090B10]/95 backdrop-blur-2xl border-r border-[#1B2232] shadow-[6px_0_30px_rgba(0,0,0,0.8)] py-8 px-6 flex flex-col justify-between">
+<!-- Top Block: Brand Lockup + Telemetry Cards -->
+<div class="flex flex-col gap-4">
+<!-- Brand Lockup -->
+<div class="flex items-center gap-3.5 mb-2">
+<div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#E11D48] to-[#F43F5E] shadow-[0_0_24px_rgba(225,29,72,0.5)] flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-white text-[32px]">tv_gen</span>
+</div>
+<div class="flex flex-col">
+<span class="text-2xl font-black tracking-wider uppercase leading-none text-white">HCT TV</span>
+<span class="text-xs font-bold tracking-widest uppercase text-[#6C8CFF] mt-1.5">CINEMA OS</span>
+</div>
+</div>
+<!-- Machine Status Card -->
+<div class="px-4 py-3 rounded-2xl bg-[#151B28] border border-[#232B3E] flex flex-col gap-1 shadow-sm">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-[#34D399] shadow-[0_0_8px_#34D399] animate-pulse-dot flex-shrink-0"></span>
+<span class="text-sm font-bold tracking-wide text-white truncate">PC Online · DESKTOP-I...</span>
+</div>
+<span class="text-xs font-medium font-mono text-[#94A3B8] truncate pl-4.5">RX 9070 XT HIP Ready</span>
+</div>
+<!-- Telemetry Row Card -->
+<div class="px-4 py-2.5 rounded-2xl bg-[#151B28]/80 border border-[#232B3E] flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-[#34D399]">memory</span>
+<span class="text-xs font-semibold font-mono text-[#E2E8F0] tracking-wide">HIP 99.4%</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-full bg-[#E11D48] flex items-center justify-center flex-shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-white">person</span>
+</div>
+<span class="text-xs font-bold text-white tracking-wide">Admin</span>
+</div>
+</div>
+<!-- Nav Items List -->
+<nav class="flex flex-col gap-2.5 mt-2">
+<!-- 1. Explore -->
+<a class="px-4 py-3.5 rounded-2xl flex items-center gap-3.5 text-[#94A3B8] hover:text-white hover:bg-[#151B28]/40 transition-colors" href="#explore">
+<span class="material-symbols-outlined text-[26px]">explore</span>
+<span class="text-[17px] font-medium tracking-wide">Explore</span>
+</a>
+<!-- 2. Schedule -->
+<a class="px-4 py-3.5 rounded-2xl flex items-center gap-3.5 text-[#94A3B8] hover:text-white hover:bg-[#151B28]/40 transition-colors" href="#schedule">
+<span class="material-symbols-outlined text-[26px]">calendar_today</span>
+<span class="text-[17px] font-medium tracking-wide">Schedule</span>
+</a>
+<!-- 3. Search (Active) -->
+<a class="relative px-4 py-3.5 rounded-2xl bg-[#151B28] border border-[#232B3E] shadow-[0_0_24px_rgba(108,140,255,0.22)] flex items-center gap-3.5 text-white transition-all" href="#search">
+<div class="absolute left-0 top-3 bottom-3 w-1 bg-[#6C8CFF] rounded-r-full shadow-[0_0_12px_#6C8CFF]"></div>
+<span class="material-symbols-outlined text-[26px] text-[#6C8CFF]">search</span>
+<span class="text-[17px] font-bold tracking-wide">Search</span>
+</a>
+<!-- 4. Watchlist -->
+<a class="px-4 py-3.5 rounded-2xl flex items-center gap-3.5 text-[#94A3B8] hover:text-white hover:bg-[#151B28]/40 transition-colors" href="#watchlist">
+<span class="material-symbols-outlined text-[26px]">bookmark</span>
+<span class="text-[17px] font-medium tracking-wide">Watchlist</span>
+</a>
+<!-- 5. LAN Downloads -->
+<a class="px-4 py-3.5 rounded-2xl flex items-center gap-3.5 text-[#94A3B8] hover:text-white hover:bg-[#151B28]/40 transition-colors" href="#downloads">
+<span class="material-symbols-outlined text-[26px]">download</span>
+<span class="text-[17px] font-medium tracking-wide">LAN Downloads</span>
+</a>
+<!-- 6. Settings -->
+<a class="px-4 py-3.5 rounded-2xl flex items-center gap-3.5 text-[#94A3B8] hover:text-white hover:bg-[#151B28]/40 transition-colors" href="#settings">
+<span class="material-symbols-outlined text-[26px]">settings</span>
+<span class="text-[17px] font-medium tracking-wide">Settings</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Block: Network Telemetry Card -->
+<div class="px-4 py-3.5 rounded-2xl bg-[#151B28]/80 border border-[#232B3E] flex items-center gap-3 shadow-sm">
+<span class="material-symbols-outlined text-[22px] text-[#6C8CFF]">wifi</span>
+<span class="text-xs font-semibold font-mono tracking-wider uppercase text-[#CBD5E1]"> 10GBE CONNECTED</span>
+</div>
+</aside>
+<!-- ========================================== -->
+<!-- MAIN 16:9 STAGE WRAPPER (1640px x 1080px)  -->
+<!-- ========================================== -->
+<div class="pl-[280px] w-[1920px] h-[1080px] flex flex-col justify-between relative overflow-hidden">
+<main class="w-[1640px] h-[1080px] px-10 pt-5 pb-16 flex flex-col gap-6 overflow-hidden"><div class="flex flex-col w-full relative h-[940px] select-none">
+<!-- ============================================================== -->
+<!-- A. BACKGROUND SEARCH WORKSPACE (Dimmed, Scrimmed & Blurred)    -->
+<!-- ============================================================== -->
+<div class="flex flex-col gap-5 w-full filter blur-[2.5px] opacity-35 pointer-events-none select-none transition-all duration-300">
+<!-- Top Search Bar row & Filter Telemetry -->
+<div class="flex items-center justify-between w-full">
+<div class="flex items-center gap-4">
+<div class="w-2.5 h-8 rounded-full bg-[#6C8CFF] shadow-[0_0_16px_#6C8CFF]"></div>
+<div class="flex flex-col">
+<h2 class="text-2xl font-black tracking-wide text-white flex items-center gap-2">
+            Search &amp; Library
+            <span class="text-sm font-mono font-semibold text-[#94A3B8] tracking-widest uppercase">· Global Catalog</span>
+</h2>
+<span class="text-xs font-mono text-[#6C8CFF]">HIP Accelerated Tokenizer v2.4</span>
+</div>
+</div>
+<!-- Mock Background Search Input Bar -->
+<div class="bg-[#151B28] border border-[#232B3E] rounded-2xl px-5 py-3 flex items-center justify-between w-[720px] shadow-lg">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[24px] text-[#6C8CFF]">search</span>
+<span class="text-lg font-bold text-white tracking-wide">Frieren: Beyond Journey's End</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-1 rounded-full bg-[#1E2536] border border-[#2D3748]">
+<span class="w-2 h-2 rounded-full bg-[#34D399]"></span>
+<span class="text-xs font-mono text-slate-300">Matched 18 Items</span>
+</div>
+</div>
+</div>
+<!-- Filter Category Chips Row -->
+<div class="flex items-center gap-3 py-1">
+<span class="px-4 py-1.5 rounded-full bg-[#6C8CFF] text-[#090B10] font-black text-xs shadow-[0_0_12px_rgba(108,140,255,0.4)]">All (142)</span>
+<span class="px-4 py-1.5 rounded-full bg-[#151B28] border border-[#232B3E] text-slate-300 font-semibold text-xs">Fantasy</span>
+<span class="px-4 py-1.5 rounded-full bg-[#151B28] border border-[#232B3E] text-slate-300 font-semibold text-xs">Spring 2024</span>
+<span class="px-4 py-1.5 rounded-full bg-[#151B28] border border-[#232B3E] text-slate-300 font-semibold text-xs">Madhouse</span>
+<span class="px-4 py-1.5 rounded-full bg-[#151B28] border border-[#232B3E] text-[#34D399] font-mono text-xs flex items-center gap-1.5"><span class="material-symbols-outlined text-[15px]">bolt</span> 4K Disk Cached</span>
+<span class="px-4 py-1.5 rounded-full bg-[#151B28] border border-[#232B3E] text-slate-400 font-mono text-xs">PC + Standalone Sources</span>
+</div>
+<!-- Dimmed 5-Column Search Results Grid (296px x 444px 2:3 ratio) -->
+<div class="grid grid-cols-5 gap-5 mt-1">
+<!-- Card 1: Frieren -->
+<div class="w-full h-[430px] rounded-2xl bg-[#0E121B] border border-[#232B3E] flex flex-col justify-end p-4 relative overflow-hidden shadow-xl">
+<div class="absolute inset-0 bg-gradient-to-t from-[#090B10] via-[#090B10]/40 to-transparent z-10"></div>
+<img class="absolute inset-0 w-full h-full object-cover" data-alt="High contrast atmospheric anime visual of white-haired elf mage Frieren holding a magic staff in an ancient ruin under soft cinematic moonlight with cool blue highlights and obsidian dark shadows, studio quality anime key visual" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBiGhuw3jCedj55Da7YCC2aaRLgPs145r6WFXuseD-CsdzgFzM3kQdICcA4oKhccN7BPrDAIvTDgImiDKF-LnN9gS6ZvawPSJGNqtW80dVyB_KaYJjhBQiZTOi3Zazd9Ag0nLppmheXU94gVhqMvx-CtjSA09DvdZjqWa1HafP6ABVCeG-kIj1_DcaJKkFW2zF6Wu0ZFFhqFa55e6BMY2Mswyf4Uh_iaN4y9lZzdJjdfLvPu1TxfgxXzIGpLkZUfw">
+<div class="relative z-20 flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-[#6C8CFF] text-[#090B10] font-black text-[11px] font-mono">4K HDR</span>
+<span class="text-xs font-mono text-[#34D399]">Ep 28 Finale</span>
+</div>
+<span class="text-base font-bold text-white truncate">Frieren: Beyond Journey's End</span>
+</div>
+</div>
+<!-- Card 2: Oshi no Ko -->
+<div class="w-full h-[430px] rounded-2xl bg-[#0E121B] border border-[#232B3E] flex flex-col justify-end p-4 relative overflow-hidden shadow-xl">
+<div class="absolute inset-0 bg-gradient-to-t from-[#090B10] via-[#090B10]/40 to-transparent z-10"></div>
+<img class="absolute inset-0 w-full h-full object-cover" data-alt="Vibrant theatrical anime stage visual featuring twin idols under dramatic pink and cyan concert spotlights with intricate dark theater geometry and starry eye reflections" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-4UXl3Qrh54iWa_RBtJFz4L7nyQbcEcNw5pBl65ld0imYskfKwpWhgK0Qfm9aamfnKcqgkhqsAJEouuTK5VBumdhUuKq58lwlsRAO76VSGdjsvehf0SjZfIy9f2hfbxPSHHTumNpZroafC6W7P4PfyMoMTbAeHJT_lZ7a8Xv6t-nvZFD_Tb_GCySdXTaqieXRLbuyk1DYXqMguR1cjVYOMV3IZdqTxsZZusnadVqlt2P2AtRyAZHbWmWdrm4yHQ">
+<div class="relative z-20 flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-[#151B28] border border-[#232B3E] text-[#6C8CFF] font-black text-[11px] font-mono">4K 120Hz</span>
+<span class="text-xs font-mono text-slate-300">S2 Ep 11</span>
+</div>
+<span class="text-base font-bold text-white truncate">Oshi no Ko</span>
+</div>
+</div>
+<!-- Card 3: Jujutsu Kaisen -->
+<div class="w-full h-[430px] rounded-2xl bg-[#0E121B] border border-[#232B3E] flex flex-col justify-end p-4 relative overflow-hidden shadow-xl">
+<div class="absolute inset-0 bg-gradient-to-t from-[#090B10] via-[#090B10]/40 to-transparent z-10"></div>
+<img class="absolute inset-0 w-full h-full object-cover" data-alt="Moody cinematic anime key art of Shibuya subway terminal disaster with sorcerers casting indigo curse energy in a ruined metropolitan underground" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBn6K9uQ9rcds0BiXIzjHzdhQymL-EKI1YFScm4DmHbE8u_cPAYmQhWf3Uzxlcfy-rxSoxx4gOPq4VLPiIiqgUcHlGXKWREXdkRKTIbNE_bznIIn6rvG8r4B0NUHgudgO2eOA1qoguEbIS-WM8i1YY26ZugqkjU8zLq0BpqzL1UnVEFOXNG9TmIQkeIIdPqAnPgHHEK5GphPAUwj9PN8dJ1yTj1YzhyjKqZlD0y8CTdVpup7PdH5OHvqiACzFnkpg">
+<div class="relative z-20 flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-[#151B28] border border-[#232B3E] text-rose-400 font-bold text-[11px] font-mono">Shibuya Arc</span>
+<span class="text-xs font-mono text-slate-300">Ep 47</span>
+</div>
+<span class="text-base font-bold text-white truncate">Jujutsu Kaisen</span>
+</div>
+</div>
+<!-- Card 4: Delicious in Dungeon -->
+<div class="w-full h-[430px] rounded-2xl bg-[#0E121B] border border-[#232B3E] flex flex-col justify-end p-4 relative overflow-hidden shadow-xl">
+<div class="absolute inset-0 bg-gradient-to-t from-[#090B10] via-[#090B10]/40 to-transparent z-10"></div>
+<img class="absolute inset-0 w-full h-full object-cover" data-alt="Detailed fantasy dungeon scene with party members cooking monster gourmet stew around a warm campfire inside an ancient labyrinth stone hall" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYRSlpn0IY_idgyj4VsGzeAS0eSJwetijnbuSM_uh84xcXiMpxcd76b1xxoYVYn1x_HbYAHsSF5wE84KiCac378C4nvcaguF-phUr4QXth93dlywETU1foWiEQL4AoTsBWcVjBK_G9Uarhk30AbxqbUf0pjTibhGCuc5b56YVJ1vivSz9DYcB8pQ2eZE3ktCgYrb4-wk9rTaiG5f4VXXk7hWME9LlfkEWBj3wUV9HYCBY2s9eGjKjy3GQNMW5siQ">
+<div class="relative z-20 flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-[#151B28] border border-[#232B3E] text-amber-300 font-bold text-[11px] font-mono">Complete S1</span>
+</div>
+<span class="text-base font-bold text-white truncate">Delicious in Dungeon</span>
+</div>
+</div>
+<!-- Card 5: Apothecary Diaries -->
+<div class="w-full h-[430px] rounded-2xl bg-[#0E121B] border border-[#232B3E] flex flex-col justify-end p-4 relative overflow-hidden shadow-xl">
+<div class="absolute inset-0 bg-gradient-to-t from-[#090B10] via-[#090B10]/40 to-transparent z-10"></div>
+<img class="absolute inset-0 w-full h-full object-cover" data-alt="Imperial royal palace courtyard at dusk with green-haired apothecary maiden inspecting medicinal herbs in traditional oriental silk robes" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrmgEUuS540BPEp6aEshkY-t8zZY3rxtFJremEPE0d0_98I_klWp-ovwIboyGGHMquuV0EdfP6vhRFnrq-KAqCG-eMjNOHyEZuT0JWyFWKJZNjMTwfsiIAX2xANxhIBafPthE5CQ-ghr7n4rjKyNWRjPaXMxyEoEclnW_2RKiYrGu_lPYT4PKqkl24ybycAUwydZctnMMUUngT2xJMoomsHUS7r3alXQvtGZmrunMJ6lO2Hnr6h_GjEQDAQXO-EQ">
+<div class="relative z-20 flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-[#151B28] border border-[#232B3E] text-[#34D399] font-bold text-[11px] font-mono">Ep 24 Finale</span>
+</div>
+<span class="text-base font-bold text-white truncate">The Apothecary Diaries</span>
+</div>
+</div>
+</div>
+</div>
+<!-- ============================================================== -->
+<!-- B. CENTERING OVERLAY & KEYBOARD DIALOG MODAL                  -->
+<!-- ============================================================== -->
+<div class="absolute -inset-x-10 -inset-y-5 bg-[#05070C]/85 backdrop-blur-xl flex items-center justify-center z-40">
+<!-- Modal Container (1280px x max 820px, high-contrast obsidian surface) -->
+<div class="w-[1280px] max-h-[820px] rounded-3xl bg-[#0E121B] border border-[#232B3E] shadow-[0_24px_80px_rgba(0,0,0,0.95)] p-7 flex flex-col gap-4 relative z-50">
+<!-- 1. Top Modal Header -->
+<div class="flex items-center justify-between w-full pb-1">
+<div class="flex items-center gap-3.5">
+<div class="w-11 h-11 rounded-2xl bg-[#151B28] border border-[#232B3E] flex items-center justify-center shadow-inner">
+<span class="material-symbols-outlined text-[26px] text-[#6C8CFF]">keyboard</span>
+</div>
+<div class="flex flex-col">
+<h3 class="text-2xl font-black text-white tracking-wide flex items-center gap-2.5">
+              Search Anime
+              <span class="text-xs font-mono font-semibold text-[#6C8CFF] px-2 py-0.5 rounded bg-[#151B28] border border-[#232B3E]">pkg:/fonts/latin.ttf Loaded</span>
+</h3>
+<span class="text-xs font-mono text-[#94A3B8] tracking-wider uppercase">PC CLUSTER + STANDALONE DISK INDEX</span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<!-- Machine Cluster Telemetry Badge -->
+<div class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#151B28] border border-[#232B3E]">
+<span class="w-2 h-2 rounded-full bg-[#34D399] shadow-[0_0_8px_#34D399] animate-pulse"></span>
+<span class="text-xs font-mono text-[#CBD5E1]">DESKTOP-IZUKO + 5 Standalone Online</span>
+</div>
+</div>
+</div>
+<!-- 2. Live Preview Input Field -->
+<div class="rounded-2xl bg-[#151B28] border-2 border-[#6C8CFF] shadow-[0_0_24px_rgba(108,140,255,0.28)] px-5 py-3.5 flex items-center justify-between">
+<div class="flex items-center gap-3 min-w-0">
+<span class="material-symbols-outlined text-[24px] text-[#6C8CFF] flex-shrink-0">search</span>
+<div class="flex items-center gap-1.5 text-2xl font-black text-white tracking-wide">
+<span>Frieren: Beyond Journey's End</span>
+<!-- Glowing Cursor Bar -->
+<span class="w-0.5 h-6 bg-[#6C8CFF] animate-pulse shadow-[0_0_8px_#6C8CFF]"></span>
+</div>
+<span class="text-slate-400 font-mono text-xs ml-2 bg-[#1E2536] border border-[#2D3748] px-2.5 py-1 rounded-md flex items-center gap-1">
+<span class="text-[#6C8CFF] font-bold">Query:</span> frieren
+</span>
+</div>
+<!-- Clear Button -->
+<button class="px-3 py-1.5 rounded-xl bg-[#1E2536] hover:bg-[#2A344A] border border-[#2D3748] flex items-center gap-1.5 text-slate-300 text-xs font-mono transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-[#E2E8F0]">backspace</span>
+<span>Clear</span>
+</button>
+</div>
+<!-- 3. Suggestions & History Pill Strip -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="text-xs font-mono font-bold text-[#94A3B8] uppercase tracking-wider flex items-center gap-1.5">PC CLUSTER + STANDALONE DISK INDEX</span>
+<span class="text-[11px] font-mono text-slate-500">D-pad Up to Select Candidates</span>
+</div>
+<div class="flex items-center gap-2 overflow-x-hidden py-1">
+<!-- Focused Candidate (Cinema Indigo Pill Glow) -->
+<div class="px-4 py-2 rounded-full bg-[#6C8CFF] text-[#090B10] font-black text-sm shadow-[0_0_18px_rgba(108,140,255,0.6)] flex items-center gap-2 flex-shrink-0 cursor-pointer">
+<span class="w-1.5 h-1.5 rounded-full bg-[#090B10]"></span>
+<span>1. Frieren: Beyond Journey's End</span>
+</div>
+<!-- Candidate 2 -->
+<div class="px-3.5 py-2 rounded-full bg-[#151B28] border border-[#232B3E] text-slate-200 text-sm font-semibold hover:border-[#6C8CFF] flex-shrink-0 flex items-center gap-1.5">
+<span class="text-xs font-mono text-slate-500">2.</span>
+<span>The Apothecary Diaries</span>
+</div>
+<!-- Candidate 3 -->
+<div class="px-3.5 py-2 rounded-full bg-[#151B28] border border-[#232B3E] text-slate-200 text-sm font-semibold flex-shrink-0 flex items-center gap-1.5">
+<span class="text-xs font-mono text-slate-500">3.</span>
+<span>Delicious in Dungeon</span>
+</div>
+<!-- Candidate 4 -->
+<div class="px-3.5 py-2 rounded-full bg-[#151B28] border border-[#232B3E] text-slate-200 text-sm font-semibold flex-shrink-0 flex items-center gap-1.5">
+<span class="text-xs font-mono text-slate-500">4.</span>
+<span>Oshi no Ko</span>
+</div>
+<!-- Candidate 5 -->
+<div class="px-3.5 py-2 rounded-full bg-[#151B28] border border-[#232B3E] text-slate-200 text-sm font-semibold flex-shrink-0 flex items-center gap-1.5">
+<span class="text-xs font-mono text-slate-500">5.</span>
+<span>Jujutsu Kaisen</span>
+</div>
+<!-- Candidate 6 -->
+<div class="px-3.5 py-2 rounded-full bg-[#151B28] border border-[#232B3E] text-slate-200 text-sm font-semibold flex-shrink-0 flex items-center gap-1.5">
+<span class="text-xs font-mono text-slate-500">6.</span>
+<span>Kaiju No. 8</span>
+</div>
+<!-- Candidate 7 -->
+<div class="px-3.5 py-2 rounded-full bg-[#151B28] border border-[#232B3E] text-slate-200 text-sm font-semibold flex-shrink-0 flex items-center gap-1.5">
+<span class="text-xs font-mono text-slate-500">7.</span>
+<span>Dandadan</span>
+</div>
+</div>
+</div>
+<!-- 4. 10-Foot On-Screen Keyboard Matrix (Remote Optimized, 10-col Grid) -->
+<div class="flex flex-col gap-2 pt-1">
+<!-- Row 1: Numbers (1-0) -->
+<div class="grid grid-cols-10 gap-2">
+<div class="h-12 rounded-xl bg-[#151B28] border border-[#232B3E] flex items-center justify-center font-mono font-bold text-lg text-white shadow-sm hover:border-slate-500">1</div>
+<div class="h-12 rounded-xl bg-[#151B28] border border-[#232B3E] flex items-center justify-center font-mono font-bold text-lg text-white shadow-sm">2</div>
+<div class="h-12 rounded-xl bg-[#151B28] border border-[#232B3E] flex items-center justify-center font-mono font-bold text-lg text-white shadow-sm">3</div>
+<div class="h-12 rounded-xl bg-[#151B28] border border-[#232B3E] flex items-center justify-center font-mono font-bold text-lg text-white shadow-sm">4</div>
+<div class="h-12 rounded-xl bg-[#151B28] border border-[#232B3E] flex items-center justify-center font-mono font-bold text-lg text-white shadow-sm">5</div>
+<div class="h-12 rounded-xl bg-[#151B28] border border-[#232B3E] flex items-center justify-center font-mono font-bold text-lg text-white shadow-sm">6</div>
+<div class="h-12 rounded-xl bg-[#151B28] border border-[#232B3E] flex items-center justify-center font-mono font-bold text-lg text-white shadow-sm">7</div>
+<div class="h-12 rounded-xl bg-[#151B28] border border-[#232B3E] flex items-center justify-center font-mono font-bold text-lg text-white shadow-sm">8</div>
+<div class="h-12 rounded-xl bg-[#151B28] border border-[#232B3E] flex items-center justify-center font-mono font-bold text-lg text-white shadow-sm">9</div>
+<div class="h-12 rounded-xl bg-[#151B28] border border-[#232B3E] flex items-center justify-center font-mono font-bold text-lg text-white shadow-sm">0</div>
+</div>
+<!-- Row 2: Letters Q-P -->
+<div class="grid grid-cols-10 gap-2">
+<div class="h-12 rounded-xl bg-[#151B28] border border-[#232B3E] flex items-center justify-center font-mono font-bold text-lg text-white shadow-sm">Q</div>
+<div class="h-12 rounded-xl bg-[#151B28] border border-[#232B3E] flex items-center justify-center font-mono font-bold text-lg text-white shadow-sm">W</div>
+<div class="h-12 rounded-xl bg-[#151B28] border border-[#232B3E] flex items-center justify-center font-mono font-bold text-lg text-white shadow-sm">E</div>
+<div class="h-12 rounded-xl bg-[#151B28] border border-[#232B3E] flex items-center justify-center font-mono font-bold text-lg text-white shadow-sm">R</div>
+<div class="h-12 rounded-xl bg-[#151B28] border border-[#232B3E] flex items-center justify-center font-mono font-bold text-lg text-white shadow-sm">T</div>
+<div class="h-12 rounded-xl bg-[#151B28] border border-[#232B3E] flex items-center justify-center font-mono font-bold text-lg text-white shadow-sm">Y</div>
+<div class="h-12 rounded-xl bg-[#151B28] border border-[#232B3E] flex items-center justify-center font-mono font-bold text-lg text-white shadow-sm">U</div>
+<div class="h-12 rounded-xl bg-[#151B28] border border-[#232B3E] flex items-center justify-center font-mono font-bold text-lg text-white shadow-sm">I</div>
+<div class="h-12 rounded-xl bg-[#151B28] border border-[#232B3E] flex items-center justify-center font-mono font-bold text-lg text-white shadow-sm">O</div>
+<div class="h-12 rounded-xl bg-[#151B28] border border-[#232B3E] flex items-center justify-center font-mono font-bold text-lg text-white shadow-sm">P</div>
+</div>
+<!-- Row 3: Letters A-L + Backspace (Key 'F' is the Focused Key) -->
+<div class="grid grid-cols-10 gap-2">
+<div class="h-12 rounded-xl bg-[#151B28] border border-[#232B3E] flex items-center justify-center font-mono font-bold text-lg text-white shadow-sm">A</div>
+<div class="h-12 rounded-xl bg-[#151B28] border border-[#232B3E] flex items-center justify-center font-mono font-bold text-lg text-white shadow-sm">S</div>
+<div class="h-12 rounded-xl bg-[#151B28] border border-[#232B3E] flex items-center justify-center font-mono font-bold text-lg text-white shadow-sm">D</div>
+<!-- FOCUSED KEY 'F' (Precision Cinema Glow, zero harsh white lines) -->
+<div class="h-12 rounded-xl bg-[#6C8CFF] text-[#090B10] font-mono font-black text-xl flex items-center justify-center scale-105 shadow-[0_0_24px_rgba(108,140,255,0.7)] z-10 transition-transform">
+            F
+          </div>
+<div class="h-12 rounded-xl bg-[#151B28] border border-[#232B3E] flex items-center justify-center font-mono font-bold text-lg text-white shadow-sm">G</div>
+<div class="h-12 rounded-xl bg-[#151B28] border border-[#232B3E] flex items-center justify-center font-mono font-bold text-lg text-white shadow-sm">H</div>
+<div class="h-12 rounded-xl bg-[#151B28] border border-[#232B3E] flex items-center justify-center font-mono font-bold text-lg text-white shadow-sm">J</div>
+<div class="h-12 rounded-xl bg-[#151B28] border border-[#232B3E] flex items-center justify-center font-mono font-bold text-lg text-white shadow-sm">K</div>
+<div class="h-12 rounded-xl bg-[#151B28] border border-[#232B3E] flex items-center justify-center font-mono font-bold text-lg text-white shadow-sm">L</div>
+<!-- Backspace Key -->
+<div class="h-12 rounded-xl bg-[#1E2536] border border-[#2D3748] flex items-center justify-center gap-1.5 text-slate-200 text-sm font-mono shadow-sm">
+<span class="material-symbols-outlined text-[18px]">backspace</span>
+</div>
+</div>
+<!-- Row 4: Mode Switch (Col-Span 2) + Z-M + Space Bar (Col-Span 1) -->
+<div class="grid grid-cols-10 gap-2">
+<!-- EN / Input Mode Switcher Key (2 Cols) -->
+<div class="col-span-2 h-12 rounded-xl bg-[#151B28] border border-[#232B3E] text-xs font-bold font-mono text-[#6C8CFF] flex items-center justify-center gap-1.5 shadow-sm">
+<span class="material-symbols-outlined text-[16px]">language</span>
+<span>EN / Input Mode</span>
+</div>
+<div class="h-12 rounded-xl bg-[#151B28] border border-[#232B3E] flex items-center justify-center font-mono font-bold text-lg text-white shadow-sm">Z</div>
+<div class="h-12 rounded-xl bg-[#151B28] border border-[#232B3E] flex items-center justify-center font-mono font-bold text-lg text-white shadow-sm">X</div>
+<div class="h-12 rounded-xl bg-[#151B28] border border-[#232B3E] flex items-center justify-center font-mono font-bold text-lg text-white shadow-sm">C</div>
+<div class="h-12 rounded-xl bg-[#151B28] border border-[#232B3E] flex items-center justify-center font-mono font-bold text-lg text-white shadow-sm">V</div>
+<div class="h-12 rounded-xl bg-[#151B28] border border-[#232B3E] flex items-center justify-center font-mono font-bold text-lg text-white shadow-sm">B</div>
+<div class="h-12 rounded-xl bg-[#151B28] border border-[#232B3E] flex items-center justify-center font-mono font-bold text-lg text-white shadow-sm">N</div>
+<div class="h-12 rounded-xl bg-[#151B28] border border-[#232B3E] flex items-center justify-center font-mono font-bold text-lg text-white shadow-sm">M</div>
+<!-- Space Bar Key (1 Col) -->
+<div class="h-12 rounded-xl bg-[#1E2536] border border-[#2D3748] flex items-center justify-center text-xs font-mono font-bold text-slate-300 shadow-sm">
+            Space
+          </div>
+</div>
+</div>
+<!-- 5. Bottom Modal Action CTA Row -->
+<div class="flex items-center justify-between pt-3 border-t border-[#1F273A] mt-1">
+<!-- Hardware Remote Guidance Hint -->
+<div class="flex items-center gap-3 text-xs font-mono text-slate-400">
+<div class="flex items-center gap-1.5">
+<span class="px-2 py-0.5 rounded bg-[#151B28] border border-[#232B3E] text-slate-200 font-bold">OK</span>
+<span>OK Select</span>
+</div>
+<span class="text-slate-600">·</span>
+<div class="flex items-center gap-1.5">
+<span class="px-2 py-0.5 rounded bg-[#151B28] border border-[#232B3E] text-slate-200 font-bold">◀ ▶ ▲ ▼</span>
+<span>Arrow Keys Navigate</span>
+</div>
+<span class="text-slate-600">·</span>
+<div class="flex items-center gap-1.5">
+<span class="px-2 py-0.5 rounded bg-[#151B28] border border-[#232B3E] text-slate-200 font-bold">Back</span>
+<span>Back Return</span>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center gap-3">
+<!-- Cancel Button -->
+<button class="px-5 py-2.5 rounded-full bg-[#151B28] border border-[#232B3E] text-slate-300 hover:text-white font-bold text-sm shadow-sm transition-colors">
+            Cancel
+          </button>
+<!-- Clear Input Button -->
+<button class="px-5 py-2.5 rounded-full bg-[#151B28] border border-[#232B3E] text-slate-300 hover:text-white font-bold text-sm shadow-sm transition-colors">
+            Clear
+          </button>
+<!-- Confirm Search CTA -->
+<button class="px-7 py-2.5 rounded-full bg-[#6C8CFF] hover:bg-[#85A1FF] text-[#090B10] font-black text-sm shadow-[0_0_24px_rgba(108,140,255,0.6)] flex items-center gap-2 transition-all">
+<span class="material-symbols-outlined text-[18px]">search</span>
+<span>Search</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div></main>
+<!-- ============================================================== -->
+<!-- FLOATING HARDWARE REMOTE FOOTER PILL (Strictly 4 Legend Caps)  -->
+<!-- ============================================================== -->
+<div class="fixed bottom-4 left-[280px] right-0 flex justify-center pointer-events-none z-50 px-6">
+<div class="pointer-events-auto bg-[#0E121B]/95 backdrop-blur-md border border-[#1F273A] px-7 py-2.5 rounded-full flex items-center gap-5 shadow-2xl font-mono text-xs">
+<!-- 1. [←] Return Keycap -->
+<div class="flex items-center gap-2 text-[#E2E8F0]">
+<span class="px-3 py-1 rounded-full bg-[#1A202C] border border-[#2D3748] flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">arrow_back</span>
+</span>
+<span class="font-semibold text-sm">Return</span>
+</div>
+<span class="text-slate-600">|</span>
+<!-- 2. OK Select Keycap -->
+<div class="flex items-center gap-2 text-[#F8FAFC]">
+<span class="px-2.5 py-0.5 rounded bg-[#6C8CFF] text-[#090B10] font-black text-xs shadow-[0_0_8px_rgba(108,140,255,0.6)]">OK</span>
+<span class="font-semibold text-sm">Select</span>
+</div>
+<span class="text-slate-600">|</span>
+<!-- 3. ◀ ▶ Browse Keycap -->
+<div class="flex items-center gap-2 text-[#E2E8F0]">
+<span class="px-2 py-0.5 rounded bg-[#151B28] border border-[#232B3E] text-xs font-bold">◀ ▶</span>
+<span class="font-semibold text-sm">Browse</span>
+</div>
+<span class="text-slate-600">|</span>
+<!-- 4. ▲ / ▼ Rows Keycap -->
+<div class="flex items-center gap-2 text-[#E2E8F0]">
+<span class="px-2 py-0.5 rounded bg-[#151B28] border border-[#232B3E] text-xs font-bold">▲ / ▼</span>
+<span class="font-semibold text-sm">Rows</span>
+</div>
+</div>
+</div>
+</div>
+
+
+</body></html>

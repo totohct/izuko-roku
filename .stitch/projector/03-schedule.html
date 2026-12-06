@@ -1,0 +1,660 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0">
+  <title>03 - Weekly Broadcast Schedule</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;family=Public+Sans:ital,wght@0,300..900;1,300..900&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    body {
+      font-family: 'Public Sans', sans-serif;
+      overflow: hidden;
+      margin: 0;
+      padding: 0;
+      width: 1920px;
+      height: 1080px;
+      max-width: 1920px;
+      max-height: 1080px;
+      background-color: #090B10;
+      color: #FFFFFF;
+      user-select: none;
+    }
+    .font-mono-telemetry {
+      font-family: 'Inter', monospace;
+      font-feature-settings: 'tnum' on, 'lnum' on;
+    }
+    .material-symbols-outlined {
+      font-family: 'Material Symbols Outlined';
+      font-weight: normal;
+      font-style: normal;
+      font-size: 24px;
+      line-height: 1;
+      letter-spacing: normal;
+      text-transform: none;
+      display: inline-block;
+      white-space: nowrap;
+      word-wrap: normal;
+      direction: ltr;
+      font-feature-settings: 'liga';
+      -webkit-font-feature-settings: 'liga';
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .material-symbols-fill {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+<style wxt-shadow-root-document-styles="8tekiow3co2">@property --tw-rotate-x{syntax:"*";inherits:false}@property --tw-rotate-y{syntax:"*";inherits:false}@property --tw-rotate-z{syntax:"*";inherits:false}@property --tw-skew-x{syntax:"*";inherits:false}@property --tw-skew-y{syntax:"*";inherits:false}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-gradient-position{syntax:"*";inherits:false}@property --tw-gradient-from{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-via{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-to{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-stops{syntax:"*";inherits:false}@property --tw-gradient-via-stops{syntax:"*";inherits:false}@property --tw-gradient-from-position{syntax:"<length-percentage>";inherits:false;initial-value:0%}@property --tw-gradient-via-position{syntax:"<length-percentage>";inherits:false;initial-value:50%}@property --tw-gradient-to-position{syntax:"<length-percentage>";inherits:false;initial-value:100%}@property --tw-leading{syntax:"*";inherits:false}@property --tw-font-weight{syntax:"*";inherits:false}@property --tw-tracking{syntax:"*";inherits:false}@property --tw-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-shadow-color{syntax:"*";inherits:false}@property --tw-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-inset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-shadow-color{syntax:"*";inherits:false}@property --tw-inset-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-ring-color{syntax:"*";inherits:false}@property --tw-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-ring-color{syntax:"*";inherits:false}@property --tw-inset-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-ring-inset{syntax:"*";inherits:false}@property --tw-ring-offset-width{syntax:"<length>";inherits:false;initial-value:0}@property --tw-ring-offset-color{syntax:"*";inherits:false;initial-value:#fff}@property --tw-ring-offset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-outline-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-blur{syntax:"*";inherits:false}@property --tw-brightness{syntax:"*";inherits:false}@property --tw-contrast{syntax:"*";inherits:false}@property --tw-grayscale{syntax:"*";inherits:false}@property --tw-hue-rotate{syntax:"*";inherits:false}@property --tw-invert{syntax:"*";inherits:false}@property --tw-opacity{syntax:"*";inherits:false}@property --tw-saturate{syntax:"*";inherits:false}@property --tw-sepia{syntax:"*";inherits:false}@property --tw-drop-shadow{syntax:"*";inherits:false}@property --tw-drop-shadow-color{syntax:"*";inherits:false}@property --tw-drop-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-drop-shadow-size{syntax:"*";inherits:false}@property --tw-backdrop-blur{syntax:"*";inherits:false}@property --tw-backdrop-brightness{syntax:"*";inherits:false}@property --tw-backdrop-contrast{syntax:"*";inherits:false}@property --tw-backdrop-grayscale{syntax:"*";inherits:false}@property --tw-backdrop-hue-rotate{syntax:"*";inherits:false}@property --tw-backdrop-invert{syntax:"*";inherits:false}@property --tw-backdrop-opacity{syntax:"*";inherits:false}@property --tw-backdrop-saturate{syntax:"*";inherits:false}@property --tw-backdrop-sepia{syntax:"*";inherits:false}@property --tw-duration{syntax:"*";inherits:false}@property --tw-ease{syntax:"*";inherits:false}</style><style wxt-shadow-root-document-styles="ok8e3vsyu7">@property --tw-rotate-x{syntax:"*";inherits:false}@property --tw-rotate-y{syntax:"*";inherits:false}@property --tw-rotate-z{syntax:"*";inherits:false}@property --tw-skew-x{syntax:"*";inherits:false}@property --tw-skew-y{syntax:"*";inherits:false}@property --tw-space-y-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-gradient-position{syntax:"*";inherits:false}@property --tw-gradient-from{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-via{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-to{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-stops{syntax:"*";inherits:false}@property --tw-gradient-via-stops{syntax:"*";inherits:false}@property --tw-gradient-from-position{syntax:"<length-percentage>";inherits:false;initial-value:0%}@property --tw-gradient-via-position{syntax:"<length-percentage>";inherits:false;initial-value:50%}@property --tw-gradient-to-position{syntax:"<length-percentage>";inherits:false;initial-value:100%}@property --tw-leading{syntax:"*";inherits:false}@property --tw-font-weight{syntax:"*";inherits:false}@property --tw-tracking{syntax:"*";inherits:false}@property --tw-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-shadow-color{syntax:"*";inherits:false}@property --tw-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-inset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-shadow-color{syntax:"*";inherits:false}@property --tw-inset-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-ring-color{syntax:"*";inherits:false}@property --tw-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-ring-color{syntax:"*";inherits:false}@property --tw-inset-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-ring-inset{syntax:"*";inherits:false}@property --tw-ring-offset-width{syntax:"<length>";inherits:false;initial-value:0}@property --tw-ring-offset-color{syntax:"*";inherits:false;initial-value:#fff}@property --tw-ring-offset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-outline-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-blur{syntax:"*";inherits:false}@property --tw-brightness{syntax:"*";inherits:false}@property --tw-contrast{syntax:"*";inherits:false}@property --tw-grayscale{syntax:"*";inherits:false}@property --tw-hue-rotate{syntax:"*";inherits:false}@property --tw-invert{syntax:"*";inherits:false}@property --tw-opacity{syntax:"*";inherits:false}@property --tw-saturate{syntax:"*";inherits:false}@property --tw-sepia{syntax:"*";inherits:false}@property --tw-drop-shadow{syntax:"*";inherits:false}@property --tw-drop-shadow-color{syntax:"*";inherits:false}@property --tw-drop-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-drop-shadow-size{syntax:"*";inherits:false}@property --tw-backdrop-blur{syntax:"*";inherits:false}@property --tw-backdrop-brightness{syntax:"*";inherits:false}@property --tw-backdrop-contrast{syntax:"*";inherits:false}@property --tw-backdrop-grayscale{syntax:"*";inherits:false}@property --tw-backdrop-hue-rotate{syntax:"*";inherits:false}@property --tw-backdrop-invert{syntax:"*";inherits:false}@property --tw-backdrop-opacity{syntax:"*";inherits:false}@property --tw-backdrop-saturate{syntax:"*";inherits:false}@property --tw-backdrop-sepia{syntax:"*";inherits:false}@property --tw-duration{syntax:"*";inherits:false}@property --tw-ease{syntax:"*";inherits:false}@property --tw-content{syntax:"*";inherits:false;initial-value:""}</style><style wxt-shadow-root-document-styles="a3woynh75xu">@property --tw-rotate-x{syntax:"*";inherits:false}@property --tw-rotate-y{syntax:"*";inherits:false}@property --tw-rotate-z{syntax:"*";inherits:false}@property --tw-skew-x{syntax:"*";inherits:false}@property --tw-skew-y{syntax:"*";inherits:false}@property --tw-space-y-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-gradient-position{syntax:"*";inherits:false}@property --tw-gradient-from{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-via{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-to{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-stops{syntax:"*";inherits:false}@property --tw-gradient-via-stops{syntax:"*";inherits:false}@property --tw-gradient-from-position{syntax:"<length-percentage>";inherits:false;initial-value:0%}@property --tw-gradient-via-position{syntax:"<length-percentage>";inherits:false;initial-value:50%}@property --tw-gradient-to-position{syntax:"<length-percentage>";inherits:false;initial-value:100%}@property --tw-leading{syntax:"*";inherits:false}@property --tw-font-weight{syntax:"*";inherits:false}@property --tw-tracking{syntax:"*";inherits:false}@property --tw-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-shadow-color{syntax:"*";inherits:false}@property --tw-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-inset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-shadow-color{syntax:"*";inherits:false}@property --tw-inset-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-ring-color{syntax:"*";inherits:false}@property --tw-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-ring-color{syntax:"*";inherits:false}@property --tw-inset-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-ring-inset{syntax:"*";inherits:false}@property --tw-ring-offset-width{syntax:"<length>";inherits:false;initial-value:0}@property --tw-ring-offset-color{syntax:"*";inherits:false;initial-value:#fff}@property --tw-ring-offset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-outline-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-blur{syntax:"*";inherits:false}@property --tw-brightness{syntax:"*";inherits:false}@property --tw-contrast{syntax:"*";inherits:false}@property --tw-grayscale{syntax:"*";inherits:false}@property --tw-hue-rotate{syntax:"*";inherits:false}@property --tw-invert{syntax:"*";inherits:false}@property --tw-opacity{syntax:"*";inherits:false}@property --tw-saturate{syntax:"*";inherits:false}@property --tw-sepia{syntax:"*";inherits:false}@property --tw-drop-shadow{syntax:"*";inherits:false}@property --tw-drop-shadow-color{syntax:"*";inherits:false}@property --tw-drop-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-drop-shadow-size{syntax:"*";inherits:false}@property --tw-backdrop-blur{syntax:"*";inherits:false}@property --tw-backdrop-brightness{syntax:"*";inherits:false}@property --tw-backdrop-contrast{syntax:"*";inherits:false}@property --tw-backdrop-grayscale{syntax:"*";inherits:false}@property --tw-backdrop-hue-rotate{syntax:"*";inherits:false}@property --tw-backdrop-invert{syntax:"*";inherits:false}@property --tw-backdrop-opacity{syntax:"*";inherits:false}@property --tw-backdrop-saturate{syntax:"*";inherits:false}@property --tw-backdrop-sepia{syntax:"*";inherits:false}@property --tw-duration{syntax:"*";inherits:false}@property --tw-ease{syntax:"*";inherits:false}@property --tw-content{syntax:"*";inherits:false;initial-value:""}</style><script src="chrome-extension://ncennffkjdiamlpmcbajkmaiiiddgioo/get-video-src.js"></script><script src="chrome-extension://ncennffkjdiamlpmcbajkmaiiiddgioo/video-src-sniff.js"></script><style wxt-shadow-root-document-styles="jtdptf8rj3">@property --tw-rotate-x{syntax:"*";inherits:false}@property --tw-rotate-y{syntax:"*";inherits:false}@property --tw-rotate-z{syntax:"*";inherits:false}@property --tw-skew-x{syntax:"*";inherits:false}@property --tw-skew-y{syntax:"*";inherits:false}@property --tw-space-y-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-gradient-position{syntax:"*";inherits:false}@property --tw-gradient-from{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-via{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-to{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-stops{syntax:"*";inherits:false}@property --tw-gradient-via-stops{syntax:"*";inherits:false}@property --tw-gradient-from-position{syntax:"<length-percentage>";inherits:false;initial-value:0%}@property --tw-gradient-via-position{syntax:"<length-percentage>";inherits:false;initial-value:50%}@property --tw-gradient-to-position{syntax:"<length-percentage>";inherits:false;initial-value:100%}@property --tw-leading{syntax:"*";inherits:false}@property --tw-font-weight{syntax:"*";inherits:false}@property --tw-tracking{syntax:"*";inherits:false}@property --tw-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-shadow-color{syntax:"*";inherits:false}@property --tw-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-inset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-shadow-color{syntax:"*";inherits:false}@property --tw-inset-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-ring-color{syntax:"*";inherits:false}@property --tw-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-ring-color{syntax:"*";inherits:false}@property --tw-inset-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-ring-inset{syntax:"*";inherits:false}@property --tw-ring-offset-width{syntax:"<length>";inherits:false;initial-value:0}@property --tw-ring-offset-color{syntax:"*";inherits:false;initial-value:#fff}@property --tw-ring-offset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-outline-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-blur{syntax:"*";inherits:false}@property --tw-brightness{syntax:"*";inherits:false}@property --tw-contrast{syntax:"*";inherits:false}@property --tw-grayscale{syntax:"*";inherits:false}@property --tw-hue-rotate{syntax:"*";inherits:false}@property --tw-invert{syntax:"*";inherits:false}@property --tw-opacity{syntax:"*";inherits:false}@property --tw-saturate{syntax:"*";inherits:false}@property --tw-sepia{syntax:"*";inherits:false}@property --tw-drop-shadow{syntax:"*";inherits:false}@property --tw-drop-shadow-color{syntax:"*";inherits:false}@property --tw-drop-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-drop-shadow-size{syntax:"*";inherits:false}@property --tw-backdrop-blur{syntax:"*";inherits:false}@property --tw-backdrop-brightness{syntax:"*";inherits:false}@property --tw-backdrop-contrast{syntax:"*";inherits:false}@property --tw-backdrop-grayscale{syntax:"*";inherits:false}@property --tw-backdrop-hue-rotate{syntax:"*";inherits:false}@property --tw-backdrop-invert{syntax:"*";inherits:false}@property --tw-backdrop-opacity{syntax:"*";inherits:false}@property --tw-backdrop-saturate{syntax:"*";inherits:false}@property --tw-backdrop-sepia{syntax:"*";inherits:false}@property --tw-duration{syntax:"*";inherits:false}@property --tw-ease{syntax:"*";inherits:false}@property --tw-content{syntax:"*";inherits:false;initial-value:""}</style><style wxt-shadow-root-document-styles="qx2mu66ueg">@property --tw-rotate-x{syntax:"*";inherits:false}@property --tw-rotate-y{syntax:"*";inherits:false}@property --tw-rotate-z{syntax:"*";inherits:false}@property --tw-skew-x{syntax:"*";inherits:false}@property --tw-skew-y{syntax:"*";inherits:false}@property --tw-space-y-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-gradient-position{syntax:"*";inherits:false}@property --tw-gradient-from{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-via{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-to{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-stops{syntax:"*";inherits:false}@property --tw-gradient-via-stops{syntax:"*";inherits:false}@property --tw-gradient-from-position{syntax:"<length-percentage>";inherits:false;initial-value:0%}@property --tw-gradient-via-position{syntax:"<length-percentage>";inherits:false;initial-value:50%}@property --tw-gradient-to-position{syntax:"<length-percentage>";inherits:false;initial-value:100%}@property --tw-leading{syntax:"*";inherits:false}@property --tw-font-weight{syntax:"*";inherits:false}@property --tw-tracking{syntax:"*";inherits:false}@property --tw-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-shadow-color{syntax:"*";inherits:false}@property --tw-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-inset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-shadow-color{syntax:"*";inherits:false}@property --tw-inset-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-ring-color{syntax:"*";inherits:false}@property --tw-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-ring-color{syntax:"*";inherits:false}@property --tw-inset-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-ring-inset{syntax:"*";inherits:false}@property --tw-ring-offset-width{syntax:"<length>";inherits:false;initial-value:0}@property --tw-ring-offset-color{syntax:"*";inherits:false;initial-value:#fff}@property --tw-ring-offset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-outline-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-blur{syntax:"*";inherits:false}@property --tw-brightness{syntax:"*";inherits:false}@property --tw-contrast{syntax:"*";inherits:false}@property --tw-grayscale{syntax:"*";inherits:false}@property --tw-hue-rotate{syntax:"*";inherits:false}@property --tw-invert{syntax:"*";inherits:false}@property --tw-opacity{syntax:"*";inherits:false}@property --tw-saturate{syntax:"*";inherits:false}@property --tw-sepia{syntax:"*";inherits:false}@property --tw-drop-shadow{syntax:"*";inherits:false}@property --tw-drop-shadow-color{syntax:"*";inherits:false}@property --tw-drop-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-drop-shadow-size{syntax:"*";inherits:false}@property --tw-backdrop-blur{syntax:"*";inherits:false}@property --tw-backdrop-brightness{syntax:"*";inherits:false}@property --tw-backdrop-contrast{syntax:"*";inherits:false}@property --tw-backdrop-grayscale{syntax:"*";inherits:false}@property --tw-backdrop-hue-rotate{syntax:"*";inherits:false}@property --tw-backdrop-invert{syntax:"*";inherits:false}@property --tw-backdrop-opacity{syntax:"*";inherits:false}@property --tw-backdrop-saturate{syntax:"*";inherits:false}@property --tw-backdrop-sepia{syntax:"*";inherits:false}@property --tw-duration{syntax:"*";inherits:false}@property --tw-ease{syntax:"*";inherits:false}@property --tw-content{syntax:"*";inherits:false;initial-value:""}</style>
+<style id="hct-qa-polish">
+  button, a, kbd, [class*="rounded-full"], [class*="rounded-md"], [class*="rounded-lg"] {
+    word-break: keep-all;
+  }
+  [class*="rounded-full"] > span, button > span {
+    white-space: nowrap;
+  }
+  .hct-nowrap {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+  
+      main section button, main section span[class*="rounded-full"], main section span[class*="rounded-md"], main section div[class*="rounded-full"] {
+        white-space: nowrap !important;
+        flex-shrink: 0;
+      }
+    
+</style>
+</head>
+<body class="relative w-[1920px] h-[1080px] bg-[#090B10] text-white overflow-hidden">
+
+  <!-- ==================== FIXED LEFT NAVIGATION RAIL (280px wide) ==================== -->
+  <aside class="fixed left-0 top-0 h-[1080px] w-[280px] bg-[#090B10]/95 backdrop-blur-2xl border-r border-[#1B2232] shadow-[6px_0_30px_rgba(0,0,0,0.8)] py-8 px-6 flex flex-col justify-between z-50">
+    
+    <!-- Top Area: Brand & Telemetry Cards -->
+    <div class="flex flex-col gap-4">
+      <!-- Brand Lockup -->
+      <div class="flex items-center gap-3.5 px-1">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#E11D48] to-[#F43F5E] shadow-[0_0_24px_rgba(225,29,72,0.5)] flex items-center justify-center flex-shrink-0">
+          <span class="material-symbols-outlined text-white text-[32px]">tv_gen</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-2xl font-black tracking-wider uppercase leading-none text-white">HCT TV</span>
+          <span class="text-xs font-bold tracking-widest uppercase text-[#6C8CFF] mt-1">CINEMA OS</span>
+        </div>
+      </div>
+
+      <!-- Machine Status Card -->
+      <div class="px-4 py-3 rounded-2xl bg-[#151B28] border border-[#232B3E] flex items-center gap-3">
+        <div class="relative flex items-center justify-center w-3 h-3 flex-shrink-0">
+          <span class="absolute w-3 h-3 rounded-full bg-[#34D399] animate-ping opacity-75"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-[#34D399] shadow-[0_0_8px_#34D399]"></span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="text-sm font-bold text-white tracking-wide truncate">PC Online · DESKTOP-IZUKO</span>
+          <span class="text-xs font-mono-telemetry font-medium text-[#94A3B8] truncate mt-0.5">RX 9070 XT HIP Ready</span>
+        </div>
+      </div>
+
+      <!-- Telemetry Row Card -->
+      <div class="px-4 py-2.5 rounded-2xl bg-[#151B28]/80 border border-[#232B3E] flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-[#34D399] text-[20px]">memory</span>
+          <span class="text-xs font-mono-telemetry font-semibold text-[#E2E8F0] tracking-wide">HIP 99.4%</span>
+        </div>
+        <div class="w-px h-3.5 bg-[#232B3E]"></div>
+        <div class="flex items-center gap-2">
+          <div class="w-7 h-7 rounded-full bg-[#E11D48] flex items-center justify-center flex-shrink-0">
+            <span class="material-symbols-outlined text-white text-[16px]">person</span>
+          </div>
+          <span class="text-xs font-bold text-white">Admin</span>
+        </div>
+      </div>
+
+      <!-- Navigation List -->
+      <nav class="flex flex-col gap-2.5 mt-2">
+        <!-- 01 Explore (Idle) -->
+        <a href="#" class="group relative flex items-center gap-4 px-4 py-3.5 rounded-2xl text-[17px] font-medium text-[#94A3B8] hover:text-white hover:bg-[#151B28]/40 transition-all duration-200">
+          <span class="material-symbols-outlined text-[26px] text-[#94A3B8] group-hover:text-white transition-colors">explore</span>
+          <span class="tracking-wide">Explore</span>
+        </a>
+
+        <!-- 02 Schedule (ACTIVE TAB) -->
+        <a href="#" class="relative flex items-center gap-4 px-4 py-3.5 rounded-2xl text-[17px] font-bold text-white bg-[#151B28] border border-[#232B3E] shadow-[0_0_24px_rgba(108,140,255,0.22)]">
+          <div class="absolute left-0 top-2.5 bottom-2.5 w-1 bg-[#6C8CFF] rounded-r shadow-[0_0_12px_#6C8CFF]"></div>
+          <span class="material-symbols-outlined text-[26px] text-[#6C8CFF]">calendar_today</span>
+          <span class="tracking-wide">Schedule</span>
+        </a>
+
+        <!-- 03 Search (Idle) -->
+        <a href="#" class="group relative flex items-center gap-4 px-4 py-3.5 rounded-2xl text-[17px] font-medium text-[#94A3B8] hover:text-white hover:bg-[#151B28]/40 transition-all duration-200">
+          <span class="material-symbols-outlined text-[26px] text-[#94A3B8] group-hover:text-white transition-colors">search</span>
+          <span class="tracking-wide">Search</span>
+        </a>
+
+        <!-- 04 Watchlist (Idle) -->
+        <a href="#" class="group relative flex items-center gap-4 px-4 py-3.5 rounded-2xl text-[17px] font-medium text-[#94A3B8] hover:text-white hover:bg-[#151B28]/40 transition-all duration-200">
+          <span class="material-symbols-outlined text-[26px] text-[#94A3B8] group-hover:text-white transition-colors">bookmark</span>
+          <span class="tracking-wide">Watchlist</span>
+        </a>
+
+        <!-- 05 LAN Downloads (Idle) -->
+        <a href="#" class="group relative flex items-center gap-4 px-4 py-3.5 rounded-2xl text-[17px] font-medium text-[#94A3B8] hover:text-white hover:bg-[#151B28]/40 transition-all duration-200">
+          <span class="material-symbols-outlined text-[26px] text-[#94A3B8] group-hover:text-white transition-colors">download</span>
+          <span class="tracking-wide">LAN Downloads</span>
+        </a>
+
+        <!-- 06 Settings (Idle) -->
+        <a href="#" class="group relative flex items-center gap-4 px-4 py-3.5 rounded-2xl text-[17px] font-medium text-[#94A3B8] hover:text-white hover:bg-[#151B28]/40 transition-all duration-200">
+          <span class="material-symbols-outlined text-[26px] text-[#94A3B8] group-hover:text-white transition-colors">settings</span>
+          <span class="tracking-wide">Settings</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Bottom Area: Network Card -->
+    <div class="px-4 py-3.5 rounded-2xl bg-[#151B28]/80 border border-[#232B3E] flex items-center gap-3">
+      <span class="material-symbols-outlined text-[#6C8CFF] text-[22px]">wifi</span>
+      <span class="text-xs font-mono-telemetry font-semibold text-[#CBD5E1] tracking-wider uppercase">10GbE CONNECTED</span>
+    </div>
+  </aside>
+
+  <!-- ==================== MAIN 16:9 STAGE (1640x1080) ==================== -->
+  <main class="pl-[280px] w-[1920px] h-[1080px] overflow-hidden flex flex-col justify-between">
+    <div class="w-full px-10 pt-5 pb-20 flex flex-col gap-4">
+
+      <!-- 1. Schedule Page Header (Main Top Bar) -->
+      <section class="w-full flex items-center justify-between">
+        <div class="flex items-center gap-3.5">
+          <div class="w-3 h-7 bg-[#6C8CFF] rounded-full shadow-[0_0_14px_#6C8CFF] flex-shrink-0"></div>
+          <h1 class="text-[30px] font-black tracking-tight text-white flex items-center gap-2.5">
+            <span>Weekly Simulcast Schedule</span>
+            <span class="text-slate-300 font-bold">· 新番放送表</span>
+          </h1>
+          <div class="px-3.5 py-1 rounded-full bg-[#151B28] border border-[#232B3E] flex items-center gap-2">
+            <span class="text-xs font-mono-telemetry font-bold tracking-wider text-[#CBD5E1]">12 AIRING TODAY · DISK AUTO-CACHE</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <!-- Active Auto-Download Queue Pill -->
+          <div class="px-4 py-2 rounded-full bg-[#151B28] border border-[#232B3E] flex items-center gap-2.5 shadow-lg">
+            <div class="relative flex items-center justify-center w-2.5 h-2.5">
+              <span class="absolute w-2.5 h-2.5 rounded-full bg-[#34D399] animate-ping opacity-75"></span>
+              <span class="w-2 h-2 rounded-full bg-[#34D399] shadow-[0_0_8px_#34D399]"></span>
+            </div>
+            <span class="text-xs font-mono-telemetry font-bold text-[#34D399] tracking-wide">Auto-Download Queue Active</span>
+            <span class="text-xs font-mono-telemetry text-slate-400">· 118 MB/s</span>
+          </div>
+
+          <!-- Total Week Count -->
+          <div class="px-3.5 py-2 rounded-full bg-[#0E121B] border border-[#1F273A] text-xs font-mono-telemetry text-[#CBD5E1]">
+            WEEK 42 · SPRING 2024
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 7-Day Horizontal Weekday Pill Selector -->
+      <section class="w-full flex items-center gap-3">
+        <!-- Monday -->
+        <button class="px-5 py-2 rounded-full bg-[#151B28] border border-[#232B3E] text-slate-300 font-bold text-sm tracking-wide flex items-center gap-2">
+          <span>Mon 月</span>
+          <span class="text-xs font-mono-telemetry text-slate-400 font-medium">· 8</span>
+        </button>
+
+        <!-- Tuesday -->
+        <button class="px-5 py-2 rounded-full bg-[#151B28] border border-[#232B3E] text-slate-300 font-bold text-sm tracking-wide flex items-center gap-2">
+          <span>Tue 火</span>
+          <span class="text-xs font-mono-telemetry text-slate-400 font-medium">· 10</span>
+        </button>
+
+        <!-- Wednesday · TODAY (SELECTED) -->
+        <button class="px-6 py-2 rounded-full bg-[#6C8CFF] text-[#090B10] font-black text-sm tracking-wider shadow-[0_0_24px_rgba(108,140,255,0.55)] flex items-center gap-2">
+          <span>Wed 水 · TODAY</span>
+          <span class="px-2 py-0.5 rounded-full bg-[#090B10]/20 text-[#090B10] text-xs font-mono-telemetry font-bold">12 AIRING</span>
+        </button>
+
+        <!-- Thursday -->
+        <button class="px-5 py-2 rounded-full bg-[#151B28] border border-[#232B3E] text-slate-300 font-bold text-sm tracking-wide flex items-center gap-2">
+          <span>Thu 木</span>
+          <span class="text-xs font-mono-telemetry text-slate-400 font-medium">· 9</span>
+        </button>
+
+        <!-- Friday -->
+        <button class="px-5 py-2 rounded-full bg-[#151B28] border border-[#232B3E] text-slate-300 font-bold text-sm tracking-wide flex items-center gap-2">
+          <span>Fri 金</span>
+          <span class="text-xs font-mono-telemetry text-slate-400 font-medium">· 14</span>
+        </button>
+
+        <!-- Saturday -->
+        <button class="px-5 py-2 rounded-full bg-[#151B28] border border-[#232B3E] text-slate-300 font-bold text-sm tracking-wide flex items-center gap-2">
+          <span>Sat 土</span>
+          <span class="text-xs font-mono-telemetry text-slate-400 font-medium">· 16</span>
+        </button>
+
+        <!-- Sunday -->
+        <button class="px-5 py-2 rounded-full bg-[#151B28] border border-[#232B3E] text-slate-300 font-bold text-sm tracking-wide flex items-center gap-2">
+          <span>Sun 日</span>
+          <span class="text-xs font-mono-telemetry text-slate-400 font-medium">· 11</span>
+        </button>
+
+        <!-- Filter Pill (All / Subs / Dubs) -->
+        <div class="ml-auto flex items-center gap-2">
+          <span class="text-xs font-mono-telemetry text-slate-400">FILTER:</span>
+          <div class="px-3 py-1.5 rounded-full bg-[#151B28] border border-[#232B3E] text-xs font-bold text-white flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[16px] text-[#6C8CFF]">tune</span>
+            <span>All Sources (ROCm HIP)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. ROW 1: Prime Evening · 今晚首播 (5 Columns, 296x444px 2:3 Cards) -->
+      <section class="flex flex-col gap-2.5">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-3 h-6 bg-[#6C8CFF] rounded-full shadow-[0_0_12px_#6C8CFF]"></div>
+            <h2 class="text-2xl font-black tracking-tight text-white flex items-center gap-2">
+              <span>Prime Evening</span>
+              <span class="text-slate-300 font-bold">· 今晚首播</span>
+            </h2>
+            <div class="px-3.5 py-0.5 rounded-full bg-[#151B28] border border-[#232B3E]">
+              <span class="text-xs font-mono-telemetry font-bold text-[#CBD5E1]">20:00 - 23:30 JST · 5 RELEASES</span>
+            </div>
+          </div>
+          <a href="#" class="text-sm font-mono-telemetry font-semibold text-[#E2E8F0] hover:text-[#6C8CFF] transition-colors flex items-center gap-1">
+            <span>View All Tonight (5) →</span>
+          </a>
+        </div>
+
+        <!-- 5-Column Grid (1560px printable width, 296px card width, gap-5) -->
+        <div class="grid grid-cols-5 gap-5 pt-1 pb-1">
+
+          <!-- Card 1 (FOCUSED): Frieren: Beyond Journey's End -->
+          <div class="flex flex-col transform scale-[1.03] z-20 transition-all duration-200">
+            <div class="relative w-[296px] h-[390px] rounded-2xl bg-[#0E121B] ring-2 ring-[#6C8CFF] shadow-[0_0_30px_rgba(108,140,255,0.45)] overflow-hidden">
+              <!-- Backdrop Artwork with Vignette -->
+              <div class="absolute inset-0 bg-gradient-to-t from-[#090B10]/95 via-[#090B10]/40 to-black/50 z-10"></div>
+              <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(108,140,255,0.15),transparent_70%)] z-10"></div>
+              
+              <!-- Subtle Anime Stylized Art Background Simulation -->
+              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBiGhuw3jCedj55Da7YCC2aaRLgPs145r6WFXuseD-CsdzgFzM3kQdICcA4oKhccN7BPrDAIvTDgImiDKF-LnN9gS6ZvawPSJGNqtW80dVyB_KaYJjhBQiZTOi3Zazd9Ag0nLppmheXU94gVhqMvx-CtjSA09DvdZjqWa1HafP6ABVCeG-kIj1_DcaJKkFW2zF6Wu0ZFFhqFa55e6BMY2Mswyf4Uh_iaN4y9lZzdJjdfLvPu1TxfgxXzIGpLkZUfw" alt="Frieren: Beyond Journey's End" class="absolute inset-0 w-full h-full object-cover" />
+
+              <!-- Top Left: Focus & Airing Countdown Badge -->
+              <div class="absolute top-3.5 left-3.5 z-20 flex flex-col gap-1.5">
+                <span class="px-3 py-1 rounded-full bg-[#6C8CFF] text-[#090B10] text-xs font-black tracking-wider uppercase shadow-[0_0_12px_rgba(108,140,255,0.6)]">
+                  AIRING 23:00
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full bg-[#0E121B]/90 border border-white/10 text-[11px] font-mono-telemetry font-bold text-[#34D399]">
+                  Airs in 1h 24m
+                </span>
+              </div>
+
+              <!-- Top Right: Star Rating -->
+              <div class="absolute top-3.5 right-3.5 z-20 px-3 py-1.5 rounded-full bg-[#0E121B]/90 backdrop-blur-md border border-white/10 flex items-center gap-1.5">
+                <span class="material-symbols-outlined material-symbols-fill text-[#FFD166] text-[18px]">star</span>
+                <span class="text-sm font-black font-mono-telemetry text-white">8.9</span>
+              </div>
+
+              <!-- Centered Play Circle for Focused Item -->
+              <div class="absolute inset-0 z-20 flex items-center justify-center">
+                <div class="w-14 h-14 rounded-full bg-[#6C8CFF] shadow-[0_0_24px_rgba(108,140,255,0.9)] flex items-center justify-center transform hover:scale-105 transition-transform">
+                  <span class="material-symbols-outlined material-symbols-fill text-[#090B10] text-[32px] ml-0.5">play_arrow</span>
+                </div>
+              </div>
+
+              <!-- Bottom Content Overlay Inside Poster -->
+              <div class="absolute bottom-3 left-3 right-3 z-20 flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-md bg-[#34D399]/20 border border-[#34D399]/40 text-[#34D399] text-xs font-mono-telemetry font-bold">Disk Auto-Sync Ready</span>
+                <span class="text-xs font-mono-telemetry text-slate-300">Ep 28 (Finale)</span>
+              </div>
+            </div>
+
+            <!-- Card Meta Text -->
+            <div class="mt-2.5 px-0.5">
+              <h3 class="text-lg font-black text-white truncate">葬送的芙莉蓮 · Frieren</h3>
+              <p class="text-sm font-medium text-[#CBD5E1] truncate mt-0.5">
+                <span class="text-[#6C8CFF] font-bold">Ep 28 Finale</span> · Airs 23:00 (NTV)
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 2: 我推的孩子 · Oshi no Ko -->
+          <div class="flex flex-col transition-all duration-200">
+            <div class="relative w-[296px] h-[390px] rounded-2xl bg-[#0E121B] border border-[#232B3E] shadow-lg overflow-hidden group">
+              <div class="absolute inset-0 bg-gradient-to-t from-[#090B10]/95 via-transparent to-black/40 z-10"></div>
+              
+              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-4UXl3Qrh54iWa_RBtJFz4L7nyQbcEcNw5pBl65ld0imYskfKwpWhgK0Qfm9aamfnKcqgkhqsAJEouuTK5VBumdhUuKq58lwlsRAO76VSGdjsvehf0SjZfIy9f2hfbxPSHHTumNpZroafC6W7P4PfyMoMTbAeHJT_lZ7a8Xv6t-nvZFD_Tb_GCySdXTaqieXRLbuyk1DYXqMguR1cjVYOMV3IZdqTxsZZusnadVqlt2P2AtRyAZHbWmWdrm4yHQ" alt="Oshi no Ko" class="absolute inset-0 w-full h-full object-cover" />
+
+              <div class="absolute top-3.5 left-3.5 z-20">
+                <span class="px-3 py-1 rounded-full bg-[#151B28]/95 border border-[#232B3E] text-xs font-mono-telemetry font-bold text-[#E2E8F0]">
+                  AIRING 22:30
+                </span>
+              </div>
+
+              <div class="absolute top-3.5 right-3.5 z-20 px-3 py-1.5 rounded-full bg-[#0E121B]/90 backdrop-blur-md border border-white/10 flex items-center gap-1.5">
+                <span class="material-symbols-outlined material-symbols-fill text-[#FFD166] text-[18px]">star</span>
+                <span class="text-sm font-black font-mono-telemetry text-white">8.7</span>
+              </div>
+
+              <div class="absolute bottom-3 left-3 right-3 z-20 flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-md bg-[#151B28] border border-[#232B3E] text-slate-300 text-xs font-mono-telemetry">
+                  4K 120Hz · HIP
+                </span>
+                <span class="text-xs font-mono-telemetry text-[#34D399]">Queued</span>
+              </div>
+            </div>
+
+            <div class="mt-2.5 px-0.5">
+              <h3 class="text-lg font-bold text-white truncate">我推的孩子 · Oshi no Ko</h3>
+              <p class="text-sm font-medium text-slate-400 truncate mt-0.5">
+                S2 Ep 11 · Tokyo Blade Arc
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 3: 咒術迴戰 · Jujutsu Kaisen -->
+          <div class="flex flex-col transition-all duration-200">
+            <div class="relative w-[296px] h-[390px] rounded-2xl bg-[#0E121B] border border-[#232B3E] shadow-lg overflow-hidden group">
+              <div class="absolute inset-0 bg-gradient-to-t from-[#090B10]/95 via-transparent to-black/40 z-10"></div>
+              
+              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBn6K9uQ9rcds0BiXIzjHzdhQymL-EKI1YFScm4DmHbE8u_cPAYmQhWf3Uzxlcfy-rxSoxx4gOPq4VLPiIiqgUcHlGXKWREXdkRKTIbNE_bznIIn6rvG8r4B0NUHgudgO2eOA1qoguEbIS-WM8i1YY26ZugqkjU8zLq0BpqzL1UnVEFOXNG9TmIQkeIIdPqAnPgHHEK5GphPAUwj9PN8dJ1yTj1YzhyjKqZlD0y8CTdVpup7PdH5OHvqiACzFnkpg" alt="Jujutsu Kaisen" class="absolute inset-0 w-full h-full object-cover" />
+
+              <div class="absolute top-3.5 left-3.5 z-20">
+                <span class="px-3 py-1 rounded-full bg-[#151B28]/95 border border-[#232B3E] text-xs font-mono-telemetry font-bold text-[#E2E8F0]">
+                  AIRING 23:56
+                </span>
+              </div>
+
+              <div class="absolute top-3.5 right-3.5 z-20 px-3 py-1.5 rounded-full bg-[#0E121B]/90 backdrop-blur-md border border-white/10 flex items-center gap-1.5">
+                <span class="material-symbols-outlined material-symbols-fill text-[#FFD166] text-[18px]">star</span>
+                <span class="text-sm font-black font-mono-telemetry text-white">8.8</span>
+              </div>
+
+              <div class="absolute bottom-3 left-3 right-3 z-20 flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-md bg-[#151B28] border border-[#232B3E] text-slate-300 text-xs font-mono-telemetry">
+                  FLAC 24-bit
+                </span>
+                <span class="text-xs font-mono-telemetry text-[#34D399]">Disk Ready</span>
+              </div>
+            </div>
+
+            <div class="mt-2.5 px-0.5">
+              <h3 class="text-lg font-bold text-white truncate">咒術迴戰 · Shibuya Climax</h3>
+              <p class="text-sm font-medium text-slate-400 truncate mt-0.5">
+                Ep 47 · Gate Opens Tonight
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 4: 鬼滅之刃 · Demon Slayer -->
+          <div class="flex flex-col transition-all duration-200">
+            <div class="relative w-[296px] h-[390px] rounded-2xl bg-[#0E121B] border border-[#232B3E] shadow-lg overflow-hidden group">
+              <div class="absolute inset-0 bg-gradient-to-t from-[#090B10]/95 via-transparent to-black/40 z-10"></div>
+              
+              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDW_ME7IY0qeZ7Ztks9rxQNjGUS4jGF12l0OXhQ2mE270vdgI3-pPo-gYQobE8ACnHODU0Tos1nB8ndk7ZYCDxixvGFD6F0XbS0wetrxFUgoKPA_D741LNepqZn48RO6onvtYGSkAOwa2I3fklW9lrz80_vvAjroAugFEkPxC4-OVvFNWKX7JmEnFGnCVnxzC7nPWJofUAKwCRj29WWDZl-KIXplvzZ9r-DnX4FTlmLD405jFyEQu4FVjIS-0Ftvg" alt="Demon Slayer" class="absolute inset-0 w-full h-full object-cover" />
+
+              <div class="absolute top-3.5 left-3.5 z-20">
+                <span class="px-3 py-1 rounded-full bg-[#151B28]/95 border border-[#232B3E] text-xs font-mono-telemetry font-bold text-[#E2E8F0]">
+                  AIRING 23:15
+                </span>
+              </div>
+
+              <div class="absolute top-3.5 right-3.5 z-20 px-3 py-1.5 rounded-full bg-[#0E121B]/90 backdrop-blur-md border border-white/10 flex items-center gap-1.5">
+                <span class="material-symbols-outlined material-symbols-fill text-[#FFD166] text-[18px]">star</span>
+                <span class="text-sm font-black font-mono-telemetry text-white">8.6</span>
+              </div>
+
+              <div class="absolute bottom-3 left-3 right-3 z-20 flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-md bg-[#151B28] border border-[#232B3E] text-slate-300 text-xs font-mono-telemetry">
+                  4K HDR
+                </span>
+                <span class="text-xs font-mono-telemetry text-[#34D399]">Queued</span>
+              </div>
+            </div>
+
+            <div class="mt-2.5 px-0.5">
+              <h3 class="text-lg font-bold text-white truncate">鬼滅之刃 · 柱訓練篇</h3>
+              <p class="text-sm font-medium text-slate-400 truncate mt-0.5">
+                Hashira Training · Ep 8 Climax
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 5: 無職轉生 · Mushoku Tensei -->
+          <div class="flex flex-col transition-all duration-200">
+            <div class="relative w-[296px] h-[390px] rounded-2xl bg-[#0E121B] border border-[#232B3E] shadow-lg overflow-hidden group">
+              <div class="absolute inset-0 bg-gradient-to-t from-[#090B10]/95 via-transparent to-black/40 z-10"></div>
+              
+              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeZ3K7XfdSxfcrxvPjUq2kwNfh3a2UStcc1yWAkYzqyCuXkJ0rp02DsV7hVaO4ik0cCaaByNZglncKU4qXgHQZ8TrI9akY0yfT_4xW8wUodQy52w1HkpgSMl67un9-MbWNqBIUa7a_7F-W6kC3DmhgBLkVZ08vzUCZBNKfev24SIInHIXkHXHvhzNqtDh-2EV4yLRtYUWLiWZI14Df_AGflkWvnVpcyzim_fyRSBn3aw0Nu6joyPy6KqV4TO52UA" alt="Mushoku Tensei" class="absolute inset-0 w-full h-full object-cover" />
+
+              <div class="absolute top-3.5 left-3.5 z-20">
+                <span class="px-3 py-1 rounded-full bg-[#151B28]/95 border border-[#232B3E] text-xs font-mono-telemetry font-bold text-[#E2E8F0]">
+                  AIRING 24:00
+                </span>
+              </div>
+
+              <div class="absolute top-3.5 right-3.5 z-20 px-3 py-1.5 rounded-full bg-[#0E121B]/90 backdrop-blur-md border border-white/10 flex items-center gap-1.5">
+                <span class="material-symbols-outlined material-symbols-fill text-[#FFD166] text-[18px]">star</span>
+                <span class="text-sm font-black font-mono-telemetry text-white">8.7</span>
+              </div>
+
+              <div class="absolute bottom-3 left-3 right-3 z-20 flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-md bg-[#151B28] border border-[#232B3E] text-slate-300 text-xs font-mono-telemetry">
+                  ROCm HIP Ready
+                </span>
+                <span class="text-xs font-mono-telemetry text-[#34D399]">Disk Ready</span>
+              </div>
+            </div>
+
+            <div class="mt-2.5 px-0.5">
+              <h3 class="text-lg font-bold text-white truncate">無職轉生 · 到了異世界就拿出真本事</h3>
+              <p class="text-sm font-medium text-slate-400 truncate mt-0.5">
+                S2 Part 2 · Ep 24 Teleport
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 4. ROW 2: Late Night & Auto-Cached · 深夜檔 (5 Columns, 296x444px Cards) -->
+      <section class="flex flex-col gap-2.5">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-3 h-6 bg-[#34D399] rounded-full shadow-[0_0_12px_#34D399]"></div>
+            <h2 class="text-2xl font-black tracking-tight text-white flex items-center gap-2">
+              <span>Late Night &amp; Auto-Cached</span>
+              <span class="text-slate-300 font-bold">· 深夜檔</span>
+            </h2>
+            <div class="px-3.5 py-0.5 rounded-full bg-[#151B28] border border-[#232B3E]">
+              <span class="text-xs font-mono-telemetry font-bold text-[#CBD5E1]">00:30 - 02:45 JST · 7 QUEUED</span>
+            </div>
+          </div>
+          <a href="#" class="text-sm font-mono-telemetry font-semibold text-[#E2E8F0] hover:text-[#6C8CFF] transition-colors flex items-center gap-1">
+            <span>View Late Night (7) →</span>
+          </a>
+        </div>
+
+        <!-- 5-Column Grid -->
+        <div class="grid grid-cols-5 gap-5 pt-1 pb-1">
+
+          <!-- Card 1: 藥師少女的獨語 -->
+          <div class="flex flex-col transition-all duration-200">
+            <div class="relative w-[296px] h-[330px] rounded-2xl bg-[#0E121B] border border-[#232B3E] shadow-lg overflow-hidden group">
+              <div class="absolute inset-0 bg-gradient-to-t from-[#090B10]/95 via-transparent to-black/40 z-10"></div>
+              
+              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrmgEUuS540BPEp6aEshkY-t8zZY3rxtFJremEPE0d0_98I_klWp-ovwIboyGGHMquuV0EdfP6vhRFnrq-KAqCG-eMjNOHyEZuT0JWyFWKJZNjMTwfsiIAX2xANxhIBafPthE5CQ-ghr7n4rjKyNWRjPaXMxyEoEclnW_2RKiYrGu_lPYT4PKqkl24ybycAUwydZctnMMUUngT2xJMoomsHUS7r3alXQvtGZmrunMJ6lO2Hnr6h_GjEQDAQXO-EQ" alt="The Apothecary Diaries" class="absolute inset-0 w-full h-full object-cover" />
+
+              <div class="absolute top-3 left-3 z-20">
+                <span class="px-2.5 py-1 rounded-full bg-[#34D399]/20 border border-[#34D399]/40 text-xs font-mono-telemetry font-bold text-[#34D399]">Disk Auto-Sync Ready</span>
+              </div>
+
+              <div class="absolute top-3 right-3 z-20 px-3 py-1 rounded-full bg-[#0E121B]/90 backdrop-blur-md border border-white/10 flex items-center gap-1.5">
+                <span class="material-symbols-outlined material-symbols-fill text-[#FFD166] text-[16px]">star</span>
+                <span class="text-xs font-black font-mono-telemetry text-white">8.8</span>
+              </div>
+
+              <div class="absolute bottom-3 left-3 right-3 z-20 flex items-center justify-between">
+                <span class="text-xs font-mono-telemetry text-slate-300">Airs 01:05 (NTV)</span>
+                <span class="px-2 py-0.5 rounded bg-[#151B28] text-[11px] font-mono-telemetry text-[#34D399]">Disk Auto</span>
+              </div>
+            </div>
+
+            <div class="mt-2 px-0.5">
+              <h3 class="text-base font-bold text-white truncate">藥師少女的獨語 · Apothecary Diaries</h3>
+              <p class="text-xs font-medium text-slate-400 truncate mt-0.5">
+                Ep 24 · Imperial Mystery Reveal
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 2: 迷宮飯 · Delicious in Dungeon -->
+          <div class="flex flex-col transition-all duration-200">
+            <div class="relative w-[296px] h-[330px] rounded-2xl bg-[#0E121B] border border-[#232B3E] shadow-lg overflow-hidden group">
+              <div class="absolute inset-0 bg-gradient-to-t from-[#090B10]/95 via-transparent to-black/40 z-10"></div>
+              
+              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYRSlpn0IY_idgyj4VsGzeAS0eSJwetijnbuSM_uh84xcXiMpxcd76b1xxoYVYn1x_HbYAHsSF5wE84KiCac378C4nvcaguF-phUr4QXth93dlywETU1foWiEQL4AoTsBWcVjBK_G9Uarhk30AbxqbUf0pjTibhGCuc5b56YVJ1vivSz9DYcB8pQ2eZE3ktCgYrb4-wk9rTaiG5f4VXXk7hWME9LlfkEWBj3wUV9HYCBY2s9eGjKjy3GQNMW5siQ" alt="Delicious in Dungeon" class="absolute inset-0 w-full h-full object-cover" />
+
+              <div class="absolute top-3 left-3 z-20">
+                <span class="px-2.5 py-1 rounded-full bg-[#151B28]/95 border border-[#232B3E] text-xs font-mono-telemetry font-bold text-[#E2E8F0]">
+                  EP 24 FINALE
+                </span>
+              </div>
+
+              <div class="absolute top-3 right-3 z-20 px-3 py-1 rounded-full bg-[#0E121B]/90 backdrop-blur-md border border-white/10 flex items-center gap-1.5">
+                <span class="material-symbols-outlined material-symbols-fill text-[#FFD166] text-[16px]">star</span>
+                <span class="text-xs font-black font-mono-telemetry text-white">8.6</span>
+              </div>
+
+              <div class="absolute bottom-3 left-3 right-3 z-20 flex items-center justify-between">
+                <span class="text-xs font-mono-telemetry text-slate-300">Airs 01:30 (Tokyo MX)</span>
+                <span class="px-2 py-0.5 rounded bg-[#151B28] text-[11px] font-mono-telemetry text-[#34D399]">Disk Auto</span>
+              </div>
+            </div>
+
+            <div class="mt-2 px-0.5">
+              <h3 class="text-base font-bold text-white truncate">迷宮飯 · Delicious in Dungeon</h3>
+              <p class="text-xs font-medium text-slate-400 truncate mt-0.5">
+                Ep 24 · Red Dragon Feast
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 3: 怪獸8號 · Kaiju No. 8 -->
+          <div class="flex flex-col transition-all duration-200">
+            <div class="relative w-[296px] h-[330px] rounded-2xl bg-[#0E121B] border border-[#232B3E] shadow-lg overflow-hidden group">
+              <div class="absolute inset-0 bg-gradient-to-t from-[#090B10]/95 via-transparent to-black/40 z-10"></div>
+              
+              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhDKGaastS7qb5oifEKntpuQ2PU2e0vYfTdfRTfNYoJ0YbmVNsWd3hXFPRYVv6PjeBu-oTGFlFxcU6uLpY4ypLniUjXtfEikNRLsWsp-RAD7rftJNkxvAPXmpHuJljUCOTfLYB3h3rCAleKbejLU7ozeiE55gT7n7VIB0aB8RqvIHcsTJDY57XJ1nF2aUX7YZpktBXel88mvcWe18FTHPlTz36E_RT-Va-y2XObWOR_LpcBHfbJwWtc77NwYfyAA" alt="Kaiju No. 8" class="absolute inset-0 w-full h-full object-cover" />
+
+              <div class="absolute top-3 left-3 z-20">
+                <span class="px-2.5 py-1 rounded-full bg-[#34D399]/20 border border-[#34D399]/40 text-xs font-mono-telemetry font-bold text-[#34D399]">Disk Auto-Sync Ready</span>
+              </div>
+
+              <div class="absolute top-3 right-3 z-20 px-3 py-1 rounded-full bg-[#0E121B]/90 backdrop-blur-md border border-white/10 flex items-center gap-1.5">
+                <span class="material-symbols-outlined material-symbols-fill text-[#FFD166] text-[16px]">star</span>
+                <span class="text-xs font-black font-mono-telemetry text-white">8.3</span>
+              </div>
+
+              <div class="absolute bottom-3 left-3 right-3 z-20 flex items-center justify-between">
+                <span class="text-xs font-mono-telemetry text-slate-300">Airs 02:00 (TXN)</span>
+                <span class="px-2 py-0.5 rounded bg-[#151B28] text-[11px] font-mono-telemetry text-[#34D399]">Queued</span>
+              </div>
+            </div>
+
+            <div class="mt-2 px-0.5">
+              <h3 class="text-base font-bold text-white truncate">怪獸8號 · Kaiju No. 8</h3>
+              <p class="text-xs font-medium text-slate-400 truncate mt-0.5">
+                S1 Climax · Defense Force Mission
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 4: 膽大黨 · Dandadan -->
+          <div class="flex flex-col transition-all duration-200">
+            <div class="relative w-[296px] h-[330px] rounded-2xl bg-[#0E121B] border border-[#232B3E] shadow-lg overflow-hidden group">
+              <div class="absolute inset-0 bg-gradient-to-t from-[#090B10]/95 via-transparent to-black/40 z-10"></div>
+              
+              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_v-9zpidqZGSye2yDsV7oE-CSrFw6kZ0ZnAw8ZvHCy8cWLsmc_yJJFqa8D8cSx8k4cUYDdeptwRtOaO5fjBsY9BnG5rbrkgAuWOxHdLDD-LEypmKXzETw5t8kgAd71sgAycP2cbgmJ0D5DwtN_TPIZrrGEUdKnVJYyOsjfG4LX1ARdt9j98K5vUfUAyd_zHiOCtIHT6fp1JP2BmbTo-RcpCDrRZ-0K3fx_LPhELAStLijDjkTokgBbz_1GZ1I_A" alt="Dandadan" class="absolute inset-0 w-full h-full object-cover" />
+
+              <div class="absolute top-3 left-3 z-20">
+                <span class="px-2.5 py-1 rounded-full bg-[#6C8CFF]/20 border border-[#6C8CFF]/40 text-xs font-mono-telemetry font-bold text-[#6C8CFF]">
+                  PREMIERE
+                </span>
+              </div>
+
+              <div class="absolute top-3 right-3 z-20 px-3 py-1 rounded-full bg-[#0E121B]/90 backdrop-blur-md border border-white/10 flex items-center gap-1.5">
+                <span class="material-symbols-outlined material-symbols-fill text-[#FFD166] text-[16px]">star</span>
+                <span class="text-xs font-black font-mono-telemetry text-white">8.9</span>
+              </div>
+
+              <div class="absolute bottom-3 left-3 right-3 z-20 flex items-center justify-between">
+                <span class="text-xs font-mono-telemetry text-slate-300">Airs 02:15 (MBS)</span>
+                <span class="px-2 py-0.5 rounded bg-[#151B28] text-[11px] font-mono-telemetry text-[#34D399]">Disk Auto</span>
+              </div>
+            </div>
+
+            <div class="mt-2 px-0.5">
+              <h3 class="text-base font-bold text-white truncate">膽大黨 · Dandadan</h3>
+              <p class="text-xs font-medium text-slate-400 truncate mt-0.5">
+                Ep 01 · Occult vs Aliens
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 5: 為美好的世界獻上祝福！3 -->
+          <div class="flex flex-col transition-all duration-200">
+            <div class="relative w-[296px] h-[330px] rounded-2xl bg-[#0E121B] border border-[#232B3E] shadow-lg overflow-hidden group">
+              <div class="absolute inset-0 bg-gradient-to-t from-[#090B10]/95 via-transparent to-black/40 z-10"></div>
+              
+              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9kpwIQ4eOZyhI4ZaDsMUXg_6MZ7QvA-V-ow7mufNoK6CmGwX77ZhVDAbomhXvad5ONFi8-tYnPWm1gUQ96nkSB1VkdvDWzvyuQ944vPZiKiRi8G1cHuOBu5LTjN68bJ4U2JqZ8rEFCML1DFsoP7MskljWPB_FaXXs8Lls1Ypk-mJV9QpjHtO1H_h9cMMOgXTxoMEz9H6kCQavh_03CRpaI5JpklA3mYS0VuhTeB-eEEclI4TiOgkwii4fo2GxNg" alt="KonoSuba S3" class="absolute inset-0 w-full h-full object-cover" />
+
+              <div class="absolute top-3 left-3 z-20">
+                <span class="px-2.5 py-1 rounded-full bg-[#151B28]/95 border border-[#232B3E] text-xs font-mono-telemetry font-bold text-[#E2E8F0]">
+                  EP 11
+                </span>
+              </div>
+
+              <div class="absolute top-3 right-3 z-20 px-3 py-1 rounded-full bg-[#0E121B]/90 backdrop-blur-md border border-white/10 flex items-center gap-1.5">
+                <span class="material-symbols-outlined material-symbols-fill text-[#FFD166] text-[16px]">star</span>
+                <span class="text-xs font-black font-mono-telemetry text-white">8.5</span>
+              </div>
+
+              <div class="absolute bottom-3 left-3 right-3 z-20 flex items-center justify-between">
+                <span class="text-xs font-mono-telemetry text-slate-300">Airs 02:45 (Tokyo MX)</span>
+                <span class="px-2 py-0.5 rounded bg-[#151B28] text-[11px] font-mono-telemetry text-[#34D399]">Queued</span>
+              </div>
+            </div>
+
+            <div class="mt-2 px-0.5">
+              <h3 class="text-base font-bold text-white truncate">為美好的世界獻上祝福！3</h3>
+              <p class="text-xs font-medium text-slate-400 truncate mt-0.5">
+                Konosuba S3 · Ep 11
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ==================== FLOATING HARDWARE REMOTE FOOTER PILL ==================== -->
+  <footer class="fixed bottom-4 left-[280px] right-0 flex justify-center z-50 pointer-events-none"><div class="pointer-events-auto bg-[#0E121B]/95 backdrop-blur-xl border border-[#1F273A] rounded-full px-7 py-2.5 flex items-center gap-5 shadow-2xl"><div class="flex items-center gap-2"><span class="px-3 py-1 rounded-full bg-[#1A202C] border border-[#2D3748] text-slate-200 text-xs font-mono flex items-center"><span class="material-symbols-outlined text-[16px]">arrow_back</span></span><span class="text-xs font-mono font-semibold text-slate-200">Return</span></div><span class="text-slate-600 text-xs">|</span><div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded bg-[#6C8CFF] text-[#090B10] text-xs font-mono font-black">OK</span><span class="text-xs font-mono font-bold text-slate-100">Select</span></div><span class="text-slate-600 text-xs">|</span><div class="flex items-center gap-2"><span class="text-slate-200 text-xs font-mono font-bold">◀ ▶</span><span class="text-xs font-mono font-semibold text-slate-200">Browse</span></div><span class="text-slate-600 text-xs">|</span><div class="flex items-center gap-2"><span class="text-slate-200 text-xs font-mono font-bold">▲ / ▼</span><span class="text-xs font-mono font-semibold text-slate-200">Rows / Days</span></div></div></footer>
+
+
+
+
+
+
+
+
+</body></html>

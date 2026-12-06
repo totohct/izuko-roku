@@ -15,6 +15,12 @@
   --m3-pill-bg: rgba(99, 132, 255, 0.18);
   --m3-accent: #6c8cff;
   --m3-accent-soft: rgba(108, 140, 255, 0.16);
+
+  /* Display cutout & system bar safe insets (updated live by Android MainActivity) */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
 }
 
 [data-theme="light"] {
@@ -44,12 +50,20 @@
 }
 
 html,
-body {
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  max-width: 100dvw;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
   font-family: "Segoe UI Variable", "Segoe UI", "Microsoft JhengHei UI", "PingFang TC", "Noto Sans TC", system-ui, sans-serif;
   background-color: var(--m3-rail);
   color: var(--m3-text);
   overflow: hidden;
   user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 input,
@@ -58,16 +72,27 @@ select {
   user-select: text;
 }
 
+/* Hide all scrollbars cleanly across Android & Desktop while preserving smooth scrolling */
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
 .kazumi-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+  gap: 14px;
 }
 
 @media (max-width: 640px) {
   .kazumi-grid {
-    grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+    gap: 10px;
   }
 }
 
@@ -82,21 +107,6 @@ select {
 
 .animate-kazumi-in {
   animation: kazumiFadeUp 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-
-::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.25);
-  border-radius: 9999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.45);
 }
 
 /* In-app UI Debug Inspector Labels (Ctrl+Shift+D or Bug toggle) */

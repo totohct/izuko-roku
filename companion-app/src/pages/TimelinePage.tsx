@@ -48,7 +48,7 @@ export function TimelinePage({ dict, onSelectAnime }: Props) {
         </div>
       </div>
 
-      <div className="space-y-5 p-4 pb-24 md:p-6">
+      <div className="space-y-5 p-4 pb-8 md:p-6">
         <div className="kazumi-grid">
           {loading
             ? Array.from({ length: 12 }).map((_, i) => <AnimeCardSkeleton key={i} />)
